@@ -2,13 +2,13 @@
 Run interactive (QuAcq) learning and collect performance metrics.
 
 Supports two modes:
-- Oracle mode ('automated'/'interactive'): via InteractiveLearner.from_files()
-- Example mode ('example_only'/'example_first'): via InteractiveLearner.from_examples()
+- Oracle mode ('automated'/'interactive'): via InteractiveModel + QuAcq.learn()
+- Example mode ('example_only'/'example_first'): via InteractiveModel + QuAcq.learn_from_examples()
 
-Analogous to ConGenRunner — file-path-based constructor, dual-mode run().
+Follows build-once lifecycle: model + oracle in __init__(), fresh task per run().
 """
 
-from typing import List, Dict, Optional, Any
+from typing import List, Dict, Optional, Tuple
 from dataclasses import dataclass, field
 import random
 import time
@@ -16,75 +16,40 @@ import tracemalloc
 import logging
 
 from conacq.eval.performance_metrics import PerformanceMetrics
+from .base_runner import BaseRunResult, BaseRunner
 
 
 @dataclass
-class InteractiveRunResult:
+class InteractiveRunResult(BaseRunResult):
     """
     Result of running interactive learning with metrics.
 
-    Attributes:
-        kb_constraints: List of constraint IDs in learned KB
-        kb_clauses: CNF clauses of the learned KB
-        bg_clauses: Background knowledge clauses (root constraint)
-        n_bias: Original number of bias constraints
-        n_kb: Final KB size
-        n_queries: Number of membership queries asked
-        convergence_reason: Why learning stopped
-        runtime_ms: Execution time in milliseconds
-        consistency_checks: Number of SAT solver calls
-        memory_peak_mb: Peak memory usage in MB
-        profiler_data: Full profiler snapshot (counters, timers, gauges)
+    Inherits 9 shared fields from BaseRunResult.
+    Adds: n_queries, convergence_reason, query_history.
     """
-    # KB result
-    kb_constraints: List[str]
-    kb_clauses: List[List[int]]
-    bg_clauses: List[List[int]]
-    n_bias: int
-    n_kb: int
-    n_queries: int
-    convergence_reason: str
+    n_queries: int = 0
+    convergence_reason: str = ''
 
-    # Core performance metrics
-    runtime_ms: float
-    consistency_checks: int
-    memory_peak_mb: float
-
-    # Extended profiler metrics
-    profiler_data: Dict[str, Any] = field(default_factory=dict)
+    # Query history: (config, answer, source) tuples for evaluation pipeline
+    query_history: List[Tuple[Dict[str, bool], bool, str]] = field(default_factory=list)
 
     def to_dict(self) -> dict:
         """Convert to dictionary for JSON serialization."""
-        return {
-            'kb_constraints': self.kb_constraints,
-            'bg_clauses': self.bg_clauses,
-            'n_bias': self.n_bias,
-            'n_kb': self.n_kb,
-            'n_queries': self.n_queries,
-            'convergence_reason': self.convergence_reason,
-            'performance': {
-                'runtime_ms': self.runtime_ms,
-                'consistency_checks': self.consistency_checks,
-                'memory_peak_mb': self.memory_peak_mb,
-                'profiler': self.profiler_data,
-            }
-        }
-
-    def get_performance_metrics(self) -> PerformanceMetrics:
-        """Get performance metrics as PerformanceMetrics object."""
-        return PerformanceMetrics(
-            runtime_ms=self.runtime_ms,
-            consistency_checks=self.consistency_checks,
-            memory_peak_mb=self.memory_peak_mb,
-            n_mss=0,  # QuAcq has no MSS step
-            n_kb=self.n_kb
-        )
+        d = self._base_to_dict()
+        d['n_queries'] = self.n_queries
+        d['convergence_reason'] = self.convergence_reason
+        d['query_history'] = [
+            {'config': config, 'answer': answer, 'source': source}
+            for config, answer, source in self.query_history
+        ]
+        return d
 
 
-class InteractiveRunner:
+class InteractiveRunner(BaseRunner):
     """
     Run interactive (QuAcq) learning and collect performance metrics.
 
+    Uses InteractiveModel + QuAcq with assumption-based constraint IDs.
     File-path-based constructor, dual-mode run():
     - Oracle mode: run(mode='automated') or run(mode='interactive')
     - Example mode: run(pos, neg, mode='example_only') or run(pos, neg, mode='example_first')
@@ -99,10 +64,11 @@ class InteractiveRunner:
             fm_path: str,
             solver_name: str = 'glucose4',
             max_queries: int = 1000,
-            query_mode: str = 'example_only'
+            query_mode: str = 'example_only',
+            use_incremental: bool = True
     ):
         """
-        Initialize runner with file paths. Loads bias for clause resolution.
+        Initialize runner with file paths. Builds model + oracle once.
 
         Args:
             bias_path: Path to bias file (.json)
@@ -110,18 +76,20 @@ class InteractiveRunner:
             solver_name: SAT solver name
             max_queries: Maximum membership queries per run
             query_mode: Default query mode for example-based learning
+            use_incremental: Use incremental solver mode for Oracle
         """
-        self.bias_path = bias_path
-        self.fm_path = fm_path
-        self.solver_name = solver_name
+        super().__init__(bias_path, fm_path, solver_name, use_incremental=use_incremental)
         self.max_queries = max_queries
         self.query_mode = query_mode
 
-        # Load bias for clause resolution + feature_ids (exposed for CV loop)
-        from conacq.bias import BiasIO
-        bias = BiasIO.load_from_json(bias_path)
-        self.bias_clauses = {c.id: c.clauses for c in bias.constraints}
-        self.feature_ids = bias.feature_ids
+        # Build model once (reused across runs; prepare() creates fresh task per run)
+        from conacq.algorithms.interactive.interactive_model import InteractiveModel
+        self.model = InteractiveModel.from_bias(bias_path, use_incremental=use_incremental)
+
+    @property
+    def feature_ids(self) -> Dict[str, int]:
+        """Feature name -> SAT variable ID mapping."""
+        return self.model.variables
 
     def run(
             self,
@@ -134,8 +102,8 @@ class InteractiveRunner:
         Run interactive learning and collect metrics.
 
         Mode dispatch:
-        - 'automated'/'interactive' -> oracle path via from_files()
-        - 'example_only'/'example_first' -> example path via from_examples()
+        - 'automated'/'interactive' -> oracle path via QuAcq.learn()
+        - 'example_only'/'example_first' -> example path via QuAcq.learn_from_examples()
 
         Args:
             positive_examples: List of E+ (required for example modes)
@@ -171,22 +139,36 @@ class InteractiveRunner:
         start_time = time.perf_counter()
 
         try:
-            # Lazy import to avoid circular dependency
-            from conacq.algorithms.interactive import InteractiveLearner
+            from conacq.algorithms.interactive.quacq import QuAcq
             from explanation.operations.algorithms.profiler import (
                 profiler_session, ProfilerPreset
             )
 
             with profiler_session(ProfilerPreset.BENCHMARK) as profiler:
+                # Prepare fresh task per run (resets accumulated state)
+                self.model.prepare(self.oracle)
+                task = self.model.task
+
+                if shuffle_seed is not None:
+                    keys = sorted(task.bias)
+                    random.Random(shuffle_seed).shuffle(keys)
+                    task.bias = set(keys)
+                    logging.debug('Shuffled bias with seed=%d', shuffle_seed)
+
+                quacq = QuAcq(self.solver_name, profiler)
+
                 if is_oracle_mode:
-                    result, learner = self._run_oracle_mode(
-                        InteractiveLearner, mode, shuffle_seed
-                    )
+                    result = self._run_oracle_mode(
+                        quacq, task, self.oracle, self.model.description_provider, mode)
                 else:
-                    result, learner = self._run_example_mode(
-                        InteractiveLearner, positive_examples,
-                        negative_examples, mode, shuffle_seed
-                    )
+                    result = self._run_example_mode(
+                        quacq, task, self.oracle, self.model.description_provider,
+                        positive_examples, negative_examples,
+                        mode, shuffle_seed)
+
+                # Resolve KB clauses and BG clauses
+                _, kb_clauses = self.model.resolve_kb(result.kb_assumption_ids)
+                bg_clauses = self.oracle.get_root_clauses()
 
                 profiler_snapshot = profiler.to_dict()
                 consistency_checks = profiler.get_metric(
@@ -202,30 +184,19 @@ class InteractiveRunner:
         runtime_ms = (end_time - start_time) * 1000
         memory_peak_mb = peak / (1024 * 1024)
 
-        # Extract bg_clauses from learner task background
-        bg_clauses = (
-            [[lit] for lit in learner.task.background]
-            if learner.task.background else []
-        )
-
-        # Resolve KB constraint IDs → clauses
-        kb_clauses = []
-        for cid in result.kb_constraints:
-            if cid in self.bias_clauses:
-                kb_clauses.extend(self.bias_clauses[cid])
-
         run_result = InteractiveRunResult(
             kb_constraints=result.kb_constraints,
             kb_clauses=kb_clauses,
             bg_clauses=bg_clauses,
-            n_bias=len(self.bias_clauses),
+            n_bias=len(self.model.constraint_map),
             n_kb=result.n_kb,
             n_queries=result.n_queries,
             convergence_reason=result.convergence_reason,
             runtime_ms=runtime_ms,
             consistency_checks=consistency_checks,
             memory_peak_mb=memory_peak_mb,
-            profiler_data=profiler_snapshot
+            profiler_data=profiler_snapshot,
+            query_history=result.query_history
         )
 
         logging.debug('<<< InteractiveRunner: KB=%d, queries=%d, runtime=%.2fms',
@@ -233,50 +204,29 @@ class InteractiveRunner:
 
         return run_result
 
-    def _run_oracle_mode(self, learner_cls, mode, shuffle_seed):
-        """Run oracle-based learning via from_files()."""
-        learner = learner_cls.from_files(
-            fm_path=self.fm_path,
-            bias_path=self.bias_path,
-            solver_name=self.solver_name,
-            enable_profiling=False
-        )
+    def _run_oracle_mode(self, quacq, task, oracle, description_provider, mode):
+        """Run oracle-based learning via QuAcq.learn()."""
+        if mode == 'interactive':
+            from conacq.oracle import UserPromptOracle
+            learn_oracle = UserPromptOracle(list(task.feature_ids.keys()))
+        else:
+            learn_oracle = oracle
 
-        if shuffle_seed is not None:
-            keys = list(learner.task.bias)
-            random.Random(shuffle_seed).shuffle(keys)
-            learner.task.bias = keys
-            logging.debug('Shuffled bias with seed=%d', shuffle_seed)
+        return quacq.learn(
+            task, learn_oracle, description_provider,
+            max_queries=self.max_queries)
 
-        result = learner.learn(mode=mode, max_queries=self.max_queries)
-        return result, learner
+    def _run_example_mode(self, quacq, task, oracle, description_provider,
+                          positive_examples, negative_examples,
+                          mode, shuffle_seed):
+        """Run example-based learning via QuAcq.learn_from_examples()."""
+        from conacq.example_generators import ExampleProvider
 
-    def _run_example_mode(self, learner_cls, positive_examples,
-                          negative_examples, mode, shuffle_seed):
-        """Run example-based learning via from_examples()."""
         mixed_examples = list(positive_examples) + list(negative_examples)
+        example_provider = ExampleProvider(mixed_examples, shuffle_seed)
+        fm_clauses = oracle.get_cnf_clauses()
 
-        learner = learner_cls.from_examples(
-            fm_path=self.fm_path,
-            bias_path=self.bias_path,
-            examples=mixed_examples,
-            seed=shuffle_seed,
-            solver_name=self.solver_name,
-            enable_profiling=False
-        )
-
-        if shuffle_seed is not None:
-            keys = list(learner.task.bias)
-            random.Random(shuffle_seed).shuffle(keys)
-            learner.task.bias = keys
-            logging.debug('Shuffled bias with seed=%d', shuffle_seed)
-
-        result = learner.learn_from_examples(
-            query_mode=mode,
-            max_queries=self.max_queries
-        )
-        return result, learner
-
-    def cleanup(self):
-        """Release resources. No-op — oracle is per-learner, not shared."""
-        pass
+        return quacq.learn_from_examples(
+            task, example_provider, fm_clauses,
+            description_provider,
+            query_mode=mode, max_queries=self.max_queries)
