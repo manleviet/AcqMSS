@@ -261,7 +261,7 @@ finally:
 ```
 
 **BaseRunner ABC**:
-- `__init__(bias_path, fm_path, solver_name)` — Build once: load bias, create oracle
+- `__init__(bias_path, fm_path, solver_name, use_incremental=True)` — Build once: load bias, create oracle with configured solver mode
 - `run(**kwargs)` (abstract) — Run many: execute acquisition algorithm
 - `cleanup()` — Cleanup once: release oracle resources
 - `feature_ids` property — Get feature→SAT variable mapping
