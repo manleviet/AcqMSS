@@ -1,0 +1,167 @@
+"""Jobs of the corrected-QuAcq batch (faithful FindC): what a worker runs and where it persists.
+
+Two kinds, in batch order:
+- ``QuAcq``        (kb, es, fold): QuAcq-ex learn → score this fold → ``<es>_fold<f>_QuAcq.json``.
+- ``QuAcq-active`` (kb): learn once (committed budget) → ``active_learn.json`` written the
+  moment the learn returns → each of the KB's folds scored → ``<es>_fold<f>_QuAcq-active.json``.
+  A relaunch with ``active_learn.json`` present only scores the missing folds.
+Every file is written atomically with ``complete: true``; a job is done iff all its outputs are.
+"""
+from __future__ import annotations
+
+import json
+import logging
+import os
+import signal
+import sys
+import time
+import traceback
+from dataclasses import dataclass
+from pathlib import Path
+from typing import List, Optional
+
+from . import R1_DIR, folds_path
+from .quacq_fixed_learn import ACTIVE_BUDGET, learn_active, learn_ex
+
+OUT_DIR = R1_DIR / 'quacq_fixed'
+KB_ORDER = ('REAL-FM-7', 'fqa', 'arcade-game', 'REAL-FM-4', 'busybox-1.18.0')
+ALL_ES = ('2cov', 'ff', 'rs_1n', 'rs_2n', 'rs_3n', 'rs_m')
+NO_CANDIDATE_LOGGER = 'conacq.quacq.findc.no_candidate'
+
+
+@dataclass(frozen=True)
+class Job:
+    condition: str                 # 'QuAcq' (QuAcq-ex) | 'QuAcq-active'
+    kb: str
+    es: Optional[str] = None
+    fold: Optional[int] = None
+
+    @property
+    def id(self) -> str:
+        return '/'.join([self.condition, self.kb] +
+                        ([self.es, f'fold{self.fold}'] if self.es else []))
+
+
+def folds_of(kb: str) -> List[tuple]:
+    return [(es, f) for es in ALL_ES if Path(folds_path(kb, es)).exists() for f in range(3)]
+
+
+def fold_path(kb: str, es: str, fold: int, condition: str) -> Path:
+    return OUT_DIR / kb / f'{es}_fold{fold}_{condition}.json'
+
+
+def active_learn_path(kb: str) -> Path:
+    return OUT_DIR / kb / 'active_learn.json'
+
+
+def build_jobs(kbs) -> List[Job]:
+    """QuAcq-ex for every KB first (cheap), then one QuAcq-active job per KB in KB order."""
+    kbs = [kb for kb in KB_ORDER if kb in kbs]
+    return ([Job('QuAcq', kb, es, f) for kb in kbs for es, f in folds_of(kb)] +
+            [Job('QuAcq-active', kb) for kb in kbs])
+
+
+def load_complete(path: Path) -> Optional[dict]:
+    try:
+        data = json.loads(path.read_text())
+    except (OSError, ValueError):
+        return None
+    return data if data.get('complete') else None
+
+
+def outputs(job: Job) -> List[Path]:
+    if job.condition == 'QuAcq':
+        return [fold_path(job.kb, job.es, job.fold, 'QuAcq')]
+    return [active_learn_path(job.kb)] + [fold_path(job.kb, es, f, 'QuAcq-active')
+                                          for es, f in folds_of(job.kb)]
+
+
+def is_complete(job: Job) -> bool:
+    return all(load_complete(p) is not None for p in outputs(job))
+
+
+def nominal_seconds(job: Job) -> Optional[float]:
+    """Known upper estimate (active learn: committed clock + overrun margin), else None."""
+    if job.condition == 'QuAcq-active' and load_complete(active_learn_path(job.kb)) is None:
+        return ACTIVE_BUDGET[job.kb][1] * 1.05 + 600.0
+    return None
+
+
+def _write(path: Path, data: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix('.json.tmp')
+    tmp.write_text(json.dumps({**data, 'complete': True}, indent=1, ensure_ascii=False))
+    tmp.replace(path)                      # atomic: an aborted job never leaves a half file
+
+
+class _NoCandidateCapture(logging.Handler):
+    """Collects FindC's 'no candidate with this scope' diagnostic records."""
+
+    def __init__(self, kb: str):
+        super().__init__(logging.INFO)
+        self.kb, self.items = kb, []
+
+    def emit(self, record):
+        from .quacq_fixed_score import bias_entries_for_clauses
+        rejectors = []
+        for cl in getattr(record, 'findc_superset_clauses', []):
+            entries = bias_entries_for_clauses(self.kb, cl)
+            rejectors.append({'ids': [e['id'] for e in entries],
+                              'operator': entries[0]['operator'] if entries else None,
+                              'n_vars': len({abs(lit) for c in cl for lit in c})})
+        self.items.append({'scope': getattr(record, 'findc_scope', []),
+                           'superset_rejectors': rejectors})
+
+
+def _learn_captured(job: Job, learn):
+    log = logging.getLogger(NO_CANDIDATE_LOGGER)
+    cap = _NoCandidateCapture(job.kb)
+    log.addHandler(cap)
+    log.setLevel(logging.INFO)
+    log.propagate = False
+    try:
+        run = learn()
+    finally:
+        log.removeHandler(cap)
+    from .quacq_fixed_score import fold_ctx, target_constraints
+    ctx = fold_ctx(job.kb, *(folds_of(job.kb)[0] if job.es is None else (job.es, job.fold)))
+    run['no_candidate'] = cap.items
+    run['bandaid_dropped_target'] = target_constraints(
+        run['bandaid_dropped'], ctx['gt'], ctx['bias_pair'][1], ctx['root'])
+    return run, ctx
+
+
+def _execute(job: Job) -> None:
+    from .quacq_fixed_score import fold_ctx, score_theory
+    t0 = time.time()
+    if job.condition == 'QuAcq':
+        run, ctx = _learn_captured(job, lambda: learn_ex(job.kb, job.es, job.fold))
+        _write(fold_path(job.kb, job.es, job.fold, 'QuAcq'),
+               {'job': job.id, 'learn': run, 'score': score_theory(ctx, 'QuAcq', run['names']),
+                'job_wall_s': time.time() - t0})
+        return
+    run = load_complete(active_learn_path(job.kb))
+    if run is None:
+        run, _ = _learn_captured(job, lambda: learn_active(job.kb))
+        _write(active_learn_path(job.kb), {'job': job.id, **run})
+    for es, f in folds_of(job.kb):
+        path = fold_path(job.kb, es, f, 'QuAcq-active')
+        if load_complete(path) is None:
+            _write(path, {'job': job.id, 'learn_file': active_learn_path(job.kb).name,
+                          'n_queries': run['n_queries'],
+                          'convergence_reason': run['convergence_reason'],
+                          'score': score_theory(fold_ctx(job.kb, es, f), 'QuAcq-active',
+                                                run['names'])})
+
+
+def run_job(job: Job, err_dir: str) -> None:
+    """Worker entry (own process). Ctrl-C belongs to the batch runner, not to the job."""
+    signal.signal(signal.SIGINT, signal.SIG_IGN)
+    logging.basicConfig(level=logging.ERROR)
+    try:
+        _execute(job)
+    except Exception:
+        Path(err_dir).mkdir(parents=True, exist_ok=True)
+        (Path(err_dir) / (job.id.replace('/', '__') + '.err')).write_text(traceback.format_exc())
+        sys.stdout.flush()
+        os._exit(1)

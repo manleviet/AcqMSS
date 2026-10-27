@@ -1,0 +1,115 @@
+{
+ "job": "QuAcq/arcade-game/rs_2n/fold2",
+ "learn": {
+  "names": [
+   "c182",
+   "c173"
+  ],
+  "n_queries": 111,
+  "convergence_reason": "pool_exhausted",
+  "runtime_ms": 12369.036500022048,
+  "wall_s": 12.510108947753906,
+  "diagnostics": {
+   "quacq_bandaid_drops": 0,
+   "quacq_findc_unconfirmed": 0,
+   "quacq_findc_pick_any": 0,
+   "quacq_findc_no_candidate": 3,
+   "quacq_findc_no_candidate_superset": 3,
+   "quacq_empty_scope_appends": 0,
+   "quacq_prune_partial_pruned": 13,
+   "quacq_prune_complete_pruned": 1402
+  },
+  "bandaid_dropped": [],
+  "faithful_findc": true,
+  "solver": "glucose4",
+  "shuffle_seed": 2,
+  "max_queries": 1000,
+  "no_candidate": [
+   {
+    "scope": [
+     "Board",
+     "BowlingBoard"
+    ],
+    "superset_rejectors": [
+     {
+      "ids": [
+       "c63"
+      ],
+      "operator": "alternative",
+      "n_vars": 4
+     },
+     {
+      "ids": [
+       "c64"
+      ],
+      "operator": "or",
+      "n_vars": 4
+     }
+    ]
+   },
+   {
+    "scope": [
+     "Board",
+     "BowlingBoard"
+    ],
+    "superset_rejectors": [
+     {
+      "ids": [
+       "c64"
+      ],
+      "operator": "or",
+      "n_vars": 4
+     }
+    ]
+   },
+   {
+    "scope": [
+     "Board",
+     "BricklesBoard"
+    ],
+    "superset_rejectors": [
+     {
+      "ids": [
+       "c64"
+      ],
+      "operator": "or",
+      "n_vars": 4
+     }
+    ]
+   }
+  ],
+  "bandaid_dropped_target": []
+ },
+ "score": {
+  "kb": "arcade-game",
+  "example_set": "rs_2n",
+  "fold": 2,
+  "condition": "QuAcq",
+  "n_kb": 2,
+  "consistent_with_root": 1,
+  "models_theory": "11529215046068469760",
+  "models_both": "3299733576",
+  "desc_p": 1.0,
+  "desc_r": 0.02857142857142857,
+  "desc_f1": 0.05555555555555556,
+  "clause_p": 1.0,
+  "clause_r": 0.015384615384615385,
+  "clause_f1": 0.030303030303030307,
+  "exact_equiv": 0,
+  "accuracy": 1.0,
+  "P_code_bg_empty": 1.0,
+  "R_bg_empty": 0.015384615384615385,
+  "F1_code_bg_empty": 0.030303030303030307,
+  "P_std_bg_empty": 1.0,
+  "F1_std_bg_empty": 0.030303030303030307,
+  "P_code_bg_root": 1.0,
+  "R_bg_root": 0.038461538461538464,
+  "F1_code_bg_root": 0.07407407407407407,
+  "P_std_bg_root": 1.0,
+  "F1_std_bg_root": 0.07407407407407407,
+  "sol_precision": 2.86206264937805e-10,
+  "sol_recall": 1.0
+ },
+ "job_wall_s": 12.867533206939697,
+ "complete": true
+}

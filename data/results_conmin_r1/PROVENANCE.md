@@ -348,7 +348,7 @@ direction is never tried, so the survivors were *untested*, not indistinguishabl
 the submitted code declined (returned None, `quacq_findc_unconfirmed`) and leaned on the
 liveness band-aid, and why the simple fix first specified — return the first survivor in bias
 order — is unsound: on REAL-FM-7 it learns 9 constraints with 27 of the 80 target solutions
-(exact_equiv 0, sol R 0.34, accuracy 0.65 ± 0.30 over 18 folds), picking c15 (alternative),
+(exact_equiv 0, sol R 0.34, mean accuracy 0.65 over all 18 folds, 0.58 over the 15 Table-5 folds), picking c15 (alternative),
 c9, c21 (equivalences) where the target has c16 (or), c165, c291 (implications). That run is
 kept as `quacq_fixed/REAL-FM-7_active_pick_any_as_specified.json` and was rejected.
 
@@ -391,3 +391,13 @@ submitted (fold-independent), budget of the committed rows (5,000 queries; 400 /
 handoff had no submitted counterpart and was dropped; per-fold seeded active learns only as a
 bias-order sensitivity analysis if time remains. Outputs `quacq_fixed/<kb>/…`, report
 `quacq_fixed.md`.
+
+Code: `quacq_fixed_learn.py` (the two learn calls, switch, committed budgets),
+`quacq_fixed_gate.py`, `quacq_fixed_jobs.py` (job list, per-job work, atomic outputs with
+`complete: true`, FindC no-candidate capture, band-aid target check), `quacq_fixed_batch.py`
+(resumable worker pool: STOP file, SIGINT/SIGTERM, `--until`; `quacq_fixed/progress.log`),
+`quacq_fixed_score.py` (r1 scoring; busybox without model counts), `quacq_fixed_aggregate.py`
+(rows: faithful, submitted re-scored, KB₁ pick-any, ConMin k=1 reference; cache
+`quacq_fixed/reference_scores.json`), `quacq_fixed_report.py` (generated section of
+`quacq_fixed.md`, `quacq_fixed/summary.csv`). Batch tested: `--until` refuses a job whose
+estimate does not fit; STOP file aborts a job with > 15 min left, leaving no output.

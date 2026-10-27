@@ -1,0 +1,77 @@
+{
+ "job": "QuAcq/arcade-game/rs_1n/fold1",
+ "learn": {
+  "names": [
+   "c176"
+  ],
+  "n_queries": 57,
+  "convergence_reason": "pool_exhausted",
+  "runtime_ms": 9304.687042022124,
+  "wall_s": 9.440057039260864,
+  "diagnostics": {
+   "quacq_bandaid_drops": 0,
+   "quacq_findc_unconfirmed": 0,
+   "quacq_findc_pick_any": 0,
+   "quacq_findc_no_candidate": 1,
+   "quacq_findc_no_candidate_superset": 1,
+   "quacq_empty_scope_appends": 0,
+   "quacq_prune_partial_pruned": 14,
+   "quacq_prune_complete_pruned": 1189
+  },
+  "bandaid_dropped": [],
+  "faithful_findc": true,
+  "solver": "glucose4",
+  "shuffle_seed": 1,
+  "max_queries": 1000,
+  "no_candidate": [
+   {
+    "scope": [
+     "Board",
+     "BricklesBoard"
+    ],
+    "superset_rejectors": [
+     {
+      "ids": [
+       "c64"
+      ],
+      "operator": "or",
+      "n_vars": 4
+     }
+    ]
+   }
+  ],
+  "bandaid_dropped_target": []
+ },
+ "score": {
+  "kb": "arcade-game",
+  "example_set": "rs_1n",
+  "fold": 1,
+  "condition": "QuAcq",
+  "n_kb": 1,
+  "consistent_with_root": 1,
+  "models_theory": "13835058055282163712",
+  "models_both": "3299733576",
+  "desc_p": 1.0,
+  "desc_r": 0.014285714285714285,
+  "desc_f1": 0.028169014084507043,
+  "clause_p": 1.0,
+  "clause_r": 0.007692307692307693,
+  "clause_f1": 0.015267175572519085,
+  "exact_equiv": 0,
+  "accuracy": 0.9545454545454546,
+  "P_code_bg_empty": 1.0,
+  "R_bg_empty": 0.007692307692307693,
+  "F1_code_bg_empty": 0.015267175572519085,
+  "P_std_bg_empty": 1.0,
+  "F1_std_bg_empty": 0.015267175572519085,
+  "P_code_bg_root": 1.0,
+  "R_bg_root": 0.03076923076923077,
+  "F1_code_bg_root": 0.059701492537313446,
+  "P_std_bg_root": 1.0,
+  "F1_std_bg_root": 0.059701492537313446,
+  "sol_precision": 2.3850522078150416e-10,
+  "sol_recall": 1.0
+ },
+ "job_wall_s": 9.789927005767822,
+ "complete": true
+}

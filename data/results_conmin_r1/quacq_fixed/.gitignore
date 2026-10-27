@@ -1,0 +1,4 @@
+batch_stdout.log
+errors/
+*.json.tmp
+STOP

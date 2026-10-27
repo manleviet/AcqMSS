@@ -1,0 +1,86 @@
+{
+ "job": "QuAcq/REAL-FM-4/rs_1n/fold0",
+ "learn": {
+  "names": [
+   "c289",
+   "c347",
+   "c293"
+  ],
+  "n_queries": 130,
+  "convergence_reason": "pool_exhausted",
+  "runtime_ms": 91395.02370799892,
+  "wall_s": 91.72078084945679,
+  "diagnostics": {
+   "quacq_bandaid_drops": 0,
+   "quacq_findc_unconfirmed": 0,
+   "quacq_findc_pick_any": 0,
+   "quacq_findc_no_candidate": 1,
+   "quacq_findc_no_candidate_superset": 1,
+   "quacq_empty_scope_appends": 0,
+   "quacq_prune_partial_pruned": 0,
+   "quacq_prune_complete_pruned": 1431
+  },
+  "bandaid_dropped": [],
+  "faithful_findc": true,
+  "solver": "glucose4",
+  "shuffle_seed": 0,
+  "max_queries": 1000,
+  "no_candidate": [
+   {
+    "scope": [
+     "Advertisementtypes",
+     "Bannerads"
+    ],
+    "superset_rejectors": [
+     {
+      "ids": [
+       "c291"
+      ],
+      "operator": "alternative",
+      "n_vars": 3
+     },
+     {
+      "ids": [
+       "c292"
+      ],
+      "operator": "or",
+      "n_vars": 3
+     }
+    ]
+   }
+  ],
+  "bandaid_dropped_target": []
+ },
+ "score": {
+  "kb": "REAL-FM-4",
+  "example_set": "rs_1n",
+  "fold": 0,
+  "condition": "QuAcq",
+  "n_kb": 3,
+  "consistent_with_root": 1,
+  "models_theory": "248661618204893321077691124073410420050228075398673858720231988446579748506266687766528",
+  "models_both": "44510227574558690287806684873806800388924375040000",
+  "desc_p": 1.0,
+  "desc_r": 0.0136986301369863,
+  "desc_f1": 0.027027027027027025,
+  "clause_p": 1.0,
+  "clause_r": 0.014018691588785047,
+  "clause_f1": 0.027649769585253458,
+  "exact_equiv": 0,
+  "accuracy": 0.9897959183673469,
+  "P_code_bg_empty": 1.0,
+  "R_bg_empty": 0.014018691588785047,
+  "F1_code_bg_empty": 0.027649769585253458,
+  "P_std_bg_empty": 1.0,
+  "F1_std_bg_empty": 0.027649769585253458,
+  "P_code_bg_root": 1.0,
+  "R_bg_root": 0.02102803738317757,
+  "F1_code_bg_root": 0.041189931350114416,
+  "P_std_bg_root": 1.0,
+  "F1_std_bg_root": 0.041189931350114416,
+  "sol_precision": 1.7899918731278806e-37,
+  "sol_recall": 1.0
+ },
+ "job_wall_s": 94.0002372264862,
+ "complete": true
+}
