@@ -41,6 +41,9 @@ class FindC:
     # alone rejects (root ∧ e[Y] ∧ c UNSAT). A group construct spans more variables than the
     # child → parent clause FindScope localises, so an exact/subset scope match misses it.
     construct_aware = True
+    depth = 0          # > 0: a FindC called by FindC to learn the constraint behind a negative e'
+    ancestors = frozenset()   # asked scopes of the enclosing FindC calls (termination)
+    MAX_DEPTH = 8
 
     def __init__(self, oracle: MembershipOracle, checker: ConsistencyChecker, model, profiler,
                  record_query, root_assumption: int, generator=None,
@@ -88,8 +91,10 @@ class FindC:
 
         if not candidates:
             logging.debug('FindC: no candidates with scope %s', scope)
-            self.profiler.increment('quacq_findc_collapse')  # Δ = ∅: diagnostic counter
-            self._log_no_candidate(e, scope, remaining_bias)
+            self.profiler.increment('quacq_findc_collapse' if self.depth == 0
+                                    else 'quacq_findc_inner_collapse')  # Δ = ∅
+            if self.depth == 0:
+                self._log_no_candidate(e, scope, remaining_bias)
             return None
 
         if len(candidates) == 1:
@@ -110,7 +115,8 @@ class FindC:
 
         if not rejecting:
             logging.debug('FindC: no rejecting constraint found')
-            self.profiler.increment('quacq_findc_collapse')  # Δ = ∅: diagnostic counter
+            self.profiler.increment('quacq_findc_collapse' if self.depth == 0
+                                    else 'quacq_findc_inner_collapse')  # Δ = ∅
             self.profiler.increment('quacq_findc_no_rejecting')
             return None
 
@@ -156,6 +162,8 @@ class FindC:
                 if self.construct_aware:          # a construct may span more than Y
                     keys = (scope | self.model.get_constraint_vars(self.task, c_i)
                             | self.model.get_constraint_vars(self.task, c_j))
+                if self.construct_aware and frozenset(keys) in self.ancestors:
+                    continue                      # an enclosing call already asks on this scope
                 e_y = {f: v for f, v in e.items() if f in keys}
                 rejecting = [c for c in candidates if self._rejects(c, e_y)]
                 if self.construct_aware and len(rejecting) in (0, len(candidates)):
@@ -177,9 +185,55 @@ class FindC:
                     candidates.remove(c)
                     remaining_bias.pop(c, None)
             else:
-                # Negative on Y: a target constraint with scope ⊆ Y rejects e' — Δ ∩ κ_Δ(e').
+                if self.construct_aware:
+                    # QuAcq's FindC on a negative e': localise it first. A violation on a strictly
+                    # smaller scope is another target constraint — learn it, then discriminate
+                    # again under the larger L; only a violation needing the whole asked scope
+                    # licenses Δ ∩ κ_Δ(e'). (Without this, e' over Y ∪ scopes can be negative
+                    # for an unrelated cross-tree clause and the wrong group is kept.)
+                    outcome, c = self._localise_negative(e_y, keys, candidates, remaining_bias,
+                                                         learned_kb)
+                    if outcome == 'found':
+                        return c
+                    if outcome == 'learned':
+                        continue
+                    if outcome == 'unresolved':
+                        self.profiler.increment('quacq_findc_unresolved')  # diagnostic counter
+                        if self.depth == 0:     # ends this negative trail like a collapse
+                            self.profiler.increment('quacq_findc_collapse')
+                        return None
+                # Negative on the asked scope: a candidate's violation — Δ ∩ κ_Δ(e').
                 candidates[:] = rejecting
         return candidates[0]
+
+    def _localise_negative(self, e_q: dict, keys: set, candidates: list, remaining_bias: dict,
+                           learned_kb: list):
+        """FindScope on the negative partial e_q within ``keys``; if the violated scope S is
+        strictly smaller, a FindC on S. Returns ('here', None) | ('found', c ∈ Δ) |
+        ('learned', c ∉ Δ, appended to L) | ('unresolved', None)."""
+        from .findscope import FindScope
+        sub = set(FindScope(self.oracle, self.checker, self.assignment_map, self.profiler,
+                            self.record_query, self.root_assumption).run(
+            e=e_q, R=set(), Y=set(keys), ask_query=False, remaining_bias=remaining_bias))
+        if not sub or sub >= set(keys):
+            return 'here', None
+        if self.depth + 1 > self.MAX_DEPTH:
+            return 'unresolved', None
+        inner = FindC(self.oracle, self.checker, self.model, self.profiler, self.record_query,
+                      self.root_assumption, generator=self.generator, task=self.task,
+                      assignment_map=self.assignment_map)
+        inner.depth = self.depth + 1
+        inner.ancestors = self.ancestors | {frozenset(keys)}
+        c = inner.run(e=e_q, scope=sub, remaining_bias=remaining_bias, learned_kb=learned_kb)
+        if c is None:
+            return 'unresolved', None
+        if c in candidates:
+            return 'found', c
+        if c not in learned_kb:
+            self.profiler.increment('quacq_findc_inner_learned')  # diagnostic counter
+            learned_kb.append(c)
+        remaining_bias.pop(c, None)
+        return 'learned', c
 
     def _construct_candidates(self, e: dict, scope: set, remaining_bias: dict) -> list:
         """Remaining constructs related to Y by scope (⊇ or ⊆) that e[Y] alone rejects."""

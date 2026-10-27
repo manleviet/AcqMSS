@@ -77,8 +77,19 @@ def _target_dropped(res, bias_path, fm_path):
             all(frozenset(cl) in target for cl in c['clauses'])]
 
 
+def _unsound_learned(res, bias_path, fm_path):
+    """Learned constraints not entailed by Cτ ∪ root (an over-strong pick)."""
+    import json
+    bias = {c['id']: c for c in json.loads(Path(bias_path).read_text())['constraints']}
+    premise = [list(c) for c in GroundTruthData.from_uvl(Path(fm_path)).clauses] + \
+        [list(c) for c in res.bg_clauses]
+    return [n for n in res.learned_before_reduce if not _entails(premise, bias[n]['clauses'])]
+
+
 def _assert_covered_bias_invariants(res, bias_path, fm_path):
     d = res.diagnostics
+    assert _unsound_learned(res, bias_path, fm_path) == []
+    assert d['quacq_findc_unresolved'] == 0
     assert d['quacq_bandaid_drops'] == 0
     assert d['quacq_findc_collapse'] == 0 and res.first_collapse_kb is None
     assert d['quacq_empty_scope_appends'] == 0

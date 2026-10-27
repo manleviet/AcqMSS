@@ -242,7 +242,8 @@ class QuAcqRunner(BaseRunner):
                 'quacq_bandaid_drops', 'quacq_findc_unconfirmed', 'quacq_findc_pick_any',
                 'quacq_findc_no_candidate', 'quacq_findc_no_candidate_superset',
                 'quacq_learned_additions', 'quacq_findc_collapse', 'quacq_findc_no_rejecting',
-                'quacq_collapse_fallbacks',
+                'quacq_collapse_fallbacks', 'quacq_findc_unresolved', 'quacq_findc_inner_learned',
+                'quacq_findc_inner_collapse',
                 'quacq_empty_scope_appends',
                 'quacq_prune_partial_pruned', 'quacq_prune_complete_pruned')}
 

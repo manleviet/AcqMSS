@@ -496,3 +496,25 @@ no_query / 0 collapses / 0 band-aid / 0 target constructs dropped (v1: 60 / 5,00
 negative main query adds exactly one constraint (last trail may be cut by the rail); t11 golden
 with switches off. Collapse coverage (report): every v2 collapse must violate a Cτ clause that no
 construct of the original bias contains (expected only REAL-FM-4 and busybox).
+
+**v2 correction — negative answers in FindC (2026-10-27 13:40; the 12:42 v2 batch is void).**
+The first v2 batch learned one over-strong construct on fqa: c3 (Security alternative group) where
+the target has c4 (or-group) — sem P_std .942, sol R ≈ 0, exact_equiv 0 despite `no_query`. Trace:
+FindC(Y = {Integrity, Security}, Δ = {c3, c4}) asked e′ projected on Y ∪ both scopes (Privacy true,
+Authentication false); the answer was negative because e′ violates the cross-tree target clause
+`Privacy requires Authentication`, unrelated to Δ, and Δ ∩ κ_Δ(e′) kept c3. Fix
+(`findc.py:209` `_localise_negative`, v2 path only — v1 frozen): QuAcq's own rule for a negative
+e′ — FindScope on e′ within the asked scope; a strictly smaller violated scope is another target
+constraint, learned by a nested FindC (`quacq_findc_inner_learned`), after which discrimination
+resumes under the larger L; only a violation needing the whole asked scope licenses Δ ∩ κ_Δ(e′).
+A nested FindC that finds nothing ends the trail as a collapse (`quacq_findc_unresolved`, ¬e⁻
+fallback) — never a guess. Termination: nested calls carry the enclosing asked scopes
+(`FindC.ancestors`; a pair whose asked scope is one of them is skipped) and `MAX_DEPTH = 8`.
+Probe (query rail only): KB₁ 9 / 133 / no_query, fqa 102 / 2,338 / no_query (1 inner-learned),
+arcade-game 64 / 1,195 / no_query — all exact_equiv 1, P_std 1, sol R 1, 0 collapses, 0 unsound,
+0 target constructs dropped. Gate re-run: PASS (switches off 0/7 and 12/272). New test invariant:
+no learned constraint outside Cτ ∪ root's consequences, 0 unresolved (KB₁, fqa). Suite: 618 passed.
+The void v2 outputs are not reported; the fqa learn with c3 is kept as
+`quacq_fixed/superseded/fqa_active_learn_v2a_unsound_c3.json`. Fallback clauses: excluded from the
+description, clause and semantic tiers, included in accuracy, exact_equiv and solution-set P/R
+(decided 2026-10-27).
