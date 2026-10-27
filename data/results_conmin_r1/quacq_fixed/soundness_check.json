@@ -1,0 +1,94 @@
+{
+ "submitted/QuAcq/REAL-FM-4": {
+  "theories": 18,
+  "unsound": []
+ },
+ "submitted/QuAcq-active/REAL-FM-4": {
+  "theories": 18,
+  "unsound": []
+ },
+ "submitted/QuAcq/REAL-FM-7": {
+  "theories": 18,
+  "unsound": []
+ },
+ "submitted/QuAcq-active/REAL-FM-7": {
+  "theories": 18,
+  "unsound": []
+ },
+ "submitted/QuAcq/arcade-game": {
+  "theories": 18,
+  "unsound": []
+ },
+ "submitted/QuAcq-active/arcade-game": {
+  "theories": 18,
+  "unsound": []
+ },
+ "submitted/QuAcq/fqa": {
+  "theories": 18,
+  "unsound": []
+ },
+ "submitted/QuAcq-active/fqa": {
+  "theories": 18,
+  "unsound": []
+ },
+ "v1/QuAcq/REAL-FM-4": {
+  "theories": 18,
+  "unsound": []
+ },
+ "v1/QuAcq/REAL-FM-7": {
+  "theories": 18,
+  "unsound": []
+ },
+ "v1/QuAcq/arcade-game": {
+  "theories": 18,
+  "unsound": []
+ },
+ "v1/QuAcq/busybox-1.18.0": {
+  "theories": 9,
+  "unsound": []
+ },
+ "v1/QuAcq/fqa": {
+  "theories": 18,
+  "unsound": []
+ },
+ "v1/QuAcq-active/REAL-FM-7": {
+  "theories": 1,
+  "unsound": []
+ },
+ "v1/QuAcq-active/arcade-game": {
+  "theories": 1,
+  "unsound": []
+ },
+ "v1/QuAcq-active/fqa": {
+  "theories": 1,
+  "unsound": []
+ },
+ "v2/QuAcq/REAL-FM-4": {
+  "theories": 18,
+  "unsound": []
+ },
+ "v2/QuAcq/REAL-FM-7": {
+  "theories": 18,
+  "unsound": []
+ },
+ "v2/QuAcq/arcade-game": {
+  "theories": 18,
+  "unsound": []
+ },
+ "v2/QuAcq/fqa": {
+  "theories": 18,
+  "unsound": []
+ },
+ "v2/QuAcq-active/REAL-FM-7": {
+  "theories": 1,
+  "unsound": []
+ },
+ "v2/QuAcq-active/arcade-game": {
+  "theories": 1,
+  "unsound": []
+ },
+ "v2/QuAcq-active/fqa": {
+  "theories": 1,
+  "unsound": []
+ }
+}

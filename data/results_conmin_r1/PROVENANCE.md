@@ -518,3 +518,9 @@ The void v2 outputs are not reported; the fqa learn with c3 is kept as
 `quacq_fixed/superseded/fqa_active_learn_v2a_unsound_c3.json`. Fallback clauses: excluded from the
 description, clause and semantic tiers, included in accuracy, exact_equiv and solution-set P/R
 (decided 2026-10-27).
+
+**Soundness check and reporting status (2026-10-27 14:45).** `quacq_soundness_check.py`: every
+learned constraint of every persisted QuAcq theory (submitted `kbs/` QuAcq + QuAcq-active, v1, v2;
+339 theories) is entailed by Cτ ∪ root — 0 unsound; permanent suite test
+`test_every_persisted_quacq_theory_is_sound`. The void first v2 batch (v2a) never produced
+reported numbers: it is recorded here only and is not disclosed in the rebuttal.

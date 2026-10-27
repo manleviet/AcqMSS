@@ -110,3 +110,13 @@ def test_corrected_quacq_invariants_fqa():
             pytest.skip(f'missing test data: {p}')
     res = _learn_quacq_active(str(_FQA_BIAS), str(_FQA_FM), 'glucose4', True, 5000, 10 ** 9)
     _assert_covered_bias_invariants(res, str(_FQA_BIAS), str(_FQA_FM))
+
+
+def test_every_persisted_quacq_theory_is_sound():
+    """Every learned constraint of every persisted QuAcq theory (submitted, v1, v2; QuAcq-ex and
+    QuAcq-active) is entailed by Cτ ∪ root."""
+    from apps.conmin_r1.quacq_soundness_check import check
+    res = check()
+    if not res:
+        pytest.skip('no persisted QuAcq theories')
+    assert {k: v['unsound'] for k, v in res.items() if v['unsound']} == {}

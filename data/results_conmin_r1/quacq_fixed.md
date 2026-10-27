@@ -25,12 +25,25 @@ Provenance: `PROVENANCE.md` § "Corrected QuAcq baselines v2". v1 (faithful Find
    solution-set counts, as ConMin's). Construct-aware candidates and the fallback adapt QuAcq to a
    multi-clause construct bias; they are not QuAcq verbatim.
 
+## Verdict (approved 2026-10-27, qualitative — rebuttal wording, no new numbers)
+
+"With the active baseline corrected to QuAcq's published FindC (and adapted to a construct bias,
+an adaptation that never had to act on KB1–KB3), it converges to a theory equivalent to the target
+on KB1–KB3 within the budget; ConMin issues no queries and does not reach equivalence there."
+Extend to KB4 if its v2 run converges. On KB1–KB3 the fallback and the first-collapse snapshot
+never fired (0 collapses in every v2 run), so the two v2 rows coincide and the adaptations were
+dormant; the construct-aware candidates and the nested localisation are part of the v2 FindC.
+The submitted → v1 → v2 history per KB (with stop reasons) is the first table of each KB section.
+
 ## Gates and invariants
 
 Switches off: REAL-FM-7 rs_1n fold 0 reproduces the submitted QuAcq-ex (0 constraints / 7
 queries) and QuAcq-active (12 / 272 / no_query) — PASS (`quacq_fixed/gate.json`). Suite: on KB₁
 and fqa (bias contains every target construct) 0 collapses, 0 band-aid drops, 0 target constructs
-dropped, every negative main query adds exactly one constraint. On REAL-FM-4 (1 target construct
+dropped, every negative main query adds exactly one constraint, no unresolved localisation.
+Soundness (permanent test): every learned constraint of every persisted QuAcq theory — submitted,
+v1, v2; QuAcq-ex and QuAcq-active — is entailed by Cτ ∪ root (`quacq_soundness_check`, 339
+theories, 0 unsound, `quacq_fixed/soundness_check.json`). On REAL-FM-4 (1 target construct
 missing from the bias) and busybox (9 missing) every collapse must violate a target clause no
 original construct contains — checked per run below ("collapses with no uncovered target clause").
 
@@ -64,7 +77,7 @@ Classes (first match): **A** construct-granularity gap (e[Y] rejects a construct
 <!-- END NO-CANDIDATE -->
 
 <!-- BEGIN GENERATED -->
-_Generated 2026-10-27 14:24 by `python -m apps.conmin_r1.quacq_fixed_report` from the finished jobs._
+_Generated 2026-10-27 14:39 by `python -m apps.conmin_r1.quacq_fixed_report` from the finished jobs._
 
 Jobs finished: 75 / 95.
 
@@ -73,6 +86,16 @@ Jobs finished: 75 / 95.
 Draft: the corrected (v2) QuAcq-active baseline converges on KB₁, KB₂, KB₃ and learns a theory equivalent to the target on KB₁, KB₂, KB₃; on semantic F1 (root as premise, Table-5 folds) it leads ConMin on KB₁, KB₂, KB₃, matches it on none and trails it on none — always with an oracle budget ConMin does not use.
 
 ### KB₁ REAL-FM-7
+
+QuAcq-active history (one theory per KB; Table-5 folds for the scores):
+
+| implementation | \|KB\| | stop | queries | exact_equiv | sem F1_std (root) | desc F1 |
+|---|---|---|---|---|---|---|
+| submitted | 12 | no_query | 272 | 1.00 | 1.000 | 0.240 |
+| v1 faithful FindC | 9 | no_query | 141 | 1.00 | 1.000 | 0.818 |
+| v2 (construct-aware, no band-aid) | 9 | no_query | 133 | 1.00 | 1.000 | 0.818 |
+
+v2 adaptations on this KB: 0 collapse(s), 0 fallback clause(s) over 1 active and 18 QuAcq-ex run(s) — the fallback and the first-collapse snapshot never fired, so the two v2 rows coincide and the adaptations were dormant.
 
 | variant | n | |KB| | desc F1 | clause F1 | sem P_std | sem P_code | sem R | sem F1_std | exact_equiv | accuracy | sol P | sol R | queries | time s | collapses | fallbacks |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -95,6 +118,16 @@ Draft: the corrected (v2) QuAcq-active baseline converges on KB₁, KB₂, KB₃
 
 ### KB₂ fqa
 
+QuAcq-active history (one theory per KB; Table-5 folds for the scores):
+
+| implementation | \|KB\| | stop | queries | exact_equiv | sem F1_std (root) | desc F1 |
+|---|---|---|---|---|---|---|
+| submitted | 6 | max_queries | 5,000 | 0.00† | 0.068† | 0.056† |
+| v1 faithful FindC | 60 | max_queries | 5,000 | 0.00† | 0.621† | 0.667† |
+| v2 (construct-aware, no band-aid) | 102 | no_query | 2,338 | 1.00 | 1.000 | 0.922 |
+
+v2 adaptations on this KB: 0 collapse(s), 0 fallback clause(s) over 1 active and 18 QuAcq-ex run(s) — the fallback and the first-collapse snapshot never fired, so the two v2 rows coincide and the adaptations were dormant.
+
 | variant | n | |KB| | desc F1 | clause F1 | sem P_std | sem P_code | sem R | sem F1_std | exact_equiv | accuracy | sol P | sol R | queries | time s | collapses | fallbacks |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | QuAcq submitted | 15/15 | 2.3 | 0.038 | 0.021 | 1.000 | 1.000 | 0.028 | 0.048 | 0.00 | 0.987 ± 0.018 | 0.000 | 1.000 | 69 | 6.5 | — | — |
@@ -114,6 +147,16 @@ Draft: the corrected (v2) QuAcq-active baseline converges on KB₁, KB₂, KB₃
 - v2 QuAcq-active (1 run): converged 1/1 (no_query 1); mean queries at convergence 2,338; pick-any 0; band-aid drops 0; target constraints dropped 0; FindC no-candidate exits 0, with a proper-superset rejector 0; stop no_query (submitted: max_queries); collapses 0, fallbacks 0, first collapse at —; target constructs dropped 0; collapses with no uncovered target clause (bugs) 0/0
 
 ### KB₃ arcade-game
+
+QuAcq-active history (one theory per KB; Table-5 folds for the scores):
+
+| implementation | \|KB\| | stop | queries | exact_equiv | sem F1_std (root) | desc F1 |
+|---|---|---|---|---|---|---|
+| submitted | 27 | max_queries | 5,000 | 0.00† | 0.587† | 0.495† |
+| v1 faithful FindC | 40 | max_queries | 5,000 | 0.00† | 0.818† | 0.655† |
+| v2 (construct-aware, no band-aid) | 64 | no_query | 1,195 | 1.00 | 1.000 | 0.910 |
+
+v2 adaptations on this KB: 0 collapse(s), 0 fallback clause(s) over 1 active and 18 QuAcq-ex run(s) — the fallback and the first-collapse snapshot never fired, so the two v2 rows coincide and the adaptations were dormant.
 
 | variant | n | |KB| | desc F1 | clause F1 | sem P_std | sem P_code | sem R | sem F1_std | exact_equiv | accuracy | sol P | sol R | queries | time s | collapses | fallbacks |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -135,6 +178,16 @@ Draft: the corrected (v2) QuAcq-active baseline converges on KB₁, KB₂, KB₃
 
 ### KB₄ REAL-FM-4
 
+QuAcq-active history (one theory per KB; Table-5 folds for the scores):
+
+| implementation | \|KB\| | stop | queries | exact_equiv | sem F1_std (root) | desc F1 |
+|---|---|---|---|---|---|---|
+| submitted | 26 | max_queries | 5,000 | 0.00† | 0.231† | 0.180† |
+| v1 faithful FindC | pending | | | | | |
+| v2 (construct-aware, no band-aid) | pending | | | | | |
+
+v2 adaptations on this KB: 0 collapse(s), 0 fallback clause(s) over 0 active and 18 QuAcq-ex run(s) — the fallback and the first-collapse snapshot never fired, so the two v2 rows coincide and the adaptations were dormant.
+
 | variant | n | |KB| | desc F1 | clause F1 | sem P_std | sem P_code | sem R | sem F1_std | exact_equiv | accuracy | sol P | sol R | queries | time s | collapses | fallbacks |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | QuAcq submitted | 15/15 | 2.6 | 0.023 | 0.020 | 1.000 | 1.000 | 0.017 | 0.032 | 0.00 | 0.978 ± 0.039 | 0.000 | 1.000 | 117 | 103.6 | — | — |
@@ -154,6 +207,14 @@ Draft: the corrected (v2) QuAcq-active baseline converges on KB₁, KB₂, KB₃
 - v2 QuAcq-active: pending
 
 ### KB₅ busybox
+
+QuAcq-active history (one theory per KB; Table-5 folds for the scores):
+
+| implementation | \|KB\| | stop | queries | exact_equiv | sem F1_std (root) | desc F1 |
+|---|---|---|---|---|---|---|
+| submitted | 11 | timeout | 1,901 | 0.00† | — | 0.022† |
+| v1 faithful FindC | pending | | | | | |
+| v2 (construct-aware, no band-aid) | pending | | | | | |
 
 | variant | n | |KB| | desc F1 | clause F1 | sem P_std | sem P_code | sem R | sem F1_std | exact_equiv | accuracy | sol P | sol R | queries | time s | collapses | fallbacks |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|

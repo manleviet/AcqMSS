@@ -73,6 +73,34 @@ def _table5(rows, kb):
     return out
 
 
+def _history(rows, kb, runs):
+    """QuAcq-active per implementation: the reversal the revision text must explain."""
+    out = ['QuAcq-active history (one theory per KB; Table-5 folds for the scores):', '',
+           '| implementation | \\|KB\\| | stop | queries | exact_equiv | sem F1_std (root) | desc F1 |',
+           '|---|---|---|---|---|---|---|']
+    for variant, label in (('submitted', 'submitted'), ('v1', 'v1 faithful FindC'),
+                           ('v2', 'v2 (construct-aware, no band-aid)')):
+        rr = [r for r in rows if r['kb'] == kb and r['variant'] == variant and
+              r['condition'] == 'QuAcq-active' and r['example_set'] != '2cov']
+        if not rr:
+            out.append(f'| {label} | pending | | | | | |')
+            continue
+        f = lambda col, nd: _fmt(cell(rr, col), nd, col)
+        out.append(f"| {label} | {rr[0].get('n_kb', '—')} | {rr[0]['convergence_reason']} | "
+                   f"{rr[0]['oracle_queries']:,} | {f('exact_equiv', 2)} | "
+                   f"{f('F1_std_bg_root', 3)} | {f('desc_f1', 3)} |")
+    act = [r for r in runs if r['kb'] == kb and r['condition'] == 'QuAcq-active']
+    ex = [r for r in runs if r['kb'] == kb and r['condition'] == 'QuAcq']
+    if act or ex:
+        col = sum(r['diagnostics'].get('quacq_findc_collapse', 0) for r in act + ex)
+        fb = sum(len(r.get('fallback_clauses') or []) for r in act + ex)
+        out += ['', (f'v2 adaptations on this KB: {col} collapse(s), {fb} fallback clause(s) over '
+                     f'{len(act)} active and {len(ex)} QuAcq-ex run(s)' +
+                     (' — the fallback and the first-collapse snapshot never fired, so the two v2 '
+                      'rows coincide and the adaptations were dormant.' if col == 0 else '.'))]
+    return out + ['']
+
+
 def _diagnostics(runs, kb, rows=(), tag='v2'):
     ex = [r for r in runs if r['kb'] == kb and r['condition'] == 'QuAcq']
     act = [r for r in runs if r['kb'] == kb and r['condition'] == 'QuAcq-active']
@@ -162,7 +190,7 @@ def main():
     gen += [f'Jobs finished: {sum(is_complete(j) for j in jobs)} / {len(jobs)}.', '',
             '### Verdict (draft, qualitative)', '', _verdict(rows, runs), '']
     for kb in KB_ORDER:
-        gen += [f'### {KB_LABEL[kb]}', '', *_table5(rows, kb), '',
+        gen += [f'### {KB_LABEL[kb]}', '', *_history(rows, kb, runs), *_table5(rows, kb), '',
                 *_diagnostics(runs_v1, kb, rows, 'v1'), *_diagnostics(runs, kb, rows, 'v2'), '']
     gen.append(END)
     text = MD.read_text() if MD.exists() else f'# Corrected QuAcq baselines\n\n{BEGIN}\n{END}\n'
