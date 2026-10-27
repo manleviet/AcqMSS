@@ -127,7 +127,7 @@ def _stop_vs_submitted(rows, kb, tag='v2'):
 
 def _verdict(rows, runs):
     """Draft qualitative sentence (sem F1_std root and exact_equiv vs ConMin k=1, Table-5 folds)."""
-    conv, lead, match, trail = [], [], [], []
+    conv, lead, match, trail, exact = [], [], [], [], []
     for kb in KB_ORDER:
         act = [r for r in runs if r['kb'] == kb and r['condition'] == 'QuAcq-active']
         if not act:
@@ -137,13 +137,16 @@ def _verdict(rows, runs):
         sel = lambda v, c: [r for r in rows if r['kb'] == kb and r['variant'] == v and
                             r['condition'] == c and r['example_set'] != '2cov' and
                             r.get('consistent_with_root', 1)]
+        if cell(sel('v2', 'QuAcq-active'), 'exact_equiv').value == 1:
+            exact.append(KB_LABEL[kb].split()[0])
         a = cell(sel('v2', 'QuAcq-active'), 'F1_std_bg_root').value
         b = cell(sel('ConMin', 'ConMin k=1'), 'F1_std_bg_root').value
         if a is None or b is None:
             continue
         (lead if a > b + 0.01 else trail if a < b - 0.01 else match).append(KB_LABEL[kb].split()[0])
     j = lambda xs: ', '.join(xs) if xs else 'none'
-    return (f'Draft: the corrected (v2) QuAcq-active baseline converges on {j(conv)}; '
+    return (f'Draft: the corrected (v2) QuAcq-active baseline converges on {j(conv)} and learns a '
+            f'theory equivalent to the target on {j(exact)}; '
             f'on semantic F1 (root as premise, Table-5 folds) it leads ConMin on {j(lead)}, '
             f'matches it on {j(match)} and trails it on {j(trail)} — always with an oracle '
             f'budget ConMin does not use.')

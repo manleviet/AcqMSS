@@ -1,0 +1,17 @@
+{
+ "kb": "fqa",
+ "n_queries": 2338,
+ "convergence_reason": "no_query",
+ "n_kb": 102,
+ "bandaid_drops": 0,
+ "max_queries": 5000,
+ "timeout_s": null,
+ "same_as_reported_run": true,
+ "events": [],
+ "counts": {},
+ "flag_counts": {
+  "A": 0,
+  "B": 0,
+  "C": 0
+ }
+}
