@@ -86,6 +86,13 @@ def is_complete(job: Job) -> bool:
     return all(load_complete(p) is not None for p in outputs(job))
 
 
+def is_exclusive(job: Job) -> bool:
+    """An active learn is bounded by a WALL CLOCK: run alone, or machine load decides where it
+    stops (fqa under load: 3,227 queries in 400 s vs 5,000 in 302 s alone). Scoring-only
+    reruns of an already-learned KB are not exclusive."""
+    return job.condition == 'QuAcq-active' and load_complete(active_learn_path(job.kb)) is None
+
+
 def nominal_seconds(job: Job) -> Optional[float]:
     """Known upper estimate (active learn: committed clock + overrun margin), else None."""
     if job.condition == 'QuAcq-active' and load_complete(active_learn_path(job.kb)) is None:

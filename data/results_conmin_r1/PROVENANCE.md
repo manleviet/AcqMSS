@@ -401,3 +401,15 @@ Code: `quacq_fixed_learn.py` (the two learn calls, switch, committed budgets),
 `quacq_fixed/reference_scores.json`), `quacq_fixed_report.py` (generated section of
 `quacq_fixed.md`, `quacq_fixed/summary.csv`). Batch tested: `--until` refuses a job whose
 estimate does not fit; STOP file aborts a job with > 15 min left, leaving no output.
+
+**Exclusive active learns (2026-10-27 09:40).** The first fqa QuAcq-active learn ran beside four
+busybox QuAcq-ex jobs and stopped on the 400 s wall clock at 3,227 queries (submitted: 5,000
+queries in 245 s, `max_queries`); alone, the same code reaches 5,000 queries in 302 s. A
+wall-clock-bounded learn under load is not comparable, so every active learn now runs
+**alone** (`quacq_fixed_jobs.is_exclusive`: the batch drains running jobs first and starts
+nothing beside it). The under-load fqa run is kept as
+`quacq_fixed/superseded/fqa_active_learn_under_load_2026-10-27.json` and not reported; the
+arcade-game and REAL-FM-4 learns started beside other jobs were aborted after 5 min and rerun
+alone. Only active learns are affected: QuAcq-ex has no clock (`pool_exhausted` on every fold,
+load-independent), KB₁ active converges (`no_query`) in 1 s. The report states each active
+learn's stop reason beside the submitted one.

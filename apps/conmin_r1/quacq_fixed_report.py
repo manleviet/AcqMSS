@@ -65,7 +65,7 @@ def _table5(rows, kb):
     return out
 
 
-def _diagnostics(runs, kb):
+def _diagnostics(runs, kb, rows=()):
     ex = [r for r in runs if r['kb'] == kb and r['condition'] == 'QuAcq']
     act = [r for r in runs if r['kb'] == kb and r['condition'] == 'QuAcq-active']
     out = []
@@ -87,8 +87,20 @@ def _diagnostics(runs, kb):
             f"{q}; pick-any {d('quacq_findc_pick_any')}; band-aid drops "
             f"{d('quacq_bandaid_drops')}; target constraints dropped {target}; FindC "
             f"no-candidate exits {len(nc)}, with a proper-superset rejector {len(sup)}"
-            + (f" (operators: {', '.join(f'{k} {v}' for k, v in ops.most_common())})" if ops else ''))
+            + (f" (operators: {', '.join(f'{k} {v}' for k, v in ops.most_common())})" if ops else '')
+            + (_stop_vs_submitted(rows, kb) if cond == 'QuAcq-active' else ''))
     return out
+
+
+def _stop_vs_submitted(rows, kb):
+    sub = next((r['convergence_reason'] for r in rows if r['kb'] == kb and
+                r['variant'] == 'submitted' and r['condition'] == 'QuAcq-active'), None)
+    cor = next((r['convergence_reason'] for r in rows if r['kb'] == kb and
+                r['variant'] == 'faithful' and r['condition'] == 'QuAcq-active'), None)
+    note = f'; stop {cor} (submitted: {sub or "—"})'
+    if cor == 'timeout' and sub != 'timeout':
+        note += ' — stopped on the wall clock where the submitted run hit the query rail'
+    return note
 
 
 def _verdict(rows, runs):
@@ -124,7 +136,7 @@ def main():
     gen += [f'Jobs finished: {sum(is_complete(j) for j in jobs)} / {len(jobs)}.', '',
             '### Verdict (draft, qualitative)', '', _verdict(rows, runs), '']
     for kb in KB_ORDER:
-        gen += [f'### {KB_LABEL[kb]}', '', *_table5(rows, kb), '', *_diagnostics(runs, kb), '']
+        gen += [f'### {KB_LABEL[kb]}', '', *_table5(rows, kb), '', *_diagnostics(runs, kb, rows), '']
     gen.append(END)
     text = MD.read_text() if MD.exists() else f'# Corrected QuAcq baselines\n\n{BEGIN}\n{END}\n'
     head, tail = text.split(BEGIN)[0], text.split(END)[1]

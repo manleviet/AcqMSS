@@ -15,6 +15,9 @@ is aborted and leaves no output file, so the next launch retries it. Estimates: 
 wall-clock budget for an active learn, else the mean of the finished jobs of the same
 (condition, kb), else of all finished jobs.
 
+Exclusive jobs: an active learn (wall-clock bounded) starts only on an idle machine — the batch
+drains the running jobs first — and nothing else starts beside it.
+
 Progress: one line per job event in ``quacq_fixed/progress.log``; a summary (done / pending /
 estimated remaining) at every start and stop.
 
@@ -31,7 +34,7 @@ import time
 from typing import Dict, List, Optional
 
 from .quacq_fixed_jobs import (KB_ORDER, OUT_DIR, Job, build_jobs, fold_path, is_complete,
-                               load_complete, nominal_seconds, run_job)
+                               is_exclusive, load_complete, nominal_seconds, run_job)
 
 STOP_FILE = OUT_DIR / 'STOP'
 LOG = OUT_DIR / 'progress.log'
@@ -126,7 +129,7 @@ def main() -> None:
     signal.signal(signal.SIGINT, on_signal)
     signal.signal(signal.SIGTERM, on_signal)
     ctx = mp.get_context('spawn')
-    running: Dict[Job, tuple] = {}            # job → (process, start, estimated seconds)
+    running: Dict[Job, tuple] = {}            # job → (process, start, est. seconds, exclusive)
     stopping, stop_reason, failed = False, '', set()
     while True:
         now = time.time()
@@ -136,7 +139,7 @@ def main() -> None:
             if stop_reason:
                 stopping = True
                 _log(f'STOPPING ({stop_reason}): no new jobs; {len(running)} running')
-                for job, (proc, t0, s) in list(running.items()):
+                for job, (proc, t0, s, _) in list(running.items()):
                     left = s - (now - t0)
                     if left > FINISH_WINDOW_S:
                         proc.terminate()
@@ -144,22 +147,27 @@ def main() -> None:
                     else:
                         _log(f'FINISHING {job.id} (est. {max(left, 0) / 60:.0f} min left)')
         if signals['n'] >= 2:
-            for job, (proc, _, _) in running.items():
+            for job, (proc, _, _, _) in running.items():
                 if proc.is_alive():
                     proc.terminate()
-        if not stopping:
+        if not stopping and not any(excl for (_, _, _, excl) in running.values()):
             for job in [j for j in pending if j not in running and j not in failed]:
                 if len(running) >= a.workers:
                     break
                 s = est.seconds(job)
                 if until and now + s > until:
                     continue                  # would not finish before the move
+                excl = is_exclusive(job)
+                if excl and running:
+                    break                     # drain: the exclusive job starts on an idle machine
                 proc = ctx.Process(target=run_job, args=(job, str(OUT_DIR / 'errors')),
                                    name=job.id)
                 proc.start()
-                running[job] = (proc, now, s)
-                _log(f'START {job.id} (est. {s / 60:.1f} min)')
-        for job, (proc, t0, s) in list(running.items()):
+                running[job] = (proc, now, s, excl)
+                _log(f'START {job.id} (est. {s / 60:.1f} min)' + (' EXCLUSIVE' if excl else ''))
+                if excl:
+                    break                     # nothing else runs beside it
+        for job, (proc, t0, s, _) in list(running.items()):
             if stopping and proc.is_alive() and time.time() - t0 > s + FINISH_WINDOW_S:
                 proc.terminate()              # overran its estimate while we wait
                 _log(f'ABORT {job.id} (overran estimate while stopping)')
