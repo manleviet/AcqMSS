@@ -175,7 +175,9 @@ def test_evaluate_kb_example_emits_quacq_active_uniform_schema():
     # QuAcq-active carries ADDITIVE diagnostic counters (band-aid/findc-unconfirmed/empty-scope/
     # prune-split) for the paper's fairness disclosure; A does not. So the QuAcq-active schema is
     # the A schema PLUS exactly those diagnostic columns.
-    DIAG = {'quacq_bandaid_drops', 'quacq_findc_unconfirmed', 'quacq_empty_scope_appends',
+    DIAG = {'quacq_bandaid_drops', 'quacq_findc_unconfirmed', 'quacq_findc_pick_any',
+            'quacq_findc_no_candidate', 'quacq_findc_no_candidate_superset',
+            'quacq_empty_scope_appends',
             'quacq_prune_partial_pruned', 'quacq_prune_complete_pruned'}
     assert set(active[0]) - DIAG == set(a_rows[0]), \
         "QuAcq-active row schema must match A row schema (plus additive diagnostic counters)"

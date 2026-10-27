@@ -35,6 +35,8 @@ class QuAcqResult:
     kb_assumption_ids: List[int] = field(default_factory=list)
     n_queries: int = 0
     convergence_reason: str = ""
+    # Bias ids removed by the liveness band-aid (never learned, never refuted by the oracle).
+    bandaid_dropped_ids: List[int] = field(default_factory=list)
     query_history: List[Tuple[Dict[str, bool], bool, str]] = field(default_factory=list)
 
     def __repr__(self) -> str:
@@ -150,6 +152,7 @@ class QuAcq:
         # silently discard the shuffle (values are unused).
         remaining_bias = dict.fromkeys(set_c)
         learned_kb: List[int] = []
+        bandaid_dropped: List[int] = []
         n_queries = 0
         query_history: List[Tuple[Dict[str, bool], bool, str]] = []
 
@@ -261,6 +264,8 @@ class QuAcq:
                         # shares the same spin and is NOT covered here — a separate, pre-existing issue.
                         if mode == 'oracle' and tested_c_id is not None:
                             self.profiler.increment('quacq_bandaid_drops')  # diagnostic counter
+                            logging.warning('QuAcq band-aid drops tested constraint %s', tested_c_id)
+                            bandaid_dropped.append(tested_c_id)
                             remaining_bias.pop(tested_c_id, None)
                 else:
                     logging.warning('FindScope returned empty scope for negative example')
@@ -286,6 +291,7 @@ class QuAcq:
             kb_assumption_ids=kb,
             n_queries=n_queries,
             convergence_reason=convergence_reason,
+            bandaid_dropped_ids=bandaid_dropped,
             query_history=query_history
         )
 

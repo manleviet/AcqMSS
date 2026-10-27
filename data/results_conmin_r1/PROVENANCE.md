@@ -329,3 +329,65 @@ cross-tree); they often take the strongest candidate (alternative where the targ
 or-group, KB₄ 18/24); the non-target part of the k=1 output is dominated by cross-tree
 requires/excludes (24–71%), operator neighbours are 2–8%. Used qualitatively in the eSpW (3) and
 R3dC (1) boxes; no figure from these files is quoted in the rebuttal.
+
+## Corrected QuAcq baselines — faithful FindC (eSpW W5, decided 2026-10-27)
+
+```bash
+PYTHONPATH=. uv run --no-sync python -m apps.conmin_r1.quacq_fixed_gate        # fix off → reproduce; fix on → record
+PYTHONPATH=. uv run --no-sync python -m apps.conmin_r1.quacq_fixed_batch --until HH:MM   # resumable
+PYTHONPATH=. uv run --no-sync python -m apps.conmin_r1.quacq_fixed_report
+```
+
+**Reason for the correction.** QuAcq's FindC (IJCAI13 Alg. 3) narrows the candidates Δ of a
+scope Y with examples e′ ∈ sol(L[Y]) that some but not all of Δ reject, and returns any c ∈ Δ
+once no such e′ exists (indistinguishable on sol(L[Y]) ⇒ equivalent given L). The submitted
+code (`_narrow_with_generator`) only ever asked `generate(c_i, c_j)` (e′ ⊨ c_i, e′ ⊭ c_j) for
+i < j in bias order. When c_i ⊨ c_j (an alternative group before the or-group of the same
+parent, an equivalence before its implication) that direction is UNSAT and the refuting
+direction is never tried, so the survivors were *untested*, not indistinguishable. This is why
+the submitted code declined (returned None, `quacq_findc_unconfirmed`) and leaned on the
+liveness band-aid, and why the simple fix first specified — return the first survivor in bias
+order — is unsound: on REAL-FM-7 it learns 9 constraints with 27 of the 80 target solutions
+(exact_equiv 0, sol R 0.34, accuracy 0.65 ± 0.30 over 18 folds), picking c15 (alternative),
+c9, c21 (equivalences) where the target has c16 (or), c165, c291 (implications). That run is
+kept as `quacq_fixed/REAL-FM-7_active_pick_any_as_specified.json` and was rejected.
+
+**The change (findc.py only for the algorithm).**
+- `conacq/algorithms/quacq/findc.py:38` `FindC.faithful = True` (switch; `False` = the
+  submitted code path, byte-identical, used by the gate and the frozen t11 golden test).
+- `findc.py:109` → `_find_c_faithful` (`findc.py:132`): both directions per pair
+  (`itertools.permutations`, `findc.py:137`), e′ projected on Y and asked as a **partial**
+  query (the oracle's QuAcq semantics: negative iff a target constraint with scope ⊆ Y is
+  violated); positive → remove the candidates rejecting e′ from Δ and from the bias; negative →
+  Δ ← Δ ∩ κ_Δ(e′) (`findc.py:159`); no separating e′ → pick the first in bias order, counter
+  `quacq_findc_pick_any` (`findc.py:144`).
+- `conacq/runners/quacq_runner.py:315`: with `FindC.faithful`, example-only mode (QuAcq-ex)
+  also gets the existing `DiscriminatingGenerator` — faithful FindC needs it; its queries are
+  partial queries on a scope, the kind FindScope already asks in QuAcq-ex. Without a generator
+  a pick would be a blind guess (QuAcq-ex hit the tie 20× on KB₁, 24× on KB₄ as submitted).
+- Untouched: oracle, FindScope, the generator, every ConMin file. The band-aid path in
+  `quacq.py` is kept; it now also logs and records the dropped id
+  (`QuAcqResult.bandaid_dropped_ids` → `QuAcqRunResult.bandaid_dropped`, names).
+- Diagnostic only (no SAT call, no state change): at FindC's "no candidate with this scope"
+  exit (`findc.py:83` → `_log_no_candidate`, `findc.py:162`), counters
+  `quacq_findc_no_candidate` / `quacq_findc_no_candidate_superset` and a log record on logger
+  `conacq.quacq.findc.no_candidate` with the scope and the clauses of every remaining bias
+  constraint whose scope is a proper superset of Y and that rejects the query (clause
+  evaluation). Tests the FindScope under-localisation hypothesis (rebuttal checklist item 3);
+  the FindScope fix itself is for the revision.
+
+**Gate (2026-10-27, `quacq_fixed/gate.json`): PASS.** Fix off, REAL-FM-7 rs_1n fold 0:
+QuAcq-ex 0 constraints / 7 queries / pool_exhausted, QuAcq-active the persisted 12 names /
+272 queries / no_query / band-aid 10 / unconfirmed 10 — equal to `kbs/REAL-FM-7/rs_1n_fold0.json`
+and the committed CSV. Fix on: QuAcq-ex unchanged; QuAcq-active 9 constraints / 141 queries /
+no_query / pick-any 3 / band-aid 0, exact_equiv 1 (80 = 80 models), desc F1 0.82 (submitted 0.24).
+Tests: `tests/test_quacq_faithful_findc.py` (new: target equivalence under root; fix-off
+reproduction); `tests/test_t11_e2e_learned_kb.py` golden pinned with the fix off.
+
+**Design of the runs (decided 2026-10-27).** QuAcq-ex: per fold, `shuffle_seed=fold`, default
+runner budget, all KBs, 18 folds incl. 2-COV. QuAcq-active: **once per KB, unshuffled**, as
+submitted (fold-independent), budget of the committed rows (5,000 queries; 400 / 400 / 7,200 /
+20,000 / 36,000 s for KB₁…KB₅), scored on each of the 18 test folds. "Seeds 82 + fold" in the
+handoff had no submitted counterpart and was dropped; per-fold seeded active learns only as a
+bias-order sensitivity analysis if time remains. Outputs `quacq_fixed/<kb>/…`, report
+`quacq_fixed.md`.

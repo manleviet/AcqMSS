@@ -18,6 +18,8 @@ after the liveness fix that stopped the FindC=⊥ spin.)
 """
 import pytest
 
+from conacq.algorithms.quacq.findc import FindC
+
 from tests import t11_e2e_harness as harness
 from tests.t11_oracle_net_helpers import FIXTURES_DIR, load_json
 
@@ -42,5 +44,8 @@ def test_congen_ff_learned_kb_identical(layer3_golden):
     assert harness.run_congen(harness.EXAMPLES_FF_PATH) == layer3_golden["congen_ff"]
 
 
-def test_quacq_learned_kb_identical(layer3_golden):
+def test_quacq_learned_kb_identical(layer3_golden, monkeypatch):
+    # The golden predates QuAcq's faithful FindC; the disabled path must reproduce it exactly.
+    monkeypatch.setattr(FindC, "faithful", False)
     assert harness.run_quacq() == layer3_golden["quacq"]
+

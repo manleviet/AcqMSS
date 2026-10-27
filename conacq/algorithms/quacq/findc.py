@@ -11,6 +11,7 @@ for SAT-based discriminating examples from C_L[Y] (learned KB).
 Complexity: O(|Gamma|) queries where Gamma = candidate constraints with scope.
 """
 
+import itertools
 import logging
 
 from explanation.api import ConsistencyChecker, config_to_assignment_assumptions
@@ -25,7 +26,16 @@ class FindC:
     root_assumption, generator, task, assignment_map) injected at construction;
     per-call data passed to run(). The model's scope helper is stateless — it reads
     the injected prepared task, not stored state.
+
+    ``faithful`` (default True) selects QuAcq's FindC (IJCAI13 Alg. 3): candidates are
+    discriminated in BOTH directions, e' is asked as a partial query on Y, a positive answer
+    removes the candidates rejecting e', a negative one keeps only those, and once no pair
+    can be told apart on sol(L[Y]) any remaining candidate is returned ("pick c in Δ").
+    ``False`` restores the earlier one-directional narrowing and decline (return None,
+    counter ``quacq_findc_unconfirmed``); it exists only to reproduce runs made before.
     """
+
+    faithful = True
 
     def __init__(self, oracle: MembershipOracle, checker: ConsistencyChecker, model, profiler,
                  record_query, root_assumption: int, generator=None,
@@ -70,6 +80,7 @@ class FindC:
 
         if not candidates:
             logging.debug('FindC: no candidates with scope %s', scope)
+            self._log_no_candidate(e, scope, remaining_bias)
             return None
 
         if len(candidates) == 1:
@@ -95,6 +106,9 @@ class FindC:
         # Use DiscriminatingGenerator to narrow down
         remaining = list(rejecting)
 
+        if self.faithful:
+            return self._find_c_faithful(remaining, remaining_bias, learned_kb, scope)
+
         if self.generator is not None:
             result = self._narrow_with_generator(
                 remaining, remaining_bias, learned_kb, scope)
@@ -108,6 +122,64 @@ class FindC:
         self.profiler.increment('quacq_findc_unconfirmed')  # diagnostic counter (fix-iii decline)
         logging.debug('FindC: %d candidates, none confirmed by discrimination → None', len(remaining))
         return None
+
+    def _rejects(self, c_id: int, e_y: dict) -> bool:
+        """c rejects the (partial) example e_y: root ∧ e_y ∧ c is UNSAT."""
+        self.profiler.increment("findc_consistency_checks")
+        base = [self.root_assumption] + config_to_assignment_assumptions(e_y, self.assignment_map)
+        return not self.checker.is_consistent(base + [c_id])
+
+    def _find_c_faithful(self, candidates: list, remaining_bias: dict, learned_kb: list,
+                         scope: set) -> int:
+        """QuAcq FindC on Δ = candidates (all reject e). Requires the generator."""
+        while len(candidates) > 1:
+            e_y = None
+            for c_i, c_j in itertools.permutations(candidates, 2):
+                e = self.generator.generate(c_i, c_j, learned_kb, scope)   # e ⊨ c_i, e ⊭ c_j
+                if e is not None:
+                    e_y = {f: v for f, v in e.items() if f in scope}
+                    break
+            if e_y is None:
+                # No e' in sol(L[Y]) separates any pair: the candidates are equivalent given L.
+                self.profiler.increment('quacq_findc_pick_any')  # diagnostic counter
+                logging.debug('FindC: %d indistinguishable candidates → pick %s',
+                              len(candidates), candidates[0])
+                return candidates[0]
+            self.profiler.increment("paper_consistency_checks")
+            is_valid = self.oracle.is_valid(e_y)
+            self.record_query(e_y, is_valid, 'findc')
+            rejecting = [c for c in candidates if self._rejects(c, e_y)]
+            if is_valid:
+                # Every candidate rejecting a positive partial example is not in the target.
+                for c in rejecting:
+                    candidates.remove(c)
+                    remaining_bias.pop(c, None)
+            else:
+                # Negative on Y: a target constraint with scope ⊆ Y rejects e' — Δ ∩ κ_Δ(e').
+                candidates[:] = rejecting
+        return candidates[0]
+
+    def _log_no_candidate(self, e: dict, scope: set, remaining_bias: dict) -> None:
+        """Diagnostic only (no SAT call, no state change): is the scope a PROPER subset of the
+        scope of a remaining bias constraint that rejects e (FindScope under-localisation)?
+        Rejection is clause evaluation on e; only full assignments are evaluated."""
+        self.profiler.increment('quacq_findc_no_candidate')
+        name_to_id = self.model.name_to_id
+        if self.task is None or len(e) != len(name_to_id):
+            return
+        true_lits = {name_to_id[f] if v else -name_to_id[f] for f, v in e.items()}
+        supersets = []
+        for aid in remaining_bias:
+            c_vars = self.model.get_constraint_vars(self.task, aid)
+            if scope < c_vars and any(not true_lits.intersection(cl)
+                                      for cl in self.task.constraint_clauses.get(aid, ())):
+                supersets.append(aid)
+        if supersets:
+            self.profiler.increment('quacq_findc_no_candidate_superset')
+        logging.getLogger('conacq.quacq.findc.no_candidate').info(
+            'FindC no candidate: scope=%s superset_rejectors=%s', sorted(scope), supersets,
+            extra={'findc_scope': sorted(scope), 'findc_superset_clauses': [
+                [list(cl) for cl in self.task.constraint_clauses.get(a, ())] for a in supersets]})
 
     def _narrow_with_generator(
             self,

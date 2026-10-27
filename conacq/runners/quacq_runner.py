@@ -22,6 +22,7 @@ from .base_runner import BaseRunResult, BaseRunner
 from .metrics import QUACQ_METRICS, collect
 from ..algorithms import QuAcq
 from ..algorithms.quacq.discriminating_generator import DiscriminatingGenerator
+from ..algorithms.quacq.findc import FindC
 from ..algorithms.quacq.task_preparation import QuAcqTaskInput
 
 
@@ -41,6 +42,8 @@ class QuAcqRunResult(BaseRunResult):
     # adding them to the CV aggregate would break the frozen on-disk ConGen schema test against
     # un-regenerable recorded data. Surfaced in the per-row CSV; not serialized in to_dict.
     diagnostics: Dict[str, int] = field(default_factory=dict)
+    # Names of the bias constraints removed by QuAcq's liveness band-aid (oracle mode).
+    bandaid_dropped: List[str] = field(default_factory=list)
 
     # The extended profiler metrics live in the inherited ``metrics`` RunMetrics
     # bundle (built via ``collect(profiler, QUACQ_METRICS)``), not hand-listed here.
@@ -228,7 +231,9 @@ class QuAcqRunner(BaseRunner):
 
             # Diagnostic counters (cheap; read straight off the profiler, no extra SAT calls).
             diagnostics = {k: profiler.get_metric(k, 0) for k in (
-                'quacq_bandaid_drops', 'quacq_findc_unconfirmed', 'quacq_empty_scope_appends',
+                'quacq_bandaid_drops', 'quacq_findc_unconfirmed', 'quacq_findc_pick_any',
+                'quacq_findc_no_candidate', 'quacq_findc_no_candidate_superset',
+                'quacq_empty_scope_appends',
                 'quacq_prune_partial_pruned', 'quacq_prune_complete_pruned')}
 
             # Resolve KB names and clauses, get BG clauses
@@ -250,6 +255,8 @@ class QuAcqRunner(BaseRunner):
                 profiler_data=profiler_snapshot,
                 query_history=result.query_history,
                 diagnostics=diagnostics,
+                bandaid_dropped=[prepared.describe.get_description(i)
+                                 for i in result.bandaid_dropped_ids],
             )
 
             logging.debug('<<< QuAcqRunner: KB=%d, queries=%d, runtime=%.2fms',
@@ -302,9 +309,10 @@ class QuAcqRunner(BaseRunner):
             assignment_map=assignment_map,
             profiler_instance=profiler)
 
-        # For example_first, also need discrim_gen
+        # example_first needs discrim_gen; so does QuAcq's faithful FindC (it discriminates the
+        # candidates of a scope by partial queries, as FindScope already does in example_only).
         discrim_gen = None
-        if mode == 'example_first':
+        if mode == 'example_first' or FindC.faithful:
             discrim_gen = DiscriminatingGenerator(
                 checker=checker,
                 model=self.model,
