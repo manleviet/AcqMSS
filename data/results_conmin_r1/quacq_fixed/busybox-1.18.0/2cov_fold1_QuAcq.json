@@ -1,0 +1,73 @@
+{
+ "job": "QuAcq/busybox-1.18.0/2cov/fold1",
+ "learn": {
+  "names": [
+   "c95"
+  ],
+  "n_queries": 53,
+  "convergence_reason": "pool_exhausted",
+  "runtime_ms": 213356.06712501612,
+  "wall_s": 214.0829677581787,
+  "diagnostics": {
+   "quacq_bandaid_drops": 0,
+   "quacq_findc_unconfirmed": 0,
+   "quacq_findc_pick_any": 0,
+   "quacq_findc_no_candidate": 1,
+   "quacq_findc_no_candidate_superset": 1,
+   "quacq_empty_scope_appends": 0,
+   "quacq_prune_partial_pruned": 27,
+   "quacq_prune_complete_pruned": 0
+  },
+  "bandaid_dropped": [],
+  "faithful_findc": true,
+  "solver": "glucose4",
+  "shuffle_seed": 1,
+  "max_queries": 1000,
+  "no_candidate": [
+   {
+    "scope": [
+     "DMALLOC",
+     "EFENCE"
+    ],
+    "superset_rejectors": [
+     {
+      "ids": [
+       "c969"
+      ],
+      "operator": "alternative",
+      "n_vars": 4
+     }
+    ]
+   }
+  ],
+  "bandaid_dropped_target": []
+ },
+ "score": {
+  "kb": "busybox-1.18.0",
+  "example_set": "2cov",
+  "fold": 1,
+  "condition": "QuAcq",
+  "n_kb": 1,
+  "consistent_with_root": 1,
+  "desc_p": 1.0,
+  "desc_r": 0.0011049723756906078,
+  "desc_f1": 0.002207505518763797,
+  "clause_p": 1.0,
+  "clause_r": 0.0020222446916076846,
+  "clause_f1": 0.004036326942482341,
+  "exact_equiv": 0,
+  "accuracy": 1.0,
+  "P_code_bg_empty": 1.0,
+  "R_bg_empty": 0.002012072434607646,
+  "F1_code_bg_empty": 0.004016064257028113,
+  "P_std_bg_empty": 1.0,
+  "F1_std_bg_empty": 0.004016064257028113,
+  "P_code_bg_root": 1.0,
+  "R_bg_root": 0.448692152917505,
+  "F1_code_bg_root": 0.6194444444444445,
+  "P_std_bg_root": 1.0,
+  "F1_std_bg_root": 0.6194444444444445
+ },
+ "job_wall_s": 216.0541169643402,
+ "complete": true
+}

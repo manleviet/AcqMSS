@@ -1,0 +1,146 @@
+{
+ "job": "QuAcq/busybox-1.18.0/rs_1n/fold0",
+ "learn": {
+  "names": [
+   "c1254",
+   "c1256",
+   "c258",
+   "c574",
+   "c1260",
+   "c292",
+   "c948",
+   "c586"
+  ],
+  "n_queries": 397,
+  "convergence_reason": "pool_exhausted",
+  "runtime_ms": 8782715.405124996,
+  "wall_s": 8784.319150924683,
+  "diagnostics": {
+   "quacq_bandaid_drops": 0,
+   "quacq_findc_unconfirmed": 0,
+   "quacq_findc_pick_any": 0,
+   "quacq_findc_no_candidate": 4,
+   "quacq_findc_no_candidate_superset": 4,
+   "quacq_empty_scope_appends": 0,
+   "quacq_prune_partial_pruned": 15,
+   "quacq_prune_complete_pruned": 4050
+  },
+  "bandaid_dropped": [],
+  "faithful_findc": true,
+  "solver": "glucose4",
+  "shuffle_seed": 0,
+  "max_queries": 1000,
+  "no_candidate": [
+   {
+    "scope": [
+     "DMALLOC_alt",
+     "EFENCE"
+    ],
+    "superset_rejectors": [
+     {
+      "ids": [
+       "c970"
+      ],
+      "operator": "or",
+      "n_vars": 4
+     },
+     {
+      "ids": [
+       "c969"
+      ],
+      "operator": "alternative",
+      "n_vars": 4
+     }
+    ]
+   },
+   {
+    "scope": [
+     "DMALLOC",
+     "DMALLOC_alt"
+    ],
+    "superset_rejectors": [
+     {
+      "ids": [
+       "c970"
+      ],
+      "operator": "or",
+      "n_vars": 4
+     },
+     {
+      "ids": [
+       "c969"
+      ],
+      "operator": "alternative",
+      "n_vars": 4
+     }
+    ]
+   },
+   {
+    "scope": [
+     "DMALLOC_alt",
+     "EFENCE"
+    ],
+    "superset_rejectors": [
+     {
+      "ids": [
+       "c970"
+      ],
+      "operator": "or",
+      "n_vars": 4
+     },
+     {
+      "ids": [
+       "c969"
+      ],
+      "operator": "alternative",
+      "n_vars": 4
+     }
+    ]
+   },
+   {
+    "scope": [
+     "DMALLOC",
+     "EFENCE"
+    ],
+    "superset_rejectors": [
+     {
+      "ids": [
+       "c969"
+      ],
+      "operator": "alternative",
+      "n_vars": 4
+     }
+    ]
+   }
+  ],
+  "bandaid_dropped_target": []
+ },
+ "score": {
+  "kb": "busybox-1.18.0",
+  "example_set": "rs_1n",
+  "fold": 0,
+  "condition": "QuAcq",
+  "n_kb": 8,
+  "consistent_with_root": 1,
+  "desc_p": 1.0,
+  "desc_r": 0.008839779005524863,
+  "desc_f1": 0.01752464403066813,
+  "clause_p": 1.0,
+  "clause_r": 0.008088978766430738,
+  "clause_f1": 0.016048144433299903,
+  "exact_equiv": 0,
+  "accuracy": 0.9965034965034965,
+  "P_code_bg_empty": 1.0,
+  "R_bg_empty": 0.008048289738430584,
+  "F1_code_bg_empty": 0.01596806387225549,
+  "P_std_bg_empty": 1.0,
+  "F1_std_bg_empty": 0.01596806387225549,
+  "P_code_bg_root": 1.0,
+  "R_bg_root": 0.4557344064386318,
+  "F1_code_bg_root": 0.626123013130615,
+  "P_std_bg_root": 1.0,
+  "F1_std_bg_root": 0.626123013130615
+ },
+ "job_wall_s": 8786.896346330643,
+ "complete": true
+}

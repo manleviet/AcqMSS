@@ -54,11 +54,17 @@ def active_learn_path(kb: str) -> Path:
     return OUT_DIR / kb / 'active_learn.json'
 
 
+LAST_KBS = ('busybox-1.18.0',)   # QuAcq-ex alone takes 1.5–3 h per fold: only after KB₁–KB₄
+
+
 def build_jobs(kbs) -> List[Job]:
-    """QuAcq-ex for every KB first (cheap), then one QuAcq-active job per KB in KB order."""
+    """KB₁–KB₄: QuAcq-ex (cheap), then one QuAcq-active job per KB; then KB₅ the same way."""
     kbs = [kb for kb in KB_ORDER if kb in kbs]
-    return ([Job('QuAcq', kb, es, f) for kb in kbs for es, f in folds_of(kb)] +
-            [Job('QuAcq-active', kb) for kb in kbs])
+    jobs = []
+    for group in ([kb for kb in kbs if kb not in LAST_KBS], [kb for kb in kbs if kb in LAST_KBS]):
+        jobs += [Job('QuAcq', kb, es, f) for kb in group for es, f in folds_of(kb)]
+        jobs += [Job('QuAcq-active', kb) for kb in group]
+    return jobs
 
 
 def load_complete(path: Path) -> Optional[dict]:
