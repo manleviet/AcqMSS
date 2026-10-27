@@ -43,3 +43,37 @@ def test_disabled_findc_reproduces_submitted_run(paths, monkeypatch):
     assert (len(res.kb_constraints), res.n_queries, res.convergence_reason) == \
         (12, 272, 'no_query')
     assert res.diagnostics['quacq_bandaid_drops'] == 10
+
+
+_FQA_FM, _FQA_BIAS = Path('data/fms/fqa.uvl'), Path('data/bias/fqa-bias.json')
+
+
+def _assert_every_negative_trail_learns(res):
+    """Every negative main query ends in a learned constraint — FindC returns one (single
+    candidate, discrimination collapse to one, or pick-any) — never in the band-aid, an empty
+    scope or a FindC "no candidate" exit."""
+    neg_main = sum(1 for _, ans, src in res.query_history if src == 'main' and not ans)
+    d = res.diagnostics
+    assert d['quacq_bandaid_drops'] == 0
+    assert d['quacq_empty_scope_appends'] == 0
+    assert d['quacq_findc_no_candidate'] == 0
+    assert neg_main == d['quacq_learned_additions']
+
+
+def test_faithful_findc_every_negative_trail_learns_kb1(paths):
+    _assert_every_negative_trail_learns(
+        _learn_quacq_active(*paths, 'glucose4', True, 5000, 600.0))
+
+
+@pytest.mark.slow
+@pytest.mark.xfail(strict=True, reason=(
+    'fqa: FindScope returns scopes no bias construct matches (band-aid 191 at 5,000 queries); '
+    'FindScope localisation, class (B) multi-violation mislocalisation and the other classes '
+    'counted in data/results_conmin_r1/quacq_fixed.md § FindC "no candidate" exits — expected '
+    'to pass once FindScope is fixed (revision)'))
+def test_faithful_findc_every_negative_trail_learns_fqa():
+    for p in (_FQA_FM, _FQA_BIAS):
+        if not p.exists():
+            pytest.skip(f'missing test data: {p}')
+    _assert_every_negative_trail_learns(
+        _learn_quacq_active(str(_FQA_BIAS), str(_FQA_FM), 'glucose4', True, 5000, 10 ** 9))

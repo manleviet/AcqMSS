@@ -16,7 +16,7 @@ import datetime as dt
 import statistics
 
 from . import R1_DIR
-from .quacq_fixed_aggregate import corrected_rows, reference_rows, run_records
+from .quacq_fixed_aggregate import corrected_rows, empty_root_rows, reference_rows, run_records
 from .quacq_fixed_jobs import KB_ORDER, folds_of
 from .table5_aggregation import cell
 from .theory_consistency import unsat_note
@@ -32,7 +32,8 @@ METRICS = (('n_kb', '|KB|', 1), ('desc_f1', 'desc F1', 3), ('clause_f1', 'clause
            ('sol_precision', 'sol P', 3), ('sol_recall', 'sol R', 3),
            ('oracle_queries', 'queries', 0), ('time_ms', 'time s', 1))
 VARIANTS = (('submitted', 'QuAcq'), ('faithful', 'QuAcq'), ('submitted', 'QuAcq-active'),
-            ('faithful', 'QuAcq-active'), ('pick-any', 'QuAcq-active'), ('ConMin', 'ConMin k=1'))
+            ('faithful', 'QuAcq-active'), ('pick-any', 'QuAcq-active'), ('ConMin', 'ConMin k=1'),
+            ('empty', '∅ + root'))
 NONCONV = {'max_queries', 'timeout'}
 
 
@@ -52,7 +53,7 @@ def _table5(rows, kb):
     out = [head, '|' + '---|' * (len(METRICS) + 2)]
     for variant, cond in VARIANTS:
         rr = [r for r in sel if r['variant'] == variant and r['condition'] == cond]
-        label = f'{cond} {variant}' if cond != 'ConMin k=1' else 'ConMin k=1 (ref.)'
+        label = (f'{cond} (ref.)' if variant in ('ConMin', 'empty') else f'{cond} {variant}')
         if not rr:
             if variant != 'pick-any' or kb == 'REAL-FM-7':
                 out.append(f'| {label} | pending |' + ' |' * len(METRICS))
@@ -128,7 +129,7 @@ def _verdict(rows, runs):
 
 
 def main():
-    rows, runs = reference_rows() + corrected_rows(), run_records()
+    rows, runs = reference_rows() + empty_root_rows() + corrected_rows(), run_records()
     gen = [BEGIN, f'_Generated {dt.datetime.now():%Y-%m-%d %H:%M} by '
                   '`python -m apps.conmin_r1.quacq_fixed_report` from the finished jobs._', '']
     from .quacq_fixed_jobs import OUT_DIR, build_jobs, is_complete

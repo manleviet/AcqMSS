@@ -178,7 +178,8 @@ class FindC:
             self.profiler.increment('quacq_findc_no_candidate_superset')
         logging.getLogger('conacq.quacq.findc.no_candidate').info(
             'FindC no candidate: scope=%s superset_rejectors=%s', sorted(scope), supersets,
-            extra={'findc_scope': sorted(scope), 'findc_superset_clauses': [
+            extra={'findc_scope': sorted(scope), 'findc_query': dict(e),
+                   'findc_remaining': list(remaining_bias), 'findc_superset_clauses': [
                 [list(cl) for cl in self.task.constraint_clauses.get(a, ())] for a in supersets]})
 
     def _narrow_with_generator(

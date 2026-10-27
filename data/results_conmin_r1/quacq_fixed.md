@@ -55,14 +55,32 @@ on the same path (busybox: committed CSV only). Table-5 view excludes 2-COV; fol
 make_tables (non-converged folds excluded unless all are, then †). `ConMin k=1` is C∪S raw
 k = 1 from the persisted records, for reference.
 
-<!-- BEGIN GENERATED -->
-_Generated 2026-10-27 04:04 by `python -m apps.conmin_r1.quacq_fixed_report` from the finished jobs._
+Semantic recall floor: with the root axiom as premise the empty theory already entails the root
+unit and every child → root clause, so semantic R is never 0 (e.g. KB₁ 6/22, busybox 445/994).
+It is **not** subtracted; the row `∅ + root (ref.)` in each table is that floor — read a
+condition's semantic R (and F1) against it.
 
-Jobs finished: 63 / 95.
+<!-- BEGIN NO-CANDIDATE -->
+## FindC "no candidate" exits — classification (diagnostic)
+
+Re-run of QuAcq-active with faithful FindC on the query rail only (identical trajectory to the reported run, checked); Cτ used for diagnosis only. `python -m apps.conmin_r1.findc_no_candidate_diagnosis`.
+
+| KB | exits (= band-aid) | A | B | C | D | flags A / B / C | queries | stop |
+|---|---|---|---|---|---|---|---|---|
+| REAL-FM-7 | 0 (0) | 0 | 0 | 0 | 0 | 0 / 0 / 0 | 141 | no_query |
+
+Classes (first match): **A** construct-granularity gap (e[Y] rejects a construct with scope ⊋ Y); **B** multi-violation mislocalisation (|V| ≥ 2, no violated clause has scope Y); **C** bias coverage gap (Y within the scope of exactly one violated clause); **D** other. Flags count every class an exit satisfies.
+
+<!-- END NO-CANDIDATE -->
+
+<!-- BEGIN GENERATED -->
+_Generated 2026-10-27 09:43 by `python -m apps.conmin_r1.quacq_fixed_report` from the finished jobs._
+
+Jobs finished: 83 / 95.
 
 ### Verdict (draft, qualitative)
 
-Draft: the corrected (faithful-FindC) QuAcq-active baseline converges on KB₁; on semantic F1 (root as premise, Table-5 folds) it leads ConMin on KB₁, matches it on none and trails it on none — always with an oracle budget ConMin does not use.
+Draft: the corrected (faithful-FindC) QuAcq-active baseline converges on KB₁; on semantic F1 (root as premise, Table-5 folds) it leads ConMin on KB₁, matches it on none and trails it on KB₂ — always with an oracle budget ConMin does not use.
 
 ### KB₁ REAL-FM-7
 
@@ -76,7 +94,7 @@ Draft: the corrected (faithful-FindC) QuAcq-active baseline converges on KB₁; 
 | ConMin k=1 (ref.) | 15/15 | 14.9 | 0.682 | 0.783 | 0.779 | 0.814 | 0.961 | 0.858 | 0.07 | 0.523 ± 0.265 | 0.780 | 0.372 | 0 | 1.2 |
 
 - QuAcq-ex (18 runs): converged 18/18 (pool_exhausted 18); mean queries at convergence 20; pick-any 10; band-aid drops 0; target constraints dropped 0; FindC no-candidate exits 0, with a proper-superset rejector 0
-- QuAcq-active (1 run): converged 1/1 (no_query 1); mean queries at convergence 141; pick-any 3; band-aid drops 0; target constraints dropped 0; FindC no-candidate exits 0, with a proper-superset rejector 0
+- QuAcq-active (1 run): converged 1/1 (no_query 1); mean queries at convergence 141; pick-any 3; band-aid drops 0; target constraints dropped 0; FindC no-candidate exits 0, with a proper-superset rejector 0; stop no_query (submitted: no_query)
 
 ### KB₂ fqa
 
@@ -85,11 +103,11 @@ Draft: the corrected (faithful-FindC) QuAcq-active baseline converges on KB₁; 
 | QuAcq submitted | 15/15 | 2.3 | 0.038 | 0.021 | 1.000 | 1.000 | 0.028 | 0.048 | 0.00 | 0.987 ± 0.018 | 0.000 | 1.000 | 69 | 6.5 |
 | QuAcq faithful | 15/15 | 2.5 | 0.043 | 0.023 | 1.000 | 1.000 | 0.029 | 0.050 | 0.00 | 0.994 ± 0.014 | 0.000 | 1.000 | 64 | 6.3 |
 | QuAcq-active submitted | 15/15 | 6.0† | 0.056† | 0.062† | 1.000† | 1.000† | 0.035† | 0.068† | 0.00† | 0.981 ± 0.016† | 0.000† | 1.000† | 5,000† | 245.1† |
-| QuAcq-active faithful | pending | | | | | | | | | | | | | |
+| QuAcq-active faithful | 15/15 | 60.0† | 0.667† | 0.618† | 1.000† | 1.000† | 0.450† | 0.621† | 0.00† | 1.000† | 0.000† | 1.000† | 5,000† | 305.9† |
 | ConMin k=1 (ref.) | 15/15 | 108.5 | 0.696 | 0.781 | 0.894 | 0.895 | 0.751 | 0.783 | 0.00 | 0.836 ± 0.165 | 0.243 | 0.009 | 0 | 28.1 |
 
 - QuAcq-ex (18 runs): converged 18/18 (pool_exhausted 18); mean queries at convergence 57; pick-any 0; band-aid drops 0; target constraints dropped 0; FindC no-candidate exits 5, with a proper-superset rejector 5 (operators: alternative 5)
-- QuAcq-active: pending
+- QuAcq-active (1 run): converged 0/1 (max_queries 1); mean queries at convergence —; pick-any 0; band-aid drops 191; target constraints dropped 57; FindC no-candidate exits 191, with a proper-superset rejector 16 (operators: or 16, alternative 9); stop max_queries (submitted: max_queries)
 
 ### KB₃ arcade-game
 
@@ -109,12 +127,12 @@ Draft: the corrected (faithful-FindC) QuAcq-active baseline converges on KB₁; 
 | variant | n | |KB| | desc F1 | clause F1 | sem P_std | sem P_code | sem R | sem F1_std | exact_equiv | accuracy | sol P | sol R | queries | time s |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | QuAcq submitted | 15/15 | 2.6 | 0.023 | 0.020 | 1.000 | 1.000 | 0.017 | 0.032 | 0.00 | 0.978 ± 0.039 | 0.000 | 1.000 | 117 | 103.6 |
-| QuAcq faithful | 5/15 | 3.2 | 0.029 | 0.024 | 1.000 | 1.000 | 0.019 | 0.038 | 0.00 | 0.980 ± 0.025 | 0.000 | 1.000 | 93 | 55.8 |
+| QuAcq faithful | 15/15 | 3.1 | 0.028 | 0.025 | 1.000 | 1.000 | 0.019 | 0.037 | 0.00 | 0.981 ± 0.038 | 0.000 | 1.000 | 104 | 134.4 |
 | QuAcq-active submitted | 15/15 | 26.0† | 0.180† | 0.183† | 1.000† | 1.000† | 0.131† | 0.231† | 0.00† | 1.000† | 0.000† | 1.000† | 5,000† | 15,490.7† |
 | QuAcq-active faithful | pending | | | | | | | | | | | | | |
 | ConMin k=1 (ref.) | 15/15 | 223.4 | 0.674 | 0.750 | 0.783 | 0.798 | 0.838 | 0.795 | 0.00 | 0.827 ± 0.116 | 0.163 | 0.000 | 0 | 4,729.8 |
 
-- QuAcq-ex (8 runs): converged 8/8 (pool_exhausted 8); mean queries at convergence 66; pick-any 0; band-aid drops 0; target constraints dropped 0; FindC no-candidate exits 1, with a proper-superset rejector 1 (operators: alternative 1, or 1)
+- QuAcq-ex (18 runs): converged 18/18 (pool_exhausted 18); mean queries at convergence 90; pick-any 0; band-aid drops 0; target constraints dropped 0; FindC no-candidate exits 1, with a proper-superset rejector 1 (operators: alternative 1, or 1)
 - QuAcq-active: pending
 
 ### KB₅ busybox
@@ -122,12 +140,12 @@ Draft: the corrected (faithful-FindC) QuAcq-active baseline converges on KB₁; 
 | variant | n | |KB| | desc F1 | clause F1 | sem P_std | sem P_code | sem R | sem F1_std | exact_equiv | accuracy | sol P | sol R | queries | time s |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | QuAcq submitted (committed CSV, sem bg = ∅) | 6/15 | 5.0 | 0.011 | 0.010 | — | — | — | — | 0.00 | 0.987 ± 0.010 | — | — | 296 | 3,568.4 |
-| QuAcq faithful | pending | | | | | | | | | | | | | |
+| QuAcq faithful | 6/15 | 5.2 | 0.011 | 0.010 | 1.000 | 1.000 | 0.453 | 0.623 | 0.00 | 0.987 ± 0.010 | — | — | 282 | 6,622.0 |
 | QuAcq-active submitted (committed CSV, sem bg = ∅) | 6/15 | 11.0† | 0.022† | 0.038† | — | — | — | — | 0.00† | 1.000† | — | — | 1,901† | 36,754.4† |
 | QuAcq-active faithful | pending | | | | | | | | | | | | | |
 | ConMin k=1 (ref.) (committed CSV, sem bg = ∅) | 6/15 | 949.2 | 0.760 | 0.810 | — | — | — | — | 0.00 | 0.814 ± 0.063 | — | — | 0 | 59,905.0 |
 
-- QuAcq-ex: pending
+- QuAcq-ex (9 runs): converged 9/9 (pool_exhausted 9); mean queries at convergence 200; pick-any 0; band-aid drops 0; target constraints dropped 0; FindC no-candidate exits 13, with a proper-superset rejector 13 (operators: alternative 13, or 7)
 - QuAcq-active: pending
 
 <!-- END GENERATED -->

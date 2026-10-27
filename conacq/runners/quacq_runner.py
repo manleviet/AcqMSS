@@ -233,6 +233,7 @@ class QuAcqRunner(BaseRunner):
             diagnostics = {k: profiler.get_metric(k, 0) for k in (
                 'quacq_bandaid_drops', 'quacq_findc_unconfirmed', 'quacq_findc_pick_any',
                 'quacq_findc_no_candidate', 'quacq_findc_no_candidate_superset',
+                'quacq_learned_additions',
                 'quacq_empty_scope_appends',
                 'quacq_prune_partial_pruned', 'quacq_prune_complete_pruned')}
 

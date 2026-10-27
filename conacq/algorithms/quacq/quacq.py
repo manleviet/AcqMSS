@@ -248,6 +248,7 @@ class QuAcq:
 
                     if c_id is not None:
                         if c_id not in learned_kb:
+                            self.profiler.increment('quacq_learned_additions')  # diagnostic counter
                             learned_kb.append(c_id)
                         remaining_bias.pop(c_id, None)
                         logging.debug('FindScope/FindC added constraint: %s', c_id)

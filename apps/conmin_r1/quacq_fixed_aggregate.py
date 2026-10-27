@@ -6,7 +6,9 @@ scored through ``quacq_fixed_score`` (the r1 path), so submitted and corrected a
                     no persisted theory, so its submitted row comes from the committed CSV
                     (description/clause tiers, exact_equiv, accuracy only; semantic tier bg = ∅);
 - ``pick-any``      KB₁ QuAcq-active with the rejected pick-any-as-specified change;
-- ``ConMin k=1``    C∪S raw k = 1 from ``kbs/`` (reference for the verdict).
+- ``ConMin k=1``    C∪S raw k = 1 from ``kbs/`` (reference for the verdict);
+- ``∅ + root``      the empty theory with the root axiom (floor of the semantic tier: root and
+                    every child → root clause are entailed by bg alone), all five KBs.
 Queries and time: committed ``oracle_queries`` / ``total_ms`` for submitted and ConMin, the
 run's own ``n_queries`` / ``runtime_ms`` for the corrected rows. Reference rows are cached in
 ``quacq_fixed/reference_scores.json`` (delete it to recompute).
@@ -24,6 +26,7 @@ from .quacq_fixed_jobs import OUT_DIR, active_learn_path, fold_path, folds_of, l
 from .quacq_fixed_score import fold_ctx, score_theory
 
 CACHE = OUT_DIR / 'reference_scores.json'
+EMPTY_CACHE = OUT_DIR / 'empty_root_scores.json'
 PICK_ANY = OUT_DIR / 'REAL-FM-7_active_pick_any_as_specified.json'
 COMMITTED_KEYS = ('desc_p', 'desc_r', 'desc_f1', 'clause_p', 'clause_r', 'clause_f1',
                   'sem_p', 'sem_r', 'sem_f1', 'exact_equiv', 'accuracy')
@@ -89,6 +92,22 @@ def reference_rows(workers: int = 2) -> List[dict]:
         rows = [r for part in pool.map(_reference_fold, *zip(*jobs)) for r in part]
     rows += _busybox_submitted()
     CACHE.write_text(json.dumps(rows, indent=1))
+    return rows
+
+
+def _empty_fold(kb, es, fold):
+    return {**_meta('empty', '∅ + root', kb, es, fold, 0, 0.0, ''),
+            **score_theory(fold_ctx(kb, es, fold), '∅ + root', []), 'condition': '∅ + root'}
+
+
+def empty_root_rows(workers: int = 2) -> List[dict]:
+    if EMPTY_CACHE.exists():
+        return json.loads(EMPTY_CACHE.read_text())
+    from .quacq_fixed_jobs import KB_ORDER
+    jobs = [(kb, es, f) for kb in KB_ORDER for es, f in folds_of(kb)]
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        rows = list(pool.map(_empty_fold, *zip(*jobs)))
+    EMPTY_CACHE.write_text(json.dumps(rows, indent=1))
     return rows
 
 
