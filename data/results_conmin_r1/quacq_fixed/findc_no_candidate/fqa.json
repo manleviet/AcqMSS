@@ -1,0 +1,5888 @@
+{
+ "kb": "fqa",
+ "n_queries": 5000,
+ "convergence_reason": "max_queries",
+ "n_kb": 60,
+ "bandaid_drops": 191,
+ "max_queries": 5000,
+ "timeout_s": null,
+ "same_as_reported_run": true,
+ "events": [
+  {
+   "class": "A",
+   "flags": {
+    "A": true,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Integrity",
+    "Security"
+   ],
+   "violated_full": [
+    "¬Integrity ∨ Security",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬ContextAwareness ∨ LocationAware ∨ TimeAware ∨ DeviceAware ∨ UserAware ∨ EnvironmentAware"
+   ],
+   "violated_by_e_Y": [
+    "¬Integrity ∨ Security"
+   ],
+   "e_Y_rejects": [
+    {
+     "id": "c3",
+     "operator": "alternative",
+     "description": "Security --alternative--> ['Encryption', 'Authentication', 'Hashing', 'Confidentiality', 'Privacy', 'Integrity', 'Non_Repudiation']"
+    },
+    {
+     "id": "c4",
+     "operator": "or",
+     "description": "Security --or--> ['Encryption', 'Authentication', 'Hashing', 'Confidentiality', 'Privacy', 'Integrity', 'Non_Repudiation']"
+    }
+   ],
+   "e_Y_rejects_superset": [
+    {
+     "id": "c3",
+     "operator": "alternative",
+     "description": "Security --alternative--> ['Encryption', 'Authentication', 'Hashing', 'Confidentiality', 'Privacy', 'Integrity', 'Non_Repudiation']"
+    },
+    {
+     "id": "c4",
+     "operator": "or",
+     "description": "Security --or--> ['Encryption', 'Authentication', 'Hashing', 'Confidentiality', 'Privacy', 'Integrity', 'Non_Repudiation']"
+    }
+   ]
+  },
+  {
+   "class": "A",
+   "flags": {
+    "A": true,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Non_Repudiation",
+    "Security"
+   ],
+   "violated_full": [
+    "¬Non_Repudiation ∨ Security"
+   ],
+   "violated_by_e_Y": [
+    "¬Non_Repudiation ∨ Security"
+   ],
+   "e_Y_rejects": [
+    {
+     "id": "c4",
+     "operator": "or",
+     "description": "Security --or--> ['Encryption', 'Authentication', 'Hashing', 'Confidentiality', 'Privacy', 'Integrity', 'Non_Repudiation']"
+    }
+   ],
+   "e_Y_rejects_superset": [
+    {
+     "id": "c4",
+     "operator": "or",
+     "description": "Security --or--> ['Encryption', 'Authentication', 'Hashing', 'Confidentiality', 'Privacy', 'Integrity', 'Non_Repudiation']"
+    }
+   ]
+  },
+  {
+   "class": "A",
+   "flags": {
+    "A": true,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "EncryptionAlgorithms",
+    "Symmetric"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms"
+   ],
+   "violated_by_e_Y": [
+    "¬Symmetric ∨ EncryptionAlgorithms"
+   ],
+   "e_Y_rejects": [
+    {
+     "id": "c7",
+     "operator": "alternative",
+     "description": "EncryptionAlgorithms --alternative--> ['Asymmetric', 'Symmetric']"
+    },
+    {
+     "id": "c8",
+     "operator": "or",
+     "description": "EncryptionAlgorithms --or--> ['Asymmetric', 'Symmetric']"
+    }
+   ],
+   "e_Y_rejects_superset": [
+    {
+     "id": "c7",
+     "operator": "alternative",
+     "description": "EncryptionAlgorithms --alternative--> ['Asymmetric', 'Symmetric']"
+    },
+    {
+     "id": "c8",
+     "operator": "or",
+     "description": "EncryptionAlgorithms --or--> ['Asymmetric', 'Symmetric']"
+    }
+   ]
+  },
+  {
+   "class": "A",
+   "flags": {
+    "A": true,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "EncryptionAlgorithms",
+    "Symmetric"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms"
+   ],
+   "violated_by_e_Y": [
+    "¬Symmetric ∨ EncryptionAlgorithms"
+   ],
+   "e_Y_rejects": [
+    {
+     "id": "c8",
+     "operator": "or",
+     "description": "EncryptionAlgorithms --or--> ['Asymmetric', 'Symmetric']"
+    }
+   ],
+   "e_Y_rejects_superset": [
+    {
+     "id": "c8",
+     "operator": "or",
+     "description": "EncryptionAlgorithms --or--> ['Asymmetric', 'Symmetric']"
+    }
+   ]
+  },
+  {
+   "class": "A",
+   "flags": {
+    "A": true,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Asymmetric",
+    "RSA"
+   ],
+   "violated_full": [
+    "¬Encryption ∨ Security",
+    "¬RSA ∨ Asymmetric"
+   ],
+   "violated_by_e_Y": [
+    "¬RSA ∨ Asymmetric"
+   ],
+   "e_Y_rejects": [
+    {
+     "id": "c9",
+     "operator": "alternative",
+     "description": "Asymmetric --alternative--> ['RSA', 'DSA', 'ECDSA']"
+    },
+    {
+     "id": "c10",
+     "operator": "or",
+     "description": "Asymmetric --or--> ['RSA', 'DSA', 'ECDSA']"
+    }
+   ],
+   "e_Y_rejects_superset": [
+    {
+     "id": "c9",
+     "operator": "alternative",
+     "description": "Asymmetric --alternative--> ['RSA', 'DSA', 'ECDSA']"
+    },
+    {
+     "id": "c10",
+     "operator": "or",
+     "description": "Asymmetric --or--> ['RSA', 'DSA', 'ECDSA']"
+    }
+   ]
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Authentication",
+    "Security"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬AuthenticationImplementations ∨ JAAS ∨ SpringSecurity",
+    "¬AuthenticationMechanism ∨ UserPassword ∨ DigitalCertificate ∨ Biometric ∨ SocialID ∨ Pin ∨ MatrixCode",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error"
+   ],
+   "violated_by_e_Y": [
+    "¬Authentication ∨ Security"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Authentication",
+    "Security"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬AuthenticationImplementations ∨ JAAS ∨ SpringSecurity"
+   ],
+   "violated_by_e_Y": [
+    "¬Authentication ∨ Security"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "A",
+   "flags": {
+    "A": true,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [
+    {
+     "id": "c41",
+     "operator": "alternative",
+     "description": "AuthenticationMechanism --alternative--> ['UserPassword', 'DigitalCertificate', 'Biometric', 'SocialID', 'Pin', 'MatrixCode']"
+    },
+    {
+     "id": "c42",
+     "operator": "or",
+     "description": "AuthenticationMechanism --or--> ['UserPassword', 'DigitalCertificate', 'Biometric', 'SocialID', 'Pin', 'MatrixCode']"
+    }
+   ],
+   "e_Y_rejects_superset": [
+    {
+     "id": "c41",
+     "operator": "alternative",
+     "description": "AuthenticationMechanism --alternative--> ['UserPassword', 'DigitalCertificate', 'Biometric', 'SocialID', 'Pin', 'MatrixCode']"
+    },
+    {
+     "id": "c42",
+     "operator": "or",
+     "description": "AuthenticationMechanism --or--> ['UserPassword', 'DigitalCertificate', 'Biometric', 'SocialID', 'Pin', 'MatrixCode']"
+    }
+   ]
+  },
+  {
+   "class": "A",
+   "flags": {
+    "A": true,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [
+    {
+     "id": "c42",
+     "operator": "or",
+     "description": "AuthenticationMechanism --or--> ['UserPassword', 'DigitalCertificate', 'Biometric', 'SocialID', 'Pin', 'MatrixCode']"
+    }
+   ],
+   "e_Y_rejects_superset": [
+    {
+     "id": "c42",
+     "operator": "or",
+     "description": "AuthenticationMechanism --or--> ['UserPassword', 'DigitalCertificate', 'Biometric', 'SocialID', 'Pin', 'MatrixCode']"
+    }
+   ]
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬PseudonymousCertificate ∨ DigitalCertificate"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬PseudonymousCertificate ∨ DigitalCertificate"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬PasswordLength ∨ Authentication"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬PasswordType ∨ Authentication",
+    "¬PasswordType ∨ Numeric ∨ Alphanumeric ∨ SpecialChars"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬SpecialChars ∨ PasswordType"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬SpecialChars ∨ PasswordType"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "A",
+   "flags": {
+    "A": true,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "HashingImplementations",
+    "JavaSecurityMessageDigest"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬JavaSecurityMessageDigest ∨ HashingImplementations"
+   ],
+   "violated_by_e_Y": [
+    "¬JavaSecurityMessageDigest ∨ HashingImplementations"
+   ],
+   "e_Y_rejects": [
+    {
+     "id": "c59",
+     "operator": "alternative",
+     "description": "HashingImplementations --alternative--> ['JavaSecurityMessageDigest', 'Guava']"
+    },
+    {
+     "id": "c60",
+     "operator": "or",
+     "description": "HashingImplementations --or--> ['JavaSecurityMessageDigest', 'Guava']"
+    }
+   ],
+   "e_Y_rejects_superset": [
+    {
+     "id": "c59",
+     "operator": "alternative",
+     "description": "HashingImplementations --alternative--> ['JavaSecurityMessageDigest', 'Guava']"
+    },
+    {
+     "id": "c60",
+     "operator": "or",
+     "description": "HashingImplementations --or--> ['JavaSecurityMessageDigest', 'Guava']"
+    }
+   ]
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬SHA1 ∨ HashingAlgorithms"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬SHA256 ∨ HashingAlgorithms"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "A",
+   "flags": {
+    "A": true,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Log4J",
+    "LoggingImplementations"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬ContextualHelp ∨ Usability",
+    "¬Log4J ∨ LoggingImplementations",
+    "¬TXT ∨ Format",
+    "¬Warning ∨ Level"
+   ],
+   "violated_by_e_Y": [
+    "¬Log4J ∨ LoggingImplementations"
+   ],
+   "e_Y_rejects": [
+    {
+     "id": "c77",
+     "operator": "alternative",
+     "description": "LoggingImplementations --alternative--> ['Log4J', 'LogBack', 'JavaUtilLogging', 'SimpleImplementationSLF4J']"
+    },
+    {
+     "id": "c78",
+     "operator": "or",
+     "description": "LoggingImplementations --or--> ['Log4J', 'LogBack', 'JavaUtilLogging', 'SimpleImplementationSLF4J']"
+    }
+   ],
+   "e_Y_rejects_superset": [
+    {
+     "id": "c77",
+     "operator": "alternative",
+     "description": "LoggingImplementations --alternative--> ['Log4J', 'LogBack', 'JavaUtilLogging', 'SimpleImplementationSLF4J']"
+    },
+    {
+     "id": "c78",
+     "operator": "or",
+     "description": "LoggingImplementations --or--> ['Log4J', 'LogBack', 'JavaUtilLogging', 'SimpleImplementationSLF4J']"
+    }
+   ]
+  },
+  {
+   "class": "A",
+   "flags": {
+    "A": true,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Log4J",
+    "LoggingImplementations"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Log4J ∨ LoggingImplementations"
+   ],
+   "violated_by_e_Y": [
+    "¬Log4J ∨ LoggingImplementations"
+   ],
+   "e_Y_rejects": [
+    {
+     "id": "c77",
+     "operator": "alternative",
+     "description": "LoggingImplementations --alternative--> ['Log4J', 'LogBack', 'JavaUtilLogging', 'SimpleImplementationSLF4J']"
+    },
+    {
+     "id": "c78",
+     "operator": "or",
+     "description": "LoggingImplementations --or--> ['Log4J', 'LogBack', 'JavaUtilLogging', 'SimpleImplementationSLF4J']"
+    }
+   ],
+   "e_Y_rejects_superset": [
+    {
+     "id": "c77",
+     "operator": "alternative",
+     "description": "LoggingImplementations --alternative--> ['Log4J', 'LogBack', 'JavaUtilLogging', 'SimpleImplementationSLF4J']"
+    },
+    {
+     "id": "c78",
+     "operator": "or",
+     "description": "LoggingImplementations --or--> ['Log4J', 'LogBack', 'JavaUtilLogging', 'SimpleImplementationSLF4J']"
+    }
+   ]
+  },
+  {
+   "class": "A",
+   "flags": {
+    "A": true,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Log4J",
+    "LoggingImplementations"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Log4J ∨ LoggingImplementations"
+   ],
+   "violated_by_e_Y": [
+    "¬Log4J ∨ LoggingImplementations"
+   ],
+   "e_Y_rejects": [
+    {
+     "id": "c78",
+     "operator": "or",
+     "description": "LoggingImplementations --or--> ['Log4J', 'LogBack', 'JavaUtilLogging', 'SimpleImplementationSLF4J']"
+    }
+   ],
+   "e_Y_rejects_superset": [
+    {
+     "id": "c78",
+     "operator": "or",
+     "description": "LoggingImplementations --or--> ['Log4J', 'LogBack', 'JavaUtilLogging', 'SimpleImplementationSLF4J']"
+    }
+   ]
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬TXT ∨ Format"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬TXT ∨ Format"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "A",
+   "flags": {
+    "A": true,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Debug",
+    "Level"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Debug ∨ Level"
+   ],
+   "violated_by_e_Y": [
+    "¬Debug ∨ Level"
+   ],
+   "e_Y_rejects": [
+    {
+     "id": "c89",
+     "operator": "alternative",
+     "description": "Level --alternative--> ['Trace', 'Debug', 'Info', 'Warning', 'Error']"
+    },
+    {
+     "id": "c90",
+     "operator": "or",
+     "description": "Level --or--> ['Trace', 'Debug', 'Info', 'Warning', 'Error']"
+    }
+   ],
+   "e_Y_rejects_superset": [
+    {
+     "id": "c89",
+     "operator": "alternative",
+     "description": "Level --alternative--> ['Trace', 'Debug', 'Info', 'Warning', 'Error']"
+    },
+    {
+     "id": "c90",
+     "operator": "or",
+     "description": "Level --or--> ['Trace', 'Debug', 'Info', 'Warning', 'Error']"
+    }
+   ]
+  },
+  {
+   "class": "A",
+   "flags": {
+    "A": true,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Error",
+    "Level"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Error ∨ Level"
+   ],
+   "violated_by_e_Y": [
+    "¬Error ∨ Level"
+   ],
+   "e_Y_rejects": [
+    {
+     "id": "c90",
+     "operator": "or",
+     "description": "Level --or--> ['Trace', 'Debug', 'Info', 'Warning', 'Error']"
+    }
+   ],
+   "e_Y_rejects_superset": [
+    {
+     "id": "c90",
+     "operator": "or",
+     "description": "Level --or--> ['Trace', 'Debug', 'Info', 'Warning', 'Error']"
+    }
+   ]
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬TraceFile ∨ ErrorLog",
+    "FileStorage ∨ ¬TraceFile"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬TraceFile ∨ ErrorLog",
+    "FileStorage ∨ ¬TraceFile"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬ShowHelp ∨ ContextualHelpOperations",
+    "¬Wizard ∨ HelpType",
+    "¬UserType ∨ ContextualHelp"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬Wizard ∨ HelpType"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬Tutorial ∨ HelpType"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬UserType ∨ ContextualHelp",
+    "¬UserType ∨ Beginner ∨ Intermediate ∨ Advanced ∨ Expert"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬UserType ∨ ContextualHelp",
+    "¬UserType ∨ Beginner ∨ Intermediate ∨ Advanced ∨ Expert"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬Advanced ∨ UserType"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬UserType ∨ ContextualHelp",
+    "¬UserType ∨ Beginner ∨ Intermediate ∨ Advanced ∨ Expert"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬ExecutionControl_1 ∨ Undo ∨ Redo ∨ Cancel ∨ GoBack"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬ExecutionControl_1 ∨ Undo ∨ Redo ∨ Cancel ∨ GoBack"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Shortcuts ∨ ExecutionControl"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Feedback ∨ InteractionFeedback ∨ ProgressFeedback ∨ SystemStatusDisplay ∨ Alerts"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬ProgressFeedback ∨ Feedback"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬DatabaseStorage ∨ Persistence",
+    "¬DatabaseStorageOperations ∨ Store ∨ Query",
+    "¬DatabaseStorageImplementations ∨ MySQL ∨ MongoDB ∨ OracleDB",
+    "¬DatabaseType ∨ Relational ∨ NoSQL",
+    "¬DataType ∨ Integers ∨ Strings ∨ Floats ∨ Objects"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Persistence ∨ FileStorage ∨ DatabaseStorage",
+    "¬Query ∨ DatabaseStorageOperations",
+    "¬OracleDB ∨ DatabaseStorageImplementations",
+    "¬Relational ∨ DatabaseType",
+    "¬Strings ∨ DataType"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬FileStorage ∨ Persistence",
+    "¬CreateFile ∨ ¬ModifyFile",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬FileStorage ∨ Persistence",
+    "¬FileStorageOperations ∨ CreateFile ∨ ModifyFile ∨ DeleteFile"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬FileStorage ∨ Persistence",
+    "¬TXTFile ∨ ¬XMLFile"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬ModifyFile ∨ FileStorageOperations",
+    "¬TXTFile ∨ FileType",
+    "¬TemporalFile ∨ FileStorage"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬ModifyFile ∨ FileStorageOperations",
+    "¬TemporalFile ∨ FileStorage"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬ModifyFile ∨ FileStorageOperations",
+    "¬TemporalFile ∨ FileStorage"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬ModifyFile ∨ FileStorageOperations",
+    "¬Store ∨ DatabaseStorageOperations"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬ModifyFile ∨ FileStorageOperations",
+    "¬Query ∨ DatabaseStorageOperations"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬ModifyFile ∨ FileStorageOperations",
+    "¬MongoDB ∨ DatabaseStorageImplementations"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬ModifyFile ∨ FileStorageOperations",
+    "¬MongoDB ∨ DatabaseStorageImplementations"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬ModifyFile ∨ FileStorageOperations",
+    "¬Relational ∨ DatabaseType"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬ModifyFile ∨ FileStorageOperations",
+    "¬NoSQL ∨ DatabaseType"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬ModifyFile ∨ FileStorageOperations",
+    "¬Objects ∨ DataType"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬ModifyFile ∨ FileStorageOperations",
+    "¬Objects ∨ DataType"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬ModifyFile ∨ FileStorageOperations",
+    "¬SecureDatabase ∨ DatabaseStorage",
+    "Authentication ∨ ¬SecureDatabase"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬ModifyFile ∨ FileStorageOperations",
+    "¬SecureDatabase ∨ DatabaseStorage",
+    "Authentication ∨ ¬SecureDatabase"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬ModifyFile ∨ FileStorageOperations",
+    "¬ContextAwareness ∨ LocationAware ∨ TimeAware ∨ DeviceAware ∨ UserAware ∨ EnvironmentAware"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬ModifyFile ∨ FileStorageOperations",
+    "¬ContextAwareness ∨ LocationAware ∨ TimeAware ∨ DeviceAware ∨ UserAware ∨ EnvironmentAware"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬ModifyFile ∨ FileStorageOperations",
+    "¬WiFiLocation ∨ LocationAware"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬ModifyFile ∨ FileStorageOperations",
+    "¬WiFiLocation ∨ LocationAware"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "A",
+   "flags": {
+    "A": true,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "DeviceAware",
+    "IRSensor"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬ModifyFile ∨ FileStorageOperations",
+    "¬IRSensor ∨ DeviceAware"
+   ],
+   "violated_by_e_Y": [
+    "¬IRSensor ∨ DeviceAware"
+   ],
+   "e_Y_rejects": [
+    {
+     "id": "c165",
+     "operator": "alternative",
+     "description": "DeviceAware --alternative--> ['BatteryStatus', 'IRSensor']"
+    },
+    {
+     "id": "c166",
+     "operator": "or",
+     "description": "DeviceAware --or--> ['BatteryStatus', 'IRSensor']"
+    }
+   ],
+   "e_Y_rejects_superset": [
+    {
+     "id": "c165",
+     "operator": "alternative",
+     "description": "DeviceAware --alternative--> ['BatteryStatus', 'IRSensor']"
+    },
+    {
+     "id": "c166",
+     "operator": "or",
+     "description": "DeviceAware --or--> ['BatteryStatus', 'IRSensor']"
+    }
+   ]
+  },
+  {
+   "class": "A",
+   "flags": {
+    "A": true,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "DeviceAware",
+    "IRSensor"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬ModifyFile ∨ FileStorageOperations",
+    "¬IRSensor ∨ DeviceAware"
+   ],
+   "violated_by_e_Y": [
+    "¬IRSensor ∨ DeviceAware"
+   ],
+   "e_Y_rejects": [
+    {
+     "id": "c166",
+     "operator": "or",
+     "description": "DeviceAware --or--> ['BatteryStatus', 'IRSensor']"
+    }
+   ],
+   "e_Y_rejects_superset": [
+    {
+     "id": "c166",
+     "operator": "or",
+     "description": "DeviceAware --or--> ['BatteryStatus', 'IRSensor']"
+    }
+   ]
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬ModifyFile ∨ FileStorageOperations",
+    "¬Caching ∨ Performance",
+    "¬Caching ∨ MaxSizeCache",
+    "¬CacheType ∨ LocalCache ∨ RemoteCache"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬ModifyFile ∨ FileStorageOperations",
+    "¬Caching ∨ Performance"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬ModifyFile ∨ FileStorageOperations",
+    "¬Caching ∨ MaxSizeCache"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬ModifyFile ∨ FileStorageOperations",
+    "¬MaxSizeCache ∨ Caching",
+    "¬RemoteCache ∨ CacheType",
+    "¬MaxLifeSeconds ∨ Caching"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬ModifyFile ∨ FileStorageOperations",
+    "¬RemoteCache ∨ CacheType"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "A",
+   "flags": {
+    "A": true,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "CacheType",
+    "LocalCache"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬ModifyFile ∨ FileStorageOperations",
+    "¬LocalCache ∨ CacheType"
+   ],
+   "violated_by_e_Y": [
+    "¬LocalCache ∨ CacheType"
+   ],
+   "e_Y_rejects": [
+    {
+     "id": "c182",
+     "operator": "or",
+     "description": "CacheType --or--> ['LocalCache', 'RemoteCache']"
+    }
+   ],
+   "e_Y_rejects_superset": [
+    {
+     "id": "c182",
+     "operator": "or",
+     "description": "CacheType --or--> ['LocalCache', 'RemoteCache']"
+    }
+   ]
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "CacheType",
+    "LocalCache"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬ModifyFile ∨ FileStorageOperations",
+    "¬LocalCache ∨ CacheType",
+    "¬MaxLifeSeconds ∨ Caching"
+   ],
+   "violated_by_e_Y": [
+    "¬LocalCache ∨ CacheType"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "CacheType",
+    "LocalCache"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬ModifyFile ∨ FileStorageOperations",
+    "¬LocalCache ∨ CacheType",
+    "¬MaxLifeSeconds ∨ Caching"
+   ],
+   "violated_by_e_Y": [
+    "¬LocalCache ∨ CacheType"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Usability ∨ Logging ∨ ContextualHelp ∨ ExecutionControl ∨ Internationalization ∨ Feedback",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬ModifyFile ∨ FileStorageOperations",
+    "¬Caching ∨ MaxSizeCache"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬ModifyFile ∨ FileStorageOperations",
+    "¬Caching ∨ MaxSizeCache"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬ModifyFile ∨ FileStorageOperations",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Encryption ∨ Security",
+    "¬Confidentiality ∨ Security",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬ModifyFile ∨ FileStorageOperations",
+    "¬Caching ∨ MaxSizeCache"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Encryption ∨ Security",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬ModifyFile ∨ FileStorageOperations",
+    "¬Caching ∨ MaxSizeCache"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬ModifyFile ∨ FileStorageOperations",
+    "¬Caching ∨ MaxSizeCache"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Privacy ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "Authentication ∨ ¬Privacy"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Privacy ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "Authentication ∨ ¬Privacy"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬SecureDatabase ∨ DatabaseStorage",
+    "¬Caching ∨ MaxSizeCache",
+    "Authentication ∨ ¬SecureDatabase"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬SecureDatabase ∨ DatabaseStorage",
+    "¬Caching ∨ MaxSizeCache",
+    "Authentication ∨ ¬SecureDatabase"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬TraceFile ∨ ErrorLog",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬TraceFile ∨ ErrorLog",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "AuthenticationMechanism",
+    "MatrixCode"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache"
+   ],
+   "violated_by_e_Y": [
+    "¬MatrixCode ∨ AuthenticationMechanism"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Encryption ∨ Security",
+    "¬Authentication ∨ Security",
+    "¬Confidentiality ∨ Security",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Encryption ∨ Security",
+    "¬Authentication ∨ Security",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬ModifyFile ∨ FileStorageOperations",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Privacy ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus",
+    "Authentication ∨ ¬Privacy"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Privacy ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬SecureDatabase ∨ DatabaseStorage",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus",
+    "Authentication ∨ ¬SecureDatabase"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬SecureDatabase ∨ DatabaseStorage",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬TraceFile ∨ ErrorLog",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬TraceFile ∨ ErrorLog",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Privacy ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus",
+    "Authentication ∨ ¬Privacy"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Privacy ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬SecureDatabase ∨ DatabaseStorage",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus",
+    "Authentication ∨ ¬SecureDatabase"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬SecureDatabase ∨ DatabaseStorage",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬TraceFile ∨ ErrorLog",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬TraceFile ∨ ErrorLog",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬SpringSecurity ∨ AuthenticationImplementations",
+    "¬MatrixCode ∨ AuthenticationMechanism",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬ModifyFile ∨ FileStorageOperations",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Privacy ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Privacy ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬SecureDatabase ∨ DatabaseStorage",
+    "¬Caching ∨ MaxSizeCache"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬SecureDatabase ∨ DatabaseStorage",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬TraceFile ∨ ErrorLog",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬TraceFile ∨ ErrorLog",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Encryption ∨ Security",
+    "¬Authentication ∨ Security",
+    "¬Confidentiality ∨ Security",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Encryption ∨ Security",
+    "¬Authentication ∨ Security",
+    "¬Confidentiality ∨ Security",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬ModifyFile ∨ FileStorageOperations",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Encryption ∨ Security",
+    "¬Authentication ∨ Security",
+    "¬Confidentiality ∨ Security",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Encryption ∨ Security",
+    "¬Authentication ∨ Security",
+    "¬Confidentiality ∨ Security",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Privacy ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Encryption ∨ Security",
+    "¬Authentication ∨ Security",
+    "¬Confidentiality ∨ Security",
+    "¬Privacy ∨ Security",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Encryption ∨ Security",
+    "¬Authentication ∨ Security",
+    "¬Confidentiality ∨ Security",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬SecureDatabase ∨ DatabaseStorage",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Encryption ∨ Security",
+    "¬Authentication ∨ Security",
+    "¬Confidentiality ∨ Security",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬SecureDatabase ∨ DatabaseStorage",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Encryption ∨ Security",
+    "¬Authentication ∨ Security",
+    "¬Confidentiality ∨ Security",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Encryption ∨ Security",
+    "¬Authentication ∨ Security",
+    "¬Confidentiality ∨ Security",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Encryption ∨ Security",
+    "¬Authentication ∨ Security",
+    "¬Confidentiality ∨ Security",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Encryption ∨ Security",
+    "¬Authentication ∨ Security",
+    "¬Confidentiality ∨ Security",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Encryption ∨ Security",
+    "¬Authentication ∨ Security",
+    "¬Confidentiality ∨ Security",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬TraceFile ∨ ErrorLog",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Encryption ∨ Security",
+    "¬Authentication ∨ Security",
+    "¬Confidentiality ∨ Security",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬TraceFile ∨ ErrorLog",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Encryption ∨ Security",
+    "¬Authentication ∨ Security",
+    "¬Confidentiality ∨ Security",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Encryption ∨ Security",
+    "¬Authentication ∨ Security",
+    "¬Confidentiality ∨ Security",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Encryption ∨ Security",
+    "¬Authentication ∨ Security",
+    "¬Confidentiality ∨ Security",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Encryption ∨ Security",
+    "¬Authentication ∨ Security",
+    "¬Confidentiality ∨ Security",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Privacy ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Encryption ∨ Security",
+    "¬Authentication ∨ Security",
+    "¬Privacy ∨ Security",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Encryption ∨ Security",
+    "¬Authentication ∨ Security",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬SecureDatabase ∨ DatabaseStorage",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Encryption ∨ Security",
+    "¬Authentication ∨ Security",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬SecureDatabase ∨ DatabaseStorage",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Encryption ∨ Security",
+    "¬Authentication ∨ Security",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Encryption ∨ Security",
+    "¬Authentication ∨ Security",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Encryption ∨ Security",
+    "¬Authentication ∨ Security",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache",
+    "TimeAware ∨ ¬BatteryStatus"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  },
+  {
+   "class": "C",
+   "flags": {
+    "A": false,
+    "B": false,
+    "C": true
+   },
+   "Y": [
+    "Alerts",
+    "Feedback"
+   ],
+   "violated_full": [
+    "¬Authentication ∨ Security",
+    "¬Symmetric ∨ EncryptionAlgorithms",
+    "¬LoggingImplementations ∨ Log4J ∨ LogBack ∨ JavaUtilLogging ∨ SimpleImplementationSLF4J",
+    "¬Format ∨ TXT ∨ XML ∨ HTML ∨ JSON",
+    "¬Level ∨ Trace ∨ Debug ∨ Info ∨ Warning ∨ Error",
+    "¬HelpType ∨ Tutorial ∨ Wizard",
+    "¬ContextualHelp ∨ UserType",
+    "¬Undo ∨ ExecutionControl_1",
+    "¬Alerts ∨ Feedback",
+    "¬FileStorage ∨ Persistence",
+    "¬FileType ∨ Binary ∨ TXTFile ∨ XMLFile ∨ JSONFile",
+    "¬Caching ∨ MaxSizeCache"
+   ],
+   "violated_by_e_Y": [
+    "¬Alerts ∨ Feedback"
+   ],
+   "e_Y_rejects": [],
+   "e_Y_rejects_superset": []
+  }
+ ],
+ "counts": {
+  "A": 16,
+  "C": 175
+ },
+ "flag_counts": {
+  "A": 16,
+  "B": 0,
+  "C": 191
+ }
+}

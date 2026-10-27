@@ -80,6 +80,7 @@ class FindC:
 
         if not candidates:
             logging.debug('FindC: no candidates with scope %s', scope)
+            self.profiler.increment('quacq_findc_collapse')  # Δ = ∅: diagnostic counter
             self._log_no_candidate(e, scope, remaining_bias)
             return None
 
@@ -98,6 +99,8 @@ class FindC:
 
         if not rejecting:
             logging.debug('FindC: no rejecting constraint found')
+            self.profiler.increment('quacq_findc_collapse')  # Δ = ∅: diagnostic counter
+            self.profiler.increment('quacq_findc_no_rejecting')
             return None
 
         if len(rejecting) == 1:

@@ -413,3 +413,16 @@ arcade-game and REAL-FM-4 learns started beside other jobs were aborted after 5 
 alone. Only active learns are affected: QuAcq-ex has no clock (`pool_exhausted` on every fold,
 load-independent), KB₁ active converges (`no_query`) in 1 s. The report states each active
 learn's stop reason beside the submitted one.
+
+**FindC "no candidate" diagnosis (2026-10-27 11:00).** `findc_no_candidate_diagnosis.py`
+re-runs QuAcq-active (faithful FindC) on the query rail only — trajectory identical to the
+reported run, checked (names, query count) — capturing the full query, Y and the remaining
+bias at every no-candidate exit (logging extra added in `findc.py`; no learning step changed);
+classification with its own solvers, Cτ for diagnosis only. KB₁ 0 exits; fqa 191 = band-aid
+191: A 16, B 0, C 175 (4 distinct Y), D 0 → `quacq_fixed/findc_no_candidate/*.json`,
+`quacq_fixed.md`. Collapse counters added: `quacq_findc_collapse` (Δ = ∅ at either FindC None
+exit), `quacq_findc_no_rejecting`, `quacq_learned_additions`. Tests: KB₁ every negative main
+query adds one constraint (0 collapses); fqa +1 constraint or one collapse (passes); fqa
+"every collapse is a coverage gap" strict xfail (class A 16). The REAL-FM-4 exclusive learn was
+stopped at 10:46 (34 min in) so that it can run in one night window from the start; it reruns
+tonight.

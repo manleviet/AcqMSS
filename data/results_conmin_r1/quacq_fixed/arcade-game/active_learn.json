@@ -1,0 +1,2448 @@
+{
+ "job": "QuAcq-active/arcade-game",
+ "names": [
+  "c27",
+  "c61",
+  "c69",
+  "c29",
+  "c39",
+  "c65",
+  "c68",
+  "c232",
+  "c25",
+  "c23",
+  "c20",
+  "c1621",
+  "c22",
+  "c823",
+  "c1622",
+  "c64",
+  "c176",
+  "c782",
+  "c72",
+  "c42",
+  "c45",
+  "c48",
+  "c33",
+  "c35",
+  "c37",
+  "c55",
+  "c58",
+  "c179",
+  "c625",
+  "c173",
+  "c212",
+  "c182",
+  "c209",
+  "c221",
+  "c224",
+  "c785",
+  "c788",
+  "c703",
+  "c803",
+  "c815"
+ ],
+ "n_queries": 5000,
+ "convergence_reason": "max_queries",
+ "runtime_ms": 1929013.5335829982,
+ "wall_s": 1929.670264005661,
+ "diagnostics": {
+  "quacq_bandaid_drops": 257,
+  "quacq_findc_unconfirmed": 0,
+  "quacq_findc_pick_any": 0,
+  "quacq_findc_no_candidate": 257,
+  "quacq_findc_no_candidate_superset": 20,
+  "quacq_empty_scope_appends": 0,
+  "quacq_prune_partial_pruned": 1309,
+  "quacq_prune_complete_pruned": 0
+ },
+ "bandaid_dropped": [
+  "c1",
+  "c3",
+  "c4",
+  "c5",
+  "c6",
+  "c7",
+  "c8",
+  "c9",
+  "c10",
+  "c11",
+  "c12",
+  "c13",
+  "c14",
+  "c15",
+  "c16",
+  "c17",
+  "c18",
+  "c19",
+  "c43",
+  "c44",
+  "c49",
+  "c50",
+  "c51",
+  "c52",
+  "c53",
+  "c54",
+  "c77",
+  "c78",
+  "c82",
+  "c87",
+  "c89",
+  "c90",
+  "c91",
+  "c97",
+  "c101",
+  "c102",
+  "c104",
+  "c105",
+  "c107",
+  "c108",
+  "c110",
+  "c111",
+  "c113",
+  "c114",
+  "c115",
+  "c119",
+  "c120",
+  "c122",
+  "c123",
+  "c125",
+  "c126",
+  "c128",
+  "c129",
+  "c132",
+  "c134",
+  "c135",
+  "c136",
+  "c138",
+  "c139",
+  "c141",
+  "c142",
+  "c144",
+  "c145",
+  "c147",
+  "c148",
+  "c149",
+  "c150",
+  "c151",
+  "c153",
+  "c154",
+  "c155",
+  "c156",
+  "c157",
+  "c158",
+  "c159",
+  "c160",
+  "c161",
+  "c162",
+  "c163",
+  "c164",
+  "c165",
+  "c166",
+  "c167",
+  "c168",
+  "c169",
+  "c170",
+  "c171",
+  "c185",
+  "c188",
+  "c197",
+  "c200",
+  "c203",
+  "c206",
+  "c215",
+  "c218",
+  "c227",
+  "c230",
+  "c233",
+  "c236",
+  "c238",
+  "c245",
+  "c248",
+  "c251",
+  "c254",
+  "c257",
+  "c260",
+  "c263",
+  "c266",
+  "c268",
+  "c302",
+  "c314",
+  "c317",
+  "c328",
+  "c331",
+  "c334",
+  "c339",
+  "c340",
+  "c345",
+  "c348",
+  "c351",
+  "c354",
+  "c357",
+  "c360",
+  "c362",
+  "c365",
+  "c392",
+  "c404",
+  "c407",
+  "c418",
+  "c419",
+  "c421",
+  "c424",
+  "c428",
+  "c431",
+  "c434",
+  "c437",
+  "c440",
+  "c443",
+  "c446",
+  "c449",
+  "c456",
+  "c471",
+  "c474",
+  "c477",
+  "c486",
+  "c489",
+  "c501",
+  "c505",
+  "c508",
+  "c511",
+  "c516",
+  "c517",
+  "c522",
+  "c525",
+  "c528",
+  "c531",
+  "c534",
+  "c537",
+  "c589",
+  "c592",
+  "c595",
+  "c600",
+  "c601",
+  "c606",
+  "c609",
+  "c612",
+  "c615",
+  "c618",
+  "c621",
+  "c628",
+  "c663",
+  "c667",
+  "c673",
+  "c676",
+  "c681",
+  "c682",
+  "c687",
+  "c690",
+  "c693",
+  "c696",
+  "c699",
+  "c702",
+  "c706",
+  "c723",
+  "c729",
+  "c732",
+  "c735",
+  "c738",
+  "c741",
+  "c744",
+  "c745",
+  "c751",
+  "c754",
+  "c759",
+  "c760",
+  "c765",
+  "c768",
+  "c771",
+  "c774",
+  "c777",
+  "c780",
+  "c794",
+  "c806",
+  "c818",
+  "c824",
+  "c826",
+  "c829",
+  "c833",
+  "c836",
+  "c839",
+  "c842",
+  "c845",
+  "c848",
+  "c851",
+  "c854",
+  "c857",
+  "c860",
+  "c875",
+  "c887",
+  "c892",
+  "c896",
+  "c898",
+  "c901",
+  "c905",
+  "c908",
+  "c911",
+  "c914",
+  "c917",
+  "c920",
+  "c923",
+  "c926",
+  "c961",
+  "c967",
+  "c970",
+  "c975",
+  "c976",
+  "c980",
+  "c983",
+  "c986",
+  "c989",
+  "c992",
+  "c995",
+  "c1027",
+  "c1033",
+  "c1036",
+  "c1041",
+  "c1042",
+  "c1047",
+  "c1050",
+  "c1053",
+  "c1056",
+  "c1059",
+  "c1062",
+  "c1064",
+  "c1090",
+  "c1093",
+  "c1096"
+ ],
+ "faithful_findc": true,
+ "solver": "glucose4",
+ "max_queries": 5000,
+ "timeout_s": 7200.0,
+ "no_candidate": [
+  {
+   "scope": [
+    "PlayBowling",
+    "PlayGame_1"
+   ],
+   "superset_rejectors": [
+    {
+     "ids": [
+      "c21"
+     ],
+     "operator": "alternative",
+     "n_vars": 4
+    },
+    {
+     "ids": [
+      "c22"
+     ],
+     "operator": "or",
+     "n_vars": 4
+    }
+   ]
+  },
+  {
+   "scope": [
+    "PlayBowling",
+    "PlayGame_1"
+   ],
+   "superset_rejectors": [
+    {
+     "ids": [
+      "c21"
+     ],
+     "operator": "alternative",
+     "n_vars": 4
+    },
+    {
+     "ids": [
+      "c22"
+     ],
+     "operator": "or",
+     "n_vars": 4
+    }
+   ]
+  },
+  {
+   "scope": [
+    "PlayBowling",
+    "PlayGame_1"
+   ],
+   "superset_rejectors": [
+    {
+     "ids": [
+      "c21"
+     ],
+     "operator": "alternative",
+     "n_vars": 4
+    },
+    {
+     "ids": [
+      "c22"
+     ],
+     "operator": "or",
+     "n_vars": 4
+    }
+   ]
+  },
+  {
+   "scope": [
+    "PlayBowling",
+    "PlayGame_1"
+   ],
+   "superset_rejectors": [
+    {
+     "ids": [
+      "c21"
+     ],
+     "operator": "alternative",
+     "n_vars": 4
+    },
+    {
+     "ids": [
+      "c22"
+     ],
+     "operator": "or",
+     "n_vars": 4
+    }
+   ]
+  },
+  {
+   "scope": [
+    "PlayBowling",
+    "PlayGame_1"
+   ],
+   "superset_rejectors": [
+    {
+     "ids": [
+      "c21"
+     ],
+     "operator": "alternative",
+     "n_vars": 4
+    },
+    {
+     "ids": [
+      "c22"
+     ],
+     "operator": "or",
+     "n_vars": 4
+    }
+   ]
+  },
+  {
+   "scope": [
+    "PlayBowling",
+    "PlayGame_1"
+   ],
+   "superset_rejectors": [
+    {
+     "ids": [
+      "c21"
+     ],
+     "operator": "alternative",
+     "n_vars": 4
+    },
+    {
+     "ids": [
+      "c22"
+     ],
+     "operator": "or",
+     "n_vars": 4
+    }
+   ]
+  },
+  {
+   "scope": [
+    "PlayBowling",
+    "PlayGame_1"
+   ],
+   "superset_rejectors": [
+    {
+     "ids": [
+      "c21"
+     ],
+     "operator": "alternative",
+     "n_vars": 4
+    },
+    {
+     "ids": [
+      "c22"
+     ],
+     "operator": "or",
+     "n_vars": 4
+    }
+   ]
+  },
+  {
+   "scope": [
+    "PlayBowling",
+    "PlayGame_1"
+   ],
+   "superset_rejectors": [
+    {
+     "ids": [
+      "c21"
+     ],
+     "operator": "alternative",
+     "n_vars": 4
+    },
+    {
+     "ids": [
+      "c22"
+     ],
+     "operator": "or",
+     "n_vars": 4
+    }
+   ]
+  },
+  {
+   "scope": [
+    "PlayBowling",
+    "PlayGame_1"
+   ],
+   "superset_rejectors": [
+    {
+     "ids": [
+      "c21"
+     ],
+     "operator": "alternative",
+     "n_vars": 4
+    },
+    {
+     "ids": [
+      "c22"
+     ],
+     "operator": "or",
+     "n_vars": 4
+    }
+   ]
+  },
+  {
+   "scope": [
+    "PlayBowling",
+    "PlayGame_1"
+   ],
+   "superset_rejectors": [
+    {
+     "ids": [
+      "c21"
+     ],
+     "operator": "alternative",
+     "n_vars": 4
+    },
+    {
+     "ids": [
+      "c22"
+     ],
+     "operator": "or",
+     "n_vars": 4
+    }
+   ]
+  },
+  {
+   "scope": [
+    "PlayBowling",
+    "PlayGame_1"
+   ],
+   "superset_rejectors": [
+    {
+     "ids": [
+      "c21"
+     ],
+     "operator": "alternative",
+     "n_vars": 4
+    },
+    {
+     "ids": [
+      "c22"
+     ],
+     "operator": "or",
+     "n_vars": 4
+    }
+   ]
+  },
+  {
+   "scope": [
+    "PlayBowling",
+    "PlayGame_1"
+   ],
+   "superset_rejectors": [
+    {
+     "ids": [
+      "c21"
+     ],
+     "operator": "alternative",
+     "n_vars": 4
+    },
+    {
+     "ids": [
+      "c22"
+     ],
+     "operator": "or",
+     "n_vars": 4
+    }
+   ]
+  },
+  {
+   "scope": [
+    "PlayBowling",
+    "PlayGame_1"
+   ],
+   "superset_rejectors": [
+    {
+     "ids": [
+      "c21"
+     ],
+     "operator": "alternative",
+     "n_vars": 4
+    },
+    {
+     "ids": [
+      "c22"
+     ],
+     "operator": "or",
+     "n_vars": 4
+    }
+   ]
+  },
+  {
+   "scope": [
+    "PlayBowling",
+    "PlayGame_1"
+   ],
+   "superset_rejectors": [
+    {
+     "ids": [
+      "c21"
+     ],
+     "operator": "alternative",
+     "n_vars": 4
+    },
+    {
+     "ids": [
+      "c22"
+     ],
+     "operator": "or",
+     "n_vars": 4
+    }
+   ]
+  },
+  {
+   "scope": [
+    "PlayBowling",
+    "PlayGame_1"
+   ],
+   "superset_rejectors": [
+    {
+     "ids": [
+      "c21"
+     ],
+     "operator": "alternative",
+     "n_vars": 4
+    },
+    {
+     "ids": [
+      "c22"
+     ],
+     "operator": "or",
+     "n_vars": 4
+    }
+   ]
+  },
+  {
+   "scope": [
+    "PlayBowling",
+    "PlayGame_1"
+   ],
+   "superset_rejectors": [
+    {
+     "ids": [
+      "c21"
+     ],
+     "operator": "alternative",
+     "n_vars": 4
+    },
+    {
+     "ids": [
+      "c22"
+     ],
+     "operator": "or",
+     "n_vars": 4
+    }
+   ]
+  },
+  {
+   "scope": [
+    "PlayBowling",
+    "PlayGame_1"
+   ],
+   "superset_rejectors": [
+    {
+     "ids": [
+      "c21"
+     ],
+     "operator": "alternative",
+     "n_vars": 4
+    },
+    {
+     "ids": [
+      "c22"
+     ],
+     "operator": "or",
+     "n_vars": 4
+    }
+   ]
+  },
+  {
+   "scope": [
+    "PlayBowling",
+    "PlayGame_1"
+   ],
+   "superset_rejectors": [
+    {
+     "ids": [
+      "c21"
+     ],
+     "operator": "alternative",
+     "n_vars": 4
+    },
+    {
+     "ids": [
+      "c22"
+     ],
+     "operator": "or",
+     "n_vars": 4
+    }
+   ]
+  },
+  {
+   "scope": [
+    "SaveGame",
+    "UseCases"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "SaveGame",
+    "UseCases"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": [
+    {
+     "ids": [
+      "c49"
+     ],
+     "operator": "alternative",
+     "n_vars": 3
+    },
+    {
+     "ids": [
+      "c50"
+     ],
+     "operator": "or",
+     "n_vars": 3
+    }
+   ]
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": [
+    {
+     "ids": [
+      "c50"
+     ],
+     "operator": "or",
+     "n_vars": 3
+    }
+   ]
+  },
+  {
+   "scope": [
+    "SaveGame",
+    "UseCases"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "SaveGame",
+    "UseCases"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "SaveGame",
+    "UseCases"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "SaveGame",
+    "UseCases"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "SaveGame",
+    "UseCases"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "SaveGame",
+    "UseCases"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "SaveGame",
+    "UseCases"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "SaveGame",
+    "UseCases"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "SaveGame",
+    "UseCases"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "SaveGame",
+    "UseCases"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "SaveGame",
+    "UseCases"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "SaveGame",
+    "UseCases"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "SaveGame",
+    "UseCases"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "SaveGame",
+    "UseCases"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "SaveGame",
+    "UseCases"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "SaveGame",
+    "UseCases"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "SaveGame",
+    "UseCases"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "SaveGame",
+    "UseCases"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "SaveGame",
+    "UseCases"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "SaveGame",
+    "UseCases"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "SaveGame",
+    "UseCases"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "SaveGame",
+    "UseCases"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "Paddle",
+    "TopPaddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  },
+  {
+   "scope": [
+    "BottomPaddle",
+    "Paddle"
+   ],
+   "superset_rejectors": []
+  }
+ ],
+ "bandaid_dropped_target": [
+  "c1",
+  "c4",
+  "c6",
+  "c7",
+  "c8",
+  "c9",
+  "c10",
+  "c11",
+  "c12",
+  "c13",
+  "c14",
+  "c15",
+  "c16",
+  "c17",
+  "c18",
+  "c19",
+  "c43",
+  "c44",
+  "c50",
+  "c52",
+  "c54",
+  "c142",
+  "c145",
+  "c233",
+  "c254",
+  "c824",
+  "c839",
+  "c845",
+  "c1096"
+ ],
+ "complete": true
+}
