@@ -22,7 +22,9 @@ from typing import List
 
 from . import COMMITTED_LONG_CSV, KBS
 from .kb_store import record_path
-from .quacq_fixed_jobs import OUT_DIR, active_learn_path, fold_path, folds_of, load_complete
+from .quacq_fixed_jobs import KB_ORDER, OUT_DIR, folds_of, load_complete
+
+KB_NAMES = set(KB_ORDER)
 from .quacq_fixed_score import fold_ctx, score_theory
 
 CACHE = OUT_DIR / 'reference_scores.json'
@@ -111,36 +113,57 @@ def empty_root_rows(workers: int = 2) -> List[dict]:
     return rows
 
 
+V1_DIR = OUT_DIR.parent / 'quacq_fixed_v1'
+
+
+def _kb_dirs(root):
+    return sorted(p for p in root.iterdir() if p.is_dir() and p.name in KB_NAMES) \
+        if root.exists() else []
+
+
+def _variant_rows(meta_variant, cond, kb, es, f, run, out, key):
+    first = key == 'score_first_collapse'
+    q = run['first_collapse_n_queries'] if first and run.get('first_collapse_n_queries') \
+        else run['n_queries']
+    reason = 'collapse' if first and run.get('first_collapse_names') is not None \
+        else run['convergence_reason']
+    return {**_meta(meta_variant, cond, kb, es, f, q, run['runtime_ms'], reason),
+            **out[key], 'condition': cond,
+            'n_collapses': run['diagnostics'].get('quacq_findc_collapse', 0),
+            'n_fallbacks': len(run.get('fallback_clauses') or [])}
+
+
 def corrected_rows() -> List[dict]:
+    """v1 (``quacq_fixed_v1/``) and v2 (``quacq_fixed/``: delivered theory with fallbacks, and
+    the first-collapse snapshot as ``v2-first``)."""
     rows = []
-    for kb_dir in sorted(p for p in OUT_DIR.iterdir() if p.is_dir() and p.name != 'errors'):
-        kb = kb_dir.name
-        learn = load_complete(active_learn_path(kb))
-        for es, f in folds_of(kb):
-            ex = load_complete(fold_path(kb, es, f, 'QuAcq'))
-            if ex:
-                run = ex['learn']
-                rows.append({**_meta('faithful', 'QuAcq', kb, es, f, run['n_queries'],
-                                     run['runtime_ms'], run['convergence_reason']),
-                             **ex['score'], 'condition': 'QuAcq'})
-            act = load_complete(fold_path(kb, es, f, 'QuAcq-active'))
-            if act and learn:
-                rows.append({**_meta('faithful', 'QuAcq-active', kb, es, f, learn['n_queries'],
-                                     learn['runtime_ms'], learn['convergence_reason']),
-                             **act['score'], 'condition': 'QuAcq-active'})
+    for root, variants in ((V1_DIR, (('v1', 'score'),)),
+                           (OUT_DIR, (('v2', 'score'), ('v2-first', 'score_first_collapse')))):
+        for kb_dir in _kb_dirs(root):
+            kb = kb_dir.name
+            learn = load_complete(kb_dir / 'active_learn.json')
+            for es, f in folds_of(kb):
+                ex = load_complete(kb_dir / f'{es}_fold{f}_QuAcq.json')
+                act = load_complete(kb_dir / f'{es}_fold{f}_QuAcq-active.json')
+                for variant, key in variants:
+                    if ex and key in ex:
+                        rows.append(_variant_rows(variant, 'QuAcq', kb, es, f, ex['learn'], ex, key))
+                    if act and learn and key in act:
+                        rows.append(_variant_rows(variant, 'QuAcq-active', kb, es, f, learn,
+                                                  act, key))
     return rows
 
 
-def run_records():
+def run_records(root=OUT_DIR):
     """Per-run learn payloads (diagnostics) — QuAcq-ex per fold, QuAcq-active per KB."""
     out = []
-    for kb_dir in sorted(p for p in OUT_DIR.iterdir() if p.is_dir() and p.name != 'errors'):
+    for kb_dir in _kb_dirs(root):
         for es, f in folds_of(kb_dir.name):
-            ex = load_complete(fold_path(kb_dir.name, es, f, 'QuAcq'))
+            ex = load_complete(kb_dir / f'{es}_fold{f}_QuAcq.json')
             if ex:
                 out.append({'condition': 'QuAcq', 'kb': kb_dir.name, 'example_set': es,
                             'fold': f, **ex['learn']})
-        learn = load_complete(active_learn_path(kb_dir.name))
+        learn = load_complete(kb_dir / 'active_learn.json')
         if learn:
             out.append({'condition': 'QuAcq-active', 'kb': kb_dir.name, **learn})
     return out

@@ -36,6 +36,11 @@ class FindC:
     """
 
     faithful = True
+    # Construct-aware candidates (adaptation to a multi-clause construct bias, not QuAcq
+    # verbatim): Δ = remaining constructs whose scope contains Y or lies within it AND that e[Y]
+    # alone rejects (root ∧ e[Y] ∧ c UNSAT). A group construct spans more variables than the
+    # child → parent clause FindScope localises, so an exact/subset scope match misses it.
+    construct_aware = True
 
     def __init__(self, oracle: MembershipOracle, checker: ConsistencyChecker, model, profiler,
                  record_query, root_assumption: int, generator=None,
@@ -76,7 +81,10 @@ class FindC:
             Constraint ID (int) or None
         """
         # Get candidate constraints: bias constraints whose scope matches
-        candidates = self.model.get_constraints_with_scope(self.task, scope, remaining_bias)
+        if self.faithful and self.construct_aware:
+            candidates = self._construct_candidates(e, scope, remaining_bias)
+        else:
+            candidates = self.model.get_constraints_with_scope(self.task, scope, remaining_bias)
 
         if not candidates:
             logging.debug('FindC: no candidates with scope %s', scope)
@@ -86,6 +94,9 @@ class FindC:
 
         if len(candidates) == 1:
             return candidates[0]
+
+        if self.faithful and self.construct_aware:   # every candidate already rejects e[Y] ⊆ e
+            return self._find_c_faithful(list(candidates), remaining_bias, learned_kb, scope)
 
         # Filter to constraints that actually reject e (SAT-based)
         rejecting = []
@@ -136,12 +147,21 @@ class FindC:
                          scope: set) -> int:
         """QuAcq FindC on Δ = candidates (all reject e). Requires the generator."""
         while len(candidates) > 1:
-            e_y = None
+            e_y, rejecting = None, None
             for c_i, c_j in itertools.permutations(candidates, 2):
                 e = self.generator.generate(c_i, c_j, learned_kb, scope)   # e ⊨ c_i, e ⊭ c_j
-                if e is not None:
-                    e_y = {f: v for f, v in e.items() if f in scope}
-                    break
+                if e is None:
+                    continue
+                keys = scope
+                if self.construct_aware:          # a construct may span more than Y
+                    keys = (scope | self.model.get_constraint_vars(self.task, c_i)
+                            | self.model.get_constraint_vars(self.task, c_j))
+                e_y = {f: v for f, v in e.items() if f in keys}
+                rejecting = [c for c in candidates if self._rejects(c, e_y)]
+                if self.construct_aware and len(rejecting) in (0, len(candidates)):
+                    e_y = None                    # this e' separates nothing: try the next pair
+                    continue
+                break
             if e_y is None:
                 # No e' in sol(L[Y]) separates any pair: the candidates are equivalent given L.
                 self.profiler.increment('quacq_findc_pick_any')  # diagnostic counter
@@ -151,7 +171,6 @@ class FindC:
             self.profiler.increment("paper_consistency_checks")
             is_valid = self.oracle.is_valid(e_y)
             self.record_query(e_y, is_valid, 'findc')
-            rejecting = [c for c in candidates if self._rejects(c, e_y)]
             if is_valid:
                 # Every candidate rejecting a positive partial example is not in the target.
                 for c in rejecting:
@@ -161,6 +180,19 @@ class FindC:
                 # Negative on Y: a target constraint with scope ⊆ Y rejects e' — Δ ∩ κ_Δ(e').
                 candidates[:] = rejecting
         return candidates[0]
+
+    def _construct_candidates(self, e: dict, scope: set, remaining_bias: dict) -> list:
+        """Remaining constructs related to Y by scope (⊇ or ⊆) that e[Y] alone rejects."""
+        e_y = {f: v for f, v in e.items() if f in scope}
+        base = [self.root_assumption] + config_to_assignment_assumptions(e_y, self.assignment_map)
+        out = []
+        for aid in remaining_bias:
+            c_vars = self.model.get_constraint_vars(self.task, aid)
+            if c_vars and (c_vars >= scope or c_vars <= scope):
+                self.profiler.increment("findc_consistency_checks")
+                if not self.checker.is_consistent(base + [aid]):
+                    out.append(aid)
+        return out
 
     def _log_no_candidate(self, e: dict, scope: set, remaining_bias: dict) -> None:
         """Diagnostic only (no SAT call, no state change): is the scope a PROPER subset of the

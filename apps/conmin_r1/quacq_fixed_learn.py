@@ -5,9 +5,11 @@ The two learn calls are exactly the ones of the submitted sweep — QuAcq-ex:
 (``conmin_cv_evaluator._eval_quacq_fold``); QuAcq-active: ``_learn_quacq_active`` with the
 committed per-KB budget (``ACTIVE_BUDGET`` = the ``qa_max_queries``/``qa_timeout_s`` of the
 committed QuAcq-active rows), learned once per KB
-(fold-independent: no shuffle, no examples). The only switch is ``FindC.faithful``
-(QuAcq's FindC; with it, example-only mode also gets the discriminating generator);
-``faithful=False`` reproduces the submitted runs (the gate).
+(fold-independent: no shuffle, no examples). ``variant`` sets the switches:
+``submitted`` (all off — reproduces the submitted runs, the gate), ``v1`` (faithful FindC:
+two-directional discrimination, partial queries on Y; example-only mode also gets the
+discriminating generator) and ``v2`` (v1 + construct-aware FindC candidates + collapse handling:
+no band-aid, first-collapse snapshot, ¬e⁻ fallbacks).
 """
 from __future__ import annotations
 
@@ -15,6 +17,7 @@ import time
 
 import conacq.eval.conmin_cv_evaluator as ev
 from conacq.algorithms.quacq.findc import FindC
+from conacq.algorithms.quacq.quacq import QuAcq
 from conacq.runners import QuAcqRunner
 
 from . import SOLVER, bias_path, examples_path, fm_path, folds_path
@@ -25,12 +28,24 @@ ACTIVE_BUDGET = {'REAL-FM-7': (5000, 400.0), 'fqa': (5000, 400.0),
                  'busybox-1.18.0': (5000, 36000.0)}
 
 
-def _payload(res, faithful: bool, wall_s: float, **extra) -> dict:
+VARIANTS = {'submitted': (False, False, False), 'v1': (True, False, False),
+            'v2': (True, True, True)}   # FindC.faithful, FindC.construct_aware, QuAcq.collapse_fallback
+
+
+def set_variant(variant: str) -> None:
+    FindC.faithful, FindC.construct_aware, QuAcq.collapse_fallback = VARIANTS[variant]
+
+
+def _payload(res, variant: str, wall_s: float, **extra) -> dict:
     return {'names': list(res.kb_constraints), 'n_queries': res.n_queries,
             'convergence_reason': res.convergence_reason, 'runtime_ms': res.runtime_ms,
             'wall_s': wall_s, 'diagnostics': dict(res.diagnostics),
-            'bandaid_dropped': list(res.bandaid_dropped), 'faithful_findc': faithful,
-            'solver': SOLVER, **extra}
+            'bandaid_dropped': list(res.bandaid_dropped), 'variant': variant,
+            'first_collapse_names': res.first_collapse_kb,
+            'first_collapse_n_queries': res.first_collapse_n_queries,
+            'fallback_clauses': res.fallback_clauses,
+            'learned_before_reduce': res.learned_before_reduce,
+            'remaining_bias': res.remaining_bias, 'solver': SOLVER, **extra}
 
 
 def train_split(kb: str, es: str, fold: int):
@@ -41,9 +56,9 @@ def train_split(kb: str, es: str, fold: int):
     return tr_pos, tr_neg
 
 
-def learn_ex(kb: str, es: str, fold: int, faithful: bool = True) -> dict:
+def learn_ex(kb: str, es: str, fold: int, variant: str = 'v2') -> dict:
     """QuAcq-ex: pool examples (training fold), oracle labels, pool shuffled by ``fold``."""
-    FindC.faithful = faithful
+    set_variant(variant)
     tr_pos, tr_neg = train_split(kb, es, fold)
     t0 = time.time()
     runner = QuAcqRunner(bias_path(kb), fm_path(kb), SOLVER, query_mode='example_only',
@@ -52,15 +67,15 @@ def learn_ex(kb: str, es: str, fold: int, faithful: bool = True) -> dict:
         res = runner.run(tr_pos, tr_neg, shuffle_seed=fold)
     finally:
         runner.cleanup()
-    return _payload(res, faithful, time.time() - t0, shuffle_seed=fold,
+    return _payload(res, variant, time.time() - t0, shuffle_seed=fold,
                     max_queries=runner.max_queries)
 
 
-def learn_active(kb: str, faithful: bool = True, timeout_s: float | None = None) -> dict:
+def learn_active(kb: str, variant: str = 'v2', timeout_s: float | None = None) -> dict:
     """QuAcq-active: generated queries, committed budget (``timeout_s`` overrides the clock)."""
-    FindC.faithful = faithful
+    set_variant(variant)
     maxq, committed_timeout = ACTIVE_BUDGET[kb]
     timeout = committed_timeout if timeout_s is None else timeout_s
     t0 = time.time()
     res = ev._learn_quacq_active(bias_path(kb), fm_path(kb), SOLVER, True, maxq, timeout)
-    return _payload(res, faithful, time.time() - t0, max_queries=maxq, timeout_s=timeout)
+    return _payload(res, variant, time.time() - t0, max_queries=maxq, timeout_s=timeout)

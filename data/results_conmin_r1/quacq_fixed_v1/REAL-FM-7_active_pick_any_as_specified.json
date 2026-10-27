@@ -1,0 +1,31 @@
+{
+ "names": [
+  "c1",
+  "c3",
+  "c7",
+  "c9",
+  "c15",
+  "c19",
+  "c21",
+  "c103",
+  "c242"
+ ],
+ "n_queries": 136,
+ "convergence_reason": "no_query",
+ "runtime_ms": 913.9453749812674,
+ "wall_s": 0.9345099925994873,
+ "diagnostics": {
+  "quacq_bandaid_drops": 0,
+  "quacq_findc_unconfirmed": 0,
+  "quacq_findc_pick_any": 7,
+  "quacq_empty_scope_appends": 0,
+  "quacq_prune_partial_pruned": 83,
+  "quacq_prune_complete_pruned": 146
+ },
+ "bandaid_dropped": [],
+ "solver": "glucose4",
+ "max_queries": 5000,
+ "timeout_s": 400.0,
+ "variant": "pick-any as specified (one-directional narrowing, first in bias order); rejected 2026-10-27",
+ "faithful_findc": false
+}

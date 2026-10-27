@@ -44,6 +44,14 @@ class QuAcqRunResult(BaseRunResult):
     diagnostics: Dict[str, int] = field(default_factory=dict)
     # Names of the bias constraints removed by QuAcq's liveness band-aid (oracle mode).
     bandaid_dropped: List[str] = field(default_factory=list)
+    # Collapse handling (QuAcq.collapse_fallback): names learned at the FIRST collapse (QuAcq
+    # stops there; Reduce applied) and its query count — None if no collapse; the ¬e⁻ fallback
+    # clauses (feature variables) added at the collapses; learned-before-Reduce and remaining bias.
+    first_collapse_kb: Optional[List[str]] = None
+    first_collapse_n_queries: Optional[int] = None
+    fallback_clauses: List[List[int]] = field(default_factory=list)
+    learned_before_reduce: List[str] = field(default_factory=list)
+    remaining_bias: List[str] = field(default_factory=list)
 
     # The extended profiler metrics live in the inherited ``metrics`` RunMetrics
     # bundle (built via ``collect(profiler, QUACQ_METRICS)``), not hand-listed here.
@@ -234,6 +242,7 @@ class QuAcqRunner(BaseRunner):
                 'quacq_bandaid_drops', 'quacq_findc_unconfirmed', 'quacq_findc_pick_any',
                 'quacq_findc_no_candidate', 'quacq_findc_no_candidate_superset',
                 'quacq_learned_additions', 'quacq_findc_collapse', 'quacq_findc_no_rejecting',
+                'quacq_collapse_fallbacks',
                 'quacq_empty_scope_appends',
                 'quacq_prune_partial_pruned', 'quacq_prune_complete_pruned')}
 
@@ -258,6 +267,17 @@ class QuAcqRunner(BaseRunner):
                 diagnostics=diagnostics,
                 bandaid_dropped=[prepared.describe.get_description(i)
                                  for i in result.bandaid_dropped_ids],
+                first_collapse_kb=(None if result.first_collapse_kb_ids is None else
+                                   [prepared.describe.get_description(i)
+                                    for i in result.first_collapse_kb_ids]),
+                first_collapse_n_queries=result.first_collapse_n_queries,
+                fallback_clauses=[[-self.model.name_to_id[f] if v else self.model.name_to_id[f]
+                                   for f, v in sorted(cfg.items())]
+                                  for cfg in result.fallback_configs],
+                learned_before_reduce=[prepared.describe.get_description(i)
+                                       for i in result.learned_before_reduce_ids],
+                remaining_bias=[prepared.describe.get_description(i)
+                                for i in result.remaining_ids],
             )
 
             logging.debug('<<< QuAcqRunner: KB=%d, queries=%d, runtime=%.2fms',

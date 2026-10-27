@@ -1,4 +1,4 @@
-"""Gate for the faithful FindC change: with the change disabled, QuAcq-ex and QuAcq-active on
+"""Gate for the corrected QuAcq (v2): with the change disabled, QuAcq-ex and QuAcq-active on
 REAL-FM-7 rs_1n fold 0 must reproduce the persisted names (``kbs/REAL-FM-7/rs_1n_fold0.json``)
 and the committed query counts / stop reasons / diagnostic counters
 (``data/results_conmin/conmin_eval_long.csv``). Then the same two runs with the change enabled,
@@ -18,8 +18,8 @@ from .quacq_fixed_learn import learn_active, learn_ex
 
 KB, ES, FOLD = 'REAL-FM-7', 'rs_1n', 0
 OUT = R1_DIR / 'quacq_fixed' / 'gate.json'
-CONDITIONS = {'QuAcq': lambda p: learn_ex(KB, ES, FOLD, faithful=p),
-              'QuAcq-active': lambda p: learn_active(KB, faithful=p)}
+CONDITIONS = {'QuAcq': lambda v: learn_ex(KB, ES, FOLD, variant=v),
+              'QuAcq-active': lambda v: learn_active(KB, variant=v)}
 
 
 def _expected(condition: str) -> dict:
@@ -44,10 +44,10 @@ def _observed(run: dict) -> dict:
 def main() -> int:
     report, ok = {'kb': KB, 'example_set': ES, 'fold': FOLD}, True
     for cond, learn in CONDITIONS.items():
-        exp, off = _expected(cond), learn(False)
+        exp, off = _expected(cond), learn('submitted')
         mism = {k: (exp[k], v) for k, v in _observed(off).items() if exp[k] != v}
         ok &= not mism
-        on = learn(True)
+        on = learn('v2')
         report[cond] = {'expected': exp, 'disabled': off, 'mismatches': mism, 'enabled': on}
         print(f"{cond}: disabled {'REPRODUCES' if not mism else f'MISMATCH {mism}'} "
               f"(|KB|={len(off['names'])}, q={off['n_queries']}, {off['convergence_reason']}); "

@@ -1,4 +1,4 @@
-"""Jobs of the corrected-QuAcq batch (faithful FindC): what a worker runs and where it persists.
+"""Jobs of the corrected-QuAcq batch (v2): what a worker runs and where it persists.
 
 Two kinds, in batch order:
 - ``QuAcq``        (kb, es, fold): QuAcq-ex learn → score this fold → ``<es>_fold<f>_QuAcq.json``.
@@ -136,21 +136,33 @@ def _learn_captured(job: Job, learn):
         run = learn()
     finally:
         log.removeHandler(cap)
-    from .quacq_fixed_score import fold_ctx, target_constraints
+    from .quacq_fixed_score import collapse_coverage, fold_ctx, literal_target_constructs
     ctx = fold_ctx(job.kb, *(folds_of(job.kb)[0] if job.es is None else (job.es, job.fold)))
     run['no_candidate'] = cap.items
-    run['bandaid_dropped_target'] = target_constraints(
-        run['bandaid_dropped'], ctx['gt'], ctx['bias_pair'][1], ctx['root'])
+    kept = set(run['learned_before_reduce']) | set(run['remaining_bias'])
+    run['target_dropped'] = [c for c in literal_target_constructs(job.kb, ctx['gt'])
+                             if c not in kept]
+    run['collapse_coverage'] = collapse_coverage(job.kb, ctx['gt'], run['fallback_clauses'])
     return run, ctx
 
 
+def _scores(ctx, cond, run):
+    """v2 delivered theory (bias constraints + ¬e⁻ fallbacks) and the first-collapse snapshot
+    (QuAcq verbatim stops there; = the final theory when nothing collapsed)."""
+    from .quacq_fixed_score import score_theory
+    first = run['first_collapse_names']
+    return {'score': score_theory(ctx, cond, run['names'], run['fallback_clauses']),
+            'score_first_collapse': score_theory(ctx, cond, run['names'] if first is None
+                                                 else first)}
+
+
 def _execute(job: Job) -> None:
-    from .quacq_fixed_score import fold_ctx, score_theory
+    from .quacq_fixed_score import fold_ctx
     t0 = time.time()
     if job.condition == 'QuAcq':
         run, ctx = _learn_captured(job, lambda: learn_ex(job.kb, job.es, job.fold))
         _write(fold_path(job.kb, job.es, job.fold, 'QuAcq'),
-               {'job': job.id, 'learn': run, 'score': score_theory(ctx, 'QuAcq', run['names']),
+               {'job': job.id, 'learn': run, **_scores(ctx, 'QuAcq', run),
                 'job_wall_s': time.time() - t0})
         return
     run = load_complete(active_learn_path(job.kb))
@@ -163,8 +175,7 @@ def _execute(job: Job) -> None:
             _write(path, {'job': job.id, 'learn_file': active_learn_path(job.kb).name,
                           'n_queries': run['n_queries'],
                           'convergence_reason': run['convergence_reason'],
-                          'score': score_theory(fold_ctx(job.kb, es, f), 'QuAcq-active',
-                                                run['names'])})
+                          **_scores(fold_ctx(job.kb, es, f), 'QuAcq-active', run)})
 
 
 def run_job(job: Job, err_dir: str) -> None:

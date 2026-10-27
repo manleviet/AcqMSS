@@ -1,13 +1,16 @@
-"""QuAcq's faithful FindC (both discrimination directions, partial query on Y, pick-any only
-on pairwise-indistinguishable candidates) on REAL-FM-7 in oracle mode: the learned theory is
-equivalent to the target under the root axiom, and the disabled path reproduces the submitted
-run (12 constraints, 272 queries)."""
+"""Corrected QuAcq (v2: faithful two-directional FindC, construct-aware candidates, no band-aid,
+collapse → first-collapse snapshot + ¬e⁻ fallback) in oracle mode. REAL-FM-7: the learned theory
+is equivalent to the target under root, and with every switch off the submitted run (12
+constraints, 272 queries) is reproduced. Invariants on REAL-FM-7 and fqa, whose bias contains
+every target construct: no collapse, no band-aid drop, no target construct dropped, every
+negative main query adds exactly one constraint."""
 from pathlib import Path
 
 import pytest
 from pysat.solvers import Solver
 
 from conacq.algorithms.quacq.findc import FindC
+from conacq.algorithms.quacq.quacq import QuAcq
 from conacq.eval.conmin_cv_evaluator import GroundTruthData, _learn_quacq_active
 
 _FM, _BIAS = Path('data/fms/REAL-FM-7.uvl'), Path('data/bias/REAL-FM-7-bias.json')
@@ -28,7 +31,7 @@ def paths():
 
 def test_faithful_findc_learns_target_equivalent_theory(paths):
     res = _learn_quacq_active(*paths, 'glucose4', True, 5000, 600.0)
-    assert FindC.faithful
+    assert FindC.faithful and FindC.construct_aware and QuAcq.collapse_fallback
     assert res.convergence_reason == 'no_query'
     assert res.diagnostics['quacq_bandaid_drops'] == 0
     assert res.diagnostics['quacq_findc_unconfirmed'] == 0
@@ -39,6 +42,8 @@ def test_faithful_findc_learns_target_equivalent_theory(paths):
 
 def test_disabled_findc_reproduces_submitted_run(paths, monkeypatch):
     monkeypatch.setattr(FindC, 'faithful', False)
+    monkeypatch.setattr(FindC, 'construct_aware', False)
+    monkeypatch.setattr(QuAcq, 'collapse_fallback', False)
     res = _learn_quacq_active(*paths, 'glucose4', True, 5000, 600.0)
     assert (len(res.kb_constraints), res.n_queries, res.convergence_reason) == \
         (12, 272, 'no_query')
@@ -46,63 +51,51 @@ def test_disabled_findc_reproduces_submitted_run(paths, monkeypatch):
 
 
 
+
 _FQA_FM, _FQA_BIAS = Path('data/fms/fqa.uvl'), Path('data/bias/fqa-bias.json')
 
 
 def _trail_identity(res):
-    """Negative main queries vs their outcomes: +1 learned constraint, or one collapse (Δ = ∅:
-    the violated constraint is not in the bias), or an empty scope. Only the last trail may be
-    cut by the query rail."""
+    """Negative main queries minus their outcomes (+1 learned constraint, one collapse, or an
+    empty scope). 0, or 1 when the query rail cut the last trail."""
     neg_main = sum(1 for _, ans, src in res.query_history if src == 'main' and not ans)
     d = res.diagnostics
-    resolved = (d['quacq_learned_additions'] + d['quacq_findc_collapse']
-                + d['quacq_empty_scope_appends'])
-    return neg_main - resolved
+    return neg_main - (d['quacq_learned_additions'] + d['quacq_findc_collapse']
+                       + d['quacq_empty_scope_appends'])
 
 
-def test_faithful_findc_every_negative_trail_learns_kb1(paths):
-    """Target in the bias: no collapse, so every negative main query adds exactly one
-    constraint, and the band-aid never fires."""
-    res = _learn_quacq_active(*paths, 'glucose4', True, 5000, 600.0)
+def _target_dropped(res, bias_path, fm_path):
+    """Target constructs (every clause literally a Cτ clause — the target UVL's relations and
+    their weaker sub-constructs) neither learned nor still in the bias. Constructs only IMPLIED
+    by Cτ may be pruned by a positive partial query, as in QuAcq (equivalence, not every implied
+    bias constraint, is the guarantee), so they are not counted."""
+    import json
+    bias = json.loads(Path(bias_path).read_text())['constraints']
+    kept = set(res.learned_before_reduce) | set(res.remaining_bias)
+    target = {frozenset(c) for c in GroundTruthData.from_uvl(Path(fm_path)).clauses}
+    return [c['id'] for c in bias if c['id'] not in kept and
+            all(frozenset(cl) in target for cl in c['clauses'])]
+
+
+def _assert_covered_bias_invariants(res, bias_path, fm_path):
     d = res.diagnostics
-    assert d['quacq_findc_collapse'] == 0 and d['quacq_bandaid_drops'] == 0
+    assert d['quacq_bandaid_drops'] == 0
+    assert d['quacq_findc_collapse'] == 0 and res.first_collapse_kb is None
     assert d['quacq_empty_scope_appends'] == 0
+    assert _target_dropped(res, bias_path, fm_path) == []
+    assert _trail_identity(res) in ((0, 1) if res.convergence_reason == 'max_queries' else (0,))
+
+
+def test_corrected_quacq_invariants_kb1(paths):
+    res = _learn_quacq_active(*paths, 'glucose4', True, 5000, 600.0)
+    _assert_covered_bias_invariants(res, *paths)
     assert _trail_identity(res) == 0
 
 
-@pytest.fixture(scope='module')
-def fqa_run():
+@pytest.mark.slow
+def test_corrected_quacq_invariants_fqa():
     for p in (_FQA_FM, _FQA_BIAS):
         if not p.exists():
             pytest.skip(f'missing test data: {p}')
-    import logging
-    from apps.conmin_r1 import findc_no_candidate_diagnosis as diag
-    log, cap = logging.getLogger(diag.NO_CANDIDATE_LOGGER), diag._Capture()
-    log.addHandler(cap)
-    log.setLevel(logging.INFO)
-    try:                                                   # query rail only, one learn
-        res = _learn_quacq_active(str(_FQA_BIAS), str(_FQA_FM), 'glucose4', True, 5000, 10 ** 9)
-    finally:
-        log.removeHandler(cap)
-    model, prepared, root, target = diag._context('fqa')
-    return res, [diag.classify(e, 'fqa', model, prepared, root, target)['class']
-                 for e in cap.events]
-
-
-@pytest.mark.slow
-def test_faithful_findc_fqa_trail_is_constraint_or_collapse(fqa_run):
-    res, _ = fqa_run
-    assert _trail_identity(res) in ((0, 1) if res.convergence_reason == 'max_queries' else (0,))
-    assert res.diagnostics['quacq_findc_collapse'] == res.diagnostics['quacq_bandaid_drops']
-
-
-@pytest.mark.slow
-@pytest.mark.xfail(strict=True, reason=(
-    'fqa (2026-10-27, 5,000 queries): 191 collapses = 191 band-aid drops; class A 16 '
-    '(construct-granularity: e[Y] rejects a remaining group construct with scope ⊋ Y), B 0, '
-    'C 175 (coverage: no construct of scope Y in the bias, 4 distinct scopes), D 0 — '
-    'data/results_conmin_r1/quacq_fixed.md § FindC "no candidate" exits. Expected to pass with '
-    'construct-aware FindC candidates (v2).'))
-def test_faithful_findc_fqa_every_collapse_is_a_coverage_gap(fqa_run):
-    _, classes = fqa_run
-    assert classes.count('A') == 0
+    res = _learn_quacq_active(str(_FQA_BIAS), str(_FQA_FM), 'glucose4', True, 5000, 10 ** 9)
+    _assert_covered_bias_invariants(res, str(_FQA_BIAS), str(_FQA_FM))

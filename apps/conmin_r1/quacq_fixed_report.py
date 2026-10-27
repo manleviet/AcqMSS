@@ -16,7 +16,8 @@ import datetime as dt
 import statistics
 
 from . import R1_DIR
-from .quacq_fixed_aggregate import corrected_rows, empty_root_rows, reference_rows, run_records
+from .quacq_fixed_aggregate import (V1_DIR, corrected_rows, empty_root_rows, reference_rows,
+                                    run_records)
 from .quacq_fixed_jobs import KB_ORDER, folds_of
 from .table5_aggregation import cell
 from .theory_consistency import unsat_note
@@ -30,10 +31,15 @@ METRICS = (('n_kb', '|KB|', 1), ('desc_f1', 'desc F1', 3), ('clause_f1', 'clause
            ('R_bg_root', 'sem R', 3), ('F1_std_bg_root', 'sem F1_std', 3),
            ('exact_equiv', 'exact_equiv', 2), ('accuracy', 'accuracy', 3),
            ('sol_precision', 'sol P', 3), ('sol_recall', 'sol R', 3),
-           ('oracle_queries', 'queries', 0), ('time_ms', 'time s', 1))
-VARIANTS = (('submitted', 'QuAcq'), ('faithful', 'QuAcq'), ('submitted', 'QuAcq-active'),
-            ('faithful', 'QuAcq-active'), ('pick-any', 'QuAcq-active'), ('ConMin', 'ConMin k=1'),
+           ('oracle_queries', 'queries', 0), ('time_ms', 'time s', 1),
+           ('n_collapses', 'collapses', 1), ('n_fallbacks', 'fallbacks', 1))
+VARIANTS = (('submitted', 'QuAcq'), ('v1', 'QuAcq'), ('v2-first', 'QuAcq'), ('v2', 'QuAcq'),
+            ('submitted', 'QuAcq-active'), ('pick-any', 'QuAcq-active'), ('v1', 'QuAcq-active'),
+            ('v2-first', 'QuAcq-active'), ('v2', 'QuAcq-active'), ('ConMin', 'ConMin k=1'),
             ('empty', '∅ + root'))
+VARIANT_LABEL = {'submitted': 'submitted', 'v1': 'v1 faithful FindC',
+                 'v2-first': 'v2 stop at first collapse', 'v2': 'v2 with fallback',
+                 'pick-any': 'pick-any (rejected)'}
 NONCONV = {'max_queries', 'timeout'}
 
 
@@ -53,7 +59,8 @@ def _table5(rows, kb):
     out = [head, '|' + '---|' * (len(METRICS) + 2)]
     for variant, cond in VARIANTS:
         rr = [r for r in sel if r['variant'] == variant and r['condition'] == cond]
-        label = (f'{cond} (ref.)' if variant in ('ConMin', 'empty') else f'{cond} {variant}')
+        label = (f'{cond} (ref.)' if variant in ('ConMin', 'empty')
+                 else f'{cond} {VARIANT_LABEL[variant]}')
         if not rr:
             if variant != 'pick-any' or kb == 'REAL-FM-7':
                 out.append(f'| {label} | pending |' + ' |' * len(METRICS))
@@ -66,11 +73,11 @@ def _table5(rows, kb):
     return out
 
 
-def _diagnostics(runs, kb, rows=()):
+def _diagnostics(runs, kb, rows=(), tag='v2'):
     ex = [r for r in runs if r['kb'] == kb and r['condition'] == 'QuAcq']
     act = [r for r in runs if r['kb'] == kb and r['condition'] == 'QuAcq-active']
     out = []
-    for cond, rr in (('QuAcq-ex', ex), ('QuAcq-active', act)):
+    for cond, rr in ((f'{tag} QuAcq-ex', ex), (f'{tag} QuAcq-active', act)):
         if not rr:
             out.append(f'- {cond}: pending')
             continue
@@ -89,15 +96,29 @@ def _diagnostics(runs, kb, rows=()):
             f"{d('quacq_bandaid_drops')}; target constraints dropped {target}; FindC "
             f"no-candidate exits {len(nc)}, with a proper-superset rejector {len(sup)}"
             + (f" (operators: {', '.join(f'{k} {v}' for k, v in ops.most_common())})" if ops else '')
-            + (_stop_vs_submitted(rows, kb) if cond == 'QuAcq-active' else ''))
+            + (_stop_vs_submitted(rows, kb, tag) if cond.endswith('QuAcq-active') else '')
+            + (_collapse_line(rr) if tag == 'v2' else ''))
     return out
 
 
-def _stop_vs_submitted(rows, kb):
+def _collapse_line(rr):
+    col = sum(r['diagnostics'].get('quacq_findc_collapse', 0) for r in rr)
+    fb = sum(len(r.get('fallback_clauses') or []) for r in rr)
+    first = [r['first_collapse_n_queries'] for r in rr if r.get('first_collapse_n_queries')]
+    dropped = sorted({c for r in rr for c in r.get('target_dropped', [])})
+    cov = [c for r in rr for c in r.get('collapse_coverage', [])]
+    bad = sum(1 for c in cov if not c['uncovered'])
+    return (f"; collapses {col}, fallbacks {fb}, first collapse at "
+            f"{'—' if not first else f'{min(first)}–{max(first)} queries'}; target constructs "
+            f"dropped {len(dropped)}{' ' + str(dropped[:5]) if dropped else ''}; collapses with no "
+            f"uncovered target clause (bugs) {bad}/{len(cov)}")
+
+
+def _stop_vs_submitted(rows, kb, tag='v2'):
     sub = next((r['convergence_reason'] for r in rows if r['kb'] == kb and
                 r['variant'] == 'submitted' and r['condition'] == 'QuAcq-active'), None)
     cor = next((r['convergence_reason'] for r in rows if r['kb'] == kb and
-                r['variant'] == 'faithful' and r['condition'] == 'QuAcq-active'), None)
+                r['variant'] == tag and r['condition'] == 'QuAcq-active'), None)
     note = f'; stop {cor} (submitted: {sub or "—"})'
     if cor == 'timeout' and sub != 'timeout':
         note += ' — stopped on the wall clock where the submitted run hit the query rail'
@@ -116,13 +137,13 @@ def _verdict(rows, runs):
         sel = lambda v, c: [r for r in rows if r['kb'] == kb and r['variant'] == v and
                             r['condition'] == c and r['example_set'] != '2cov' and
                             r.get('consistent_with_root', 1)]
-        a = cell(sel('faithful', 'QuAcq-active'), 'F1_std_bg_root').value
+        a = cell(sel('v2', 'QuAcq-active'), 'F1_std_bg_root').value
         b = cell(sel('ConMin', 'ConMin k=1'), 'F1_std_bg_root').value
         if a is None or b is None:
             continue
         (lead if a > b + 0.01 else trail if a < b - 0.01 else match).append(KB_LABEL[kb].split()[0])
     j = lambda xs: ', '.join(xs) if xs else 'none'
-    return (f'Draft: the corrected (faithful-FindC) QuAcq-active baseline converges on {j(conv)}; '
+    return (f'Draft: the corrected (v2) QuAcq-active baseline converges on {j(conv)}; '
             f'on semantic F1 (root as premise, Table-5 folds) it leads ConMin on {j(lead)}, '
             f'matches it on {j(match)} and trails it on {j(trail)} — always with an oracle '
             f'budget ConMin does not use.')
@@ -130,6 +151,7 @@ def _verdict(rows, runs):
 
 def main():
     rows, runs = reference_rows() + empty_root_rows() + corrected_rows(), run_records()
+    runs_v1 = run_records(V1_DIR)
     gen = [BEGIN, f'_Generated {dt.datetime.now():%Y-%m-%d %H:%M} by '
                   '`python -m apps.conmin_r1.quacq_fixed_report` from the finished jobs._', '']
     from .quacq_fixed_jobs import OUT_DIR, build_jobs, is_complete
@@ -137,7 +159,8 @@ def main():
     gen += [f'Jobs finished: {sum(is_complete(j) for j in jobs)} / {len(jobs)}.', '',
             '### Verdict (draft, qualitative)', '', _verdict(rows, runs), '']
     for kb in KB_ORDER:
-        gen += [f'### {KB_LABEL[kb]}', '', *_table5(rows, kb), '', *_diagnostics(runs, kb, rows), '']
+        gen += [f'### {KB_LABEL[kb]}', '', *_table5(rows, kb), '',
+                *_diagnostics(runs_v1, kb, rows, 'v1'), *_diagnostics(runs, kb, rows, 'v2'), '']
     gen.append(END)
     text = MD.read_text() if MD.exists() else f'# Corrected QuAcq baselines\n\n{BEGIN}\n{END}\n'
     head, tail = text.split(BEGIN)[0], text.split(END)[1]

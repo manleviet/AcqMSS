@@ -426,3 +426,73 @@ query adds one constraint (0 collapses); fqa +1 constraint or one collapse (pass
 "every collapse is a coverage gap" strict xfail (class A 16). The REAL-FM-4 exclusive learn was
 stopped at 10:46 (34 min in) so that it can run in one night window from the start; it reruns
 tonight.
+
+## Corrected QuAcq baselines v2 (decided 2026-10-27, replaces the v1 instructions)
+
+v1 (faithful FindC only) is kept unchanged as `quacq_fixed_v1/` and `quacq_fixed_v1.md`; v2 writes
+a fresh `quacq_fixed/`. `quacq_fixed_learn.VARIANTS` selects the switches: `submitted` (all off),
+`v1` (`FindC.faithful`), `v2` (+ `FindC.construct_aware`, + `QuAcq.collapse_fallback`).
+
+**Diagnosis first (step 0).** Removal trace (every `remaining_bias.pop`, code path, triggering
+query) on fqa v1: c41 (AuthenticationMechanism alternative group) and c126 (Feedback or-group),
+both target constructs, left the bias through the **band-aid** (`quacq.py:270` at the time) — c41
+at query 755: exit #8, Y = {AuthenticationMechanism, MatrixCode}, class A, the tested constraint
+was c41 itself; c126 at query 1819: exit #41, a repeat class-C collapse on that same Y, tested
+constraint c126. No prune or discrimination removal of either. Every scope's first exit was class
+A (or followed a class-A drop of its group constructs, e.g. c3/c4 for Security): all class-C
+collapses of v1 are a band-aid cascade started by class A.
+
+**v2 changes.**
+- `conacq/algorithms/quacq/quacq.py:74` `QuAcq.collapse_fallback = True`: on a FindC collapse
+  (Δ = ∅) nothing is removed from the bias, in every mode. The learner state at the FIRST collapse
+  is kept (`quacq.py:278`; Reduce applied at the end) — the "stop at first collapse" row, QuAcq
+  verbatim (QuAcq returns "collapse" there). The run then continues with the collapsed negative
+  query's ¬e⁻ (its assigned literals) as a fallback clause that the main query generator must
+  satisfy (pool, SAT and mixed modes alike), counter `quacq_collapse_fallbacks` (`quacq.py:283`).
+  ¬e⁻ is sound: e⁻ is a negative query. Implementation: `sat_utils.add_guarded_clause`
+  (`sat_utils.py:58`) adds sel → ¬e⁻ under a fresh selector to the PySAT checker (its `set_kb`
+  and live solver — the checker protocol has no clause-addition method; the explanation package
+  is not edited); the selector is passed with the learned constraints to the query generator only.
+  `quacq_bandaid_drops` stays as a counter (asserted 0).
+- `findc.py:43` `FindC.construct_aware = True`, `_construct_candidates` (`findc.py:184`): Δ =
+  remaining constructs whose scope contains Y **or lies within it** and that e[Y] alone rejects
+  (root ∧ e[Y] ∧ c UNSAT), replacing the exact/subset scope match. (The handoff said scope ⊇ Y;
+  the ⊆ side is kept because v1's subset match had it — it never changes a candidate set where a
+  ⊆-construct does not reject e[Y].) Discrimination stays two-directional; for a construct wider
+  than Y, e′ is projected on Y ∪ the pair's scopes, and a pair whose projected e′ separates
+  nothing is skipped (termination: every asked query removes ≥ 1 candidate).
+- **Adaptations, not QuAcq verbatim:** construct-aware candidates and the ¬e⁻ fallback adapt QuAcq
+  to a bias of multi-clause constructs (QuAcq's bias is single constraints; FindScope localises a
+  clause, a group construct spans more variables). The first-collapse snapshot is the verbatim row.
+- Scoring: fallbacks excluded from the description, clause and semantic tiers, included in
+  accuracy, exact_equiv and solution-set P/R (the delivered theory), as ConMin's fallbacks.
+
+**"Target construct dropped" — definition.** A bias construct every clause of which is literally a
+Cτ clause (`quacq_fixed_score.literal_target_constructs`; contains every target-UVL relation —
+13/13 KB₁, all 94 + the 8 raw-string cross-tree ones on fqa — plus their weaker sub-constructs,
+e.g. `optional` under `mandatory`). Constructs only IMPLIED by Cτ are excluded: QuAcq prunes them
+legitimately. Observed on KB₁ v2: c132 `gui_builder requires mdi` and c135 `java requires mdi`
+were pruned by FindScope's partial prune at query 108 (positive partial query, 10/14 features,
+mdi = false, sdi unassigned); neither is a Cτ clause — gui_builder → mdi only follows via sdi —
+so the oracle's QuAcq semantics (negative iff a target clause with scope ⊆ Y is violated) answer
+positive, and removing a constraint that rejects a positive partial is QuAcq. The KB₁ theory stays
+target-equivalent (80 = 80 models). A literal target construct can never be pruned this way (its
+fully assigned falsified clause would make the answer negative).
+
+**Description-tier note (affects every condition).** Target cross-tree constraints written
+`A | !B` in the UVL keep their raw flamapy string as ground-truth description (e.g.
+`(Constraint 0) OR[TimeAware][NOT[BatteryStatus][]]`), the bias says `BatteryStatus requires
+TimeAware`: they can never match. Count: KB₁ 0/13, fqa 8/102, arcade-game 3/70, REAL-FM-4 1/219,
+busybox 53/905 → max reachable description recall .922 / .957 / .995 / .941 (fqa A = .922 is that
+ceiling: all 8 are in A on rs_1n fold 0 — c316, c226, c281, c194, c410, c328, c278, c352); the
+learned counterparts also count as description FPs. Scoring is not changed; reported as a note.
+
+**Gates (2026-10-27).** `quacq_fixed_gate` (switches off): REAL-FM-7 rs_1n fold 0 QuAcq-ex 0/7,
+QuAcq-active 12/272/no_query reproduce — PASS; v2: 9 constraints / 126 queries / no_query, the same
+9 names as v1, 0 collapses. fqa v2 probe (query rail only): 102 constraints / 2,319 queries /
+no_query / 0 collapses / 0 band-aid / 0 target constructs dropped (v1: 60 / 5,000 / max_queries /
+191 band-aid). Tests `tests/test_quacq_faithful_findc.py`: switches off reproduce 12/272; KB₁ and
+(slow) fqa: 0 collapses, 0 band-aid, 0 empty-scope appends, 0 target constructs dropped, every
+negative main query adds exactly one constraint (last trail may be cut by the rail); t11 golden
+with switches off. Collapse coverage (report): every v2 collapse must violate a Cτ clause that no
+construct of the original bias contains (expected only REAL-FM-4 and busybox).

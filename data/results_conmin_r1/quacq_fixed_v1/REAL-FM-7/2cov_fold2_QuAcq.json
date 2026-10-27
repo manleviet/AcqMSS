@@ -1,0 +1,63 @@
+{
+ "job": "QuAcq/REAL-FM-7/2cov/fold2",
+ "learn": {
+  "names": [
+   "c23",
+   "c7",
+   "c103"
+  ],
+  "n_queries": 34,
+  "convergence_reason": "pool_exhausted",
+  "runtime_ms": 205.37554199108854,
+  "wall_s": 0.2572000026702881,
+  "diagnostics": {
+   "quacq_bandaid_drops": 0,
+   "quacq_findc_unconfirmed": 0,
+   "quacq_findc_pick_any": 1,
+   "quacq_findc_no_candidate": 0,
+   "quacq_findc_no_candidate_superset": 0,
+   "quacq_empty_scope_appends": 0,
+   "quacq_prune_partial_pruned": 84,
+   "quacq_prune_complete_pruned": 0
+  },
+  "bandaid_dropped": [],
+  "faithful_findc": true,
+  "solver": "glucose4",
+  "shuffle_seed": 2,
+  "max_queries": 1000,
+  "no_candidate": [],
+  "bandaid_dropped_target": []
+ },
+ "score": {
+  "kb": "REAL-FM-7",
+  "example_set": "2cov",
+  "fold": 2,
+  "condition": "QuAcq",
+  "n_kb": 3,
+  "consistent_with_root": 1,
+  "models_theory": "1536",
+  "models_both": "80",
+  "desc_p": 0.6666666666666666,
+  "desc_r": 0.15384615384615385,
+  "desc_f1": 0.25,
+  "clause_p": 1.0,
+  "clause_r": 0.18181818181818182,
+  "clause_f1": 0.3076923076923077,
+  "exact_equiv": 0,
+  "accuracy": 1.0,
+  "P_code_bg_empty": 1.0,
+  "R_bg_empty": 0.18181818181818182,
+  "F1_code_bg_empty": 0.3076923076923077,
+  "P_std_bg_empty": 1.0,
+  "F1_std_bg_empty": 0.3076923076923077,
+  "P_code_bg_root": 1.0,
+  "R_bg_root": 0.5454545454545454,
+  "F1_code_bg_root": 0.7058823529411764,
+  "P_std_bg_root": 1.0,
+  "F1_std_bg_root": 0.7058823529411764,
+  "sol_precision": 0.052083333333333336,
+  "sol_recall": 1.0
+ },
+ "job_wall_s": 0.30580878257751465,
+ "complete": true
+}

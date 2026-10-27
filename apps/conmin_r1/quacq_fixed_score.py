@@ -53,18 +53,19 @@ def fold_ctx(kb: str, es: str, fold: int) -> dict:
     return ctx
 
 
-def _score_uncounted(ctx: dict, cond: str, names: List[str]) -> dict:
+def _score_uncounted(ctx: dict, cond: str, names: List[str], fallback=()) -> dict:
     """``_score`` minus the model counts (busybox)."""
     _, bias = ctx['bias_pair']
     clauses = [list(c) for n in names for c in bias.get_clauses(n)]
-    flag = consistent_with_root(clauses)
+    flag = consistent_with_root(clauses, fallback)
     out = {'condition': cond, 'n_kb': len(names), 'consistent_with_root': flag}
     if not flag:
         return out
     shipped = ev.score_named_kb(
         names, clauses, comparator=ctx['comparator'], ground_truth=ctx['gt'],
         variables=ctx['variables'], test_pos=ctx['te_pos'], test_neg=ctx['te_neg'],
-        bg_clauses=ctx['root'], n_bias=len(bias), solver_name=SOLVER, fallback_clauses=())
+        bg_clauses=ctx['root'], n_bias=len(bias), solver_name=SOLVER,
+        fallback_clauses=[list(c) for c in fallback])
     rec = {'kb': ctx['kb'], 'example_set': ctx['es'], 'fold': ctx['fold'], 'condition': cond,
            'negatives': 'n/a', 'k': None, 'names': list(names), 'root_clauses': ctx['root'],
            'shipped': shipped}
@@ -75,9 +76,13 @@ def _score_uncounted(ctx: dict, cond: str, names: List[str]) -> dict:
     return out
 
 
-def score_theory(ctx: dict, label: str, names: Sequence[str]) -> dict:
-    row = (_score_uncounted(ctx, label, list(names)) if ctx['counter'] is None
-           else _score(ctx, label, list(names)))
+def score_theory(ctx: dict, label: str, names: Sequence[str], fallback=()) -> dict:
+    """Fallback clauses (¬e⁻) are excluded from the description, clause and semantic tiers and
+    included in accuracy, exact_equiv and the solution-set counts (the delivered theory), as for
+    ConMin's fallbacks."""
+    fallback = [list(c) for c in fallback]
+    row = (_score_uncounted(ctx, label, list(names), fallback) if ctx['counter'] is None
+           else _score(ctx, label, list(names), fallback))
     return {'kb': ctx['kb'], 'example_set': ctx['es'], 'fold': ctx['fold'], **row}
 
 
@@ -95,6 +100,28 @@ def target_constraints(names: Iterable[str], gt, bias, root) -> List[str]:
         for n in names:
             if all(not s.solve(assumptions=[-lit for lit in cl]) for cl in bias.get_clauses(n)):
                 out.append(n)
+    return out
+
+
+def literal_target_constructs(kb: str, gt) -> List[str]:
+    """Bias constructs every clause of which is literally a Cτ clause (target UVL relations and
+    their weaker sub-constructs; implied-only constructs excluded)."""
+    target = {frozenset(c) for c in gt.clauses}
+    return [c['id'] for c in json.loads(Path(bias_path(kb)).read_text())['constraints']
+            if all(frozenset(cl) in target for cl in c['clauses'])]
+
+
+def collapse_coverage(kb: str, gt, fallback_clauses) -> List[dict]:
+    """Per collapse (its ¬e⁻ clause): the Cτ clauses the collapsed query violates that NO
+    construct of the original bias contains. A collapse with none is a remaining bug."""
+    bias = json.loads(Path(bias_path(kb)).read_text())['constraints']
+    covered = {frozenset(cl) for c in bias for cl in c['clauses']}
+    out = []
+    for fb in fallback_clauses:
+        e = {-lit for lit in fb}                      # the collapsed query's literals
+        viol = [cl for cl in gt.clauses if all(-lit in e for lit in cl)]
+        out.append({'violated': [list(c) for c in viol],
+                    'uncovered': [list(c) for c in viol if frozenset(c) not in covered]})
     return out
 
 
