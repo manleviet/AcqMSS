@@ -73,6 +73,9 @@ def _table5(rows, kb):
     return out
 
 
+V1_NOT_RUN = {'REAL-FM-4', 'busybox-1.18.0'}   # v1 active learns stopped when v2 was decided
+
+
 def _history(rows, kb, runs):
     """QuAcq-active per implementation: the reversal the revision text must explain."""
     out = ['QuAcq-active history (one theory per KB; Table-5 folds for the scores):', '',
@@ -83,7 +86,9 @@ def _history(rows, kb, runs):
         rr = [r for r in rows if r['kb'] == kb and r['variant'] == variant and
               r['condition'] == 'QuAcq-active' and r['example_set'] != '2cov']
         if not rr:
-            out.append(f'| {label} | pending | | | | | |')
+            note = ('not run (v1 superseded by v2 before this KB)'
+                    if variant == 'v1' and kb in V1_NOT_RUN else 'pending')
+            out.append(f'| {label} | {note} | | | | | |')
             continue
         f = lambda col, nd: _fmt(cell(rr, col), nd, col)
         out.append(f"| {label} | {rr[0].get('n_kb', '—')} | {rr[0]['convergence_reason']} | "
