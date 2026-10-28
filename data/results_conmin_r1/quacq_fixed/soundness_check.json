@@ -76,7 +76,7 @@
   "unsound": []
  },
  "v2/QuAcq/busybox-1.18.0": {
-  "theories": 15,
+  "theories": 18,
   "unsound": []
  },
  "v2/QuAcq/fqa": {
