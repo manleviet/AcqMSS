@@ -114,6 +114,7 @@ def empty_root_rows(workers: int = 2) -> List[dict]:
 
 
 V1_DIR = OUT_DIR.parent / 'quacq_fixed_v1'
+V2Y_DIR = OUT_DIR.parent / 'quacq_fixed_v2y'      # active only: scope-localised fallback
 
 
 def _kb_dirs(root):
@@ -138,7 +139,8 @@ def corrected_rows() -> List[dict]:
     the first-collapse snapshot as ``v2-first``)."""
     rows = []
     for root, variants in ((V1_DIR, (('v1', 'score'),)),
-                           (OUT_DIR, (('v2', 'score'), ('v2-first', 'score_first_collapse')))):
+                           (OUT_DIR, (('v2', 'score'), ('v2-first', 'score_first_collapse'))),
+                           (V2Y_DIR, (('v2y', 'score'),))):
         for kb_dir in _kb_dirs(root):
             kb = kb_dir.name
             learn = load_complete(kb_dir / 'active_learn.json')

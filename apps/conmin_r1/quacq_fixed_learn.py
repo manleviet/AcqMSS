@@ -8,8 +8,9 @@ committed QuAcq-active rows), learned once per KB
 (fold-independent: no shuffle, no examples). ``variant`` sets the switches:
 ``submitted`` (all off — reproduces the submitted runs, the gate), ``v1`` (faithful FindC:
 two-directional discrimination, partial queries on Y; example-only mode also gets the
-discriminating generator) and ``v2`` (v1 + construct-aware FindC candidates + collapse handling:
-no band-aid, first-collapse snapshot, ¬e⁻ fallbacks).
+discriminating generator), ``v2`` (v1 + construct-aware FindC candidates + collapse handling:
+no band-aid, first-collapse snapshot, ¬e⁻ fallbacks) and ``v2y`` (v2 with the fallback ¬e⁻[Y]
+over FindScope's scope instead of the whole query).
 """
 from __future__ import annotations
 
@@ -28,12 +29,14 @@ ACTIVE_BUDGET = {'REAL-FM-7': (5000, 400.0), 'fqa': (5000, 400.0),
                  'busybox-1.18.0': (5000, 36000.0)}
 
 
-VARIANTS = {'submitted': (False, False, False), 'v1': (True, False, False),
-            'v2': (True, True, True)}   # FindC.faithful, FindC.construct_aware, QuAcq.collapse_fallback
+# FindC.faithful, FindC.construct_aware, QuAcq.collapse_fallback, QuAcq.fallback_on_scope
+VARIANTS = {'submitted': (False, False, False, False), 'v1': (True, False, False, False),
+            'v2': (True, True, True, False), 'v2y': (True, True, True, True)}
 
 
 def set_variant(variant: str) -> None:
-    FindC.faithful, FindC.construct_aware, QuAcq.collapse_fallback = VARIANTS[variant]
+    (FindC.faithful, FindC.construct_aware, QuAcq.collapse_fallback,
+     QuAcq.fallback_on_scope) = VARIANTS[variant]
 
 
 def _payload(res, variant: str, wall_s: float, **extra) -> dict:

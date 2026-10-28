@@ -21,7 +21,8 @@ import conacq.eval.conmin_cv_evaluator as ev
 
 from . import KB_DIR, R1_DIR, SOLVER, bias_path, fm_path
 
-SOURCES = {'v1': R1_DIR / 'quacq_fixed_v1', 'v2': R1_DIR / 'quacq_fixed'}
+SOURCES = {'v1': R1_DIR / 'quacq_fixed_v1', 'v2': R1_DIR / 'quacq_fixed',
+           'v2y': R1_DIR / 'quacq_fixed_v2y'}
 OUT = R1_DIR / 'quacq_fixed' / 'soundness_check.json'
 
 

@@ -82,7 +82,7 @@ Classes (first match): **A** construct-granularity gap (e[Y] rejects a construct
 <!-- END NO-CANDIDATE -->
 
 <!-- BEGIN GENERATED -->
-_Generated 2026-10-28 07:17 by `python -m apps.conmin_r1.quacq_fixed_report` from the finished jobs._
+_Generated 2026-10-28 07:22 by `python -m apps.conmin_r1.quacq_fixed_report` from the finished jobs._
 
 Jobs finished: 91 / 95.
 
@@ -190,6 +190,7 @@ QuAcq-active history (one theory per KB; Table-5 folds for the scores):
 | submitted | 26 | max_queries | 5,000 | 0.00† | 0.231† | 0.180† |
 | v1 faithful FindC | not run (v1 superseded by v2 before this KB) | | | | | |
 | v2 (construct-aware, no band-aid) | 178 | max_queries | 5,000 | 0.00† | 0.993† | 0.892† |
+| v2, ¬e[Y] fallback | pending | | | | | |
 
 v2 adaptations on this KB: 15 collapse(s), 15 fallback clause(s) over 1 active and 18 QuAcq-ex run(s).
 
@@ -203,6 +204,7 @@ v2 adaptations on this KB: 15 collapse(s), 15 fallback clause(s) over 1 active a
 | QuAcq-active v1 faithful FindC | pending | | | | | | | | | | | | | | | |
 | QuAcq-active v2 stop at first collapse | 15/15 | 178.0 | 0.892 | 0.948 | 1.000 | 1.000 | 0.986 | 0.993 | 0.00 | 1.000 | 0.750 | 1.000 | 4,544 | 7,705.1 | 15.0 | 15.0 |
 | QuAcq-active v2 with fallback | 15/15 | 178.0† | 0.892† | 0.948† | 1.000† | 1.000† | 0.986† | 0.993† | 0.00† | 1.000† | 0.750† | 1.000† | 5,000† | 7,705.1† | 15.0† | 15.0† |
+| QuAcq-active v2 with ¬e[Y] fallback | pending | | | | | | | | | | | | | | | |
 | ConMin k=1 (ref.) | 15/15 | 223.4 | 0.674 | 0.750 | 0.783 | 0.798 | 0.838 | 0.795 | 0.00 | 0.827 ± 0.116 | 0.163 | 0.000 | 0 | 4,729.8 | — | — |
 | ∅ + root (ref.) | 15/15 | 0.0 | 0.000 | 0.000 | — | 1.000 | 0.007 | 0.000 | 0.00 | 0.948 ± 0.032 | 0.000 | 1.000 | 0 | 0.0 | — | — |
 
@@ -220,6 +222,7 @@ QuAcq-active history (one theory per KB; Table-5 folds for the scores):
 | submitted | 11 | timeout | 1,901 | 0.00† | — | 0.022† |
 | v1 faithful FindC | not run (v1 superseded by v2 before this KB) | | | | | |
 | v2 (construct-aware, no band-aid) | pending | | | | | |
+| v2, ¬e[Y] fallback | pending | | | | | |
 
 v2 adaptations on this KB: 0 collapse(s), 0 fallback clause(s) over 0 active and 15 QuAcq-ex run(s) — the fallback and the first-collapse snapshot never fired, so the two v2 rows coincide and the adaptations were dormant.
 
@@ -233,6 +236,7 @@ v2 adaptations on this KB: 0 collapse(s), 0 fallback clause(s) over 0 active and
 | QuAcq-active v1 faithful FindC | pending | | | | | | | | | | | | | | | |
 | QuAcq-active v2 stop at first collapse | pending | | | | | | | | | | | | | | | |
 | QuAcq-active v2 with fallback | pending | | | | | | | | | | | | | | | |
+| QuAcq-active v2 with ¬e[Y] fallback | pending | | | | | | | | | | | | | | | |
 | ConMin k=1 (ref.) (committed CSV, sem bg = ∅) | 6/15 | 949.2 | 0.760 | 0.810 | — | — | — | — | 0.00 | 0.814 ± 0.063 | — | — | 0 | 59,905.0 | — | — |
 | ∅ + root (ref.) | 15/15 | 0.0 | 0.000 | 0.000 | — | 1.000 | 0.448 | 0.000 | 0.00 | 0.959 ± 0.031 | — | — | 0 | 0.0 | — | — |
 

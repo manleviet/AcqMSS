@@ -72,6 +72,10 @@ class QuAcq:
     # False: the earlier liveness band-aid (oracle mode drops the tested constraint) — kept only to
     # reproduce runs made before.
     collapse_fallback = True
+    # False: the fallback is ¬e⁻ over the whole negative query (excludes one configuration).
+    # True: ¬e⁻[Y] over FindScope's scope Y only (sound — e[Y] is a negative partial query —
+    # and it excludes every configuration that repeats the same uncovered violation).
+    fallback_on_scope = False
 
     def __init__(self, checker: ConsistencyChecker,
                  oracle: MembershipOracle,
@@ -277,9 +281,11 @@ class QuAcq:
                             if first_collapse is None:
                                 first_collapse = (list(learned_kb), n_queries)
                             n2i = self.model.name_to_id
+                            negated = ({f: v for f, v in query.items() if f in scope}
+                                       if self.fallback_on_scope else dict(query))
                             fallback_sels.append(add_guarded_clause(
-                                self.checker, [-n2i[f] if v else n2i[f] for f, v in query.items()]))
-                            fallback_configs.append(dict(query))
+                                self.checker, [-n2i[f] if v else n2i[f] for f, v in negated.items()]))
+                            fallback_configs.append(negated)
                             self.profiler.increment('quacq_collapse_fallbacks')  # diagnostic counter
                             continue
                         # Liveness (oracle mode only): FindC could not isolate a bias constraint for

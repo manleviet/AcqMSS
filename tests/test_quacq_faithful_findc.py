@@ -120,3 +120,11 @@ def test_every_persisted_quacq_theory_is_sound():
     if not res:
         pytest.skip('no persisted QuAcq theories')
     assert {k: v['unsound'] for k, v in res.items() if v['unsound']} == {}
+
+
+def test_scope_fallback_variant_equals_v2_without_collapse(paths, monkeypatch):
+    """KB₁ never collapses, so the ¬e⁻[Y] fallback variant learns exactly the v2 theory."""
+    v2 = _learn_quacq_active(*paths, 'glucose4', True, 5000, 600.0)
+    monkeypatch.setattr(QuAcq, 'fallback_on_scope', True)
+    v2y = _learn_quacq_active(*paths, 'glucose4', True, 5000, 600.0)
+    assert (v2y.kb_constraints, v2y.n_queries) == (v2.kb_constraints, v2.n_queries)

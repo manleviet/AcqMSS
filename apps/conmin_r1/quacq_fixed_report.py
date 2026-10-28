@@ -35,11 +35,12 @@ METRICS = (('n_kb', '|KB|', 1), ('desc_f1', 'desc F1', 3), ('clause_f1', 'clause
            ('n_collapses', 'collapses', 1), ('n_fallbacks', 'fallbacks', 1))
 VARIANTS = (('submitted', 'QuAcq'), ('v1', 'QuAcq'), ('v2-first', 'QuAcq'), ('v2', 'QuAcq'),
             ('submitted', 'QuAcq-active'), ('pick-any', 'QuAcq-active'), ('v1', 'QuAcq-active'),
-            ('v2-first', 'QuAcq-active'), ('v2', 'QuAcq-active'), ('ConMin', 'ConMin k=1'),
+            ('v2-first', 'QuAcq-active'), ('v2', 'QuAcq-active'), ('v2y', 'QuAcq-active'),
+            ('ConMin', 'ConMin k=1'),
             ('empty', '∅ + root'))
 VARIANT_LABEL = {'submitted': 'submitted', 'v1': 'v1 faithful FindC',
                  'v2-first': 'v2 stop at first collapse', 'v2': 'v2 with fallback',
-                 'pick-any': 'pick-any (rejected)'}
+                 'pick-any': 'pick-any (rejected)', 'v2y': 'v2 with ¬e[Y] fallback'}
 NONCONV = {'max_queries', 'timeout'}
 
 
@@ -62,7 +63,8 @@ def _table5(rows, kb):
         label = (f'{cond} (ref.)' if variant in ('ConMin', 'empty')
                  else f'{cond} {VARIANT_LABEL[variant]}')
         if not rr:
-            if variant != 'pick-any' or kb == 'REAL-FM-7':
+            if (variant != 'pick-any' or kb == 'REAL-FM-7') and (
+                    variant != 'v2y' or kb in V1_NOT_RUN):
                 out.append(f'| {label} | pending |' + ' |' * len(METRICS))
             continue
         ok = [r for r in rr if r.get('consistent_with_root', 1)]
@@ -82,9 +84,12 @@ def _history(rows, kb, runs):
            '| implementation | \\|KB\\| | stop | queries | exact_equiv | sem F1_std (root) | desc F1 |',
            '|---|---|---|---|---|---|---|']
     for variant, label in (('submitted', 'submitted'), ('v1', 'v1 faithful FindC'),
-                           ('v2', 'v2 (construct-aware, no band-aid)')):
+                           ('v2', 'v2 (construct-aware, no band-aid)'),
+                           ('v2y', 'v2, ¬e[Y] fallback')):
         rr = [r for r in rows if r['kb'] == kb and r['variant'] == variant and
               r['condition'] == 'QuAcq-active' and r['example_set'] != '2cov']
+        if not rr and variant == 'v2y' and kb not in V1_NOT_RUN:
+            continue                          # v2y only where the bias lacks target constructs
         if not rr:
             note = ('not run (v1 superseded by v2 before this KB)'
                     if variant == 'v1' and kb in V1_NOT_RUN else 'pending')
