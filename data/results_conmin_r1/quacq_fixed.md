@@ -82,9 +82,9 @@ Classes (first match): **A** construct-granularity gap (e[Y] rejects a construct
 <!-- END NO-CANDIDATE -->
 
 <!-- BEGIN GENERATED -->
-_Generated 2026-10-28 17:06 by `python -m apps.conmin_r1.quacq_fixed_report` from the finished jobs._
+_Generated 2026-10-29 06:51 by `python -m apps.conmin_r1.quacq_fixed_report` from the finished jobs._
 
-Jobs finished: 94 / 95.
+Jobs finished: 95 / 95.
 
 ### Verdict (draft, qualitative)
 
@@ -190,7 +190,7 @@ QuAcq-active history (one theory per KB; Table-5 folds for the scores):
 | submitted | 26 | max_queries | 5,000 | 0.00† | 0.231† | 0.180† |
 | v1 faithful FindC | not run (v1 superseded by v2 before this KB) | | | | | |
 | v2 (construct-aware, no band-aid) | 178 | max_queries | 5,000 | 0.00† | 0.993† | 0.892† |
-| v2, ¬e[Y] fallback | pending | | | | | |
+| v2, ¬e[Y] fallback | 181 | no_query | 4,675 | 1.00 | 0.999 | 0.900 |
 
 v2 adaptations on this KB: 15 collapse(s), 15 fallback clause(s) over 1 active and 18 QuAcq-ex run(s).
 
@@ -204,7 +204,7 @@ v2 adaptations on this KB: 15 collapse(s), 15 fallback clause(s) over 1 active a
 | QuAcq-active v1 faithful FindC | pending | | | | | | | | | | | | | | | |
 | QuAcq-active v2 stop at first collapse | 15/15 | 178.0 | 0.892 | 0.948 | 1.000 | 1.000 | 0.986 | 0.993 | 0.00 | 1.000 | 0.750 | 1.000 | 4,544 | 7,705.1 | 15.0 | 15.0 |
 | QuAcq-active v2 with fallback | 15/15 | 178.0† | 0.892† | 0.948† | 1.000† | 1.000† | 0.986† | 0.993† | 0.00† | 1.000† | 0.750† | 1.000† | 5,000† | 7,705.1† | 15.0† | 15.0† |
-| QuAcq-active v2 with ¬e[Y] fallback | pending | | | | | | | | | | | | | | | |
+| QuAcq-active v2 with ¬e[Y] fallback | 15/15 | 181.0 | 0.900 | 0.952 | 1.000 | 1.000 | 0.998 | 0.999 | 1.00 | 1.000 | 1.000 | 1.000 | 4,675 | 7,072.3 | 1.0 | 1.0 |
 | ConMin k=1 (ref.) | 15/15 | 223.4 | 0.674 | 0.750 | 0.783 | 0.798 | 0.838 | 0.795 | 0.00 | 0.827 ± 0.116 | 0.163 | 0.000 | 0 | 4,729.8 | — | — |
 | ∅ + root (ref.) | 15/15 | 0.0 | 0.000 | 0.000 | — | 1.000 | 0.007 | 0.000 | 0.00 | 0.948 ± 0.032 | 0.000 | 1.000 | 0 | 0.0 | — | — |
 
@@ -221,10 +221,10 @@ QuAcq-active history (one theory per KB; Table-5 folds for the scores):
 |---|---|---|---|---|---|---|
 | submitted | 11 | timeout | 1,901 | 0.00† | — | 0.022† |
 | v1 faithful FindC | not run (v1 superseded by v2 before this KB) | | | | | |
-| v2 (construct-aware, no band-aid) | pending | | | | | |
+| v2 (construct-aware, no band-aid) | 90 | timeout | 2,584 | 0.00† | 0.743† | 0.161† |
 | v2, ¬e[Y] fallback | pending | | | | | |
 
-v2 adaptations on this KB: 0 collapse(s), 0 fallback clause(s) over 0 active and 18 QuAcq-ex run(s) — the fallback and the first-collapse snapshot never fired, so the two v2 rows coincide and the adaptations were dormant.
+v2 adaptations on this KB: 0 collapse(s), 0 fallback clause(s) over 1 active and 18 QuAcq-ex run(s) — the fallback and the first-collapse snapshot never fired, so the two v2 rows coincide and the adaptations were dormant.
 
 | variant | n | |KB| | desc F1 | clause F1 | sem P_std | sem P_code | sem R | sem F1_std | exact_equiv | accuracy | sol P | sol R | queries | time s | collapses | fallbacks |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -234,8 +234,8 @@ v2 adaptations on this KB: 0 collapse(s), 0 fallback clause(s) over 0 active and
 | QuAcq v2 with fallback | 15/15 | 5.2 | 0.011 | 0.019 | 1.000 | 1.000 | 0.457 | 0.586 | 0.00 | 0.988 ± 0.032 | — | — | 261 | 14,658.2 | 0.0 | 0.0 |
 | QuAcq-active submitted (committed CSV, sem bg = ∅) | 6/15 | 11.0† | 0.022† | 0.038† | — | — | — | — | 0.00† | 1.000† | — | — | 1,901† | 36,754.4† | — | — |
 | QuAcq-active v1 faithful FindC | pending | | | | | | | | | | | | | | | |
-| QuAcq-active v2 stop at first collapse | pending | | | | | | | | | | | | | | | |
-| QuAcq-active v2 with fallback | pending | | | | | | | | | | | | | | | |
+| QuAcq-active v2 stop at first collapse | 15/15 | 90.0† | 0.161† | 0.257† | 1.000† | 1.000† | 0.591† | 0.743† | 0.00† | 1.000† | — | — | 2,584† | 36,563.4† | 0.0† | 0.0† |
+| QuAcq-active v2 with fallback | 15/15 | 90.0† | 0.161† | 0.257† | 1.000† | 1.000† | 0.591† | 0.743† | 0.00† | 1.000† | — | — | 2,584† | 36,563.4† | 0.0† | 0.0† |
 | QuAcq-active v2 with ¬e[Y] fallback | pending | | | | | | | | | | | | | | | |
 | ConMin k=1 (ref.) (committed CSV, sem bg = ∅) | 6/15 | 949.2 | 0.760 | 0.810 | — | — | — | — | 0.00 | 0.814 ± 0.063 | — | — | 0 | 59,905.0 | — | — |
 | ∅ + root (ref.) | 15/15 | 0.0 | 0.000 | 0.000 | — | 1.000 | 0.448 | 0.000 | 0.00 | 0.959 ± 0.031 | — | — | 0 | 0.0 | — | — |
@@ -243,6 +243,6 @@ v2 adaptations on this KB: 0 collapse(s), 0 fallback clause(s) over 0 active and
 - v1 QuAcq-ex (9 runs): converged 9/9 (pool_exhausted 9); mean queries at convergence 200; pick-any 0; band-aid drops 0; target constraints dropped 0; FindC no-candidate exits 13, with a proper-superset rejector 13 (operators: alternative 13, or 7)
 - v1 QuAcq-active: pending
 - v2 QuAcq-ex (18 runs): converged 18/18 (pool_exhausted 18); mean queries at convergence 224; pick-any 0; band-aid drops 0; target constraints dropped 0; FindC no-candidate exits 0, with a proper-superset rejector 0; collapses 0, fallbacks 0, first collapse at —; target constructs dropped 0; collapses with no uncovered target clause (bugs) 0/0
-- v2 QuAcq-active: pending
+- v2 QuAcq-active (1 run): converged 0/1 (timeout 1); mean queries at convergence —; pick-any 3; band-aid drops 0; target constraints dropped 0; FindC no-candidate exits 0, with a proper-superset rejector 0; stop timeout (submitted: timeout); collapses 0, fallbacks 0, first collapse at —; target constructs dropped 0; collapses with no uncovered target clause (bugs) 0/0
 
 <!-- END GENERATED -->
