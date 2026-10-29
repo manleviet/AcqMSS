@@ -544,3 +544,21 @@ dropped; KB₄ v2 (¬e⁻) 178 / 5,000 / `max_queries`, 15 collapses on the same
 pending. The adaptation acted once (KB₄), never on KB₁–KB₃. The first-collapse snapshot remains the
 verbatim-QuAcq row (v2 and v2y share the trajectory up to it). Approved verdict wording in
 `quacq_fixed.md`.
+
+## Normalised description tier `desc_norm` (2026-10-29)
+
+```bash
+PYTHONPATH=. uv run --no-sync python -m apps.conmin_r1.description_tier_normalized
+```
+
+Additive column beside the shipped description tier; shipped numbers unchanged.
+`_parse_ctc_to_description` (`conacq/oracle/constraint_description.py`) recognises `A => B`,
+`!(A & B)`, `A => !B` only; a UVL constraint written `A | !B` keeps flamapy's raw string
+`(Constraint i) OR[A][NOT[B][]]`. `desc_norm` rewrites exactly that 2-literal form to `B requires A`
+(fqa 8, arcade-game 3, busybox 44); 3–4-literal raw forms (REAL-FM-4 1, busybox 9 — the target
+clauses no bias construct expresses) are left unchanged. Gate: identity normalisation reproduces
+the shipped desc F1 of all 576 persisted records and the committed CSV's desc P/R (asserted).
+Outputs `description_tier_normalized.csv` (per record, every condition and k) and
+`description_tier_normalized_summary.csv` (Table-5 view). Table-5 means, desc R → desc_norm R:
+A fqa .922 → 1.000, arcade-game .957 → 1.000, REAL-FM-4 .995 (unchanged), REAL-FM-7 1.000
+(unchanged). Also a column of `quacq_fixed.md`. Test `tests/test_description_tier_normalized.py`.

@@ -86,15 +86,43 @@ def _busybox_submitted() -> List[dict]:
     return rows
 
 
+def _desc_norm(names, kb) -> dict:
+    from .description_tier_normalized import prf
+    p, r, f1 = prf(names, kb)
+    return {'desc_norm_p': p, 'desc_norm_r': r, 'desc_norm_f1': f1}
+
+
+def _add_desc_norm(rows: List[dict]) -> List[dict]:
+    """desc_norm for the cached reference rows, from the theories' names (busybox committed-only
+    rows have none and stay without it)."""
+    recs, pick = {}, json.loads(PICK_ANY.read_text())['names']
+    for r in rows:
+        if r.get('committed_only'):
+            continue
+        if r['variant'] == 'empty':
+            names = []
+        elif r['variant'] == 'pick-any':
+            names = pick
+        else:
+            key = (r['kb'], r['example_set'], r['fold'])
+            if key not in recs:
+                recs[key] = {(x['condition'], x['k']): x for x in
+                             json.loads(record_path(*key).read_text())}
+            names = recs[key][('C∪S', 1) if r['condition'] == 'ConMin k=1'
+                              else (r['condition'], None)]['names']
+        r.update(_desc_norm(names, r['kb']))
+    return rows
+
+
 def reference_rows(workers: int = 2) -> List[dict]:
     if CACHE.exists():
-        return json.loads(CACHE.read_text())
+        return _add_desc_norm(json.loads(CACHE.read_text()))
     jobs = [(kb, es, f) for kb in KBS for es, f in folds_of(kb)]
     with ProcessPoolExecutor(max_workers=workers) as pool:
         rows = [r for part in pool.map(_reference_fold, *zip(*jobs)) for r in part]
     rows += _busybox_submitted()
     CACHE.write_text(json.dumps(rows, indent=1))
-    return rows
+    return _add_desc_norm(rows)
 
 
 def _empty_fold(kb, es, fold):
@@ -104,7 +132,7 @@ def _empty_fold(kb, es, fold):
 
 def empty_root_rows(workers: int = 2) -> List[dict]:
     if EMPTY_CACHE.exists():
-        return json.loads(EMPTY_CACHE.read_text())
+        return _add_desc_norm(json.loads(EMPTY_CACHE.read_text()))
     from .quacq_fixed_jobs import KB_ORDER
     jobs = [(kb, es, f) for kb in KB_ORDER for es, f in folds_of(kb)]
     with ProcessPoolExecutor(max_workers=workers) as pool:
@@ -124,12 +152,14 @@ def _kb_dirs(root):
 
 def _variant_rows(meta_variant, cond, kb, es, f, run, out, key):
     first = key == 'score_first_collapse'
+    names = run['first_collapse_names'] if first and run.get('first_collapse_names') is not None \
+        else run['names']
     q = run['first_collapse_n_queries'] if first and run.get('first_collapse_n_queries') \
         else run['n_queries']
     reason = 'collapse' if first and run.get('first_collapse_names') is not None \
         else run['convergence_reason']
     return {**_meta(meta_variant, cond, kb, es, f, q, run['runtime_ms'], reason),
-            **out[key], 'condition': cond,
+            **out[key], 'condition': cond, **_desc_norm(names, kb),
             'n_collapses': run['diagnostics'].get('quacq_findc_collapse', 0),
             'n_fallbacks': len(run.get('fallback_clauses') or [])}
 

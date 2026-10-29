@@ -26,7 +26,8 @@ MD = R1_DIR / 'quacq_fixed.md'
 BEGIN, END = '<!-- BEGIN GENERATED -->', '<!-- END GENERATED -->'
 KB_LABEL = dict(zip(KB_ORDER, ('KB₁ REAL-FM-7', 'KB₂ fqa', 'KB₃ arcade-game', 'KB₄ REAL-FM-4',
                                'KB₅ busybox')))
-METRICS = (('n_kb', '|KB|', 1), ('desc_f1', 'desc F1', 3), ('clause_f1', 'clause F1', 3),
+METRICS = (('n_kb', '|KB|', 1), ('desc_f1', 'desc F1', 3), ('desc_norm_f1', 'desc_norm F1', 3),
+           ('clause_f1', 'clause F1', 3),
            ('P_std_bg_root', 'sem P_std', 3), ('P_code_bg_root', 'sem P_code', 3),
            ('R_bg_root', 'sem R', 3), ('F1_std_bg_root', 'sem F1_std', 3),
            ('exact_equiv', 'exact_equiv', 2), ('accuracy', 'accuracy', 3),
