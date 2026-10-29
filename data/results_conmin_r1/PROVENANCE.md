@@ -524,3 +524,23 @@ learned constraint of every persisted QuAcq theory (submitted `kbs/` QuAcq + QuA
 339 theories) is entailed by Cτ ∪ root — 0 unsound; permanent suite test
 `test_every_persisted_quacq_theory_is_sound`. The void first v2 batch (v2a) never produced
 reported numbers: it is recorded here only and is not disclosed in the rebuttal.
+
+## Variant v2y — scope-localised collapse fallback (decided 2026-10-29)
+
+`QuAcq.fallback_on_scope` (`conacq/algorithms/quacq/quacq.py`, collapse branch; variant `v2y` in
+`quacq_fixed_learn.VARIANTS`): on a collapse the fallback is ¬e⁻[Y] over FindScope's scope Y
+instead of ¬e⁻ over the whole negative query (v2). Soundness: FindScope returns Y only when the
+partial e[Y] is itself rejected by the target, so Cτ ⊨ ¬e[Y]. Runner
+`apps/conmin_r1/quacq_scope_fallback_variant.py` (QuAcq-active only, committed budget, alone on
+the machine, `quacq_fixed_v2y/`; a learn starts only if its budget ends before
+`quacq_fixed_v2y/UNTIL`). QuAcq-ex not re-run: no v2 QuAcq-ex fold of KB₄/KB₅ collapsed, so the
+fallback would never fire. Test: on KB₁ (no collapse) v2y = v2 (names, queries).
+
+Results (2026-10-28/29): KB₄ v2y 181 constraints / 4,675 queries / `no_query`, 1 collapse (query
+4,544, on the uncovered clause ¬Previouslyvisitedpages ∨ Locallyvisitedpages ∨
+Externalreferringpages — its ¬e[Y] is that clause), exact_equiv 1, 0 unsound, 0 target constructs
+dropped; KB₄ v2 (¬e⁻) 178 / 5,000 / `max_queries`, 15 collapses on the same clause. busybox v2
+90 / 2,584 / `timeout` (36,610 s; submitted 11 / 1,901 / timeout), 0 collapses, sound; busybox v2y
+pending. The adaptation acted once (KB₄), never on KB₁–KB₃. The first-collapse snapshot remains the
+verbatim-QuAcq row (v2 and v2y share the trajectory up to it). Approved verdict wording in
+`quacq_fixed.md`.

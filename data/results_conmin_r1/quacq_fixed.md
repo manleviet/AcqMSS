@@ -25,20 +25,36 @@ Provenance: `PROVENANCE.md` § "Corrected QuAcq baselines v2". v1 (faithful Find
    solution-set counts, as ConMin's). Construct-aware candidates and the fallback adapt QuAcq to a
    multi-clause construct bias; they are not QuAcq verbatim.
 
-## Verdict (approved 2026-10-27, qualitative — rebuttal wording, no new numbers)
+## Verdict (approved 2026-10-29, qualitative — rebuttal wording, no new numbers)
 
-"With the active baseline corrected to QuAcq's published FindC (and adapted to a construct bias,
-an adaptation that never had to act on KB1–KB3), it converges to a theory equivalent to the target
-on KB1–KB3 within the budget; ConMin issues no queries and does not reach equivalence there."
-Not extended to KB4: its v2 run did not converge (5,000 queries, `max_queries`). It is sound
-(no learned constraint outside Cτ ∪ root's consequences) and close to the target (semantic F1
-.993, the submitted run .231), and its 15 collapses all fall on the one target clause the bias
-cannot express (¬Previouslyvisitedpages ∨ Locallyvisitedpages ∨ Externalreferringpages): from the
-first collapse (query 4,544) the learner gains no constraint, because each ¬e⁻ fallback excludes a
-single configuration and the same uncovered clause is met again until the query rail. On KB1–KB3 the fallback and the first-collapse snapshot
-never fired (0 collapses in every v2 run), so the two v2 rows coincide and the adaptations were
-dormant; the construct-aware candidates and the nested localisation are part of the v2 FindC.
-The submitted → v1 → v2 history per KB (with stop reasons) is the first table of each KB section.
+"With the active baseline corrected to QuAcq's published FindC, it converges to a theory
+equivalent to the target on KB1–KB3 within the budget without any adaptation acting; on KB4 it
+converges once the single target clause outside the bias is supplied by the negated minimal
+conflict of the one collapse. ConMin issues no queries."
+
+- **KB1–KB3:** 0 collapses in every v2 run — the fallback and the first-collapse snapshot never
+  fired, the two v2 rows coincide, the adaptations were dormant.
+- **KB4 (one target clause outside the bias):** the adaptation acted **once**. With ¬e⁻ over the
+  whole query (v2) the learner stalls at the first collapse (query 4,544) and repeats it 15 times
+  until the 5,000-query rail; with ¬e⁻[Y] over FindScope's scope (**v2y**) the one collapse
+  supplies the missing clause and the run converges (`no_query`), target-equivalent. Both rows are
+  kept so the table shows why the scope-localised fallback is needed.
+- **KB5 (busybox):** v2 stops on the wall clock as submitted; v2y pending (tonight).
+- The verbatim-QuAcq row is `stop at first collapse` (QuAcq returns "collapse" there); v2 and v2y
+  share their trajectory up to that point.
+
+## Fallback variants
+
+- **v2, ¬e⁻:** the collapsed negative query's assigned literals, negated — excludes one
+  configuration.
+- **v2y, ¬e⁻[Y]:** the same restricted to FindScope's scope Y, the negated minimal conflict.
+  Sound: FindScope returns Y only when e[Y] alone is rejected by the target, so every target
+  solution satisfies ¬e[Y]. It excludes every configuration that repeats the uncovered violation;
+  on KB4 ¬e[Y] is exactly the uncovered target clause
+  ¬Previouslyvisitedpages ∨ Locallyvisitedpages ∨ Externalreferringpages.
+- Both fallbacks are excluded from the description, clause and semantic tiers and included in
+  accuracy, exact_equiv and solution-set P/R (so KB4 v2y: exact_equiv 1 with semantic F1 .999 —
+  the one clause lives only in the fallback).
 
 ## Gates and invariants
 
@@ -82,7 +98,7 @@ Classes (first match): **A** construct-granularity gap (e[Y] rejects a construct
 <!-- END NO-CANDIDATE -->
 
 <!-- BEGIN GENERATED -->
-_Generated 2026-10-29 06:51 by `python -m apps.conmin_r1.quacq_fixed_report` from the finished jobs._
+_Generated 2026-10-29 07:34 by `python -m apps.conmin_r1.quacq_fixed_report` from the finished jobs._
 
 Jobs finished: 95 / 95.
 
