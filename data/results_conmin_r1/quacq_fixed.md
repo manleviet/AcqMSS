@@ -39,7 +39,9 @@ conflict of the one collapse. ConMin issues no queries."
   until the 5,000-query rail; with ¬e⁻[Y] over FindScope's scope (**v2y**) the one collapse
   supplies the missing clause and the run converges (`no_query`), target-equivalent. Both rows are
   kept so the table shows why the scope-localised fallback is needed.
-- **KB5 (busybox):** v2 stops on the wall clock as submitted; v2y pending (tonight).
+- **KB5 (busybox):** v2 and v2y both stop on the wall clock (36,000 s), as the submitted run did,
+  with the same 90 constraints and the same query count — 0 collapses, so the fallback never fired
+  and the two variants coincide; sound, not converged within the budget. Not covered by the verdict.
 - The verbatim-QuAcq row is `stop at first collapse` (QuAcq returns "collapse" there); v2 and v2y
   share their trajectory up to that point.
 
@@ -101,7 +103,7 @@ Classes (first match): **A** construct-granularity gap (e[Y] rejects a construct
 <!-- END NO-CANDIDATE -->
 
 <!-- BEGIN GENERATED -->
-_Generated 2026-10-29 09:11 by `python -m apps.conmin_r1.quacq_fixed_report` from the finished jobs._
+_Generated 2026-10-30 07:35 by `python -m apps.conmin_r1.quacq_fixed_report` from the finished jobs._
 
 Jobs finished: 95 / 95.
 
@@ -241,7 +243,7 @@ QuAcq-active history (one theory per KB; Table-5 folds for the scores):
 | submitted | 11 | timeout | 1,901 | 0.00† | — | 0.022† |
 | v1 faithful FindC | not run (v1 superseded by v2 before this KB) | | | | | |
 | v2 (construct-aware, no band-aid) | 90 | timeout | 2,584 | 0.00† | 0.743† | 0.161† |
-| v2, ¬e[Y] fallback | pending | | | | | |
+| v2, ¬e[Y] fallback | 90 | timeout | 2,584 | 0.00† | 0.743† | 0.161† |
 
 v2 adaptations on this KB: 0 collapse(s), 0 fallback clause(s) over 1 active and 18 QuAcq-ex run(s) — the fallback and the first-collapse snapshot never fired, so the two v2 rows coincide and the adaptations were dormant.
 
@@ -255,7 +257,7 @@ v2 adaptations on this KB: 0 collapse(s), 0 fallback clause(s) over 1 active and
 | QuAcq-active v1 faithful FindC | pending | | | | | | | | | | | | | | | | |
 | QuAcq-active v2 stop at first collapse | 15/15 | 90.0† | 0.161† | 0.181† | 0.257† | 1.000† | 1.000† | 0.591† | 0.743† | 0.00† | 1.000† | — | — | 2,584† | 36,563.4† | 0.0† | 0.0† |
 | QuAcq-active v2 with fallback | 15/15 | 90.0† | 0.161† | 0.181† | 0.257† | 1.000† | 1.000† | 0.591† | 0.743† | 0.00† | 1.000† | — | — | 2,584† | 36,563.4† | 0.0† | 0.0† |
-| QuAcq-active v2 with ¬e[Y] fallback | pending | | | | | | | | | | | | | | | | |
+| QuAcq-active v2 with ¬e[Y] fallback | 15/15 | 90.0† | 0.161† | 0.181† | 0.257† | 1.000† | 1.000† | 0.591† | 0.743† | 0.00† | 1.000† | — | — | 2,584† | 36,511.7† | 0.0† | 0.0† |
 | ConMin k=1 (ref.) (committed CSV, sem bg = ∅) | 6/15 | 949.2 | 0.760 | — | 0.810 | — | — | — | — | 0.00 | 0.814 ± 0.063 | — | — | 0 | 59,905.0 | — | — |
 | ∅ + root (ref.) | 15/15 | 0.0 | 0.000 | 0.000 | 0.000 | — | 1.000 | 0.448 | 0.000 | 0.00 | 0.959 ± 0.031 | — | — | 0 | 0.0 | — | — |
 

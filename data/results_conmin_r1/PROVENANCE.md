@@ -562,3 +562,9 @@ Outputs `description_tier_normalized.csv` (per record, every condition and k) an
 `description_tier_normalized_summary.csv` (Table-5 view). Table-5 means, desc R → desc_norm R:
 A fqa .922 → 1.000, arcade-game .957 → 1.000, REAL-FM-4 .995 (unchanged), REAL-FM-7 1.000
 (unchanged). Also a column of `quacq_fixed.md`. Test `tests/test_description_tier_normalized.py`.
+
+**busybox v2y (2026-10-29 18:27 → 2026-10-30 04:36, alone on the machine).** 90 constraints /
+2,584 queries / `timeout` (36,516 s), 0 collapses, 0 unsound, 0 target constructs dropped —
+identical names and query count to busybox v2, as expected when the fallback never fires (the
+same trajectory reached the same point in the same wall-clock budget). All runs of the corrected
+QuAcq baselines are complete; `quacq_fixed.md` regenerated 2026-10-30.
