@@ -26,10 +26,3 @@ MODELS = [
     ("arcade-game", str(DATA_DIR / "fms" / "arcade-game.uvl"), str(DATA_DIR / "bias" / "arcade-game-bias.json")),
     ("REAL-FM-4", str(DATA_DIR / "fms" / "REAL-FM-4.uvl"), str(DATA_DIR / "bias" / "REAL-FM-4-bias.json")),
 ]
-
-# tests/resources/ — diagnosis fixtures (.fide, .cnf, .uvl, .testcases).
-RESOURCES_DIR = Path(__file__).resolve().parent / "resources"
-FM_INCONSISTENT = RESOURCES_DIR / "smartwatch_inconsistent.fide"
-# Real product-line FM as DIMACS CNF (~6.5k clauses) — a large KB for
-# exercising FastDiagP's deep recursion / speculative lookahead.
-CNF_PROD = RESOURCES_DIR / "prod_1_1.cnf"

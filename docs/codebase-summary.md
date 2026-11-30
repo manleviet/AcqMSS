@@ -338,44 +338,32 @@ CLI applications for constraint acquisition pipeline. Uses `python -m apps.X` in
 - `extract_results_config.toml` — Results extraction settings
 - `test_eval_config.toml` — Test evaluation settings
 
-### tests/ — Test Suite (~8,000 LOC, ~40 files)
+### tests/ — Test Suite (~7,000 LOC, ~35 files)
 
-Pytest suite (`PYTHONPATH=. pytest tests/`). Diagnosis tests were split per-algorithm (T13); the old `test_bias_module.py` demos became `test_bias_io.py` real coverage (T17).
+Pytest suite (`PYTHONPATH=. pytest tests/`) covering AcqMSS code (`conacq/`, `apps/`) and the conacq↔framework seams. Framework tests (diagnosis algorithms, HS-DAG, profiler, solver-backend port, transformations, encoding, TaskInput) live in `../explanation/tests/` and run there; the copies carried here from before the split were removed once they matched explanation v0.1.1. The old `test_bias_module.py` demos became `test_bias_io.py` real coverage (T17).
 
 | File | LOC | Purpose |
 |------|-----|---------|
-| `test_diagnosis_hsdag.py` | 744 | HSDAG multi-diagnosis/conflict search (per-algorithm split of the former diagnosis monolith, T13) |
-| `test_diagnosis_redundancy.py` | 204 | WipeOutR redundancy ops |
-| `test_diagnosis_kbdiag.py` | 133 | KBDiag |
-| `test_diagnosis_quickxplain_wtc.py` | 75 | QuickXPlain-with-testcases |
-| `test_diagnosis_fastdiag.py` | 71 | FastDiag / FastDiagP |
-| `test_diagnosis_quickxplain.py` | 46 | QuickXPlain |
 | `test_quacq.py` | 672 | QuAcq interactive learning (oracle + example modes) |
 | `test_congen.py` | 402 | ConGen passive acquisition |
 | `test_evaluation.py` | 519 | Cross-validation + accuracy metrics |
-| `test_profiler.py` | 536 | Profiling infrastructure |
 | `test_t11_purity_guards.py` | 451 | Prepare-purity / immutability guards (T11) |
 | `test_assumption_slicer.py` | 230 | Assumption-ID slicing |
 | `test_t9_metrics_safety_net.py` | 225 | Metrics-container safety net (T9) |
-| `test_boundary_guard.py` | 204 | Package-layering boundary guard (6 rules) |
+| `test_boundary_guard.py` | 169 | conacq layering guard (rules 1, 2, 6; every scanned dir must be non-empty — rules 3–5 live in `../explanation`) |
 | `test_generator_characterization.py` | 165 | Example-generator characterization |
-| `test_solver_backend_port.py` | 164 | Checker port / `SolverBackend` adapter |
 | `test_bias_io.py` | 163 | Bias IO/stats coverage (`validate_config`, `get_statistics`, `save_to_json/cnf/statistics` — T17) |
 | `test_oracle_protocols.py` | 142 | Oracle role protocols (ADR-0009/0010) |
 | `test_oracle_model.py` | 131 | FMOracleModel |
 | `test_semantic_equivalence.py` | 109 | SAT bidirectional entailment |
-| `test_task_immutability.py` | 100 | Frozen Task immutability |
+| `test_task_immutability.py` | 48 | Frozen ConGenTask/QuAcqTask immutability + task hierarchy |
 | `test_query_converter.py` | 96 | QuAcq `query_history` → ExampleSet |
 | `test_example_generators_rng_guard.py` | 91 | RNG-isolation guard (T16) |
 | `test_atomic_io.py` | 90 | Atomic file writes |
-| `test_transformations_characterization.py` | 78 | FM→SAT transformation characterization |
-| `test_encoding.py` | 72 | config↔literals encoding free functions |
+| `test_encoding.py` | 24 | conacq `KBModel` satisfies framework `KBProtocol` |
 | `test_apps_logging.py` | 70 | Apps logging config (needs `tomllib` / py3.11) |
-| `test_parallel_scaffolding_guard.py` | 47 | Deferred-executor scaffolding guard (ADR-0014, T4) |
-| `test_assumption_id_allocator.py` | 36 | `AssumptionIdAllocator` |
 | `test_t11_*.py` (congen_runner_net, oracle_trace_net, prepared_task_ids, e2e_learned_kb) | 105/70/76/44 | T11 oracle-safety-net + e2e checks |
-| `test_utils.py` | 56 | Utility functions |
-| `conftest.py` / `resource_paths.py` / `diagnosis_helpers.py` / `t11_e2e_harness.py` / `t11_oracle_net_helpers.py` | 31/35/224/266/153 | Shared fixtures, resource paths, and harness helpers (not test modules) |
+| `conftest.py` / `resource_paths.py` / `t11_e2e_harness.py` / `t11_oracle_net_helpers.py` | 31/28/266/153 | Shared fixtures, resource paths, and harness helpers (not test modules) |
 
 **Key Testing Patterns**:
 - **Parameterization**: `@parameterized.expand()` combinations of incremental/non-incremental modes
@@ -476,7 +464,7 @@ CONGEN and QuAcq learning results:
 |-----------|-----|-------|---------------|--------|
 | conacq/ | ~10,170 | ~53 | ~192 | ✅ Core algorithms (QuAcq unified + eval pipeline + builder) |
 | apps/ | ~3,300 | 12 | ~275 | ✅ CLI applications (+ run_evaluation.py) |
-| tests/ | ~8,000 | ~40 | ~200 | ✅ Comprehensive coverage |
+| tests/ | ~7,000 | ~35 | ~200 | ✅ Comprehensive coverage |
 | **In-Repo Total** | **~21,470** | **~105** | **~204** | ✅ **Production ready** |
 | explanation/ (external) | ~4,600 | ~35 | ~131 | ✅ SAT infrastructure (canonical `../explanation`) |
 | profiling/ (external) | ~800 | ~6 | ~133 | ✅ Profiling infra (canonical `../explanation`) |
@@ -583,13 +571,13 @@ uv sync --extra dev        # or: pip install -e ".[dev]"
 PYTHONPATH=. pytest tests/ -v
 
 # Run specific test file
-PYTHONPATH=. pytest tests/test_diagnosis_hsdag.py -v
+PYTHONPATH=. pytest tests/test_congen.py -v
 
 # Run tests matching pattern
-PYTHONPATH=. pytest tests/ -k "fastdiag" -v
+PYTHONPATH=. pytest tests/ -k "quacq" -v
 
-# Run single test with full profiling
-PYTHONPATH=. pytest tests/test_diagnosis_fastdiag.py -v -s
+# Run single file with output
+PYTHONPATH=. pytest tests/test_quacq.py -v -s
 ```
 
 ## Main Applications
@@ -637,7 +625,6 @@ python -m apps.run_evaluation apps/conf/run_evaluation_config.toml -v
 
 Largest files (by line count):
 - `explanation/models/task_preparation.py` — 952 LOC (SAT task setup, in canonical `../explanation`)
-- `tests/test_diagnosis_hsdag.py` — 744 LOC (largest of the per-algorithm diagnosis tests, split from the former 1,416-LOC `test_diagnosis.py` in T13)
 - `apps/extract_results.py` — 621 LOC (result processing, DRY-refactored from 1,139 LOC)
 
 Most files keep to ~200 LOC for maintainability, except specialized components.

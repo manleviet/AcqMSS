@@ -1,31 +1,34 @@
-"""Architectural boundary guard — keep the three packages cleanly layered.
+"""Architectural boundary guard — keep conacq cleanly layered on its dependencies.
 
-The repo is a three-tier stack with strictly one-directional dependencies::
+The stack has strictly one-directional dependencies::
 
-    conacq        (application)      ── may use ──▶ explanation.api, profiling
+    conacq        (application, this repo) ── may use ──▶ explanation.api, profiling
       │
       ▼
-    explanation   (framework)       ── may use ──▶ profiling
+    explanation   (framework, ../explanation)  ── may use ──▶ profiling
       │
       ▼
-    profiling     (neutral leaf)    ── uses nothing but stdlib + itself
+    profiling     (neutral leaf, ../explanation)
 
-Each tier reaches the tier below ONLY through that tier's public façade, never
-through submodule paths or underscore-private names. The leaf depends on
-neither tier above it, so it stays a reusable, cycle-free port.
+The application reaches each tier below ONLY through that tier's public façade,
+never through submodule paths or underscore-private names.
 
-These tests parse every source file's imports with ``ast`` and pin the current,
-clean state, enforcing six rules:
+These tests parse every conacq source file's imports with ``ast`` and pin the
+current, clean state, enforcing three rules:
 
   (1) conacq → explanation : only ``explanation.api`` (no deep paths, no privates)
   (2) conacq → profiling   : only the ``profiling`` façade (no deep paths)
-  (3) explanation → profiling : only the ``profiling`` façade (no deep paths)
-  (4) explanation ⊥ conacq : the framework never imports the app
-  (5) profiling is a leaf  : it never imports explanation or conacq
   (6) conacq core ⊥ conacq.eval : the app core (runners/algorithms/oracle/bias/
       examples/example_generators) never imports the ``eval`` layer, so the
       ``eval → core`` flow stays one-directional and the old runners↔eval cycle
       cannot return (ADR-0006). Catches absolute *and* relative imports.
+
+Rules (3) explanation → profiling façade, (4) explanation ⊥ application and
+(5) profiling is a leaf constrain packages this repo no longer holds; they are
+enforced in ../explanation/tests/test_boundary_guard.py, where those packages live.
+
+Every directory a rule scans must yield at least one ``.py`` file, so no rule can
+pass by examining nothing.
 
 A red test means a real breach (an import cycle or a leaked internal), not a
 false alarm — report it rather than loosening the rule.
@@ -35,20 +38,21 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 CONACQ_DIR = REPO_ROOT / "conacq"
-EXPLANATION_DIR = REPO_ROOT / "explanation"
-PROFILING_DIR = REPO_ROOT / "profiling"
 
 # The sole façade module of each tier that the tier above may import from.
 EXPLANATION_FACADE = frozenset({"explanation.api"})
 PROFILING_FACADE = frozenset({"profiling"})
 
 
-def _iter_source_files(root: Path):
-    """Yield every ``.py`` file under ``root`` (skipping bytecode caches)."""
-    for path in sorted(root.rglob("*.py")):
-        if "__pycache__" in path.parts:
-            continue
-        yield path
+def _iter_source_files(root: Path) -> list:
+    """Every ``.py`` file under ``root`` (skipping bytecode caches); never empty.
+
+    ``rglob`` over a missing or emptied directory yields nothing, which would let a
+    rule assert over an empty list and pass having examined nothing. Fail instead.
+    """
+    files = [p for p in sorted(root.rglob("*.py")) if "__pycache__" not in p.parts]
+    assert files, f"boundary guard scanned 0 .py files under {root} — the rule would pass vacuously"
+    return files
 
 
 def _iter_imports(path: Path):
@@ -98,17 +102,6 @@ def _facade_breaches(root: Path, target_top: str, facade: frozenset) -> list:
     return breaches
 
 
-def _dependency_breaches(root: Path, forbidden_top: str) -> list:
-    """Any import of ``forbidden_top`` from files under ``root``."""
-    breaches = []
-    for path in _iter_source_files(root):
-        rel = path.relative_to(REPO_ROOT)
-        for module, _name, lineno in _iter_imports(path):
-            if _top_package(module) == forbidden_top:
-                breaches.append(f"{rel}:{lineno}: imports `{module}`")
-    return breaches
-
-
 def test_conacq_imports_explanation_only_through_public_api():
     """(1) App reaches the framework solely via ``explanation.api``."""
     breaches = _facade_breaches(CONACQ_DIR, "explanation", EXPLANATION_FACADE)
@@ -119,32 +112,6 @@ def test_conacq_imports_profiling_only_through_facade():
     """(2) App reaches the profiling leaf solely via the ``profiling`` façade."""
     breaches = _facade_breaches(CONACQ_DIR, "profiling", PROFILING_FACADE)
     assert not breaches, "conacq → profiling breaches:\n  " + "\n  ".join(breaches)
-
-
-def test_explanation_imports_profiling_only_through_facade():
-    """(3) Framework reaches the profiling leaf solely via the ``profiling`` façade."""
-    breaches = _facade_breaches(EXPLANATION_DIR, "profiling", PROFILING_FACADE)
-    assert not breaches, "explanation → profiling breaches:\n  " + "\n  ".join(breaches)
-
-
-def test_explanation_never_imports_conacq():
-    """(4) Framework has zero knowledge of the app."""
-    breaches = _dependency_breaches(EXPLANATION_DIR, "conacq")
-    assert not breaches, (
-        "explanation → conacq breaches (framework must not know app):\n  "
-        + "\n  ".join(breaches)
-    )
-
-
-def test_profiling_is_a_leaf():
-    """(5) The profiling leaf depends on neither tier above it."""
-    breaches = _dependency_breaches(PROFILING_DIR, "explanation") + _dependency_breaches(
-        PROFILING_DIR, "conacq"
-    )
-    assert not breaches, (
-        "profiling is not a leaf (must not import explanation/conacq):\n  "
-        + "\n  ".join(breaches)
-    )
 
 
 # The application core — everything under conacq except ``eval`` itself (and the
@@ -175,8 +142,6 @@ def _eval_layer_breaches() -> list:
     breaches = []
     for sub in CONACQ_CORE_SUBPACKAGES:
         root = CONACQ_DIR / sub
-        if not root.exists():
-            continue
         for path in _iter_source_files(root):
             rel = path.relative_to(REPO_ROOT)
             importer_pkg = rel.parts[:-1]  # package path of the importing file
