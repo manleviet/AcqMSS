@@ -18,7 +18,6 @@ FM_PATH = DATA_DIR / "fms" / "REAL-FM-7.uvl"
 BIAS_PATH = DATA_DIR / "bias" / "REAL-FM-7-bias.json"
 EXAMPLES_RS_1N_PATH = DATA_DIR / "examples" / "REAL-FM-7_rs_1n.json"
 EXAMPLES_FF_PATH = DATA_DIR / "examples" / "REAL-FM-7_ff.json"
-RESULT_PATH = DATA_DIR / "results" / "old_results" / "REAL-FM-7_rs_1n_non-incremental_fold1_kb.json"
 
 # Cross-model regression set (name, fm_path, bias_path) for oracle-id tests.
 MODELS = [
