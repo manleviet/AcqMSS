@@ -16,10 +16,13 @@ Example:
 import os
 import sys
 import argparse
+import json
 import logging
 from argparse import Namespace
 from pathlib import Path
 from typing import List, Dict, Any, Optional
+
+import yaml
 
 from conacq.atomic_io import write_text_atomic
 from apps._harness import load_config as _harness_load_config, setup_logging
@@ -269,6 +272,25 @@ def extract_leaf_features(fm: FeatureModel) -> List[str]:
     ]
     return leaf_features
 
+
+def yaml_name(name: str) -> str:
+    """A feature name as a YAML scalar that reads back as exactly that string.
+
+    Names are written plain wherever YAML reads them back unchanged: as a block-list
+    item, an inline-list item and a mapping value, the three places this file puts
+    them. Anything else (``On``/``Off``/``yes``/``no``, numbers, ``null``, names with
+    ``,`` ``#`` ``: `` or brackets) is written double-quoted, which YAML cannot
+    reinterpret. Plain names keep their bytes, so existing configs regenerate unchanged.
+    """
+    probes = ((f'- {name}', [name]), (f'[{name}]', [name]), (f'k: {name}', {'k': name}))
+    try:
+        if all(yaml.safe_load(text) == expected for text, expected in probes):
+            return name
+    except yaml.YAMLError:
+        pass
+    return json.dumps(name)
+
+
 def generate_yaml_content(
         name: str,
         features: List[str],
@@ -302,14 +324,14 @@ def generate_yaml_content(
 
     # Features
     for feature in features:
-        lines.append(f"  - {feature}")
+        lines.append(f"  - {yaml_name(feature)}")
     lines.append("")
 
     # Leaf features
     lines.append("# Leaf features (features with no children)")
     lines.append("leaf_features:")
     for feature in leaf_features:
-        lines.append(f"  - {feature}")
+        lines.append(f"  - {yaml_name(feature)}")
     lines.append("")
 
     # Hierarchical candidates
@@ -327,13 +349,13 @@ def generate_yaml_content(
         else:
             lines.append(f"  # Group relationships: will generate with alternative and or operators")
 
-        lines.append(f"  - parent: {parent}")
+        lines.append(f"  - parent: {yaml_name(parent)}")
 
         # Format children as inline list
         if len(children) == 1:
-            lines.append(f"    children: [{children[0]}]")
+            lines.append(f"    children: [{yaml_name(children[0])}]")
         else:
-            children_str = ", ".join(children)
+            children_str = ", ".join(yaml_name(c) for c in children)
             lines.append(f"    children: [{children_str}]")
 
         lines.append(f"    relationship_type: {rel_type}")
@@ -358,7 +380,7 @@ def generate_yaml_content(
     if cross_tree_features:
         lines.append("  cross_tree_features:")
         for feature in cross_tree_features:
-            lines.append(f"    - {feature}")
+            lines.append(f"    - {yaml_name(feature)}")
 
     lines.append("")
 
