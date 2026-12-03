@@ -22,7 +22,8 @@ from apps.sosym_r2.text_bound import bias_lower_bound, ctc_features_text
 from apps.sosym_r2.ctc_forms import has_misencoded_operator
 from apps.sosym_r2.model_profile import (EXCLUDE_DNF_BLOWUP, EXCLUDE_EQUIV_XOR, EXCLUSION_SEP,
                                          profile)
-from apps.sosym_r2.run_probe import select
+from apps.sosym_r2.ne_probe import covering_array_size, negative_counts
+from apps.sosym_r2.run_probe import resolve_targets, unfinished
 
 REPO = Path(__file__).resolve().parents[1]
 FEATURES = ['a', 'b', 'c'] + [f'v{i}' for i in range(1, 9)]
@@ -83,16 +84,20 @@ def test_evaluation_models_have_no_equivalence_or_xor(stem):
 
 
 def test_counts_split_reasons_and_probe_skips_excluded_rows():
-    base = {'role': 'candidate', 'load_ok': 'True', 'satisfiable': 'True', 'bias_size': '20000'}
-    rows = [dict(base, exclusion=''),
-            dict(base, exclusion=EXCLUDE_DNF_BLOWUP),
-            dict(base, exclusion=EXCLUDE_EQUIV_XOR),
-            dict(base, exclusion=EXCLUSION_SEP.join([EXCLUDE_DNF_BLOWUP, EXCLUDE_EQUIV_XOR])),
-            dict(base, role='candidate_duplicate', exclusion=EXCLUDE_EQUIV_XOR)]
+    base = {'role': 'candidate', 'load_ok': 'True', 'satisfiable': 'True', 'bias_size': '20000',
+            'origin_kind': 'real-world', 'family': 'x/f'}
+    rows = [dict(base, exclusion='', model='ok'),
+            dict(base, exclusion=EXCLUDE_DNF_BLOWUP, model='dnf'),
+            dict(base, exclusion=EXCLUDE_EQUIV_XOR, model='eqx'),
+            dict(base, exclusion=EXCLUSION_SEP.join([EXCLUDE_DNF_BLOWUP, EXCLUDE_EQUIV_XOR]),
+                 model='both'),
+            dict(base, role='candidate_duplicate', exclusion=EXCLUDE_EQUIV_XOR, model='dup')]
     assert exclusion_counts(rows) == {'dnf_blowup_only': 1, 'equiv_xor_only': 1,
                                       'both': 1, 'rows': 4}
-    picked, _ = select(rows)
-    assert picked == [rows[0]]
+    assert resolve_targets(rows, ['x/f:ok']) == [rows[0]]
+    for spec in ('x/f:dnf', 'x/f:eqx', 'x/f:both', 'x/f:dup', 'y/f:ok'):
+        with pytest.raises(SystemExit):
+            resolve_targets(rows, [spec])
 
 
 EVALUATION_STEMS = ['REAL-FM-7', 'fqa', 'arcade-game', 'REAL-FM-4', 'busybox-1.18.0', 'ea2468',
@@ -169,3 +174,73 @@ def test_shortlist_takes_one_model_per_family_and_spreads_over_bias_bands():
             row('out', 'x/d', 60_000, 0.0), row('dnf', 'x/e', 14_000, 0.0, exclusion='DNF')]
     assert [r['model'] for r in shortlist(rows, size=4)] == ['lo', 'mid', 'hi', 's2']
     assert [r['model'] for r in shortlist(rows)] == ['lo', 'mid', 'hi', 's2', 'toy']
+
+
+# Committed per-strategy |E-| of the five evaluated models (data/examples/*.json).
+COMMITTED_NEGATIVES = {
+    'REAL-FM-7': (14, {'rs_m': 1, '2cov': 9, 'ff': 3}),
+    'fqa': (179, {'rs_m': 1, '2cov': 16, 'ff': 7}),
+    'arcade-game': (65, {'rs_m': 1, '2cov': 13, 'ff': 5}),
+    'REAL-FM-4': (291, {'rs_m': 1, '2cov': 17, 'ff': 7}),
+    'busybox-1.18.0': (854, {'rs_m': 2, '2cov': 21, 'ff': 9}),
+}
+
+
+@pytest.mark.parametrize('stem', COMMITTED_NEGATIVES)
+def test_rule_based_negative_counts_never_undercount_the_committed_sets(stem):
+    import json
+    n, small = COMMITTED_NEGATIVES[stem]
+    counts = negative_counts(n)
+    for strategy, committed in small.items():
+        assert counts[strategy] >= committed
+    for strategy in ('rs_1n', 'rs_2n', 'rs_3n'):
+        data = json.loads((REPO / 'data' / 'examples' / f'{stem}_{strategy}.json').read_text())
+        assert counts[strategy] == len(data['negative'])
+
+
+def test_covering_array_size_matches_known_optima():
+    assert [covering_array_size(n) for n in (3, 4, 10, 11, 15, 16, 35, 36)] == \
+        [4, 5, 6, 7, 7, 8, 8, 9]
+
+
+def test_unfinished_probe_reports_what_was_measured(tmp_path):
+    log = tmp_path / 'progress.jsonl'
+    log.write_text('\n'.join([
+        '{"stage": "setup", "t": 1, "n_features": 100, "generatene_runs_full_protocol": 200}',
+        '{"stage": "examples", "t": 2, "kb_positives": 180}',
+        '{"stage": "negative", "t": 3, "index": 1, "seconds": 30.0}',
+        '{"stage": "negative", "t": 4, "index": 2, "seconds": 60.0}']))
+    res = unfinished(log, 1800)
+    assert res['status'] == 'not finished' and res['stages_reached'] == 'setup > examples'
+    assert res['negatives_timed'] == 2 and res['rate_s_per_negative'] == 45.0
+    assert res['projected_preprocessing_hours'] == 2.5
+    nothing = unfinished(tmp_path / 'missing.jsonl', 1800)
+    assert nothing['negatives_timed'] == 0 and 'projected_preprocessing_hours' not in nothing
+
+
+def test_cve_family_is_kept_but_marked_generated(tmp_path):
+    zpath = tmp_path / 'sv.zip'
+    with zipfile.ZipFile(zpath, 'w') as zf:
+        zf.writestr(OVERVIEW_MEMBER, 'Name;Origin;Year;Keywords;Publication;Source;DescribingPath\n'
+                                     'CVE;VarelaVaca2020;2020;[];doi:v;src:v;security/CVE/VarelaVaca2020')
+    row = {'source_path': f'x.zip!/{SOFTVARE}/feature_models/uvl/security/CVE/VarelaVaca2020-2015-1.uvl',
+           'role': 'candidate'}
+    annotate([row], zpath)
+    assert row['origin_kind'] == 'generated' and 'VarelaVaca2020' in row['origin_evidence']
+
+
+DECIDED_PROBE_MODELS = ['finance/decisional:Mendonca2009',
+                        'deep_learning/cnn-architecture:Ghamizi2019-light',
+                        'database/berkeleydb:Hierons2020',
+                        'systems_software/windows:Mendonca2009-7',
+                        'systems_software/ubuntu:Mendonca2009-1204',
+                        'systems_software/uClibc:Knüppel2017',
+                        'systems_software/soletta:Pett2023-2015-06-30_18-40-26']
+
+
+def test_committed_table_shortlist_is_the_seven_decided_models():
+    table = REPO / 'data' / 'results_sosym_r2' / 'candidates' / 'candidates.csv'
+    rows = list(csv.DictReader(table.open()))
+    picked = [f"{r['family']}:{r['model']}" for r in shortlist(rows, size=7)]
+    assert [unicodedata.normalize('NFC', p) for p in picked] == DECIDED_PROBE_MODELS
+    assert len(resolve_targets(rows, DECIDED_PROBE_MODELS)) == 7

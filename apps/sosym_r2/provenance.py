@@ -9,7 +9,10 @@
   SoftVarE describes itself as a collection of real-world feature models and records
   per family its origin paper, keywords (``Manual``, ``KConfig``, ``Automatic``...),
   publication and source in ``statistics/Overview.csv``; that row is the evidence.
-  The UVLHub bulk download carries no dataset metadata, so its models are ``unknown``.
+  Families listed in ``GENERATED_FAMILIES`` are ``generated``: built by a tool from other
+  data rather than modelled from a configurable system, which the study does not
+  count as a real-world model. The UVLHub bulk download carries no dataset metadata,
+  so its models are ``unknown``.
 """
 from __future__ import annotations
 
@@ -23,6 +26,10 @@ from typing import Dict, List, Optional
 SOFTVARE = 'SoftVarE-Group-feature-model-benchmark'
 OVERVIEW_MEMBER = f'{SOFTVARE}/statistics/Overview.csv'
 UVL_ROOT = f'{SOFTVARE}/feature_models/uvl/'
+
+GENERATED_FAMILIES = {
+    'security/CVE': 'generated per CVE from vulnerability data by AMADEUS (VarelaVaca2020)',
+}
 
 FMS_EVIDENCE = {'evaluated': "one of the paper's five evaluated models",
                 'reference': "reference model of the paper's evaluation"}
@@ -56,9 +63,13 @@ def describe(row: Dict, overview: Dict[str, Dict[str, str]]) -> Dict[str, str]:
             return dict(collection='SoftVarE', family=f'{domain}/{system}', origin_kind='unknown',
                         origin_evidence='no Overview.csv row for this file')
         keywords = entry['Keywords'].strip('[]').replace("'", '') or 'none'
-        return dict(collection='SoftVarE', family=f'{domain}/{system}', origin_kind='real-world',
-                    origin_evidence=f"SoftVarE Overview.csv: {entry['Origin']} ({entry['Year']}), "
-                                    f"keywords {keywords}, {entry['Publication']}, {entry['Source']}")
+        family = f'{domain}/{system}'
+        evidence = (f"SoftVarE Overview.csv: {entry['Origin']} ({entry['Year']}), "
+                    f"keywords {keywords}, {entry['Publication']}, {entry['Source']}")
+        generated = GENERATED_FAMILIES.get(family)
+        return dict(collection='SoftVarE', family=family,
+                    origin_kind='generated' if generated else 'real-world',
+                    origin_evidence=f'{generated}; {evidence}' if generated else evidence)
     if source.startswith('llm-ao/') and 'uvlhub' in source:
         dataset = next((p for p in source.split('/') if p.startswith('dataset_')), 'unknown')
         return dict(collection='UVLHub', family=f'UVLHub/{dataset}', origin_kind='unknown',

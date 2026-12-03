@@ -17,8 +17,8 @@
 | `role` | `evaluated` (the paper's five), `reference` (ea2468, linux-2.6.33.3), `candidate`; `*_copy` / `candidate_duplicate` when the structural profile equals an earlier row's (`same_profile_as`) |
 | `collection` | `data/fms`, `UVLHub` (bulk download 2025-03-23), `SoftVarE` (feature-model benchmark zip) |
 | `family` | SoftVarE: `<domain>/<system>`, so version series and re-extractions of one system share it; UVLHub: the uploaded dataset; data/fms: the model |
-| `origin_kind` | `real-world` where a source states it, else `unknown`. No row is marked `synthetic`: no source in the inputs marks a model as generated |
-| `origin_evidence` | The SoftVarE `statistics/Overview.csv` row (origin paper, keywords, publication, source); UVLHub rows have none |
+| `origin_kind` | `real-world` where a source states it; `generated` for families a tool builds from other data (security/CVE: AMADEUS, from vulnerability records), not eligible for the study; else `unknown` |
+| `origin_evidence` | The SoftVarE `statistics/Overview.csv` row (origin paper, keywords, publication, source), prefixed by the reason for `generated`; UVLHub rows have none |
 | `n_features`, `c_tau`, `bias_size` | #features, \|C_tau\| (one per relationship, a group counting once, plus one per CTC), \|B\| from the paper's generator (`bias_source = generator`) or its closed form 2(h_bin + h_grp) + 3 C(k,2) above 20,000 (`closed_form`) |
 | `k`, `n_ctc_features` | Features paired by the cross-tree candidates; features occurring in a CTC |
 | `k_text`, `bias_size_lower_bound` | Only for rows not measured: distinct declared features in the constraints section, counted on the text, and 3 C(k_text, 2) <= \|B\|. `k_text` equals flamapy's `n_ctc_features` on all 3,805 measured rows |
@@ -47,5 +47,13 @@ uses; both fixes are deferred to the flamapy 2.9 port.
 ```bash
 PYTHONPATH=. python -m apps.sosym_r2.candidate_table data/fms <uvlhub-dir> <softvare-extract-dir> \
     --out data/results_sosym_r2/candidates --check-evaluated
-PYTHONPATH=. python -m apps.sosym_r2.shortlist data/results_sosym_r2/candidates/candidates.csv
+PYTHONPATH=. python -m apps.sosym_r2.shortlist data/results_sosym_r2/candidates/candidates.csv --size 7
+PYTHONPATH=. python -m apps.sosym_r2.run_probe data/results_sosym_r2/candidates/candidates.csv \
+    --uvlhub-root ../llm-ao --softvare-root <softvare-extract-dir> --cap 1800 \
+    --target database/berkeleydb:Hierons2020 [--target <family>:<model> ...]   # -> data/results_sosym_r2/probe/
 ```
+
+The probe's per-strategy |E-| comes from the sampling rules, not from generated sets:
+rs_* exactly (max(1, total // 10)); 2cov as twice the minimum pairwise covering array,
+all rows negative; rs_m from that; ff as ceil(log2 2n) + 1. Each is >= the committed
+count on the five evaluated models (tested).
