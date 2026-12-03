@@ -10,6 +10,7 @@ Usage:
 """
 
 import argparse
+import contextlib
 import logging
 import os
 import subprocess
@@ -117,6 +118,13 @@ Example:
     parser.add_argument(
         '--merge-only', action='store_true',
         help="Assemble from existing partials without computing any fold.")
+    parser.add_argument(
+        '--phase-log', type=Path, default=None,
+        help="Append per-phase ConGen checks and elapsed time to this JSONL file as the "
+             "run goes (logging only; see apps/phase_log.py).")
+    parser.add_argument(
+        '--phase-log-interval', type=float, default=300.0,
+        help="Seconds between heartbeat lines of --phase-log while a phase runs.")
 
     args = parser.parse_args()
 
@@ -206,146 +214,151 @@ Example:
     success_count = 0
     deferred_count = 0
 
-    for model_config in models:
-        deferred = False
-        logger.info("%s", "=" * 60)
-        logger.info("Model: %s", model_config.name)
-        logger.info("%s", "=" * 60)
+    phase_log = contextlib.nullcontext()
+    if args.phase_log:
+        from apps.phase_log import PhaseLog
+        phase_log = PhaseLog(args.phase_log, args.phase_log_interval)
+    with phase_log:
+        for model_config in models:
+            deferred = False
+            logger.info("%s", "=" * 60)
+            logger.info("Model: %s", model_config.name)
+            logger.info("%s", "=" * 60)
 
-        try:
-            # Load examples
-            if not model_config.examples:
-                logger.warning("No examples for %s, skipping", model_config.name)
-                continue
-
-            examples = ExampleIO.load_json(model_config.examples)
-            pos = [e.assignments for e in examples.positive]
-            neg = [e.assignments for e in examples.negative]
-
-            logger.debug("  Oracle: %s", model_config.oracle)
-            logger.debug("  Bias: %s", model_config.bias)
-            logger.debug("  Examples: %s", model_config.examples)
-            logger.debug("  E+: %d, E-: %d", len(pos), len(neg))
-
-            # Load bias once per model (for description resolution and interactive)
-            bias = BiasIO.load_from_json(model_config.bias)
-
-            # Load pre-generated folds if available
-            fold_data = None
-            actual_n_folds = n_folds
-            if model_config.folds_path and Path(model_config.folds_path).exists():
-                fold_data = load_folds(model_config.folds_path)
-                actual_n_folds = fold_data.n_folds
-                logger.debug("  Folds: %s (%d folds)", model_config.folds_path, actual_n_folds)
-            elif model_config.folds_path:
-                logger.warning("folds_path not found: %s", model_config.folds_path)
-
-            for is_incremental in solver_modes:
-                mode_name = "incremental" if is_incremental else "non-incremental"
-                logger.info("--- Mode: %s ---", mode_name.upper())
-
-                # Resume: folds already on disk are not recomputed. Each fold that
-                # finishes here is written before the next one starts, so a window
-                # that closes mid-run costs at most the fold that was running.
-                partial_dir = output_dir / 'partials'
-                qm = query_mode if algorithm == 'interactive' else None
-                nm = neg_mode if algorithm == 'congen' else None
-                done_folds = load_partials(partial_dir, model_config.name, mode_name,
-                                           algorithm, actual_n_folds, qm, nm)
-                requested = (list(range(actual_n_folds)) if fold_indices is None
-                             else fold_indices)
-                todo = [] if args.merge_only else [i for i in requested
-                                                   if i not in done_folds]
-                logger.info("  Folds: %d done, computing %s%s",
-                            len(done_folds), todo or 'none',
-                            ' (--merge-only)' if args.merge_only else '')
-
-                def on_fold(fold_result, _mode=mode_name, _qm=qm, _nm=nm,
-                            _name=model_config.name, _n=actual_n_folds):
-                    write_partial(partial_dir, _name, _mode, algorithm, _n,
-                                  fold_result, query_mode=_qm, commit=commit,
-                                  neg_mode=_nm)
-
-                if algorithm == 'congen':
-                    cv_result = n_fold_cross_validation(
-                        positive_examples=pos,
-                        negative_examples=neg,
-                        n_folds=actual_n_folds,
-                        bias_path=model_config.bias,
-                        fm_path=model_config.oracle,
-                        seed=seed,
-                        solver_name=solver_name,
-                        use_incremental=is_incremental,
-                        fold_data=fold_data,
-                        shuffle_bias=shuffle_bias,
-                        fold_indices=todo, on_fold=on_fold, done_folds=done_folds,
-                        neg_mode=neg_mode
-                    )
-                elif algorithm == 'conmin':
-                    cv_result = n_fold_cross_validation_conmin(
-                        positive_examples=pos,
-                        negative_examples=neg,
-                        n_folds=actual_n_folds,
-                        bias_path=model_config.bias,
-                        fm_path=model_config.oracle,
-                        seed=seed,
-                        solver_name=solver_name,
-                        use_incremental=is_incremental,
-                        fold_data=fold_data,
-                        shuffle_bias=shuffle_bias,
-                        k=conmin_k,
-                        fold_indices=todo, on_fold=on_fold, done_folds=done_folds
-                    )
-                elif algorithm == 'interactive':
-                    cv_result = n_fold_cross_validation_interactive(
-                        positive_examples=pos,
-                        negative_examples=neg,
-                        n_folds=actual_n_folds,
-                        fm_path=model_config.oracle,
-                        bias_path=model_config.bias,
-                        seed=seed,
-                        solver_name=solver_name,
-                        max_queries=max_queries,
-                        query_mode=query_mode,
-                        timeout_s=timeout_s,
-                        use_incremental=is_incremental,
-                        fold_data=fold_data,
-                        shuffle_bias=shuffle_bias,
-                        fold_indices=todo, on_fold=on_fold, done_folds=done_folds
-                    )
-                else:
-                    logger.error("Unknown algorithm: %s", algorithm)
+            try:
+                # Load examples
+                if not model_config.examples:
+                    logger.warning("No examples for %s, skipping", model_config.name)
                     continue
 
-                if cv_result is None:
-                    # Folds outstanding: this window did what it could and the
-                    # partials are on disk. Not an error — the next call resumes.
-                    deferred = True
-                    logger.info("  Partial: merge deferred until every fold exists")
-                    continue
+                examples = ExampleIO.load_json(model_config.examples)
+                pos = [e.assignments for e in examples.positive]
+                neg = [e.assignments for e in examples.negative]
 
-                # The CV report is this command's product — keep it on stdout.
-                cv_report = generate_cv_report(cv_result)
-                print(cv_report)
+                logger.debug("  Oracle: %s", model_config.oracle)
+                logger.debug("  Bias: %s", model_config.bias)
+                logger.debug("  Examples: %s", model_config.examples)
+                logger.debug("  E+: %d, E-: %d", len(pos), len(neg))
 
-                # Save unified CV JSON (with descriptions and eval placeholders)
-                unified = generate_unified_cv_dict(cv_result, bias)
-                # Include query_mode in filename for interactive to avoid overwrites
-                if algorithm == 'interactive':
-                    cv_file = output_dir / f"{model_config.name}_cv_{mode_name}_{query_mode}.json"
+                # Load bias once per model (for description resolution and interactive)
+                bias = BiasIO.load_from_json(model_config.bias)
+
+                # Load pre-generated folds if available
+                fold_data = None
+                actual_n_folds = n_folds
+                if model_config.folds_path and Path(model_config.folds_path).exists():
+                    fold_data = load_folds(model_config.folds_path)
+                    actual_n_folds = fold_data.n_folds
+                    logger.debug("  Folds: %s (%d folds)", model_config.folds_path, actual_n_folds)
+                elif model_config.folds_path:
+                    logger.warning("folds_path not found: %s", model_config.folds_path)
+
+                for is_incremental in solver_modes:
+                    mode_name = "incremental" if is_incremental else "non-incremental"
+                    logger.info("--- Mode: %s ---", mode_name.upper())
+
+                    # Resume: folds already on disk are not recomputed. Each fold that
+                    # finishes here is written before the next one starts, so a window
+                    # that closes mid-run costs at most the fold that was running.
+                    partial_dir = output_dir / 'partials'
+                    qm = query_mode if algorithm == 'interactive' else None
+                    nm = neg_mode if algorithm == 'congen' else None
+                    done_folds = load_partials(partial_dir, model_config.name, mode_name,
+                                               algorithm, actual_n_folds, qm, nm)
+                    requested = (list(range(actual_n_folds)) if fold_indices is None
+                                 else fold_indices)
+                    todo = [] if args.merge_only else [i for i in requested
+                                                       if i not in done_folds]
+                    logger.info("  Folds: %d done, computing %s%s",
+                                len(done_folds), todo or 'none',
+                                ' (--merge-only)' if args.merge_only else '')
+
+                    def on_fold(fold_result, _mode=mode_name, _qm=qm, _nm=nm,
+                                _name=model_config.name, _n=actual_n_folds):
+                        write_partial(partial_dir, _name, _mode, algorithm, _n,
+                                      fold_result, query_mode=_qm, commit=commit,
+                                      neg_mode=_nm)
+
+                    if algorithm == 'congen':
+                        cv_result = n_fold_cross_validation(
+                            positive_examples=pos,
+                            negative_examples=neg,
+                            n_folds=actual_n_folds,
+                            bias_path=model_config.bias,
+                            fm_path=model_config.oracle,
+                            seed=seed,
+                            solver_name=solver_name,
+                            use_incremental=is_incremental,
+                            fold_data=fold_data,
+                            shuffle_bias=shuffle_bias,
+                            fold_indices=todo, on_fold=on_fold, done_folds=done_folds,
+                            neg_mode=neg_mode
+                        )
+                    elif algorithm == 'conmin':
+                        cv_result = n_fold_cross_validation_conmin(
+                            positive_examples=pos,
+                            negative_examples=neg,
+                            n_folds=actual_n_folds,
+                            bias_path=model_config.bias,
+                            fm_path=model_config.oracle,
+                            seed=seed,
+                            solver_name=solver_name,
+                            use_incremental=is_incremental,
+                            fold_data=fold_data,
+                            shuffle_bias=shuffle_bias,
+                            k=conmin_k,
+                            fold_indices=todo, on_fold=on_fold, done_folds=done_folds
+                        )
+                    elif algorithm == 'interactive':
+                        cv_result = n_fold_cross_validation_interactive(
+                            positive_examples=pos,
+                            negative_examples=neg,
+                            n_folds=actual_n_folds,
+                            fm_path=model_config.oracle,
+                            bias_path=model_config.bias,
+                            seed=seed,
+                            solver_name=solver_name,
+                            max_queries=max_queries,
+                            query_mode=query_mode,
+                            timeout_s=timeout_s,
+                            use_incremental=is_incremental,
+                            fold_data=fold_data,
+                            shuffle_bias=shuffle_bias,
+                            fold_indices=todo, on_fold=on_fold, done_folds=done_folds
+                        )
+                    else:
+                        logger.error("Unknown algorithm: %s", algorithm)
+                        continue
+
+                    if cv_result is None:
+                        # Folds outstanding: this window did what it could and the
+                        # partials are on disk. Not an error — the next call resumes.
+                        deferred = True
+                        logger.info("  Partial: merge deferred until every fold exists")
+                        continue
+
+                    # The CV report is this command's product — keep it on stdout.
+                    cv_report = generate_cv_report(cv_result)
+                    print(cv_report)
+
+                    # Save unified CV JSON (with descriptions and eval placeholders)
+                    unified = generate_unified_cv_dict(cv_result, bias)
+                    # Include query_mode in filename for interactive to avoid overwrites
+                    if algorithm == 'interactive':
+                        cv_file = output_dir / f"{model_config.name}_cv_{mode_name}_{query_mode}.json"
+                    else:
+                        cv_file = output_dir / f"{model_config.name}_cv_{mode_name}.json"
+                    write_json_atomic(cv_file, unified)
+                    logger.info("  Unified CV: %s", cv_file)
+                    logger.info("  Intersected KB: %d constraints", len(cv_result.intersected_kb))
+
+                if deferred:
+                    deferred_count += 1
                 else:
-                    cv_file = output_dir / f"{model_config.name}_cv_{mode_name}.json"
-                write_json_atomic(cv_file, unified)
-                logger.info("  Unified CV: %s", cv_file)
-                logger.info("  Intersected KB: %d constraints", len(cv_result.intersected_kb))
+                    success_count += 1
 
-            if deferred:
-                deferred_count += 1
-            else:
-                success_count += 1
-
-        except Exception:
-            logger.exception("Error evaluating %s", model_config.name)
+            except Exception:
+                logger.exception("Error evaluating %s", model_config.name)
 
     failed = len(models) - success_count - deferred_count
     logger.info("%s", "=" * 60)
