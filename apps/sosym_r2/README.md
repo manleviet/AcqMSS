@@ -1,0 +1,51 @@
+# apps/sosym_r2: candidate feature models for the SoSyM Round-2 evaluation
+
+| Module | Role |
+|---|---|
+| `candidate_table.py` | One row per `.uvl` file (data/fms, UVLHub, SoftVarE) -> `candidates.csv`, `candidates.md` |
+| `model_profile.py` | Profiles one model (run in a subprocess per file, under a timeout) |
+| `ctc_forms.py` | Truth-table classification of a CTC; `<=>`/XOR detection; CNF clause estimate |
+| `provenance.py` | `collection`, `family`, `origin_kind`, `origin_evidence` |
+| `text_bound.py` | Lower bound on \|B\| from the `.uvl` text, for rows flamapy did not finish |
+| `shortlist.py` | The probe shortlist rule |
+| `ne_probe.py`, `run_probe.py` | GenerateNE cost probe and its projection over 6 strategies x 3 folds |
+
+## Columns of `candidates.csv`
+
+| Column | Meaning |
+|---|---|
+| `role` | `evaluated` (the paper's five), `reference` (ea2468, linux-2.6.33.3), `candidate`; `*_copy` / `candidate_duplicate` when the structural profile equals an earlier row's (`same_profile_as`) |
+| `collection` | `data/fms`, `UVLHub` (bulk download 2025-03-23), `SoftVarE` (feature-model benchmark zip) |
+| `family` | SoftVarE: `<domain>/<system>`, so version series and re-extractions of one system share it; UVLHub: the uploaded dataset; data/fms: the model |
+| `origin_kind` | `real-world` where a source states it, else `unknown`. No row is marked `synthetic`: no source in the inputs marks a model as generated |
+| `origin_evidence` | The SoftVarE `statistics/Overview.csv` row (origin paper, keywords, publication, source); UVLHub rows have none |
+| `n_features`, `c_tau`, `bias_size` | #features, \|C_tau\| (one per relationship, a group counting once, plus one per CTC), \|B\| from the paper's generator (`bias_source = generator`) or its closed form 2(h_bin + h_grp) + 3 C(k,2) above 20,000 (`closed_form`) |
+| `k`, `n_ctc_features` | Features paired by the cross-tree candidates; features occurring in a CTC |
+| `k_text`, `bias_size_lower_bound` | Only for rows not measured: distinct declared features in the constraints section, counted on the text, and 3 C(k_text, 2) <= \|B\|. `k_text` equals flamapy's `n_ctc_features` on all 3,805 measured rows |
+| `ctc_requires`, `ctc_excludes`, `ctc_other` | CTC forms, decided by truth table over the CTC's own features |
+| `outside_bias`, `outside_bias_share` | Target constraints with no single equivalent candidate in B (CTCs of form `other`, and relationships the generator has no operator for), and their share of \|C_tau\| |
+| `outside_bias_conj` | Of those, the ones not even equivalent to a conjunction of candidates |
+| `ctc_cnf_clauses_est`, `ctc_equiv_xor`, `exclusion` | See below |
+| `satisfiable` | flamapy's answer; empty when SAT was not run (DNF blowup) |
+| `error` | Load/SAT error, or `not measured (timeout N s, run under parallel load)` |
+
+## Exclusion rules
+
+A model with a non-empty `exclusion` cannot be run through the ConGen pipeline as it
+stands. Both rules come from how flamapy 2.6.0.dev4 turns a CTC into clauses
+(`ast.get_clauses()`), which the ConGen oracle (`FmToDiagPysat` in `../explanation`)
+uses; both fixes are deferred to the flamapy 2.9 port.
+
+- **DNF blowup**: the CTCs' distributive CNF needs more than 100,000 clauses
+  (`ctc_cnf_clauses_est`, counted without building it: AND adds, OR multiplies).
+- **`<=>`/XOR mis-encoding**: some CTC has `<=>` or XOR anywhere in its AST
+  (`ctc_equiv_xor` counts such CTCs); flamapy encodes `P <=> Q` as `P => Q` and
+  `P XOR Q` as `Q`.
+
+## Commands
+
+```bash
+PYTHONPATH=. python -m apps.sosym_r2.candidate_table data/fms <uvlhub-dir> <softvare-extract-dir> \
+    --out data/results_sosym_r2/candidates --check-evaluated
+PYTHONPATH=. python -m apps.sosym_r2.shortlist data/results_sosym_r2/candidates/candidates.csv
+```
