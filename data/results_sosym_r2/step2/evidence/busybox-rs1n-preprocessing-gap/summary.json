@@ -1,0 +1,60 @@
+{
+ "_about": "Why busybox-1.18.0 rs_1n GenerateNE cost 4.17 s per negative in the committed run but 1.24 s in the 2026-12-03 harness. Measured 2026-12-04 on the same Apple M1 Pro 16 GB, nothing else running.",
+ "committed": {
+  "data/results_sosym_r1/congen/busybox-1.18.0_rs_1n_cv_incremental.json fold 0": {
+   "negatives": 56,
+   "qx_checks": 800,
+   "shared_preprocessing_runtime_s": 233.5,
+   "s_per_negative": 4.17,
+   "ran": "2026-08-28 12:29 to 2026-08-29 01:06 local, all three folds, alongside one sweep unit (REAL-FM-4 interactive example_first) for the whole 12.62 h: two processes"
+  },
+  "data/results_sosym/congen/partials fold 0 (sequential sweep, commit 85502d6)": {
+   "negatives": 56,
+   "qx_checks": 800,
+   "shared_preprocessing_runtime_s": 302.7,
+   "s_per_negative": 5.41,
+   "ran": "2026-08-24, no other ledger unit overlapping"
+  }
+ },
+ "pipeline_today": {
+  "how": "apps.run_cv on the committed config, fold 0, stopped after GenerateNE (gne_only.py)",
+  "qx_checks": 800,
+  "phase_elapsed_s": 383.035,
+  "s_per_negative_incl_positive_setup": 6.84
+ },
+ "harness_without_tracemalloc": {
+  "kb_positives": 512,
+  "checks": [
+   14,
+   11,
+   15,
+   17
+  ],
+  "seconds": [
+   1.2414,
+   0.9758,
+   1.3218,
+   1.4786
+  ],
+  "s_per_check_mean": 0.0881,
+  "s_per_negative_mean": 1.2544
+ },
+ "harness_with_tracemalloc": {
+  "kb_positives": 512,
+  "checks": [
+   14,
+   11,
+   15,
+   17
+  ],
+  "seconds": [
+   7.8172,
+   4.3673,
+   6.2186,
+   7.024
+  ],
+  "s_per_check_mean": 0.4458,
+  "s_per_negative_mean": 6.3568
+ },
+ "finding": "ConGenRunner.run starts tracemalloc (for memory_peak_mb) before GenerateNE, so every committed ConGen runtime includes its overhead; the harness did not start it. With it, the same four negatives and the same checks take 5.1x as long. The remaining difference between today's pipeline and the August runs is not established."
+}

@@ -1,0 +1,89 @@
+{
+ "busybox-1.18.0": {
+  "n_features": 854,
+  "fm_cnf_clauses": 4903,
+  "fm_cnf_literals": 11495,
+  "strategies": {
+   "rs_1n": {
+    "kb_positives": 512,
+    "negatives_total": 85,
+    "negatives_measured": 4,
+    "generate_seconds": 0.07,
+    "per_negative": [
+     {
+      "assignments": 854,
+      "ne_literals": 1,
+      "checks": 14,
+      "cnf_clauses_loaded": 468742,
+      "task_kb_clauses": 462986,
+      "seconds": 1.2414,
+      "s_per_check": 0.08867
+     },
+     {
+      "assignments": 854,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 468743,
+      "task_kb_clauses": 462987,
+      "seconds": 0.9758,
+      "s_per_check": 0.08871
+     },
+     {
+      "assignments": 854,
+      "ne_literals": 2,
+      "checks": 15,
+      "cnf_clauses_loaded": 468744,
+      "task_kb_clauses": 462988,
+      "seconds": 1.3218,
+      "s_per_check": 0.08812
+     },
+     {
+      "assignments": 854,
+      "ne_literals": 2,
+      "checks": 17,
+      "cnf_clauses_loaded": 468745,
+      "task_kb_clauses": 462989,
+      "seconds": 1.4786,
+      "s_per_check": 0.08698
+     }
+    ],
+    "assignments": {
+     "mean": 854,
+     "min": 854,
+     "max": 854,
+     "sd": 0.0
+    },
+    "ne_literals": {
+     "mean": 1.5,
+     "min": 1,
+     "max": 2,
+     "sd": 0.5
+    },
+    "checks": {
+     "mean": 14.25,
+     "min": 11,
+     "max": 17,
+     "sd": 2.1651
+    },
+    "seconds": {
+     "mean": 1.2544,
+     "min": 0.9758,
+     "max": 1.4786,
+     "sd": 0.1821
+    },
+    "s_per_check": {
+     "mean": 0.0881,
+     "min": 0.08698,
+     "max": 0.08871,
+     "sd": 0.0007
+    },
+    "cnf_clauses_loaded": {
+     "mean": 468743.5,
+     "min": 468742,
+     "max": 468745,
+     "sd": 1.118
+    }
+   }
+  }
+ }
+}
