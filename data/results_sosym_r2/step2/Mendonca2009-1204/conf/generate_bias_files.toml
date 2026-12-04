@@ -1,0 +1,8 @@
+[settings]
+output_dir = "data/results_sosym_r2/step2/Mendonca2009-1204/bias"
+output_format = "both"
+save_statistics = true
+verbose = true
+
+[[models]]
+config = "data/results_sosym_r2/step2/Mendonca2009-1204/bias-config/Mendonca2009-1204.yaml"

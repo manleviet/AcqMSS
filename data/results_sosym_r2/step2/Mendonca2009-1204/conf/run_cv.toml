@@ -1,0 +1,19 @@
+# Step 2 (SoSyM R2): one ConGen fold under RS(n), same settings as model 1 (data/results_sosym_r2/step2/Mendonca2009)
+[general]
+seed = 42
+output_dir = "data/results_sosym_r2/step2/Mendonca2009-1204"
+verbose = false
+
+[evaluation]
+algorithm = "congen"
+n_folds = 3
+solver_name = "glucose4"
+solver_mode = "incremental"
+shuffle_bias = true
+
+[[models]]
+name = "Mendonca2009-1204_rs_1n"
+oracle = "data/results_sosym_r2/step2/Mendonca2009-1204/Mendonca2009-1204.uvl"
+bias = "data/results_sosym_r2/step2/Mendonca2009-1204/bias/Mendonca2009-1204-bias.json"
+examples = "data/results_sosym_r2/step2/Mendonca2009-1204/examples/Mendonca2009-1204_rs_1n.json"
+folds_path = "data/results_sosym_r2/step2/Mendonca2009-1204/folds/Mendonca2009-1204_rs_1n_folds.json"

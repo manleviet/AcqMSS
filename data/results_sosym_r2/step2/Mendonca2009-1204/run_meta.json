@@ -1,0 +1,48 @@
+{
+ "cmd": [
+  "env",
+  "PYTHONPATH=.",
+  "uv",
+  "run",
+  "--no-sync",
+  "python",
+  "-m",
+  "apps.run_cv",
+  "data/results_sosym_r2/step2/Mendonca2009-1204/conf/run_cv.toml",
+  "-o",
+  "data/results_sosym_r2/step2/Mendonca2009-1204",
+  "--folds",
+  "0",
+  "--phase-log",
+  "data/results_sosym_r2/step2/Mendonca2009-1204/phases.jsonl",
+  "--phase-log-interval",
+  "300"
+ ],
+ "cap_s": 28800.0,
+ "start": "2026-12-04T17:35:02+01:00",
+ "top_cpu_before": [
+  "100.7 /Users/manleviet/Applications/PyCharm.app/Contents/MacOS/pycharm",
+  "39.2 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+  "30.4 /Users/manleviet/.local/bin/claude",
+  "12.4 /usr/libexec/corebrightnessd",
+  "10.1 /usr/libexec/spotlightknowledged.updater",
+  "8.1 /System/Library/CoreServices/ControlCenter.app/Contents/MacOS/ControlCenter",
+  "7.2 /usr/libexec/dasd",
+  "5.2 /sbin/launchd"
+ ],
+ "pid": 15753,
+ "cap_hit": false,
+ "end": "2026-12-04T18:14:31+01:00",
+ "wall_s": 2369.4,
+ "returncode": 0,
+ "top_cpu_after": [
+  "17.4 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+  "6.9 /System/Library/ExtensionKit/Extensions/WallpaperAerialsExtension.appex/Contents/MacOS/WallpaperAerialsExtension",
+  "3.3 /System/Library/Frameworks/VideoToolbox.framework/Versions/A/XPCServices/VTDecoderXPCService.xpc/Contents/MacOS/VTDecoderXPCService",
+  "1.0 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds",
+  "0.8 /Users/manleviet/Applications/PyCharm.app/Contents/MacOS/pycharm",
+  "0.6 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+  "0.5 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores",
+  "0.2 /System/Library/CoreServices/ControlCenter.app/Contents/MacOS/ControlCenter"
+ ]
+}
