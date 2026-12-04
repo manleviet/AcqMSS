@@ -103,7 +103,7 @@ On the five evaluated models each value is >= the committed count, and the rs co
 
 **Run.** 2026-12-03, 21:22–21:28, on the machine above: busybox calibration first, then the seven, one at a time. Three negatives were timed per model. Outputs are in `data/results_sosym_r2/probe/probe.{csv,json}`.
 
-| Family | Model | Status | #F | \|B\| (probe = table) | KB E+ | s per negative (3 timed) | QX checks / neg | GenerateNE runs, full protocol | Projected preprocessing |
+| Family | Model | Status | #F | \|B\| (probe = table) | KB E+ | s per negative (3 timed) | QX checks / neg | GenerateNE runs, full protocol | Projected preprocessing (upper bound) |
 |---|---|---|---|---|---|---|---|---|---|
 | data/fms (calibration) | busybox-1.18.0 | finished | 854 | 6,635 | 1,537 | 3.72, 3.68, 4.91 (mean 4.10) | 16.7 | 1,106 | 1.26 h |
 | systems_software/soletta | Pett2023-2015-06-30_18-40-26 | finished | 100 | 14,751 | 180 | 0.12, 0.11, 0.12 (0.115) | 8.0 | 182 | 21 s |
@@ -114,7 +114,32 @@ On the five evaluated models each value is >= the committed count, and the rs co
 | deep_learning/cnn-architecture | Ghamizi2019-light | finished | 3,296 | 17,381 | 5,933 | 72.3, 75.7, 65.9 (71.3) | 14.0 | 4,050 | 80.2 h |
 | systems_software/windows | Mendonca2009-7 | **failed** | 335 | (18,136) | – | – | – | – | – |
 
-**Calibration.** The committed ConGen run of busybox-1.18.0 (`data/results_sosym_r1/congen/busybox-1.18.0_rs_1n_cv_incremental.json`, fold 0) recorded 4.17 s mean `shared_preprocessing_runtime` over 56 negatives, with 14.3 QuickXplain checks per negative. The probe measures 4.10 s and 16.7 checks with a larger KB (the rs_3n positives). The two are consistent, but they are not a same-machine comparison: the committed run's machine is not recorded in that file.
+**The projection is an upper bound, not an estimate** (corrected 2026-12-04). "Projected preprocessing" multiplies the rs_3n rate per negative by every GenerateNE run of the full protocol. rs_3n has the most positives of the six samplings, and the per-negative cost grows with the positives the task KB holds (table below). The other five samplings are cheaper. For example, the committed busybox seconds per negative are 0.26 for 2cov, 0.31–0.45 for rs_m, 2.1 for ff and 4.0 for rs_1n. The column therefore bounds preprocessing from above.
+
+**Where the per-negative cost comes from** (measured 2026-12-04, same machine, `GenerateNE._process_testcase` timed per negative).
+- Each QuickXplain check builds a non-incremental checker that loads the oracle CNF plus the whole task KB: the bias clauses, about n guard clauses per positive, and the NE clauses built so far.
+- The number of checks per negative barely moves (10 to 16). The time per check follows the task-KB size.
+- Before minimization a negative is always n assignments; after it, 1 to 2 literals.
+
+| Model | n | Sampling | KB E+ | Task KB (clauses, mean) | Negatives timed | QX checks / neg | s / check | s / neg (min–max) |
+|---|---|---|---|---|---|---|---|---|
+| busybox-1.18.0 | 854 | rs_3n | 1,537 | 1,339,366 | 10 | 16.4 | 0.241 | 3.94 (2.68–5.09) |
+| busybox-1.18.0 | 854 | rs_1n | 512 | 462,990 | 10 | 14.4 | 0.086 | 1.24 (0.94–1.45) |
+| soletta (Pett2023-2015-06-30_18-40-26) | 100 | rs_3n | 180 | 63,044 | 30 | 10.1 | 0.015 | 0.149 (0.114–0.218) |
+| decisional (Mendonca2009) | 142 | rs_3n | 256 | 93,786 | 42 | 10.9 | 0.021 | 0.225 (0.178–0.387) |
+| berkeleydb (Hierons2020) | 117 | rs_3n | 15 | 52,308 | 35 | 9.7 | 0.013 | 0.130 (0.114–0.164) |
+| ubuntu (Mendonca2009-1204) | 267 | rs_3n | 480 | 164,238 | 80 | 12.8 | 0.034 | 0.430 (0.351–0.556) |
+| uClibc (Knüppel2017) | 313 | rs_3n | 564 | 266,153 | 93 | 10.4 | 0.071 | 0.736 (0.684–1.096) |
+| windows (Mendonca2009-7) | 335 | rs_3n | 603 | 261,404 | 100 | 13.0 | 0.054 | 0.696 (0.576–0.999) |
+| Ghamizi2019-light | 3,296 | rs_3n | 5,933 | 19,657,162 | 2 | 14.5 | 4.99 | 72.4 (70.0–74.8) |
+
+KB E+ is two thirds of the sampling's positives, the share a training fold holds. With no positives in the task KB the same busybox negatives take 0.09–0.11 s each, and Ghamizi's 0.49 s.
+
+**Calibration (corrected 2026-12-04).** The committed ConGen run of busybox-1.18.0 (`data/results_sosym_r1/congen/busybox-1.18.0_rs_1n_cv_incremental.json`, fold 0) recorded 4.17 s mean `shared_preprocessing_runtime` over 56 negatives, with 14.3 QuickXplain checks per negative. The probe's 4.10 s is **not** a calibration against it, because the two were measured under different conditions:
+- 4.10 s was measured with the rs_3n positives in the task KB (1,537);
+- 4.17 s is the committed rs_1n fold (512 positives).
+
+Their closeness is a coincidence of two different workloads. Under the committed run's own condition (rs_1n, 512 positives) the per-negative time measured today is 1.24 s, with the same number of checks. That gap is traced separately.
 
 The same committed fold also shows the limit of this projection. Preprocessing took 234 s of the fold's 14,769 s; AcqMss and Reduce took the rest. **Projected preprocessing therefore orders the models, but it does not predict the cost of a full run.** Step 2 measures that cost.
 
@@ -128,7 +153,7 @@ The same committed fold also shows the limit of this projection. Preprocessing t
 
 ## Proposal for step 2 (not started; waiting for approval)
 
-**The rule as stated** (lowest projected preprocessing) picks soletta (21 s), berkeleydb (25 s), decisional (52 s) and ubuntu (2.6 min).
+**The rule as stated** (lowest projected preprocessing, an upper bound) picks soletta (21 s), berkeleydb (25 s), decisional (52 s) and ubuntu (2.6 min).
 
 **Proposed instead: soletta, decisional, ubuntu and uClibc.** uClibc replaces berkeleydb, for two reasons:
 - **The \|B\| spread.** The rule's four all sit in the low band (10,820 to 14,751). uClibc, at 27,968, is the only finished model in the middle band other than Ghamizi. Its projected preprocessing is still only 5.1 min.
@@ -148,4 +173,4 @@ The same committed fold also shows the limit of this projection. Preprocessing t
 1. **windows.** Should `apps/generate_bias_config.py` quote feature names, so that windows (and any `On`/`Off`/`yes`/`no` model) can run? It is a change to an existing app, and it also touches the five evaluated models' bias files only if they are regenerated. Their names are unaffected.
 2. **Step 2 selection.** Should step 2 use the proposed four (soletta, decisional, ubuntu, uClibc), or follow the rule strictly (with berkeleydb instead of uClibc)?
 3. **Mid-fold stops.** For the step-2 cap, should a run stopped inside its single fold report the per-phase checks read from a streamed log? run_cv's partials are per fold, so a stopped single-fold run would otherwise report nothing.
-4. **The machine.** The probe ran on an M1 Pro, 16 GB, not the M4 Pro the paper reports its runtimes on. The calibration matches the committed busybox rate within 2%, but the paper should name the machine with these figures.
+4. **The machine (settled 2026-12-04).** Every run of this project, published and new, was made on the same Apple M1 Pro, 16 GB. The manuscript's "Apple M4 Pro, 48 GB, macOS 15" is an error and will be corrected in the paper to "Apple M1 Pro, 16 GB", with no operating-system version.
