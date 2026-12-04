@@ -1,0 +1,8 @@
+[folds]
+seed = 82
+n_folds = 3
+output_dir = "data/results_sosym_r2/step2/Mendonca2009/folds"
+
+[[models]]
+name = "Mendonca2009_rs_1n"
+examples = "data/results_sosym_r2/step2/Mendonca2009/examples/Mendonca2009_rs_1n.json"

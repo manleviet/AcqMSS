@@ -1,0 +1,9 @@
+[general]
+seed = 82
+output_dir = "data/results_sosym_r2/step2/Mendonca2009/examples"
+verbose = true
+strategies = ["rs_1n"]
+
+[[models]]
+path = "data/results_sosym_r2/step2/Mendonca2009/Mendonca2009.uvl"
+n = 142

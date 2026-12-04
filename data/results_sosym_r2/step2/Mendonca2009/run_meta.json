@@ -1,0 +1,28 @@
+{
+ "cmd": [
+  "env",
+  "PYTHONPATH=.",
+  "uv",
+  "run",
+  "--no-sync",
+  "python",
+  "-m",
+  "apps.run_cv",
+  "data/results_sosym_r2/step2/Mendonca2009/conf/run_cv.toml",
+  "-o",
+  "data/results_sosym_r2/step2/Mendonca2009",
+  "--folds",
+  "0",
+  "--phase-log",
+  "data/results_sosym_r2/step2/Mendonca2009/phases.jsonl",
+  "--phase-log-interval",
+  "300"
+ ],
+ "cap_s": 14400.0,
+ "start": "2026-12-04T03:53:34+01:00",
+ "pid": 40203,
+ "cap_hit": false,
+ "end": "2026-12-04T04:07:34+01:00",
+ "wall_s": 840.2,
+ "returncode": 0
+}

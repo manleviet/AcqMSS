@@ -1,0 +1,606 @@
+# Bias Config for Mendonca2009 Feature Model
+# Auto-generated from feature model
+
+name: Mendonca2009
+
+# List of all features in the model
+features:
+  - DecISIonAL
+  - BusinessDrivers
+  - Customerssegmentationanddebugging
+  - Planningandbudgetingformarketing
+  - Managedataandlists
+  - Marketinganalysis
+  - Campaignmanagement
+  - Easemarketingandadvertisingtasks
+  - Managepotentialcustomersandresponses
+  - Reducesalescycles
+  - Increasesalesclosurerates
+  - Improvecustomersretention
+  - Implementanewsalesprocess
+  - Managecustomerinformation
+  - Managecustomercases
+  - Recordcustomerserviceshistory
+  - Increasecustomersbase
+  - Implementacustomerserviceprocess
+  - Improveclientsknowledge
+  - Measurecustomerssatisfaction
+  - Humanresourcescontrol
+  - Newprocessesofhumanresources
+  - Recruitment
+  - Biodata_cv
+  - Positionsanalysis_organizationalstructure
+  - Payrollandsalariesmanagement
+  - Performanceevaluation
+  - Educationandtraning
+  - Personalwellness_Benefits
+  - Workplacehealth
+  - Processesandorganizationchartmodeling
+  - Newfinancialprocesses
+  - Implementcontrolsoverfinancialprocesses
+  - Accountmanagement
+  - Accountspayablemanagement_Providers
+  - Costingsystems
+  - Fixedassetsfinancialmanagement
+  - Bankreconciliationmanagement
+  - Investmentcontrol
+  - Financialobligationmanagement
+  - Treasury
+  - Analyticalaccounting
+  - Budgetcontrolandmanagement
+  - Capitalassetsmanagement
+  - Stockmanagement
+  - Storagemanagement
+  - Purchasemanagement
+  - Fixedassetsmanagement
+  - Foreigntrade
+  - Insurance
+  - Productionordersmanagement
+  - Purchaseordersmanagement
+  - Capacityneedsplanning
+  - Supplyplanning
+  - Decreasedeliverytime
+  - Integrationwithproviders
+  - Providersmanagement
+  - Rawmaterialsmanagement
+  - Winerymanagement
+  - Performcostscontrol
+  - Orderanddeliverymanagement
+  - Contactsmanagement
+  - Modifyworkflowprocesses
+  - Improveresponsiveness
+  - Budgetmanagement
+  - Createandconsolidatereports
+  - Searchtrendsandrelations
+  - Shareknowledge
+  - Organizeserviceresources
+  - Billingandreturn
+  - Portfolio
+  - Pricesanddiscountsmanagement
+  - Promotionsmanagement
+  - Feesandincentivesmanagement
+  - Commercialvisitmanagement
+  - Importsandexports
+  - Servicecontractmanagement
+  - Budgetcostsandtime
+  - Automatebilling
+  - Predictavailabilities
+  - Costsandconsumptionstracking
+  - Plancapacities
+  - Planandmanagewineryandstoragecapacity
+  - Merchandisetransportmanagement
+  - Internationaltransportlogistics
+  - Providerrelationsmanagement
+  - Demandmanagement
+  - EnterpiseInformationSystemandCapabilities
+  - CustomerRelationshipManagement_CRM
+  - EnterpriseResourcePlanning_ERP
+  - SupplyChainManagement_SCM
+  - CRM_Marketingmodule
+  - CRM_Salesmodule
+  - CRM_Customersmodule
+  - ERP_Humanresourcesmodule
+  - ERP_Financialmodule
+  - ERP_Administrativemodule
+  - ERP_Productionmodule
+  - ERP_Clientsmodule
+  - ERP_Supplymanagementmodule
+  - ERP_BusinessIntelligencemodule
+  - ERP_Marketingandsalesmodule
+  - ERP_Providersmanagementmodule
+  - ImplementationType
+  - Adquireanewsystem
+  - Adaptanexistingsystem
+  - Outsourcing
+  - Outsourcecustomization
+  - Outsourcemostofthedevelopmentandintegration
+  - Outsourcethemanagementofacompletebusinessprocess
+  - Outsourcetheimplementationprojectmanagement
+  - SolutionType
+  - Commercial
+  - OpenSource
+  - DeploymentModel
+  - Onpremise
+  - SofwareasaService_SaaS
+  - InfrastructureasaService_IaaS
+  - ImplementationModel
+  - BigBang
+  - Implementationbyphases
+  - Implementationbyprocesses
+  - MaintenanceModel
+  - Providercontract
+  - Specializedprovidercontract
+  - Internalmaintenance
+  - Nomaintenance
+  - EvaluationApproach
+  - RFP_Requestforproposal
+  - Externalconsultancy
+  - Internalevaluation
+  - TargetPlatform
+  - Systemsupportedonanexistingplatform
+  - Systemsupportedonanewplatform
+  - IntegrationApproach
+  - Middleware
+  - Owndevelopment
+  - Byprovider
+  - FinancingModel
+  - Ownresources
+  - Credit
+  - Leasing
+
+# Leaf features (features with no children)
+leaf_features:
+  - Customerssegmentationanddebugging
+  - Planningandbudgetingformarketing
+  - Managedataandlists
+  - Marketinganalysis
+  - Campaignmanagement
+  - Easemarketingandadvertisingtasks
+  - Managepotentialcustomersandresponses
+  - Reducesalescycles
+  - Increasesalesclosurerates
+  - Improvecustomersretention
+  - Implementanewsalesprocess
+  - Managecustomerinformation
+  - Managecustomercases
+  - Recordcustomerserviceshistory
+  - Increasecustomersbase
+  - Implementacustomerserviceprocess
+  - Improveclientsknowledge
+  - Measurecustomerssatisfaction
+  - Humanresourcescontrol
+  - Newprocessesofhumanresources
+  - Recruitment
+  - Biodata_cv
+  - Positionsanalysis_organizationalstructure
+  - Payrollandsalariesmanagement
+  - Performanceevaluation
+  - Educationandtraning
+  - Personalwellness_Benefits
+  - Workplacehealth
+  - Processesandorganizationchartmodeling
+  - Newfinancialprocesses
+  - Implementcontrolsoverfinancialprocesses
+  - Accountmanagement
+  - Accountspayablemanagement_Providers
+  - Costingsystems
+  - Fixedassetsfinancialmanagement
+  - Bankreconciliationmanagement
+  - Investmentcontrol
+  - Financialobligationmanagement
+  - Treasury
+  - Analyticalaccounting
+  - Budgetcontrolandmanagement
+  - Capitalassetsmanagement
+  - Stockmanagement
+  - Storagemanagement
+  - Purchasemanagement
+  - Fixedassetsmanagement
+  - Foreigntrade
+  - Insurance
+  - Productionordersmanagement
+  - Purchaseordersmanagement
+  - Capacityneedsplanning
+  - Supplyplanning
+  - Decreasedeliverytime
+  - Integrationwithproviders
+  - Providersmanagement
+  - Rawmaterialsmanagement
+  - Winerymanagement
+  - Performcostscontrol
+  - Orderanddeliverymanagement
+  - Contactsmanagement
+  - Modifyworkflowprocesses
+  - Improveresponsiveness
+  - Budgetmanagement
+  - Createandconsolidatereports
+  - Searchtrendsandrelations
+  - Shareknowledge
+  - Organizeserviceresources
+  - Billingandreturn
+  - Portfolio
+  - Pricesanddiscountsmanagement
+  - Promotionsmanagement
+  - Feesandincentivesmanagement
+  - Commercialvisitmanagement
+  - Importsandexports
+  - Servicecontractmanagement
+  - Budgetcostsandtime
+  - Automatebilling
+  - Predictavailabilities
+  - Costsandconsumptionstracking
+  - Plancapacities
+  - Planandmanagewineryandstoragecapacity
+  - Merchandisetransportmanagement
+  - Internationaltransportlogistics
+  - Providerrelationsmanagement
+  - Demandmanagement
+  - SupplyChainManagement_SCM
+  - CRM_Marketingmodule
+  - CRM_Salesmodule
+  - CRM_Customersmodule
+  - ERP_Humanresourcesmodule
+  - ERP_Financialmodule
+  - ERP_Administrativemodule
+  - ERP_Productionmodule
+  - ERP_Clientsmodule
+  - ERP_Supplymanagementmodule
+  - ERP_BusinessIntelligencemodule
+  - ERP_Marketingandsalesmodule
+  - ERP_Providersmanagementmodule
+  - Adquireanewsystem
+  - Adaptanexistingsystem
+  - Outsourcecustomization
+  - Outsourcemostofthedevelopmentandintegration
+  - Outsourcethemanagementofacompletebusinessprocess
+  - Outsourcetheimplementationprojectmanagement
+  - Commercial
+  - OpenSource
+  - Onpremise
+  - SofwareasaService_SaaS
+  - InfrastructureasaService_IaaS
+  - BigBang
+  - Implementationbyphases
+  - Implementationbyprocesses
+  - Providercontract
+  - Specializedprovidercontract
+  - Internalmaintenance
+  - Nomaintenance
+  - RFP_Requestforproposal
+  - Externalconsultancy
+  - Internalevaluation
+  - Systemsupportedonanexistingplatform
+  - Systemsupportedonanewplatform
+  - Middleware
+  - Owndevelopment
+  - Byprovider
+  - Ownresources
+  - Credit
+  - Leasing
+
+# Hierarchical relationship candidates
+# The generator will create constraints with allowed operators based on relationship_type
+hierarchical_candidates:
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: DecISIonAL
+    children: [BusinessDrivers]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: BusinessDrivers
+    children: [Customerssegmentationanddebugging, Planningandbudgetingformarketing, Managedataandlists, Marketinganalysis, Campaignmanagement, Easemarketingandadvertisingtasks, Managepotentialcustomersandresponses, Reducesalescycles, Increasesalesclosurerates, Improvecustomersretention, Implementanewsalesprocess, Managecustomerinformation, Managecustomercases, Recordcustomerserviceshistory, Increasecustomersbase, Implementacustomerserviceprocess, Improveclientsknowledge, Measurecustomerssatisfaction, Humanresourcescontrol, Newprocessesofhumanresources, Recruitment, Biodata_cv, Positionsanalysis_organizationalstructure, Payrollandsalariesmanagement, Performanceevaluation, Educationandtraning, Personalwellness_Benefits, Workplacehealth, Processesandorganizationchartmodeling, Newfinancialprocesses, Implementcontrolsoverfinancialprocesses, Accountmanagement, Accountspayablemanagement_Providers, Costingsystems, Fixedassetsfinancialmanagement, Bankreconciliationmanagement, Investmentcontrol, Financialobligationmanagement, Treasury, Analyticalaccounting, Budgetcontrolandmanagement, Capitalassetsmanagement, Stockmanagement, Storagemanagement, Purchasemanagement, Fixedassetsmanagement, Foreigntrade, Insurance, Productionordersmanagement, Purchaseordersmanagement, Capacityneedsplanning, Supplyplanning, Decreasedeliverytime, Integrationwithproviders, Providersmanagement, Rawmaterialsmanagement, Winerymanagement, Performcostscontrol, Orderanddeliverymanagement, Contactsmanagement, Modifyworkflowprocesses, Improveresponsiveness, Budgetmanagement, Createandconsolidatereports, Searchtrendsandrelations, Shareknowledge, Organizeserviceresources, Billingandreturn, Portfolio, Pricesanddiscountsmanagement, Promotionsmanagement, Feesandincentivesmanagement, Commercialvisitmanagement, Importsandexports, Servicecontractmanagement, Budgetcostsandtime, Automatebilling, Predictavailabilities, Costsandconsumptionstracking, Plancapacities, Planandmanagewineryandstoragecapacity, Merchandisetransportmanagement, Internationaltransportlogistics, Providerrelationsmanagement, Demandmanagement]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: DecISIonAL
+    children: [EnterpiseInformationSystemandCapabilities]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: EnterpiseInformationSystemandCapabilities
+    children: [CustomerRelationshipManagement_CRM, EnterpriseResourcePlanning_ERP, SupplyChainManagement_SCM]
+    relationship_type: group
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: CustomerRelationshipManagement_CRM
+    children: [CRM_Marketingmodule, CRM_Salesmodule, CRM_Customersmodule]
+    relationship_type: group
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: EnterpriseResourcePlanning_ERP
+    children: [ERP_Humanresourcesmodule, ERP_Financialmodule, ERP_Administrativemodule, ERP_Productionmodule, ERP_Clientsmodule, ERP_Supplymanagementmodule, ERP_BusinessIntelligencemodule, ERP_Marketingandsalesmodule, ERP_Providersmanagementmodule]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: DecISIonAL
+    children: [ImplementationType]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: ImplementationType
+    children: [Adquireanewsystem, Adaptanexistingsystem]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: DecISIonAL
+    children: [Outsourcing]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: Outsourcing
+    children: [Outsourcecustomization, Outsourcemostofthedevelopmentandintegration, Outsourcethemanagementofacompletebusinessprocess, Outsourcetheimplementationprojectmanagement]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: DecISIonAL
+    children: [SolutionType]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: SolutionType
+    children: [Commercial, OpenSource]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: DecISIonAL
+    children: [DeploymentModel]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: DeploymentModel
+    children: [Onpremise, SofwareasaService_SaaS, InfrastructureasaService_IaaS]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: DecISIonAL
+    children: [ImplementationModel]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: ImplementationModel
+    children: [BigBang, Implementationbyphases, Implementationbyprocesses]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: DecISIonAL
+    children: [MaintenanceModel]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: MaintenanceModel
+    children: [Providercontract, Specializedprovidercontract, Internalmaintenance, Nomaintenance]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: DecISIonAL
+    children: [EvaluationApproach]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: EvaluationApproach
+    children: [RFP_Requestforproposal, Externalconsultancy, Internalevaluation]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: DecISIonAL
+    children: [TargetPlatform]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: TargetPlatform
+    children: [Systemsupportedonanexistingplatform, Systemsupportedonanewplatform]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: DecISIonAL
+    children: [IntegrationApproach]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: IntegrationApproach
+    children: [Middleware, Owndevelopment, Byprovider]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: DecISIonAL
+    children: [FinancingModel]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: FinancingModel
+    children: [Ownresources, Credit, Leasing]
+    relationship_type: group
+
+# Cross-tree constraint candidates
+# Original cross-tree constraints from feature model:
+#   (Constraint 0) OR[NOT[Commercialvisitmanagement][]][ERP_Marketingandsalesmodule]
+#   (Constraint 1) OR[NOT[Importsandexports][]][ERP_Marketingandsalesmodule]
+#   (Constraint 2) OR[NOT[Servicecontractmanagement][]][ERP_Marketingandsalesmodule]
+#   (Constraint 3) OR[NOT[Budgetcostsandtime][]][ERP_Providersmanagementmodule]
+#   (Constraint 4) OR[NOT[Fixedassetsfinancialmanagement][]][ERP_Financialmodule]
+#   (Constraint 5) OR[NOT[Investmentcontrol][]][ERP_Financialmodule]
+#   (Constraint 6) OR[NOT[Bankreconciliationmanagement][]][ERP_Financialmodule]
+#   (Constraint 7) OR[NOT[Treasury][]][ERP_Financialmodule]
+#   (Constraint 8) OR[NOT[Financialobligationmanagement][]][ERP_Financialmodule]
+#   (Constraint 9) OR[NOT[Budgetcontrolandmanagement][]][ERP_Financialmodule]
+#   (Constraint 10) OR[NOT[Analyticalaccounting][]][ERP_Financialmodule]
+#   (Constraint 11) OR[NOT[Improvecustomersretention][]][CRM_Salesmodule]
+#   (Constraint 12) OR[NOT[Implementanewsalesprocess][]][CRM_Salesmodule]
+#   (Constraint 13) OR[NOT[Managecustomerinformation][]][CRM_Customersmodule]
+#   (Constraint 14) OR[NOT[Capitalassetsmanagement][]][ERP_Financialmodule]
+#   (Constraint 15) OR[NOT[Stockmanagement][]][ERP_Administrativemodule]
+#   (Constraint 16) OR[NOT[Storagemanagement][]][ERP_Administrativemodule]
+#   (Constraint 17) OR[NOT[Automatebilling][]][ERP_Providersmanagementmodule]
+#   (Constraint 18) OR[NOT[Managedataandlists][]][CRM_Marketingmodule]
+#   (Constraint 19) OR[NOT[Costsandconsumptionstracking][]][ERP_Providersmanagementmodule]
+#   (Constraint 20) OR[NOT[Marketinganalysis][]][CRM_Marketingmodule]
+#   (Constraint 21) OR[NOT[Predictavailabilities][]][ERP_Providersmanagementmodule]
+#   (Constraint 22) OR[NOT[Campaignmanagement][]][CRM_Marketingmodule]
+#   (Constraint 23) OR[NOT[Easemarketingandadvertisingtasks][]][CRM_Marketingmodule]
+#   (Constraint 24) OR[NOT[Plancapacities][]][ERP_Providersmanagementmodule]
+#   (Constraint 25) OR[NOT[Managepotentialcustomersandresponses][]][CRM_Marketingmodule]
+#   (Constraint 26) OR[NOT[Reducesalescycles][]][CRM_Salesmodule]
+#   (Constraint 27) OR[NOT[Increasesalesclosurerates][]][CRM_Salesmodule]
+#   (Constraint 28) OR[NOT[Managecustomerinformation][]][ERP_Marketingandsalesmodule]
+#   (Constraint 29) OR[NOT[Recordcustomerserviceshistory][]][ERP_Marketingandsalesmodule]
+#   (Constraint 30) OR[NOT[Demandmanagement][]][SupplyChainManagement_SCM]
+#   (Constraint 31) OR[NOT[Campaignmanagement][]][ERP_Marketingandsalesmodule]
+#   (Constraint 32) OR[NOT[Accountmanagement][]][ERP_Financialmodule]
+#   (Constraint 33) OR[NOT[Recruitment][]][ERP_Humanresourcesmodule]
+#   (Constraint 34) OR[NOT[Organizeserviceresources][]][ERP_Marketingandsalesmodule]
+#   (Constraint 35) OR[NOT[Educationandtraning][]][ERP_Humanresourcesmodule]
+#   (Constraint 36) OR[NOT[Payrollandsalariesmanagement][]][ERP_Humanresourcesmodule]
+#   (Constraint 37) OR[NOT[Positionsanalysis_organizationalstructure][]][ERP_Humanresourcesmodule]
+#   (Constraint 38) OR[NOT[Biodata_cv][]][ERP_Humanresourcesmodule]
+#   (Constraint 39) OR[NOT[Implementcontrolsoverfinancialprocesses][]][ERP_Financialmodule]
+#   (Constraint 40) OR[NOT[Newfinancialprocesses][]][ERP_Financialmodule]
+#   (Constraint 41) OR[NOT[Processesandorganizationchartmodeling][]][ERP_Humanresourcesmodule]
+#   (Constraint 42) OR[NOT[Workplacehealth][]][ERP_Humanresourcesmodule]
+#   (Constraint 43) OR[NOT[Newprocessesofhumanresources][]][ERP_Humanresourcesmodule]
+#   (Constraint 44) OR[NOT[Accountspayablemanagement_Providers][]][ERP_Financialmodule]
+#   (Constraint 45) OR[NOT[Costingsystems][]][ERP_Financialmodule]
+#   (Constraint 46) OR[NOT[Portfolio][]][ERP_Marketingandsalesmodule]
+#   (Constraint 47) OR[NOT[Increasecustomersbase][]][CRM_Customersmodule]
+#   (Constraint 48) OR[NOT[Billingandreturn][]][ERP_Marketingandsalesmodule]
+#   (Constraint 49) OR[NOT[Managecustomercases][]][CRM_Customersmodule]
+#   (Constraint 50) OR[NOT[Recordcustomerserviceshistory][]][CRM_Customersmodule]
+#   (Constraint 51) OR[NOT[Measurecustomerssatisfaction][]][CRM_Customersmodule]
+#   (Constraint 52) OR[NOT[Feesandincentivesmanagement][]][ERP_Marketingandsalesmodule]
+#   (Constraint 53) OR[NOT[Humanresourcescontrol][]][ERP_Humanresourcesmodule]
+#   (Constraint 54) OR[NOT[Promotionsmanagement][]][ERP_Marketingandsalesmodule]
+#   (Constraint 55) OR[NOT[Implementacustomerserviceprocess][]][CRM_Customersmodule]
+#   (Constraint 56) OR[NOT[Pricesanddiscountsmanagement][]][ERP_Marketingandsalesmodule]
+#   (Constraint 57) OR[NOT[Improveclientsknowledge][]][CRM_Customersmodule]
+#   (Constraint 58) OR[NOT[Contactsmanagement][]][ERP_Clientsmodule]
+#   (Constraint 59) OR[NOT[Modifyworkflowprocesses][]][SupplyChainManagement_SCM]
+#   (Constraint 60) OR[NOT[Orderanddeliverymanagement][]][ERP_Productionmodule]
+#   (Constraint 61) OR[NOT[Rawmaterialsmanagement][]][ERP_Productionmodule]
+#   (Constraint 62) OR[NOT[Providersmanagement][]][ERP_Productionmodule]
+#   (Constraint 63) OR[NOT[Performcostscontrol][]][ERP_Productionmodule]
+#   (Constraint 64) OR[NOT[Winerymanagement][]][ERP_Productionmodule]
+#   (Constraint 65) OR[NOT[Planandmanagewineryandstoragecapacity][]][SupplyChainManagement_SCM]
+#   (Constraint 66) OR[NOT[Merchandisetransportmanagement][]][SupplyChainManagement_SCM]
+#   (Constraint 67) OR[NOT[Internationaltransportlogistics][]][SupplyChainManagement_SCM]
+#   (Constraint 68) OR[NOT[Providerrelationsmanagement][]][SupplyChainManagement_SCM]
+#   (Constraint 69) OR[NOT[Improveresponsiveness][]][SupplyChainManagement_SCM]
+#   (Constraint 70) OR[NOT[Customerssegmentationanddebugging][]][CRM_Marketingmodule]
+#   (Constraint 71) OR[NOT[Planningandbudgetingformarketing][]][CRM_Marketingmodule]
+#   (Constraint 72) OR[NOT[Searchtrendsandrelations][]][ERP_BusinessIntelligencemodule]
+#   (Constraint 73) OR[NOT[Shareknowledge][]][ERP_BusinessIntelligencemodule]
+#   (Constraint 74) OR[NOT[Budgetmanagement][]][ERP_BusinessIntelligencemodule]
+#   (Constraint 75) OR[NOT[Createandconsolidatereports][]][ERP_BusinessIntelligencemodule]
+#   (Constraint 76) OR[NOT[Modifyworkflowprocesses][]][ERP_Supplymanagementmodule]
+#   (Constraint 77) OR[NOT[Improveresponsiveness][]][ERP_Supplymanagementmodule]
+#   (Constraint 78) OR[NOT[Capacityneedsplanning][]][ERP_Productionmodule]
+#   (Constraint 79) OR[NOT[Purchaseordersmanagement][]][ERP_Productionmodule]
+#   (Constraint 80) OR[NOT[Productionordersmanagement][]][ERP_Productionmodule]
+#   (Constraint 81) OR[NOT[Insurance][]][ERP_Administrativemodule]
+#   (Constraint 82) OR[NOT[Foreigntrade][]][ERP_Administrativemodule]
+#   (Constraint 83) OR[NOT[Fixedassetsmanagement][]][ERP_Administrativemodule]
+#   (Constraint 84) OR[NOT[Purchasemanagement][]][ERP_Administrativemodule]
+#   (Constraint 85) OR[NOT[Decreasedeliverytime][]][ERP_Productionmodule]
+#   (Constraint 86) OR[NOT[Integrationwithproviders][]][ERP_Productionmodule]
+#   (Constraint 87) OR[NOT[Supplyplanning][]][ERP_Productionmodule]
+#
+# cross_tree_mode: 'all' generates requires/excludes for all feature pairs
+#                  'leaf' generates only between leaf features
+#                  'extracted' generates only between features from CTCs
+cross_tree_candidates:
+  cross_tree_mode: extracted
+  cross_tree_features:
+    - Accountmanagement
+    - Accountspayablemanagement_Providers
+    - Analyticalaccounting
+    - Automatebilling
+    - Bankreconciliationmanagement
+    - Billingandreturn
+    - Biodata_cv
+    - Budgetcontrolandmanagement
+    - Budgetcostsandtime
+    - Budgetmanagement
+    - CRM_Customersmodule
+    - CRM_Marketingmodule
+    - CRM_Salesmodule
+    - Campaignmanagement
+    - Capacityneedsplanning
+    - Capitalassetsmanagement
+    - Commercialvisitmanagement
+    - Contactsmanagement
+    - Costingsystems
+    - Costsandconsumptionstracking
+    - Createandconsolidatereports
+    - Customerssegmentationanddebugging
+    - Decreasedeliverytime
+    - Demandmanagement
+    - ERP_Administrativemodule
+    - ERP_BusinessIntelligencemodule
+    - ERP_Clientsmodule
+    - ERP_Financialmodule
+    - ERP_Humanresourcesmodule
+    - ERP_Marketingandsalesmodule
+    - ERP_Productionmodule
+    - ERP_Providersmanagementmodule
+    - ERP_Supplymanagementmodule
+    - Easemarketingandadvertisingtasks
+    - Educationandtraning
+    - Feesandincentivesmanagement
+    - Financialobligationmanagement
+    - Fixedassetsfinancialmanagement
+    - Fixedassetsmanagement
+    - Foreigntrade
+    - Humanresourcescontrol
+    - Implementacustomerserviceprocess
+    - Implementanewsalesprocess
+    - Implementcontrolsoverfinancialprocesses
+    - Importsandexports
+    - Improveclientsknowledge
+    - Improvecustomersretention
+    - Improveresponsiveness
+    - Increasecustomersbase
+    - Increasesalesclosurerates
+    - Insurance
+    - Integrationwithproviders
+    - Internationaltransportlogistics
+    - Investmentcontrol
+    - Managecustomercases
+    - Managecustomerinformation
+    - Managedataandlists
+    - Managepotentialcustomersandresponses
+    - Marketinganalysis
+    - Measurecustomerssatisfaction
+    - Merchandisetransportmanagement
+    - Modifyworkflowprocesses
+    - Newfinancialprocesses
+    - Newprocessesofhumanresources
+    - Orderanddeliverymanagement
+    - Organizeserviceresources
+    - Payrollandsalariesmanagement
+    - Performcostscontrol
+    - Planandmanagewineryandstoragecapacity
+    - Plancapacities
+    - Planningandbudgetingformarketing
+    - Portfolio
+    - Positionsanalysis_organizationalstructure
+    - Predictavailabilities
+    - Pricesanddiscountsmanagement
+    - Processesandorganizationchartmodeling
+    - Productionordersmanagement
+    - Promotionsmanagement
+    - Providerrelationsmanagement
+    - Providersmanagement
+    - Purchasemanagement
+    - Purchaseordersmanagement
+    - Rawmaterialsmanagement
+    - Recordcustomerserviceshistory
+    - Recruitment
+    - Reducesalescycles
+    - Searchtrendsandrelations
+    - Servicecontractmanagement
+    - Shareknowledge
+    - Stockmanagement
+    - Storagemanagement
+    - SupplyChainManagement_SCM
+    - Supplyplanning
+    - Treasury
+    - Winerymanagement
+    - Workplacehealth
