@@ -103,7 +103,7 @@ On the five evaluated models each value is >= the committed count, and the rs co
 
 **Run.** 2026-12-03, 21:22–21:28, on the machine above: busybox calibration first, then the seven, one at a time. Three negatives were timed per model. Outputs are in `data/results_sosym_r2/probe/probe.{csv,json}`.
 
-| Family | Model | Status | #F | \|B\| (probe = table) | KB E+ | s per negative (3 timed) | QX checks / neg | GenerateNE runs, full protocol | Projected preprocessing (upper bound) |
+| Family | Model | Status | #F | \|B\| (probe = table) | KB E+ | s per negative (3 timed) | QX checks / neg | GenerateNE runs, full protocol | Projected preprocessing (rate without tracemalloc) |
 |---|---|---|---|---|---|---|---|---|---|
 | data/fms (calibration) | busybox-1.18.0 | finished | 854 | 6,635 | 1,537 | 3.72, 3.68, 4.91 (mean 4.10) | 16.7 | 1,106 | 1.26 h |
 | systems_software/soletta | Pett2023-2015-06-30_18-40-26 | finished | 100 | 14,751 | 180 | 0.12, 0.11, 0.12 (0.115) | 8.0 | 182 | 21 s |
@@ -114,7 +114,10 @@ On the five evaluated models each value is >= the committed count, and the rs co
 | deep_learning/cnn-architecture | Ghamizi2019-light | finished | 3,296 | 17,381 | 5,933 | 72.3, 75.7, 65.9 (71.3) | 14.0 | 4,050 | 80.2 h |
 | systems_software/windows | Mendonca2009-7 | **failed** | 335 | (18,136) | – | – | – | – | – |
 
-**The projection is an upper bound, not an estimate** (corrected 2026-12-04). "Projected preprocessing" multiplies the rs_3n rate per negative by every GenerateNE run of the full protocol. rs_3n has the most positives of the six samplings, and the per-negative cost grows with the positives the task KB holds (table below). The other five samplings are cheaper. For example, the committed busybox seconds per negative are 0.26 for 2cov, 0.31–0.45 for rs_m, 2.1 for ff and 4.0 for rs_1n. The column therefore bounds preprocessing from above.
+**The projection is a rate without tracemalloc. It ranks the models but does not bound the pipeline's cost** (corrected 2026-12-04, superseding the "upper bound" wording of the same day). "Projected preprocessing" multiplies the rs_3n rate per negative by every GenerateNE run of the full protocol. The probe measured that rate without tracemalloc. `ConGenRunner.run` starts tracemalloc (for `memory_peak_mb`) before GenerateNE, so every pipeline run, committed or new, carries its overhead.
+- **The measured factor.** On the same four busybox rs_1n negatives, with the same checks, tracemalloc raises GenerateNE from 1.25 s to 6.36 s per negative: **5.1x**. The evidence is in `data/results_sosym_r2/step2/evidence/busybox-rs1n-preprocessing-gap/`.
+- **Decisional.** The step-2 fold took 0.52 s per negative in the pipeline (rs_1n), against the probe's 0.22 s (rs_3n).
+- **What the column still does.** rs_3n holds the most positives of the six samplings, and the per-negative cost grows with the task KB (table below), so within the probe's own condition the other samplings are cheaper. For example, the committed busybox seconds per negative are 0.26 for 2cov, 0.31–0.45 for rs_m, 2.1 for ff and 4.0 for rs_1n. The column therefore orders the models. It is not an upper bound on what the pipeline spends.
 
 **Where the per-negative cost comes from** (measured 2026-12-04, same machine, `GenerateNE._process_testcase` timed per negative).
 - Each QuickXplain check builds a non-incremental checker that loads the oracle CNF plus the whole task KB: the bias clauses, about n guard clauses per positive, and the NE clauses built so far.
@@ -139,7 +142,9 @@ KB E+ is two thirds of the sampling's positives, the share a training fold holds
 - 4.10 s was measured with the rs_3n positives in the task KB (1,537);
 - 4.17 s is the committed rs_1n fold (512 positives).
 
-Their closeness is a coincidence of two different workloads. Under the committed run's own condition (rs_1n, 512 positives) the per-negative time measured today is 1.24 s, with the same number of checks. That gap is traced separately.
+Their closeness is a coincidence of two different workloads. Under the committed run's own condition (rs_1n, 512 positives) the per-negative time measured today is 1.24 s, with the same number of checks. The gap is tracemalloc: the pipeline runs GenerateNE under it, and the 1.24 s harness did not. A pipeline re-run of the committed fold today, stopped after GenerateNE, reproduces the 800 checks in 383 s (6.84 s per negative, including positive setup).
+
+**Unexplained, not traced further.** The August runs of the same fold took less: 233.5 s (`data/results_sosym_r1`) and 302.7 s (`data/results_sosym`, sequential sweep), against today's 383 s on the same machine and the same 800 checks. The cause is not established.
 
 The same committed fold also shows the limit of this projection. Preprocessing took 234 s of the fold's 14,769 s; AcqMss and Reduce took the rest. **Projected preprocessing therefore orders the models, but it does not predict the cost of a full run.** Step 2 measures that cost.
 
@@ -153,7 +158,7 @@ The same committed fold also shows the limit of this projection. Preprocessing t
 
 ## Proposal for step 2 (not started; waiting for approval)
 
-**The rule as stated** (lowest projected preprocessing, an upper bound) picks soletta (21 s), berkeleydb (25 s), decisional (52 s) and ubuntu (2.6 min).
+**The rule as stated** (lowest projected preprocessing) picks soletta (21 s), berkeleydb (25 s), decisional (52 s) and ubuntu (2.6 min).
 
 **Proposed instead: soletta, decisional, ubuntu and uClibc.** uClibc replaces berkeleydb, for two reasons:
 - **The \|B\| spread.** The rule's four all sit in the low band (10,820 to 14,751). uClibc, at 27,968, is the only finished model in the middle band other than Ghamizi. Its projected preprocessing is still only 5.1 min.
@@ -167,6 +172,16 @@ The same committed fold also shows the limit of this projection. Preprocessing t
 - **Inputs.** Each model's bias, RS(n) examples and folds would be generated with the pipeline's own apps (`generate_bias_files`, `generate_examples`, `generate_cv_folds`) into `data/results_sosym_r2/step2/`.
 - **The run.** `apps.run_cv --folds 0`, with the evaluated models' ConGen configuration, wrapped with an 8 h wall-clock cap.
 - **Measurements.** run_cv writes a partial result per fold. A run stopped inside the fold keeps only what its profiler log has written by then.
+
+## Step-2 selection rule (decided 2026-12-04)
+
+The two models added to the paper are chosen by criteria fixed **before any accuracy is looked at**:
+- time feasibility of the full protocol;
+- domain;
+- \|B\|;
+- outside-bias share.
+
+Accuracy, F1 and \|KB\| of a step-2 run are reported for every model, but they play no part in the choice.
 
 ## Open questions
 
