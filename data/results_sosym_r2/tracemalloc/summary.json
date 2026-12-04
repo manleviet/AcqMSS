@@ -1,0 +1,114 @@
+{
+ "_about": "tracemalloc overhead, measured 2026-12-04 05:31-06:14 on the Apple M1 Pro 16 GB (AC power, low power mode off), runs one at a time, nothing else of this project running. Each row is one complete fold 0 under RS(n), run with apps.run_cv --phase-log, ACQMSS_TRACEMALLOC=1 (default) then =0. Phase times are the phase log's end events (s); total is performance.runtime_ms. fold_diff.py compares folds ignoring timing and memory.",
+ "runs": {
+  "arcade_tm1": {
+   "generate_ne": 0.267,
+   "acqmss": 11.107,
+   "reduce": 0.143,
+   "total": 11.54038375010714,
+   "mem": 4.024749755859375,
+   "gne_prof": 0.22027874924242496,
+   "acq_derived": 11.118251583073288,
+   "red_prof": 0.14245287468656898,
+   "n_kb": 173,
+   "checks": 3115,
+   "acc": 0.4090909090909091
+  },
+  "arcade_tm0": {
+   "generate_ne": 0.074,
+   "acqmss": 14.768,
+   "reduce": 0.264,
+   "total": 15.116884584072977,
+   "mem": NaN,
+   "gne_prof": 0.06720320973545313,
+   "acq_derived": 14.775270123966038,
+   "red_prof": 0.26393745886161923,
+   "n_kb": 173,
+   "checks": 3115,
+   "acc": 0.4090909090909091
+  },
+  "decisional_tm1": {
+   "generate_ne": 10.232,
+   "acqmss": 1305.433,
+   "reduce": 13.638,
+   "total": 1329.696523541119,
+   "mem": 31.77004909515381,
+   "gne_prof": 9.336976456921548,
+   "acq_derived": 1305.6449757078663,
+   "red_prof": 13.637812042143196,
+   "n_kb": 1464,
+   "checks": 24760,
+   "acc": 0.2708333333333333
+  },
+  "decisional_tm0": {
+   "generate_ne": 3.674,
+   "acqmss": 1165.084,
+   "reduce": 13.724,
+   "total": 1182.7652007080615,
+   "mem": NaN,
+   "gne_prof": 3.4035190385766327,
+   "acq_derived": 1165.3240408338606,
+   "red_prof": 13.723906958010048,
+   "n_kb": 1464,
+   "checks": 24760,
+   "acc": 0.2708333333333333
+  }
+ },
+ "factor_on_over_off": {
+  "arcade": {
+   "generate_ne": 3.61,
+   "acqmss": 0.75,
+   "reduce": 0.54,
+   "total": 0.76
+  },
+  "decisional": {
+   "generate_ne": 2.78,
+   "acqmss": 1.12,
+   "reduce": 0.99,
+   "total": 1.12
+  }
+ },
+ "same_result_on_vs_off": {
+  "arcade": "IDENTICAL except timing/memory",
+  "decisional": "IDENTICAL except timing/memory"
+ },
+ "run_to_run": {
+  "decisional_tracemalloc_on_0353": 839.2,
+  "decisional_tracemalloc_on_0554": 1329.7,
+  "note": "identical configuration, code path and result (fold_diff identical); wall clock differs by 58%"
+ },
+ "kb1_switch_acceptance": {
+  "congen_REAL-FM-7_rs_1n": {
+   "committed_vs_default": [
+    "DIFF:",
+    "/evaluation: only in A"
+   ],
+   "default_vs_off": [
+    "IDENTICAL except timing/memory"
+   ],
+   "schema_note": "'evaluation' is the post-hoc re-scoring block of the merged committed file; 'redundant_ne_constraints' (empty here) is a fold field added after the committed interactive runs. Neither is a result difference."
+  },
+  "interactive_example_first_REAL-FM-7_rs_1n": {
+   "committed_vs_default": [
+    "DIFF:",
+    "/evaluation: only in A",
+    "/redundant_ne_constraints: only in B"
+   ],
+   "default_vs_off": [
+    "IDENTICAL except timing/memory"
+   ],
+   "schema_note": "'evaluation' is the post-hoc re-scoring block of the merged committed file; 'redundant_ne_constraints' (empty here) is a fold field added after the committed interactive runs. Neither is a result difference."
+  },
+  "interactive_example_only_REAL-FM-7_rs_1n": {
+   "committed_vs_default": [
+    "DIFF:",
+    "/evaluation: only in A",
+    "/redundant_ne_constraints: only in B"
+   ],
+   "default_vs_off": [
+    "IDENTICAL except timing/memory"
+   ],
+   "schema_note": "'evaluation' is the post-hoc re-scoring block of the merged committed file; 'redundant_ne_constraints' (empty here) is a fold field added after the committed interactive runs. Neither is a result difference."
+  }
+ }
+}
