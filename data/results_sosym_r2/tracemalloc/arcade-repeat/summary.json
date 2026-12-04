@@ -1,0 +1,163 @@
+{
+ "_about": "arcade-game RS(n) fold 0 (data/results_sosym/configs/congen_arcade-game_rs_1n.toml), five alternating pairs, ACQMSS_TRACEMALLOC=1 then =0, one run at a time, 2026-12-04 08:02-08:05, Apple M1 Pro 16 GB on AC power. Phase times from the phase logs (pN_tmX.phases.jsonl, end events), total from performance.runtime_ms. All ten runs learn the identical fold (fold_diff.py: identical except timing/memory). Other load: none of this project's jobs; the top processes by CPU before the series were PyCharm 47%, WindowServer 42%, the claude CLI 38% and Spotlight (mds) 36%, and after it PyCharm 10% and everything else under 5%.",
+ "raw": [
+  {
+   "pair": 1,
+   "tracemalloc": true,
+   "generate_ne_s": 0.313,
+   "acqmss_s": 14.706,
+   "reduce_s": 0.188,
+   "total_s": 15.231,
+   "n_kb": 173,
+   "consistency_checks": 3115
+  },
+  {
+   "pair": 1,
+   "tracemalloc": false,
+   "generate_ne_s": 0.101,
+   "acqmss_s": 12.422,
+   "reduce_s": 0.167,
+   "total_s": 12.705,
+   "n_kb": 173,
+   "consistency_checks": 3115
+  },
+  {
+   "pair": 2,
+   "tracemalloc": true,
+   "generate_ne_s": 0.298,
+   "acqmss_s": 14.273,
+   "reduce_s": 0.184,
+   "total_s": 14.78,
+   "n_kb": 173,
+   "consistency_checks": 3115
+  },
+  {
+   "pair": 2,
+   "tracemalloc": false,
+   "generate_ne_s": 0.095,
+   "acqmss_s": 12.238,
+   "reduce_s": 0.168,
+   "total_s": 12.514,
+   "n_kb": 173,
+   "consistency_checks": 3115
+  },
+  {
+   "pair": 3,
+   "tracemalloc": true,
+   "generate_ne_s": 0.303,
+   "acqmss_s": 14.254,
+   "reduce_s": 0.186,
+   "total_s": 14.769,
+   "n_kb": 173,
+   "consistency_checks": 3115
+  },
+  {
+   "pair": 3,
+   "tracemalloc": false,
+   "generate_ne_s": 0.096,
+   "acqmss_s": 12.211,
+   "reduce_s": 0.168,
+   "total_s": 12.49,
+   "n_kb": 173,
+   "consistency_checks": 3115
+  },
+  {
+   "pair": 4,
+   "tracemalloc": true,
+   "generate_ne_s": 0.305,
+   "acqmss_s": 14.235,
+   "reduce_s": 0.186,
+   "total_s": 14.749,
+   "n_kb": 173,
+   "consistency_checks": 3115
+  },
+  {
+   "pair": 4,
+   "tracemalloc": false,
+   "generate_ne_s": 0.096,
+   "acqmss_s": 12.209,
+   "reduce_s": 0.167,
+   "total_s": 12.485,
+   "n_kb": 173,
+   "consistency_checks": 3115
+  },
+  {
+   "pair": 5,
+   "tracemalloc": true,
+   "generate_ne_s": 0.301,
+   "acqmss_s": 14.162,
+   "reduce_s": 0.186,
+   "total_s": 14.673,
+   "n_kb": 173,
+   "consistency_checks": 3115
+  },
+  {
+   "pair": 5,
+   "tracemalloc": false,
+   "generate_ne_s": 0.093,
+   "acqmss_s": 12.214,
+   "reduce_s": 0.168,
+   "total_s": 12.488,
+   "n_kb": 173,
+   "consistency_checks": 3115
+  }
+ ],
+ "summary": {
+  "generate_ne_s": {
+   "on_median": 0.303,
+   "on_range": [
+    0.298,
+    0.313
+   ],
+   "off_median": 0.096,
+   "off_range": [
+    0.093,
+    0.101
+   ],
+   "median_ratio_on_off": 3.16,
+   "ranges_overlap": false
+  },
+  "acqmss_s": {
+   "on_median": 14.254,
+   "on_range": [
+    14.162,
+    14.706
+   ],
+   "off_median": 12.214,
+   "off_range": [
+    12.209,
+    12.422
+   ],
+   "median_ratio_on_off": 1.17,
+   "ranges_overlap": false
+  },
+  "reduce_s": {
+   "on_median": 0.186,
+   "on_range": [
+    0.184,
+    0.188
+   ],
+   "off_median": 0.168,
+   "off_range": [
+    0.167,
+    0.168
+   ],
+   "median_ratio_on_off": 1.11,
+   "ranges_overlap": false
+  },
+  "total_s": {
+   "on_median": 14.769,
+   "on_range": [
+    14.673,
+    15.231
+   ],
+   "off_median": 12.49,
+   "off_range": [
+    12.485,
+    12.705
+   ],
+   "median_ratio_on_off": 1.18,
+   "ranges_overlap": false
+  }
+ }
+}
