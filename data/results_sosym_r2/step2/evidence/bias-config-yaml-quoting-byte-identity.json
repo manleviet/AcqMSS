@@ -1,0 +1,167 @@
+{
+ "_about": "Byte-identity check for commit 2e5edfe (quote feature names YAML would reinterpret). The bias config and bias files of the five evaluated models were regenerated with apps.generate_bias_config + apps.generate_bias_files, each model with the cross_tree_mode of its committed config, and hashed against the committed files. 'before' = code before 2e5edfe, 'after' and 'after2' = two runs with 2e5edfe. Script: regen.sh in this directory. Measured 2026-12-03, Apple M1 Pro 16 GB.",
+ "all_identical": true,
+ "n_files": 20,
+ "files": [
+  {
+   "file": "data/bias-config/REAL-FM-4.yaml",
+   "sha256_committed": "8dc9570f191c5ab9b976d9fad28d9413efafc79f5100f79663a963f67c3d427a",
+   "sha256_before": "8dc9570f191c5ab9b976d9fad28d9413efafc79f5100f79663a963f67c3d427a",
+   "sha256_after": "8dc9570f191c5ab9b976d9fad28d9413efafc79f5100f79663a963f67c3d427a",
+   "sha256_after2": "8dc9570f191c5ab9b976d9fad28d9413efafc79f5100f79663a963f67c3d427a",
+   "identical": true
+  },
+  {
+   "file": "data/bias-config/REAL-FM-7.yaml",
+   "sha256_committed": "b449b9dac45881c7e8316a2ac179cc21b24d6d5724b80f573dbee7c71218e011",
+   "sha256_before": "b449b9dac45881c7e8316a2ac179cc21b24d6d5724b80f573dbee7c71218e011",
+   "sha256_after": "b449b9dac45881c7e8316a2ac179cc21b24d6d5724b80f573dbee7c71218e011",
+   "sha256_after2": "b449b9dac45881c7e8316a2ac179cc21b24d6d5724b80f573dbee7c71218e011",
+   "identical": true
+  },
+  {
+   "file": "data/bias-config/arcade-game.yaml",
+   "sha256_committed": "96c0e722862a45635a47cfe8b050496fa60e4fb10cef7bf27c1bf5916eb0d533",
+   "sha256_before": "96c0e722862a45635a47cfe8b050496fa60e4fb10cef7bf27c1bf5916eb0d533",
+   "sha256_after": "96c0e722862a45635a47cfe8b050496fa60e4fb10cef7bf27c1bf5916eb0d533",
+   "sha256_after2": "96c0e722862a45635a47cfe8b050496fa60e4fb10cef7bf27c1bf5916eb0d533",
+   "identical": true
+  },
+  {
+   "file": "data/bias-config/busybox-1.18.0.yaml",
+   "sha256_committed": "99d52b7f1df8f008778786f265cf1cf8944d64f2a3e64b2e50cd76b541c4db74",
+   "sha256_before": "99d52b7f1df8f008778786f265cf1cf8944d64f2a3e64b2e50cd76b541c4db74",
+   "sha256_after": "99d52b7f1df8f008778786f265cf1cf8944d64f2a3e64b2e50cd76b541c4db74",
+   "sha256_after2": "99d52b7f1df8f008778786f265cf1cf8944d64f2a3e64b2e50cd76b541c4db74",
+   "identical": true
+  },
+  {
+   "file": "data/bias-config/fqa.yaml",
+   "sha256_committed": "a411b080b2dafd4d8136d9b70bce7f1b8c076aaa4d994d1ae042214eb69e2ed3",
+   "sha256_before": "a411b080b2dafd4d8136d9b70bce7f1b8c076aaa4d994d1ae042214eb69e2ed3",
+   "sha256_after": "a411b080b2dafd4d8136d9b70bce7f1b8c076aaa4d994d1ae042214eb69e2ed3",
+   "sha256_after2": "a411b080b2dafd4d8136d9b70bce7f1b8c076aaa4d994d1ae042214eb69e2ed3",
+   "identical": true
+  },
+  {
+   "file": "data/bias/REAL-FM-4-bias-stats.txt",
+   "sha256_committed": "668f2cf2fab496ba2b0b7fc2a4dfd48322c1a6d8da7f60076a29c3ccc521e493",
+   "sha256_before": "668f2cf2fab496ba2b0b7fc2a4dfd48322c1a6d8da7f60076a29c3ccc521e493",
+   "sha256_after": "668f2cf2fab496ba2b0b7fc2a4dfd48322c1a6d8da7f60076a29c3ccc521e493",
+   "sha256_after2": "668f2cf2fab496ba2b0b7fc2a4dfd48322c1a6d8da7f60076a29c3ccc521e493",
+   "identical": true
+  },
+  {
+   "file": "data/bias/REAL-FM-4-bias.cnf",
+   "sha256_committed": "db731def602b0aba90ea8204693140e818f61031d0a57007df04efcbfb3c4e73",
+   "sha256_before": "db731def602b0aba90ea8204693140e818f61031d0a57007df04efcbfb3c4e73",
+   "sha256_after": "db731def602b0aba90ea8204693140e818f61031d0a57007df04efcbfb3c4e73",
+   "sha256_after2": "db731def602b0aba90ea8204693140e818f61031d0a57007df04efcbfb3c4e73",
+   "identical": true
+  },
+  {
+   "file": "data/bias/REAL-FM-4-bias.json",
+   "sha256_committed": "8294d31a7d3e8f1c9ba0d413fc3c8df1e0acaf8cefff6d43d04baf016f61dcdb",
+   "sha256_before": "8294d31a7d3e8f1c9ba0d413fc3c8df1e0acaf8cefff6d43d04baf016f61dcdb",
+   "sha256_after": "8294d31a7d3e8f1c9ba0d413fc3c8df1e0acaf8cefff6d43d04baf016f61dcdb",
+   "sha256_after2": "8294d31a7d3e8f1c9ba0d413fc3c8df1e0acaf8cefff6d43d04baf016f61dcdb",
+   "identical": true
+  },
+  {
+   "file": "data/bias/REAL-FM-7-bias-stats.txt",
+   "sha256_committed": "8b3131fc22ab7eeb5768dfe219030a7c4004c15a4079f0b7846ae29c955de58e",
+   "sha256_before": "8b3131fc22ab7eeb5768dfe219030a7c4004c15a4079f0b7846ae29c955de58e",
+   "sha256_after": "8b3131fc22ab7eeb5768dfe219030a7c4004c15a4079f0b7846ae29c955de58e",
+   "sha256_after2": "8b3131fc22ab7eeb5768dfe219030a7c4004c15a4079f0b7846ae29c955de58e",
+   "identical": true
+  },
+  {
+   "file": "data/bias/REAL-FM-7-bias.cnf",
+   "sha256_committed": "56c03cf43af65bc34362cfd2b0a2639cf9cabc34b7fc2983ae02ef68434fe881",
+   "sha256_before": "56c03cf43af65bc34362cfd2b0a2639cf9cabc34b7fc2983ae02ef68434fe881",
+   "sha256_after": "56c03cf43af65bc34362cfd2b0a2639cf9cabc34b7fc2983ae02ef68434fe881",
+   "sha256_after2": "56c03cf43af65bc34362cfd2b0a2639cf9cabc34b7fc2983ae02ef68434fe881",
+   "identical": true
+  },
+  {
+   "file": "data/bias/REAL-FM-7-bias.json",
+   "sha256_committed": "712c823dbf81a1ec95de7df1effbb1171f635ccfb4665188436246bdbb907b2e",
+   "sha256_before": "712c823dbf81a1ec95de7df1effbb1171f635ccfb4665188436246bdbb907b2e",
+   "sha256_after": "712c823dbf81a1ec95de7df1effbb1171f635ccfb4665188436246bdbb907b2e",
+   "sha256_after2": "712c823dbf81a1ec95de7df1effbb1171f635ccfb4665188436246bdbb907b2e",
+   "identical": true
+  },
+  {
+   "file": "data/bias/arcade-game-bias-stats.txt",
+   "sha256_committed": "d4f8d12992847974a2312d18b76b390eabd04002fad787d335d6dd9b51d1f52b",
+   "sha256_before": "d4f8d12992847974a2312d18b76b390eabd04002fad787d335d6dd9b51d1f52b",
+   "sha256_after": "d4f8d12992847974a2312d18b76b390eabd04002fad787d335d6dd9b51d1f52b",
+   "sha256_after2": "d4f8d12992847974a2312d18b76b390eabd04002fad787d335d6dd9b51d1f52b",
+   "identical": true
+  },
+  {
+   "file": "data/bias/arcade-game-bias.cnf",
+   "sha256_committed": "e112d8ca8dcd3df9c076d9ab98f17a48f8383e47f1afc022bab138dee4184f47",
+   "sha256_before": "e112d8ca8dcd3df9c076d9ab98f17a48f8383e47f1afc022bab138dee4184f47",
+   "sha256_after": "e112d8ca8dcd3df9c076d9ab98f17a48f8383e47f1afc022bab138dee4184f47",
+   "sha256_after2": "e112d8ca8dcd3df9c076d9ab98f17a48f8383e47f1afc022bab138dee4184f47",
+   "identical": true
+  },
+  {
+   "file": "data/bias/arcade-game-bias.json",
+   "sha256_committed": "0bee00d59da5745a9dc211b663a4eb1b5eaa0db378ee833790b79e09c61e690b",
+   "sha256_before": "0bee00d59da5745a9dc211b663a4eb1b5eaa0db378ee833790b79e09c61e690b",
+   "sha256_after": "0bee00d59da5745a9dc211b663a4eb1b5eaa0db378ee833790b79e09c61e690b",
+   "sha256_after2": "0bee00d59da5745a9dc211b663a4eb1b5eaa0db378ee833790b79e09c61e690b",
+   "identical": true
+  },
+  {
+   "file": "data/bias/busybox-1.18.0-bias-stats.txt",
+   "sha256_committed": "67d4368f4af256203b37e4aa111e8c87add4ad480ed9c69801e9a2e1c26ee310",
+   "sha256_before": "67d4368f4af256203b37e4aa111e8c87add4ad480ed9c69801e9a2e1c26ee310",
+   "sha256_after": "67d4368f4af256203b37e4aa111e8c87add4ad480ed9c69801e9a2e1c26ee310",
+   "sha256_after2": "67d4368f4af256203b37e4aa111e8c87add4ad480ed9c69801e9a2e1c26ee310",
+   "identical": true
+  },
+  {
+   "file": "data/bias/busybox-1.18.0-bias.cnf",
+   "sha256_committed": "974a2a24ff5d953e9c3432139d51def63d6705913fe12ead02d5ecefe0841531",
+   "sha256_before": "974a2a24ff5d953e9c3432139d51def63d6705913fe12ead02d5ecefe0841531",
+   "sha256_after": "974a2a24ff5d953e9c3432139d51def63d6705913fe12ead02d5ecefe0841531",
+   "sha256_after2": "974a2a24ff5d953e9c3432139d51def63d6705913fe12ead02d5ecefe0841531",
+   "identical": true
+  },
+  {
+   "file": "data/bias/busybox-1.18.0-bias.json",
+   "sha256_committed": "539ee2bd7b006ba1bec54e852151a9866fe459949f7efb91b87ee0a123ff6232",
+   "sha256_before": "539ee2bd7b006ba1bec54e852151a9866fe459949f7efb91b87ee0a123ff6232",
+   "sha256_after": "539ee2bd7b006ba1bec54e852151a9866fe459949f7efb91b87ee0a123ff6232",
+   "sha256_after2": "539ee2bd7b006ba1bec54e852151a9866fe459949f7efb91b87ee0a123ff6232",
+   "identical": true
+  },
+  {
+   "file": "data/bias/fqa-bias-stats.txt",
+   "sha256_committed": "4f381b457ec1fbb87daeb1e4c16bccfc1103350b4b4c62e21d3a89e2e5b1c056",
+   "sha256_before": "4f381b457ec1fbb87daeb1e4c16bccfc1103350b4b4c62e21d3a89e2e5b1c056",
+   "sha256_after": "4f381b457ec1fbb87daeb1e4c16bccfc1103350b4b4c62e21d3a89e2e5b1c056",
+   "sha256_after2": "4f381b457ec1fbb87daeb1e4c16bccfc1103350b4b4c62e21d3a89e2e5b1c056",
+   "identical": true
+  },
+  {
+   "file": "data/bias/fqa-bias.cnf",
+   "sha256_committed": "9a83c0d4c5cf26ff573a194093fd306003f2717c8c64b697f7f5613e8235c0d6",
+   "sha256_before": "9a83c0d4c5cf26ff573a194093fd306003f2717c8c64b697f7f5613e8235c0d6",
+   "sha256_after": "9a83c0d4c5cf26ff573a194093fd306003f2717c8c64b697f7f5613e8235c0d6",
+   "sha256_after2": "9a83c0d4c5cf26ff573a194093fd306003f2717c8c64b697f7f5613e8235c0d6",
+   "identical": true
+  },
+  {
+   "file": "data/bias/fqa-bias.json",
+   "sha256_committed": "6d3aac9f255d3a97157a78c501aad123ea5e9cd65a31da1d7ecd886152aa0402",
+   "sha256_before": "6d3aac9f255d3a97157a78c501aad123ea5e9cd65a31da1d7ecd886152aa0402",
+   "sha256_after": "6d3aac9f255d3a97157a78c501aad123ea5e9cd65a31da1d7ecd886152aa0402",
+   "sha256_after2": "6d3aac9f255d3a97157a78c501aad123ea5e9cd65a31da1d7ecd886152aa0402",
+   "identical": true
+  }
+ ]
+}

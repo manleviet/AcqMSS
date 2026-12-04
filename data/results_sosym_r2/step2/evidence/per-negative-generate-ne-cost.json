@@ -1,0 +1,5461 @@
+{
+ "busybox-1.18.0": {
+  "n_features": 854,
+  "fm_cnf_clauses": 4903,
+  "fm_cnf_literals": 11495,
+  "strategies": {
+   "rs_1n": {
+    "kb_positives": 512,
+    "negatives_total": 85,
+    "negatives_measured": 10,
+    "generate_seconds": 0.07,
+    "per_negative": [
+     {
+      "assignments": 854,
+      "ne_literals": 1,
+      "checks": 14,
+      "cnf_clauses_loaded": 468742,
+      "task_kb_clauses": 462986,
+      "seconds": 1.1914,
+      "s_per_check": 0.0851
+     },
+     {
+      "assignments": 854,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 468743,
+      "task_kb_clauses": 462987,
+      "seconds": 1.0672,
+      "s_per_check": 0.09702
+     },
+     {
+      "assignments": 854,
+      "ne_literals": 2,
+      "checks": 15,
+      "cnf_clauses_loaded": 468744,
+      "task_kb_clauses": 462988,
+      "seconds": 1.2778,
+      "s_per_check": 0.08519
+     },
+     {
+      "assignments": 854,
+      "ne_literals": 2,
+      "checks": 17,
+      "cnf_clauses_loaded": 468745,
+      "task_kb_clauses": 462989,
+      "seconds": 1.4515,
+      "s_per_check": 0.08538
+     },
+     {
+      "assignments": 854,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 468746,
+      "task_kb_clauses": 462990,
+      "seconds": 0.9447,
+      "s_per_check": 0.08589
+     },
+     {
+      "assignments": 854,
+      "ne_literals": 2,
+      "checks": 15,
+      "cnf_clauses_loaded": 468747,
+      "task_kb_clauses": 462991,
+      "seconds": 1.2516,
+      "s_per_check": 0.08344
+     },
+     {
+      "assignments": 854,
+      "ne_literals": 2,
+      "checks": 15,
+      "cnf_clauses_loaded": 468748,
+      "task_kb_clauses": 462992,
+      "seconds": 1.2895,
+      "s_per_check": 0.08596
+     },
+     {
+      "assignments": 854,
+      "ne_literals": 1,
+      "checks": 14,
+      "cnf_clauses_loaded": 468749,
+      "task_kb_clauses": 462993,
+      "seconds": 1.2031,
+      "s_per_check": 0.08593
+     },
+     {
+      "assignments": 854,
+      "ne_literals": 1,
+      "checks": 15,
+      "cnf_clauses_loaded": 468750,
+      "task_kb_clauses": 462994,
+      "seconds": 1.2757,
+      "s_per_check": 0.08505
+     },
+     {
+      "assignments": 854,
+      "ne_literals": 2,
+      "checks": 17,
+      "cnf_clauses_loaded": 468751,
+      "task_kb_clauses": 462995,
+      "seconds": 1.4195,
+      "s_per_check": 0.0835
+     }
+    ],
+    "assignments": {
+     "mean": 854,
+     "min": 854,
+     "max": 854,
+     "sd": 0.0
+    },
+    "ne_literals": {
+     "mean": 1.5,
+     "min": 1,
+     "max": 2,
+     "sd": 0.5
+    },
+    "checks": {
+     "mean": 14.4,
+     "min": 11,
+     "max": 17,
+     "sd": 1.9596
+    },
+    "seconds": {
+     "mean": 1.2372,
+     "min": 0.9447,
+     "max": 1.4515,
+     "sd": 0.1425
+    },
+    "s_per_check": {
+     "mean": 0.0862,
+     "min": 0.08344,
+     "max": 0.09702,
+     "sd": 0.0037
+    },
+    "cnf_clauses_loaded": {
+     "mean": 468746.5,
+     "min": 468742,
+     "max": 468751,
+     "sd": 2.8723
+    }
+   },
+   "rs_3n": {
+    "kb_positives": 1537,
+    "negatives_total": 256,
+    "negatives_measured": 10,
+    "generate_seconds": 0.22,
+    "per_negative": [
+     {
+      "assignments": 854,
+      "ne_literals": 2,
+      "checks": 15,
+      "cnf_clauses_loaded": 1345117,
+      "task_kb_clauses": 1339361,
+      "seconds": 3.6195,
+      "s_per_check": 0.2413
+     },
+     {
+      "assignments": 854,
+      "ne_literals": 2,
+      "checks": 15,
+      "cnf_clauses_loaded": 1345118,
+      "task_kb_clauses": 1339362,
+      "seconds": 3.6036,
+      "s_per_check": 0.24024
+     },
+     {
+      "assignments": 854,
+      "ne_literals": 2,
+      "checks": 20,
+      "cnf_clauses_loaded": 1345119,
+      "task_kb_clauses": 1339363,
+      "seconds": 4.772,
+      "s_per_check": 0.2386
+     },
+     {
+      "assignments": 854,
+      "ne_literals": 2,
+      "checks": 21,
+      "cnf_clauses_loaded": 1345120,
+      "task_kb_clauses": 1339364,
+      "seconds": 5.0908,
+      "s_per_check": 0.24242
+     },
+     {
+      "assignments": 854,
+      "ne_literals": 2,
+      "checks": 17,
+      "cnf_clauses_loaded": 1345121,
+      "task_kb_clauses": 1339365,
+      "seconds": 4.0373,
+      "s_per_check": 0.23749
+     },
+     {
+      "assignments": 854,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 1345122,
+      "task_kb_clauses": 1339366,
+      "seconds": 2.7213,
+      "s_per_check": 0.24739
+     },
+     {
+      "assignments": 854,
+      "ne_literals": 2,
+      "checks": 15,
+      "cnf_clauses_loaded": 1345123,
+      "task_kb_clauses": 1339367,
+      "seconds": 3.6139,
+      "s_per_check": 0.24093
+     },
+     {
+      "assignments": 854,
+      "ne_literals": 2,
+      "checks": 21,
+      "cnf_clauses_loaded": 1345124,
+      "task_kb_clauses": 1339368,
+      "seconds": 4.954,
+      "s_per_check": 0.2359
+     },
+     {
+      "assignments": 854,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 1345125,
+      "task_kb_clauses": 1339369,
+      "seconds": 2.6758,
+      "s_per_check": 0.24325
+     },
+     {
+      "assignments": 854,
+      "ne_literals": 2,
+      "checks": 18,
+      "cnf_clauses_loaded": 1345126,
+      "task_kb_clauses": 1339370,
+      "seconds": 4.2842,
+      "s_per_check": 0.23801
+     }
+    ],
+    "assignments": {
+     "mean": 854,
+     "min": 854,
+     "max": 854,
+     "sd": 0.0
+    },
+    "ne_literals": {
+     "mean": 1.8,
+     "min": 1,
+     "max": 2,
+     "sd": 0.4
+    },
+    "checks": {
+     "mean": 16.4,
+     "min": 11,
+     "max": 21,
+     "sd": 3.4986
+    },
+    "seconds": {
+     "mean": 3.9372,
+     "min": 2.6758,
+     "max": 5.0908,
+     "sd": 0.8111
+    },
+    "s_per_check": {
+     "mean": 0.2406,
+     "min": 0.2359,
+     "max": 0.24739,
+     "sd": 0.0032
+    },
+    "cnf_clauses_loaded": {
+     "mean": 1345121.5,
+     "min": 1345117,
+     "max": 1345126,
+     "sd": 2.8723
+    }
+   }
+  }
+ },
+ "Mendonca2009": {
+  "n_features": 142,
+  "fm_cnf_clauses": 1479,
+  "fm_cnf_literals": 4547,
+  "strategies": {
+   "rs_1n": {
+    "kb_positives": 85,
+    "negatives_total": 14,
+    "negatives_measured": 14,
+    "generate_seconds": 0.02,
+    "per_negative": [
+     {
+      "assignments": 142,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 70932,
+      "task_kb_clauses": 69312,
+      "seconds": 0.2031,
+      "s_per_check": 0.01562
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 2,
+      "checks": 19,
+      "cnf_clauses_loaded": 70933,
+      "task_kb_clauses": 69313,
+      "seconds": 0.3008,
+      "s_per_check": 0.01583
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 4,
+      "checks": 18,
+      "cnf_clauses_loaded": 70934,
+      "task_kb_clauses": 69314,
+      "seconds": 0.2828,
+      "s_per_check": 0.01571
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 1,
+      "checks": 9,
+      "cnf_clauses_loaded": 70935,
+      "task_kb_clauses": 69315,
+      "seconds": 0.1434,
+      "s_per_check": 0.01594
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 70936,
+      "task_kb_clauses": 69316,
+      "seconds": 0.1577,
+      "s_per_check": 0.01577
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 2,
+      "checks": 17,
+      "cnf_clauses_loaded": 70937,
+      "task_kb_clauses": 69317,
+      "seconds": 0.2652,
+      "s_per_check": 0.0156
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 1,
+      "checks": 9,
+      "cnf_clauses_loaded": 70938,
+      "task_kb_clauses": 69318,
+      "seconds": 0.1405,
+      "s_per_check": 0.01561
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 1,
+      "checks": 9,
+      "cnf_clauses_loaded": 70939,
+      "task_kb_clauses": 69319,
+      "seconds": 0.1404,
+      "s_per_check": 0.0156
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 1,
+      "checks": 9,
+      "cnf_clauses_loaded": 70940,
+      "task_kb_clauses": 69320,
+      "seconds": 0.1543,
+      "s_per_check": 0.01714
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 1,
+      "checks": 9,
+      "cnf_clauses_loaded": 70941,
+      "task_kb_clauses": 69321,
+      "seconds": 0.1447,
+      "s_per_check": 0.01608
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 1,
+      "checks": 9,
+      "cnf_clauses_loaded": 70942,
+      "task_kb_clauses": 69322,
+      "seconds": 0.1414,
+      "s_per_check": 0.01571
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 70943,
+      "task_kb_clauses": 69323,
+      "seconds": 0.1557,
+      "s_per_check": 0.01557
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 70944,
+      "task_kb_clauses": 69324,
+      "seconds": 0.1604,
+      "s_per_check": 0.01604
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 70945,
+      "task_kb_clauses": 69325,
+      "seconds": 0.2086,
+      "s_per_check": 0.01605
+     }
+    ],
+    "assignments": {
+     "mean": 142,
+     "min": 142,
+     "max": 142,
+     "sd": 0.0
+    },
+    "ne_literals": {
+     "mean": 1.5,
+     "min": 1,
+     "max": 4,
+     "sd": 0.8238
+    },
+    "checks": {
+     "mean": 11.7143,
+     "min": 9,
+     "max": 19,
+     "sd": 3.5542
+    },
+    "seconds": {
+     "mean": 0.1856,
+     "min": 0.1404,
+     "max": 0.3008,
+     "sd": 0.0552
+    },
+    "s_per_check": {
+     "mean": 0.0159,
+     "min": 0.01557,
+     "max": 0.01714,
+     "sd": 0.0004
+    },
+    "cnf_clauses_loaded": {
+     "mean": 70938.5,
+     "min": 70932,
+     "max": 70945,
+     "sd": 4.0311
+    }
+   },
+   "rs_3n": {
+    "kb_positives": 256,
+    "negatives_total": 42,
+    "negatives_measured": 42,
+    "generate_seconds": 0.07,
+    "per_negative": [
+     {
+      "assignments": 142,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 95385,
+      "task_kb_clauses": 93765,
+      "seconds": 0.2017,
+      "s_per_check": 0.02017
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 95386,
+      "task_kb_clauses": 93766,
+      "seconds": 0.2609,
+      "s_per_check": 0.02007
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 1,
+      "checks": 9,
+      "cnf_clauses_loaded": 95387,
+      "task_kb_clauses": 93767,
+      "seconds": 0.1817,
+      "s_per_check": 0.02019
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 95388,
+      "task_kb_clauses": 93768,
+      "seconds": 0.2607,
+      "s_per_check": 0.02005
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 1,
+      "checks": 9,
+      "cnf_clauses_loaded": 95389,
+      "task_kb_clauses": 93769,
+      "seconds": 0.1784,
+      "s_per_check": 0.01982
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 95390,
+      "task_kb_clauses": 93770,
+      "seconds": 0.2596,
+      "s_per_check": 0.01997
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 95391,
+      "task_kb_clauses": 93771,
+      "seconds": 0.2578,
+      "s_per_check": 0.01983
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 1,
+      "checks": 9,
+      "cnf_clauses_loaded": 95392,
+      "task_kb_clauses": 93772,
+      "seconds": 0.1801,
+      "s_per_check": 0.02002
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 95393,
+      "task_kb_clauses": 93773,
+      "seconds": 0.2672,
+      "s_per_check": 0.02055
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 95394,
+      "task_kb_clauses": 93774,
+      "seconds": 0.2345,
+      "s_per_check": 0.02132
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 1,
+      "checks": 9,
+      "cnf_clauses_loaded": 95395,
+      "task_kb_clauses": 93775,
+      "seconds": 0.1832,
+      "s_per_check": 0.02035
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 95396,
+      "task_kb_clauses": 93776,
+      "seconds": 0.2872,
+      "s_per_check": 0.02209
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 1,
+      "checks": 9,
+      "cnf_clauses_loaded": 95397,
+      "task_kb_clauses": 93777,
+      "seconds": 0.189,
+      "s_per_check": 0.021
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 1,
+      "checks": 9,
+      "cnf_clauses_loaded": 95398,
+      "task_kb_clauses": 93778,
+      "seconds": 0.1849,
+      "s_per_check": 0.02054
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 1,
+      "checks": 9,
+      "cnf_clauses_loaded": 95399,
+      "task_kb_clauses": 93779,
+      "seconds": 0.1848,
+      "s_per_check": 0.02053
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 95400,
+      "task_kb_clauses": 93780,
+      "seconds": 0.27,
+      "s_per_check": 0.02077
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 95401,
+      "task_kb_clauses": 93781,
+      "seconds": 0.2712,
+      "s_per_check": 0.02086
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 95402,
+      "task_kb_clauses": 93782,
+      "seconds": 0.2652,
+      "s_per_check": 0.0204
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 95403,
+      "task_kb_clauses": 93783,
+      "seconds": 0.2087,
+      "s_per_check": 0.02087
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 95404,
+      "task_kb_clauses": 93784,
+      "seconds": 0.204,
+      "s_per_check": 0.0204
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 1,
+      "checks": 9,
+      "cnf_clauses_loaded": 95405,
+      "task_kb_clauses": 93785,
+      "seconds": 0.1875,
+      "s_per_check": 0.02083
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 1,
+      "checks": 9,
+      "cnf_clauses_loaded": 95406,
+      "task_kb_clauses": 93786,
+      "seconds": 0.1859,
+      "s_per_check": 0.02066
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 95407,
+      "task_kb_clauses": 93787,
+      "seconds": 0.2241,
+      "s_per_check": 0.02038
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 2,
+      "checks": 19,
+      "cnf_clauses_loaded": 95408,
+      "task_kb_clauses": 93788,
+      "seconds": 0.3869,
+      "s_per_check": 0.02036
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 1,
+      "checks": 9,
+      "cnf_clauses_loaded": 95409,
+      "task_kb_clauses": 93789,
+      "seconds": 0.1865,
+      "s_per_check": 0.02072
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 2,
+      "checks": 18,
+      "cnf_clauses_loaded": 95410,
+      "task_kb_clauses": 93790,
+      "seconds": 0.3663,
+      "s_per_check": 0.02035
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 1,
+      "checks": 9,
+      "cnf_clauses_loaded": 95411,
+      "task_kb_clauses": 93791,
+      "seconds": 0.1894,
+      "s_per_check": 0.02104
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 1,
+      "checks": 9,
+      "cnf_clauses_loaded": 95412,
+      "task_kb_clauses": 93792,
+      "seconds": 0.1842,
+      "s_per_check": 0.02047
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 1,
+      "checks": 9,
+      "cnf_clauses_loaded": 95413,
+      "task_kb_clauses": 93793,
+      "seconds": 0.1935,
+      "s_per_check": 0.0215
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 1,
+      "checks": 9,
+      "cnf_clauses_loaded": 95414,
+      "task_kb_clauses": 93794,
+      "seconds": 0.1868,
+      "s_per_check": 0.02075
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 95415,
+      "task_kb_clauses": 93795,
+      "seconds": 0.269,
+      "s_per_check": 0.02069
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 95416,
+      "task_kb_clauses": 93796,
+      "seconds": 0.2046,
+      "s_per_check": 0.02046
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 95417,
+      "task_kb_clauses": 93797,
+      "seconds": 0.2258,
+      "s_per_check": 0.02053
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 95418,
+      "task_kb_clauses": 93798,
+      "seconds": 0.2682,
+      "s_per_check": 0.02063
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 1,
+      "checks": 9,
+      "cnf_clauses_loaded": 95419,
+      "task_kb_clauses": 93799,
+      "seconds": 0.1924,
+      "s_per_check": 0.02138
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 1,
+      "checks": 9,
+      "cnf_clauses_loaded": 95420,
+      "task_kb_clauses": 93800,
+      "seconds": 0.1858,
+      "s_per_check": 0.02065
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 1,
+      "checks": 9,
+      "cnf_clauses_loaded": 95421,
+      "task_kb_clauses": 93801,
+      "seconds": 0.1858,
+      "s_per_check": 0.02064
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 1,
+      "checks": 9,
+      "cnf_clauses_loaded": 95422,
+      "task_kb_clauses": 93802,
+      "seconds": 0.1852,
+      "s_per_check": 0.02057
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 95423,
+      "task_kb_clauses": 93803,
+      "seconds": 0.2694,
+      "s_per_check": 0.02072
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 95424,
+      "task_kb_clauses": 93804,
+      "seconds": 0.228,
+      "s_per_check": 0.02072
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 1,
+      "checks": 9,
+      "cnf_clauses_loaded": 95425,
+      "task_kb_clauses": 93805,
+      "seconds": 0.19,
+      "s_per_check": 0.02112
+     },
+     {
+      "assignments": 142,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 95426,
+      "task_kb_clauses": 93806,
+      "seconds": 0.2305,
+      "s_per_check": 0.02096
+     }
+    ],
+    "assignments": {
+     "mean": 142,
+     "min": 142,
+     "max": 142,
+     "sd": 0.0
+    },
+    "ne_literals": {
+     "mean": 1.3333,
+     "min": 1,
+     "max": 2,
+     "sd": 0.4714
+    },
+    "checks": {
+     "mean": 10.9286,
+     "min": 9,
+     "max": 19,
+     "sd": 2.3944
+    },
+    "seconds": {
+     "mean": 0.2252,
+     "min": 0.1784,
+     "max": 0.3869,
+     "sd": 0.0486
+    },
+    "s_per_check": {
+     "mean": 0.0206,
+     "min": 0.01982,
+     "max": 0.02209,
+     "sd": 0.0004
+    },
+    "cnf_clauses_loaded": {
+     "mean": 95405.5,
+     "min": 95385,
+     "max": 95426,
+     "sd": 12.1209
+    }
+   }
+  }
+ },
+ "Hierons2020": {
+  "n_features": 117,
+  "fm_cnf_clauses": 1658,
+  "fm_cnf_literals": 4382,
+  "strategies": {
+   "rs_1n": {
+    "kb_positives": 12,
+    "negatives_total": 11,
+    "negatives_measured": 11,
+    "generate_seconds": 1.64,
+    "per_negative": [
+     {
+      "assignments": 117,
+      "ne_literals": 2,
+      "checks": 9,
+      "cnf_clauses_loaded": 53711,
+      "task_kb_clauses": 51937,
+      "seconds": 0.1398,
+      "s_per_check": 0.01554
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 2,
+      "checks": 9,
+      "cnf_clauses_loaded": 53712,
+      "task_kb_clauses": 51938,
+      "seconds": 0.1178,
+      "s_per_check": 0.01309
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 53713,
+      "task_kb_clauses": 51939,
+      "seconds": 0.1293,
+      "s_per_check": 0.01293
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 53714,
+      "task_kb_clauses": 51940,
+      "seconds": 0.1338,
+      "s_per_check": 0.01338
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 53715,
+      "task_kb_clauses": 51941,
+      "seconds": 0.1389,
+      "s_per_check": 0.01262
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 2,
+      "checks": 9,
+      "cnf_clauses_loaded": 53716,
+      "task_kb_clauses": 51942,
+      "seconds": 0.1168,
+      "s_per_check": 0.01298
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 53717,
+      "task_kb_clauses": 51943,
+      "seconds": 0.1226,
+      "s_per_check": 0.01226
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 2,
+      "checks": 9,
+      "cnf_clauses_loaded": 53718,
+      "task_kb_clauses": 51944,
+      "seconds": 0.1146,
+      "s_per_check": 0.01274
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 2,
+      "checks": 9,
+      "cnf_clauses_loaded": 53719,
+      "task_kb_clauses": 51945,
+      "seconds": 0.1186,
+      "s_per_check": 0.01318
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 53720,
+      "task_kb_clauses": 51946,
+      "seconds": 0.1325,
+      "s_per_check": 0.01325
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 53721,
+      "task_kb_clauses": 51947,
+      "seconds": 0.1352,
+      "s_per_check": 0.01352
+     }
+    ],
+    "assignments": {
+     "mean": 117,
+     "min": 117,
+     "max": 117,
+     "sd": 0.0
+    },
+    "ne_literals": {
+     "mean": 1.5455,
+     "min": 1,
+     "max": 2,
+     "sd": 0.4979
+    },
+    "checks": {
+     "mean": 9.6364,
+     "min": 9,
+     "max": 11,
+     "sd": 0.6428
+    },
+    "seconds": {
+     "mean": 0.1273,
+     "min": 0.1146,
+     "max": 0.1398,
+     "sd": 0.009
+    },
+    "s_per_check": {
+     "mean": 0.0132,
+     "min": 0.01226,
+     "max": 0.01554,
+     "sd": 0.0008
+    },
+    "cnf_clauses_loaded": {
+     "mean": 53716,
+     "min": 53711,
+     "max": 53721,
+     "sd": 3.1623
+    }
+   },
+   "rs_3n": {
+    "kb_positives": 15,
+    "negatives_total": 35,
+    "negatives_measured": 35,
+    "generate_seconds": 5.05,
+    "per_negative": [
+     {
+      "assignments": 117,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 54065,
+      "task_kb_clauses": 52291,
+      "seconds": 0.1643,
+      "s_per_check": 0.01643
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 2,
+      "checks": 9,
+      "cnf_clauses_loaded": 54066,
+      "task_kb_clauses": 52292,
+      "seconds": 0.1198,
+      "s_per_check": 0.01332
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 2,
+      "checks": 9,
+      "cnf_clauses_loaded": 54067,
+      "task_kb_clauses": 52293,
+      "seconds": 0.1135,
+      "s_per_check": 0.01261
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 54068,
+      "task_kb_clauses": 52294,
+      "seconds": 0.1308,
+      "s_per_check": 0.01308
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 54069,
+      "task_kb_clauses": 52295,
+      "seconds": 0.1305,
+      "s_per_check": 0.01305
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 2,
+      "checks": 12,
+      "cnf_clauses_loaded": 54070,
+      "task_kb_clauses": 52296,
+      "seconds": 0.1555,
+      "s_per_check": 0.01296
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 2,
+      "checks": 9,
+      "cnf_clauses_loaded": 54071,
+      "task_kb_clauses": 52297,
+      "seconds": 0.1164,
+      "s_per_check": 0.01293
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 54072,
+      "task_kb_clauses": 52298,
+      "seconds": 0.137,
+      "s_per_check": 0.0137
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 54073,
+      "task_kb_clauses": 52299,
+      "seconds": 0.1435,
+      "s_per_check": 0.01304
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 2,
+      "checks": 9,
+      "cnf_clauses_loaded": 54074,
+      "task_kb_clauses": 52300,
+      "seconds": 0.1205,
+      "s_per_check": 0.01339
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 54075,
+      "task_kb_clauses": 52301,
+      "seconds": 0.1484,
+      "s_per_check": 0.0135
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 2,
+      "checks": 9,
+      "cnf_clauses_loaded": 54076,
+      "task_kb_clauses": 52302,
+      "seconds": 0.1245,
+      "s_per_check": 0.01384
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 54077,
+      "task_kb_clauses": 52303,
+      "seconds": 0.1277,
+      "s_per_check": 0.01277
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 2,
+      "checks": 9,
+      "cnf_clauses_loaded": 54078,
+      "task_kb_clauses": 52304,
+      "seconds": 0.1212,
+      "s_per_check": 0.01346
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 2,
+      "checks": 9,
+      "cnf_clauses_loaded": 54079,
+      "task_kb_clauses": 52305,
+      "seconds": 0.1209,
+      "s_per_check": 0.01343
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 2,
+      "checks": 9,
+      "cnf_clauses_loaded": 54080,
+      "task_kb_clauses": 52306,
+      "seconds": 0.1183,
+      "s_per_check": 0.01314
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 2,
+      "checks": 9,
+      "cnf_clauses_loaded": 54081,
+      "task_kb_clauses": 52307,
+      "seconds": 0.1166,
+      "s_per_check": 0.01296
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 54082,
+      "task_kb_clauses": 52308,
+      "seconds": 0.1294,
+      "s_per_check": 0.01294
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 2,
+      "checks": 12,
+      "cnf_clauses_loaded": 54083,
+      "task_kb_clauses": 52309,
+      "seconds": 0.1602,
+      "s_per_check": 0.01335
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 2,
+      "checks": 9,
+      "cnf_clauses_loaded": 54084,
+      "task_kb_clauses": 52310,
+      "seconds": 0.1182,
+      "s_per_check": 0.01313
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 2,
+      "checks": 9,
+      "cnf_clauses_loaded": 54085,
+      "task_kb_clauses": 52311,
+      "seconds": 0.1162,
+      "s_per_check": 0.01291
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 2,
+      "checks": 9,
+      "cnf_clauses_loaded": 54086,
+      "task_kb_clauses": 52312,
+      "seconds": 0.1166,
+      "s_per_check": 0.01296
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 54087,
+      "task_kb_clauses": 52313,
+      "seconds": 0.1432,
+      "s_per_check": 0.01302
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 2,
+      "checks": 9,
+      "cnf_clauses_loaded": 54088,
+      "task_kb_clauses": 52314,
+      "seconds": 0.1179,
+      "s_per_check": 0.0131
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 54089,
+      "task_kb_clauses": 52315,
+      "seconds": 0.1346,
+      "s_per_check": 0.01346
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 54090,
+      "task_kb_clauses": 52316,
+      "seconds": 0.1334,
+      "s_per_check": 0.01334
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 2,
+      "checks": 9,
+      "cnf_clauses_loaded": 54091,
+      "task_kb_clauses": 52317,
+      "seconds": 0.1207,
+      "s_per_check": 0.01341
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 54092,
+      "task_kb_clauses": 52318,
+      "seconds": 0.1345,
+      "s_per_check": 0.01345
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 2,
+      "checks": 9,
+      "cnf_clauses_loaded": 54093,
+      "task_kb_clauses": 52319,
+      "seconds": 0.1243,
+      "s_per_check": 0.01381
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 54094,
+      "task_kb_clauses": 52320,
+      "seconds": 0.1311,
+      "s_per_check": 0.01311
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 2,
+      "checks": 9,
+      "cnf_clauses_loaded": 54095,
+      "task_kb_clauses": 52321,
+      "seconds": 0.1279,
+      "s_per_check": 0.01422
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 54096,
+      "task_kb_clauses": 52322,
+      "seconds": 0.1485,
+      "s_per_check": 0.0135
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 2,
+      "checks": 9,
+      "cnf_clauses_loaded": 54097,
+      "task_kb_clauses": 52323,
+      "seconds": 0.124,
+      "s_per_check": 0.01378
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 2,
+      "checks": 9,
+      "cnf_clauses_loaded": 54098,
+      "task_kb_clauses": 52324,
+      "seconds": 0.1215,
+      "s_per_check": 0.0135
+     },
+     {
+      "assignments": 117,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 54099,
+      "task_kb_clauses": 52325,
+      "seconds": 0.1337,
+      "s_per_check": 0.01337
+     }
+    ],
+    "assignments": {
+     "mean": 117,
+     "min": 117,
+     "max": 117,
+     "sd": 0.0
+    },
+    "ne_literals": {
+     "mean": 1.6857,
+     "min": 1,
+     "max": 2,
+     "sd": 0.4642
+    },
+    "checks": {
+     "mean": 9.7143,
+     "min": 9,
+     "max": 12,
+     "sd": 0.8806
+    },
+    "seconds": {
+     "mean": 0.1299,
+     "min": 0.1135,
+     "max": 0.1643,
+     "sd": 0.013
+    },
+    "s_per_check": {
+     "mean": 0.0134,
+     "min": 0.01261,
+     "max": 0.01643,
+     "sd": 0.0006
+    },
+    "cnf_clauses_loaded": {
+     "mean": 54082,
+     "min": 54065,
+     "max": 54099,
+     "sd": 10.0995
+    }
+   }
+  }
+ },
+ "Pett2023-2015-06-30_18-40-26": {
+  "n_features": 100,
+  "fm_cnf_clauses": 1074,
+  "fm_cnf_literals": 2464,
+  "strategies": {
+   "rs_1n": {
+    "kb_positives": 60,
+    "negatives_total": 10,
+    "negatives_measured": 10,
+    "generate_seconds": 0.04,
+    "per_negative": [
+     {
+      "assignments": 100,
+      "ne_literals": 1,
+      "checks": 8,
+      "cnf_clauses_loaded": 52083,
+      "task_kb_clauses": 50910,
+      "seconds": 0.1322,
+      "s_per_check": 0.01652
+     },
+     {
+      "assignments": 100,
+      "ne_literals": 2,
+      "checks": 12,
+      "cnf_clauses_loaded": 52084,
+      "task_kb_clauses": 50911,
+      "seconds": 0.1546,
+      "s_per_check": 0.01289
+     },
+     {
+      "assignments": 100,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 52085,
+      "task_kb_clauses": 50912,
+      "seconds": 0.1583,
+      "s_per_check": 0.01218
+     },
+     {
+      "assignments": 100,
+      "ne_literals": 1,
+      "checks": 8,
+      "cnf_clauses_loaded": 52086,
+      "task_kb_clauses": 50913,
+      "seconds": 0.0979,
+      "s_per_check": 0.01223
+     },
+     {
+      "assignments": 100,
+      "ne_literals": 1,
+      "checks": 9,
+      "cnf_clauses_loaded": 52087,
+      "task_kb_clauses": 50914,
+      "seconds": 0.1136,
+      "s_per_check": 0.01262
+     },
+     {
+      "assignments": 100,
+      "ne_literals": 1,
+      "checks": 8,
+      "cnf_clauses_loaded": 52088,
+      "task_kb_clauses": 50915,
+      "seconds": 0.0993,
+      "s_per_check": 0.01241
+     },
+     {
+      "assignments": 100,
+      "ne_literals": 2,
+      "checks": 14,
+      "cnf_clauses_loaded": 52089,
+      "task_kb_clauses": 50916,
+      "seconds": 0.1808,
+      "s_per_check": 0.01291
+     },
+     {
+      "assignments": 100,
+      "ne_literals": 2,
+      "checks": 12,
+      "cnf_clauses_loaded": 52090,
+      "task_kb_clauses": 50917,
+      "seconds": 0.1528,
+      "s_per_check": 0.01273
+     },
+     {
+      "assignments": 100,
+      "ne_literals": 2,
+      "checks": 12,
+      "cnf_clauses_loaded": 52091,
+      "task_kb_clauses": 50918,
+      "seconds": 0.1554,
+      "s_per_check": 0.01295
+     },
+     {
+      "assignments": 100,
+      "ne_literals": 2,
+      "checks": 12,
+      "cnf_clauses_loaded": 52092,
+      "task_kb_clauses": 50919,
+      "seconds": 0.1525,
+      "s_per_check": 0.01271
+     }
+    ],
+    "assignments": {
+     "mean": 100,
+     "min": 100,
+     "max": 100,
+     "sd": 0.0
+    },
+    "ne_literals": {
+     "mean": 1.6,
+     "min": 1,
+     "max": 2,
+     "sd": 0.4899
+    },
+    "checks": {
+     "mean": 10.8,
+     "min": 8,
+     "max": 14,
+     "sd": 2.1817
+    },
+    "seconds": {
+     "mean": 0.1397,
+     "min": 0.0979,
+     "max": 0.1808,
+     "sd": 0.0264
+    },
+    "s_per_check": {
+     "mean": 0.013,
+     "min": 0.01218,
+     "max": 0.01652,
+     "sd": 0.0012
+    },
+    "cnf_clauses_loaded": {
+     "mean": 52087.5,
+     "min": 52083,
+     "max": 52092,
+     "sd": 2.8723
+    }
+   },
+   "rs_3n": {
+    "kb_positives": 180,
+    "negatives_total": 30,
+    "negatives_measured": 30,
+    "generate_seconds": 0.06,
+    "per_negative": [
+     {
+      "assignments": 100,
+      "ne_literals": 1,
+      "checks": 8,
+      "cnf_clauses_loaded": 64203,
+      "task_kb_clauses": 63030,
+      "seconds": 0.1164,
+      "s_per_check": 0.01455
+     },
+     {
+      "assignments": 100,
+      "ne_literals": 1,
+      "checks": 8,
+      "cnf_clauses_loaded": 64204,
+      "task_kb_clauses": 63031,
+      "seconds": 0.1196,
+      "s_per_check": 0.01495
+     },
+     {
+      "assignments": 100,
+      "ne_literals": 1,
+      "checks": 8,
+      "cnf_clauses_loaded": 64205,
+      "task_kb_clauses": 63032,
+      "seconds": 0.1147,
+      "s_per_check": 0.01433
+     },
+     {
+      "assignments": 100,
+      "ne_literals": 2,
+      "checks": 12,
+      "cnf_clauses_loaded": 64206,
+      "task_kb_clauses": 63033,
+      "seconds": 0.168,
+      "s_per_check": 0.014
+     },
+     {
+      "assignments": 100,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 64207,
+      "task_kb_clauses": 63034,
+      "seconds": 0.1453,
+      "s_per_check": 0.01453
+     },
+     {
+      "assignments": 100,
+      "ne_literals": 1,
+      "checks": 8,
+      "cnf_clauses_loaded": 64208,
+      "task_kb_clauses": 63035,
+      "seconds": 0.1149,
+      "s_per_check": 0.01436
+     },
+     {
+      "assignments": 100,
+      "ne_literals": 2,
+      "checks": 12,
+      "cnf_clauses_loaded": 64209,
+      "task_kb_clauses": 63036,
+      "seconds": 0.1796,
+      "s_per_check": 0.01497
+     },
+     {
+      "assignments": 100,
+      "ne_literals": 1,
+      "checks": 8,
+      "cnf_clauses_loaded": 64210,
+      "task_kb_clauses": 63037,
+      "seconds": 0.1149,
+      "s_per_check": 0.01436
+     },
+     {
+      "assignments": 100,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 64211,
+      "task_kb_clauses": 63038,
+      "seconds": 0.1814,
+      "s_per_check": 0.01395
+     },
+     {
+      "assignments": 100,
+      "ne_literals": 2,
+      "checks": 12,
+      "cnf_clauses_loaded": 64212,
+      "task_kb_clauses": 63039,
+      "seconds": 0.1696,
+      "s_per_check": 0.01413
+     },
+     {
+      "assignments": 100,
+      "ne_literals": 1,
+      "checks": 8,
+      "cnf_clauses_loaded": 64213,
+      "task_kb_clauses": 63040,
+      "seconds": 0.1209,
+      "s_per_check": 0.01511
+     },
+     {
+      "assignments": 100,
+      "ne_literals": 1,
+      "checks": 8,
+      "cnf_clauses_loaded": 64214,
+      "task_kb_clauses": 63041,
+      "seconds": 0.1236,
+      "s_per_check": 0.01545
+     },
+     {
+      "assignments": 100,
+      "ne_literals": 2,
+      "checks": 14,
+      "cnf_clauses_loaded": 64215,
+      "task_kb_clauses": 63042,
+      "seconds": 0.2053,
+      "s_per_check": 0.01466
+     },
+     {
+      "assignments": 100,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 64216,
+      "task_kb_clauses": 63043,
+      "seconds": 0.187,
+      "s_per_check": 0.01438
+     },
+     {
+      "assignments": 100,
+      "ne_literals": 2,
+      "checks": 12,
+      "cnf_clauses_loaded": 64217,
+      "task_kb_clauses": 63044,
+      "seconds": 0.172,
+      "s_per_check": 0.01433
+     },
+     {
+      "assignments": 100,
+      "ne_literals": 2,
+      "checks": 14,
+      "cnf_clauses_loaded": 64218,
+      "task_kb_clauses": 63045,
+      "seconds": 0.2032,
+      "s_per_check": 0.01451
+     },
+     {
+      "assignments": 100,
+      "ne_literals": 1,
+      "checks": 8,
+      "cnf_clauses_loaded": 64219,
+      "task_kb_clauses": 63046,
+      "seconds": 0.1162,
+      "s_per_check": 0.01453
+     },
+     {
+      "assignments": 100,
+      "ne_literals": 1,
+      "checks": 8,
+      "cnf_clauses_loaded": 64220,
+      "task_kb_clauses": 63047,
+      "seconds": 0.1173,
+      "s_per_check": 0.01466
+     },
+     {
+      "assignments": 100,
+      "ne_literals": 2,
+      "checks": 12,
+      "cnf_clauses_loaded": 64221,
+      "task_kb_clauses": 63048,
+      "seconds": 0.1768,
+      "s_per_check": 0.01473
+     },
+     {
+      "assignments": 100,
+      "ne_literals": 1,
+      "checks": 8,
+      "cnf_clauses_loaded": 64222,
+      "task_kb_clauses": 63049,
+      "seconds": 0.1138,
+      "s_per_check": 0.01423
+     },
+     {
+      "assignments": 100,
+      "ne_literals": 2,
+      "checks": 12,
+      "cnf_clauses_loaded": 64223,
+      "task_kb_clauses": 63050,
+      "seconds": 0.1792,
+      "s_per_check": 0.01493
+     },
+     {
+      "assignments": 100,
+      "ne_literals": 2,
+      "checks": 14,
+      "cnf_clauses_loaded": 64224,
+      "task_kb_clauses": 63051,
+      "seconds": 0.2183,
+      "s_per_check": 0.01559
+     },
+     {
+      "assignments": 100,
+      "ne_literals": 1,
+      "checks": 8,
+      "cnf_clauses_loaded": 64225,
+      "task_kb_clauses": 63052,
+      "seconds": 0.1198,
+      "s_per_check": 0.01498
+     },
+     {
+      "assignments": 100,
+      "ne_literals": 1,
+      "checks": 8,
+      "cnf_clauses_loaded": 64226,
+      "task_kb_clauses": 63053,
+      "seconds": 0.1169,
+      "s_per_check": 0.01462
+     },
+     {
+      "assignments": 100,
+      "ne_literals": 1,
+      "checks": 8,
+      "cnf_clauses_loaded": 64227,
+      "task_kb_clauses": 63054,
+      "seconds": 0.1179,
+      "s_per_check": 0.01474
+     },
+     {
+      "assignments": 100,
+      "ne_literals": 1,
+      "checks": 8,
+      "cnf_clauses_loaded": 64228,
+      "task_kb_clauses": 63055,
+      "seconds": 0.1244,
+      "s_per_check": 0.01555
+     },
+     {
+      "assignments": 100,
+      "ne_literals": 1,
+      "checks": 8,
+      "cnf_clauses_loaded": 64229,
+      "task_kb_clauses": 63056,
+      "seconds": 0.1153,
+      "s_per_check": 0.01441
+     },
+     {
+      "assignments": 100,
+      "ne_literals": 2,
+      "checks": 14,
+      "cnf_clauses_loaded": 64230,
+      "task_kb_clauses": 63057,
+      "seconds": 0.2004,
+      "s_per_check": 0.01431
+     },
+     {
+      "assignments": 100,
+      "ne_literals": 2,
+      "checks": 12,
+      "cnf_clauses_loaded": 64231,
+      "task_kb_clauses": 63058,
+      "seconds": 0.1911,
+      "s_per_check": 0.01592
+     },
+     {
+      "assignments": 100,
+      "ne_literals": 1,
+      "checks": 8,
+      "cnf_clauses_loaded": 64232,
+      "task_kb_clauses": 63059,
+      "seconds": 0.1217,
+      "s_per_check": 0.01522
+     }
+    ],
+    "assignments": {
+     "mean": 100,
+     "min": 100,
+     "max": 100,
+     "sd": 0.0
+    },
+    "ne_literals": {
+     "mean": 1.4333,
+     "min": 1,
+     "max": 2,
+     "sd": 0.4955
+    },
+    "checks": {
+     "mean": 10.1333,
+     "min": 8,
+     "max": 14,
+     "sd": 2.4046
+    },
+    "seconds": {
+     "mean": 0.1489,
+     "min": 0.1138,
+     "max": 0.2183,
+     "sd": 0.0353
+    },
+    "s_per_check": {
+     "mean": 0.0147,
+     "min": 0.01395,
+     "max": 0.01592,
+     "sd": 0.0005
+    },
+    "cnf_clauses_loaded": {
+     "mean": 64217.5,
+     "min": 64203,
+     "max": 64232,
+     "sd": 8.6554
+    }
+   }
+  }
+ },
+ "Mendonca2009-1204": {
+  "n_features": 267,
+  "fm_cnf_clauses": 3376,
+  "fm_cnf_literals": 10298,
+  "strategies": {
+   "rs_1n": {
+    "kb_positives": 160,
+    "negatives_total": 26,
+    "negatives_measured": 26,
+    "generate_seconds": 0.1,
+    "per_negative": [
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 82081,
+      "task_kb_clauses": 78439,
+      "seconds": 0.258,
+      "s_per_check": 0.01985
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 82082,
+      "task_kb_clauses": 78440,
+      "seconds": 0.2258,
+      "s_per_check": 0.01737
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 82083,
+      "task_kb_clauses": 78441,
+      "seconds": 0.1933,
+      "s_per_check": 0.01757
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 14,
+      "cnf_clauses_loaded": 82084,
+      "task_kb_clauses": 78442,
+      "seconds": 0.2596,
+      "s_per_check": 0.01854
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 82085,
+      "task_kb_clauses": 78443,
+      "seconds": 0.2275,
+      "s_per_check": 0.0175
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 82086,
+      "task_kb_clauses": 78444,
+      "seconds": 0.2296,
+      "s_per_check": 0.02087
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 82087,
+      "task_kb_clauses": 78445,
+      "seconds": 0.1985,
+      "s_per_check": 0.01804
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 82088,
+      "task_kb_clauses": 78446,
+      "seconds": 0.2332,
+      "s_per_check": 0.01794
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 14,
+      "cnf_clauses_loaded": 82089,
+      "task_kb_clauses": 78447,
+      "seconds": 0.2435,
+      "s_per_check": 0.0174
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 82090,
+      "task_kb_clauses": 78448,
+      "seconds": 0.1931,
+      "s_per_check": 0.01755
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 16,
+      "cnf_clauses_loaded": 82091,
+      "task_kb_clauses": 78449,
+      "seconds": 0.2802,
+      "s_per_check": 0.01752
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 82092,
+      "task_kb_clauses": 78450,
+      "seconds": 0.197,
+      "s_per_check": 0.01791
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 82093,
+      "task_kb_clauses": 78451,
+      "seconds": 0.1953,
+      "s_per_check": 0.01775
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 82094,
+      "task_kb_clauses": 78452,
+      "seconds": 0.2327,
+      "s_per_check": 0.0179
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 82095,
+      "task_kb_clauses": 78453,
+      "seconds": 0.2336,
+      "s_per_check": 0.01797
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 16,
+      "cnf_clauses_loaded": 82096,
+      "task_kb_clauses": 78454,
+      "seconds": 0.2838,
+      "s_per_check": 0.01774
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 82097,
+      "task_kb_clauses": 78455,
+      "seconds": 0.2306,
+      "s_per_check": 0.01774
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 82098,
+      "task_kb_clauses": 78456,
+      "seconds": 0.1952,
+      "s_per_check": 0.01775
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 14,
+      "cnf_clauses_loaded": 82099,
+      "task_kb_clauses": 78457,
+      "seconds": 0.2555,
+      "s_per_check": 0.01825
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 14,
+      "cnf_clauses_loaded": 82100,
+      "task_kb_clauses": 78458,
+      "seconds": 0.2495,
+      "s_per_check": 0.01782
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 82101,
+      "task_kb_clauses": 78459,
+      "seconds": 0.2325,
+      "s_per_check": 0.01789
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 16,
+      "cnf_clauses_loaded": 82102,
+      "task_kb_clauses": 78460,
+      "seconds": 0.2843,
+      "s_per_check": 0.01777
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 15,
+      "cnf_clauses_loaded": 82103,
+      "task_kb_clauses": 78461,
+      "seconds": 0.2668,
+      "s_per_check": 0.01779
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 15,
+      "cnf_clauses_loaded": 82104,
+      "task_kb_clauses": 78462,
+      "seconds": 0.2698,
+      "s_per_check": 0.01798
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 14,
+      "cnf_clauses_loaded": 82105,
+      "task_kb_clauses": 78463,
+      "seconds": 0.2481,
+      "s_per_check": 0.01772
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 82106,
+      "task_kb_clauses": 78464,
+      "seconds": 0.2271,
+      "s_per_check": 0.01747
+     }
+    ],
+    "assignments": {
+     "mean": 267,
+     "min": 267,
+     "max": 267,
+     "sd": 0.0
+    },
+    "ne_literals": {
+     "mean": 2,
+     "min": 2,
+     "max": 2,
+     "sd": 0.0
+    },
+    "checks": {
+     "mean": 13.1538,
+     "min": 11,
+     "max": 16,
+     "sd": 1.6099
+    },
+    "seconds": {
+     "mean": 0.2363,
+     "min": 0.1931,
+     "max": 0.2843,
+     "sd": 0.0282
+    },
+    "s_per_check": {
+     "mean": 0.018,
+     "min": 0.01737,
+     "max": 0.02087,
+     "sd": 0.0007
+    },
+    "cnf_clauses_loaded": {
+     "mean": 82093.5,
+     "min": 82081,
+     "max": 82106,
+     "sd": 7.5
+    }
+   },
+   "rs_3n": {
+    "kb_positives": 480,
+    "negatives_total": 80,
+    "negatives_measured": 80,
+    "generate_seconds": 0.27,
+    "per_negative": [
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 167841,
+      "task_kb_clauses": 164199,
+      "seconds": 0.4184,
+      "s_per_check": 0.03218
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 167842,
+      "task_kb_clauses": 164200,
+      "seconds": 0.423,
+      "s_per_check": 0.03254
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 167843,
+      "task_kb_clauses": 164201,
+      "seconds": 0.3505,
+      "s_per_check": 0.03186
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 14,
+      "cnf_clauses_loaded": 167844,
+      "task_kb_clauses": 164202,
+      "seconds": 0.4455,
+      "s_per_check": 0.03182
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 167845,
+      "task_kb_clauses": 164203,
+      "seconds": 0.3534,
+      "s_per_check": 0.03213
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 17,
+      "cnf_clauses_loaded": 167846,
+      "task_kb_clauses": 164204,
+      "seconds": 0.5368,
+      "s_per_check": 0.03158
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 167847,
+      "task_kb_clauses": 164205,
+      "seconds": 0.3543,
+      "s_per_check": 0.03221
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 167848,
+      "task_kb_clauses": 164206,
+      "seconds": 0.3585,
+      "s_per_check": 0.03259
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 167849,
+      "task_kb_clauses": 164207,
+      "seconds": 0.3513,
+      "s_per_check": 0.03193
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 167850,
+      "task_kb_clauses": 164208,
+      "seconds": 0.3563,
+      "s_per_check": 0.03239
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 14,
+      "cnf_clauses_loaded": 167851,
+      "task_kb_clauses": 164209,
+      "seconds": 0.4491,
+      "s_per_check": 0.03208
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 167852,
+      "task_kb_clauses": 164210,
+      "seconds": 0.4107,
+      "s_per_check": 0.0316
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 14,
+      "cnf_clauses_loaded": 167853,
+      "task_kb_clauses": 164211,
+      "seconds": 0.4473,
+      "s_per_check": 0.03195
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 14,
+      "cnf_clauses_loaded": 167854,
+      "task_kb_clauses": 164212,
+      "seconds": 0.4496,
+      "s_per_check": 0.03211
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 14,
+      "cnf_clauses_loaded": 167855,
+      "task_kb_clauses": 164213,
+      "seconds": 0.4489,
+      "s_per_check": 0.03207
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 167856,
+      "task_kb_clauses": 164214,
+      "seconds": 0.3541,
+      "s_per_check": 0.03219
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 14,
+      "cnf_clauses_loaded": 167857,
+      "task_kb_clauses": 164215,
+      "seconds": 0.4518,
+      "s_per_check": 0.03227
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 167858,
+      "task_kb_clauses": 164216,
+      "seconds": 0.3563,
+      "s_per_check": 0.03239
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 167859,
+      "task_kb_clauses": 164217,
+      "seconds": 0.3596,
+      "s_per_check": 0.03269
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 167860,
+      "task_kb_clauses": 164218,
+      "seconds": 0.429,
+      "s_per_check": 0.033
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 167861,
+      "task_kb_clauses": 164219,
+      "seconds": 0.3546,
+      "s_per_check": 0.03224
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 167862,
+      "task_kb_clauses": 164220,
+      "seconds": 0.4189,
+      "s_per_check": 0.03222
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 167863,
+      "task_kb_clauses": 164221,
+      "seconds": 0.3594,
+      "s_per_check": 0.03267
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 14,
+      "cnf_clauses_loaded": 167864,
+      "task_kb_clauses": 164222,
+      "seconds": 0.4549,
+      "s_per_check": 0.03249
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 14,
+      "cnf_clauses_loaded": 167865,
+      "task_kb_clauses": 164223,
+      "seconds": 0.4582,
+      "s_per_check": 0.03273
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 14,
+      "cnf_clauses_loaded": 167866,
+      "task_kb_clauses": 164224,
+      "seconds": 0.4582,
+      "s_per_check": 0.03273
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 15,
+      "cnf_clauses_loaded": 167867,
+      "task_kb_clauses": 164225,
+      "seconds": 0.4915,
+      "s_per_check": 0.03276
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 167868,
+      "task_kb_clauses": 164226,
+      "seconds": 0.4342,
+      "s_per_check": 0.0334
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 15,
+      "cnf_clauses_loaded": 167869,
+      "task_kb_clauses": 164227,
+      "seconds": 0.4961,
+      "s_per_check": 0.03307
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 15,
+      "cnf_clauses_loaded": 167870,
+      "task_kb_clauses": 164228,
+      "seconds": 0.5018,
+      "s_per_check": 0.03346
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 14,
+      "cnf_clauses_loaded": 167871,
+      "task_kb_clauses": 164229,
+      "seconds": 0.4653,
+      "s_per_check": 0.03324
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 15,
+      "cnf_clauses_loaded": 167872,
+      "task_kb_clauses": 164230,
+      "seconds": 0.4895,
+      "s_per_check": 0.03263
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 167873,
+      "task_kb_clauses": 164231,
+      "seconds": 0.4296,
+      "s_per_check": 0.03305
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 167874,
+      "task_kb_clauses": 164232,
+      "seconds": 0.4321,
+      "s_per_check": 0.03324
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 167875,
+      "task_kb_clauses": 164233,
+      "seconds": 0.3724,
+      "s_per_check": 0.03385
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 167876,
+      "task_kb_clauses": 164234,
+      "seconds": 0.3711,
+      "s_per_check": 0.03374
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 167877,
+      "task_kb_clauses": 164235,
+      "seconds": 0.4396,
+      "s_per_check": 0.03381
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 14,
+      "cnf_clauses_loaded": 167878,
+      "task_kb_clauses": 164236,
+      "seconds": 0.4703,
+      "s_per_check": 0.03359
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 15,
+      "cnf_clauses_loaded": 167879,
+      "task_kb_clauses": 164237,
+      "seconds": 0.5044,
+      "s_per_check": 0.03363
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 167880,
+      "task_kb_clauses": 164238,
+      "seconds": 0.4406,
+      "s_per_check": 0.03389
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 167881,
+      "task_kb_clauses": 164239,
+      "seconds": 0.3776,
+      "s_per_check": 0.03433
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 167882,
+      "task_kb_clauses": 164240,
+      "seconds": 0.3732,
+      "s_per_check": 0.03393
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 167883,
+      "task_kb_clauses": 164241,
+      "seconds": 0.3744,
+      "s_per_check": 0.03403
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 167884,
+      "task_kb_clauses": 164242,
+      "seconds": 0.4442,
+      "s_per_check": 0.03417
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 167885,
+      "task_kb_clauses": 164243,
+      "seconds": 0.3755,
+      "s_per_check": 0.03414
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 167886,
+      "task_kb_clauses": 164244,
+      "seconds": 0.3749,
+      "s_per_check": 0.03408
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 14,
+      "cnf_clauses_loaded": 167887,
+      "task_kb_clauses": 164245,
+      "seconds": 0.4736,
+      "s_per_check": 0.03383
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 16,
+      "cnf_clauses_loaded": 167888,
+      "task_kb_clauses": 164246,
+      "seconds": 0.5424,
+      "s_per_check": 0.0339
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 167889,
+      "task_kb_clauses": 164247,
+      "seconds": 0.3782,
+      "s_per_check": 0.03438
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 16,
+      "cnf_clauses_loaded": 167890,
+      "task_kb_clauses": 164248,
+      "seconds": 0.556,
+      "s_per_check": 0.03475
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 167891,
+      "task_kb_clauses": 164249,
+      "seconds": 0.3807,
+      "s_per_check": 0.03461
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 167892,
+      "task_kb_clauses": 164250,
+      "seconds": 0.4499,
+      "s_per_check": 0.03461
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 167893,
+      "task_kb_clauses": 164251,
+      "seconds": 0.3817,
+      "s_per_check": 0.0347
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 15,
+      "cnf_clauses_loaded": 167894,
+      "task_kb_clauses": 164252,
+      "seconds": 0.5167,
+      "s_per_check": 0.03445
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 167895,
+      "task_kb_clauses": 164253,
+      "seconds": 0.378,
+      "s_per_check": 0.03436
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 167896,
+      "task_kb_clauses": 164254,
+      "seconds": 0.4476,
+      "s_per_check": 0.03443
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 167897,
+      "task_kb_clauses": 164255,
+      "seconds": 0.4452,
+      "s_per_check": 0.03424
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 167898,
+      "task_kb_clauses": 164256,
+      "seconds": 0.4808,
+      "s_per_check": 0.03698
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 16,
+      "cnf_clauses_loaded": 167899,
+      "task_kb_clauses": 164257,
+      "seconds": 0.5486,
+      "s_per_check": 0.03429
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 167900,
+      "task_kb_clauses": 164258,
+      "seconds": 0.3832,
+      "s_per_check": 0.03484
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 14,
+      "cnf_clauses_loaded": 167901,
+      "task_kb_clauses": 164259,
+      "seconds": 0.4854,
+      "s_per_check": 0.03467
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 167902,
+      "task_kb_clauses": 164260,
+      "seconds": 0.4465,
+      "s_per_check": 0.03435
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 167903,
+      "task_kb_clauses": 164261,
+      "seconds": 0.4502,
+      "s_per_check": 0.03463
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 167904,
+      "task_kb_clauses": 164262,
+      "seconds": 0.4482,
+      "s_per_check": 0.03447
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 167905,
+      "task_kb_clauses": 164263,
+      "seconds": 0.455,
+      "s_per_check": 0.035
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 167906,
+      "task_kb_clauses": 164264,
+      "seconds": 0.3792,
+      "s_per_check": 0.03447
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 14,
+      "cnf_clauses_loaded": 167907,
+      "task_kb_clauses": 164265,
+      "seconds": 0.4841,
+      "s_per_check": 0.03458
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 14,
+      "cnf_clauses_loaded": 167908,
+      "task_kb_clauses": 164266,
+      "seconds": 0.486,
+      "s_per_check": 0.03471
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 12,
+      "cnf_clauses_loaded": 167909,
+      "task_kb_clauses": 164267,
+      "seconds": 0.4137,
+      "s_per_check": 0.03448
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 16,
+      "cnf_clauses_loaded": 167910,
+      "task_kb_clauses": 164268,
+      "seconds": 0.5472,
+      "s_per_check": 0.0342
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 14,
+      "cnf_clauses_loaded": 167911,
+      "task_kb_clauses": 164269,
+      "seconds": 0.481,
+      "s_per_check": 0.03436
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 167912,
+      "task_kb_clauses": 164270,
+      "seconds": 0.3817,
+      "s_per_check": 0.0347
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 15,
+      "cnf_clauses_loaded": 167913,
+      "task_kb_clauses": 164271,
+      "seconds": 0.5165,
+      "s_per_check": 0.03443
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 167914,
+      "task_kb_clauses": 164272,
+      "seconds": 0.3836,
+      "s_per_check": 0.03487
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 167915,
+      "task_kb_clauses": 164273,
+      "seconds": 0.3789,
+      "s_per_check": 0.03445
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 167916,
+      "task_kb_clauses": 164274,
+      "seconds": 0.3828,
+      "s_per_check": 0.0348
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 167917,
+      "task_kb_clauses": 164275,
+      "seconds": 0.3852,
+      "s_per_check": 0.03502
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 167918,
+      "task_kb_clauses": 164276,
+      "seconds": 0.3823,
+      "s_per_check": 0.03476
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 167919,
+      "task_kb_clauses": 164277,
+      "seconds": 0.4512,
+      "s_per_check": 0.03471
+     },
+     {
+      "assignments": 267,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 167920,
+      "task_kb_clauses": 164278,
+      "seconds": 0.4507,
+      "s_per_check": 0.03467
+     }
+    ],
+    "assignments": {
+     "mean": 267,
+     "min": 267,
+     "max": 267,
+     "sd": 0.0
+    },
+    "ne_literals": {
+     "mean": 2,
+     "min": 2,
+     "max": 2,
+     "sd": 0.0
+    },
+    "checks": {
+     "mean": 12.8125,
+     "min": 11,
+     "max": 17,
+     "sd": 1.6363
+    },
+    "seconds": {
+     "mean": 0.4302,
+     "min": 0.3505,
+     "max": 0.556,
+     "sd": 0.0554
+    },
+    "s_per_check": {
+     "mean": 0.0336,
+     "min": 0.03158,
+     "max": 0.03698,
+     "sd": 0.0011
+    },
+    "cnf_clauses_loaded": {
+     "mean": 167880.5,
+     "min": 167841,
+     "max": 167920,
+     "sd": 23.0922
+    }
+   }
+  }
+ },
+ "Kn\u00fcppel2017": {
+  "n_features": 313,
+  "fm_cnf_clauses": 56991,
+  "fm_cnf_literals": 254053,
+  "strategies": {
+   "rs_1n": {
+    "kb_positives": 188,
+    "negatives_total": 31,
+    "negatives_measured": 31,
+    "generate_seconds": 0.87,
+    "per_negative": [
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 205346,
+      "task_kb_clauses": 148043,
+      "seconds": 0.4635,
+      "s_per_check": 0.04635
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 205347,
+      "task_kb_clauses": 148044,
+      "seconds": 0.5056,
+      "s_per_check": 0.04596
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 205348,
+      "task_kb_clauses": 148045,
+      "seconds": 0.5129,
+      "s_per_check": 0.04662
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 12,
+      "cnf_clauses_loaded": 205349,
+      "task_kb_clauses": 148046,
+      "seconds": 0.5552,
+      "s_per_check": 0.04627
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 205350,
+      "task_kb_clauses": 148047,
+      "seconds": 0.5061,
+      "s_per_check": 0.04601
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 205351,
+      "task_kb_clauses": 148048,
+      "seconds": 0.507,
+      "s_per_check": 0.04609
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 205352,
+      "task_kb_clauses": 148049,
+      "seconds": 0.463,
+      "s_per_check": 0.0463
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 205353,
+      "task_kb_clauses": 148050,
+      "seconds": 0.5098,
+      "s_per_check": 0.04635
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 205354,
+      "task_kb_clauses": 148051,
+      "seconds": 0.4644,
+      "s_per_check": 0.04644
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 205355,
+      "task_kb_clauses": 148052,
+      "seconds": 0.4611,
+      "s_per_check": 0.04611
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 205356,
+      "task_kb_clauses": 148053,
+      "seconds": 0.5118,
+      "s_per_check": 0.04653
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 205357,
+      "task_kb_clauses": 148054,
+      "seconds": 0.5061,
+      "s_per_check": 0.04601
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 205358,
+      "task_kb_clauses": 148055,
+      "seconds": 0.4667,
+      "s_per_check": 0.04667
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 205359,
+      "task_kb_clauses": 148056,
+      "seconds": 0.466,
+      "s_per_check": 0.0466
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 205360,
+      "task_kb_clauses": 148057,
+      "seconds": 0.4658,
+      "s_per_check": 0.04658
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 205361,
+      "task_kb_clauses": 148058,
+      "seconds": 0.467,
+      "s_per_check": 0.0467
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 205362,
+      "task_kb_clauses": 148059,
+      "seconds": 0.4679,
+      "s_per_check": 0.04679
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 205363,
+      "task_kb_clauses": 148060,
+      "seconds": 0.474,
+      "s_per_check": 0.0474
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 205364,
+      "task_kb_clauses": 148061,
+      "seconds": 0.4706,
+      "s_per_check": 0.04706
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 205365,
+      "task_kb_clauses": 148062,
+      "seconds": 0.4731,
+      "s_per_check": 0.04731
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 205366,
+      "task_kb_clauses": 148063,
+      "seconds": 0.5223,
+      "s_per_check": 0.04748
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 205367,
+      "task_kb_clauses": 148064,
+      "seconds": 0.4709,
+      "s_per_check": 0.04709
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 205368,
+      "task_kb_clauses": 148065,
+      "seconds": 0.465,
+      "s_per_check": 0.0465
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 205369,
+      "task_kb_clauses": 148066,
+      "seconds": 0.4726,
+      "s_per_check": 0.04726
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 205370,
+      "task_kb_clauses": 148067,
+      "seconds": 0.5215,
+      "s_per_check": 0.04741
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 205371,
+      "task_kb_clauses": 148068,
+      "seconds": 0.4757,
+      "s_per_check": 0.04757
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 205372,
+      "task_kb_clauses": 148069,
+      "seconds": 0.4953,
+      "s_per_check": 0.04953
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 205373,
+      "task_kb_clauses": 148070,
+      "seconds": 0.4762,
+      "s_per_check": 0.04762
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 205374,
+      "task_kb_clauses": 148071,
+      "seconds": 0.4739,
+      "s_per_check": 0.04739
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 205375,
+      "task_kb_clauses": 148072,
+      "seconds": 0.5254,
+      "s_per_check": 0.04776
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 205376,
+      "task_kb_clauses": 148073,
+      "seconds": 0.4813,
+      "s_per_check": 0.04813
+     }
+    ],
+    "assignments": {
+     "mean": 313,
+     "min": 313,
+     "max": 313,
+     "sd": 0.0
+    },
+    "ne_literals": {
+     "mean": 1,
+     "min": 1,
+     "max": 1,
+     "sd": 0.0
+    },
+    "checks": {
+     "mean": 10.3871,
+     "min": 10,
+     "max": 12,
+     "sd": 0.5493
+    },
+    "seconds": {
+     "mean": 0.487,
+     "min": 0.4611,
+     "max": 0.5552,
+     "sd": 0.0243
+    },
+    "s_per_check": {
+     "mean": 0.0469,
+     "min": 0.04596,
+     "max": 0.04953,
+     "sd": 0.0008
+    },
+    "cnf_clauses_loaded": {
+     "mean": 205361,
+     "min": 205346,
+     "max": 205376,
+     "sd": 8.9443
+    }
+   },
+   "rs_3n": {
+    "kb_positives": 564,
+    "negatives_total": 93,
+    "negatives_measured": 93,
+    "generate_seconds": 3.1,
+    "per_negative": [
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323410,
+      "task_kb_clauses": 266107,
+      "seconds": 0.6937,
+      "s_per_check": 0.06937
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323411,
+      "task_kb_clauses": 266108,
+      "seconds": 0.6856,
+      "s_per_check": 0.06856
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323412,
+      "task_kb_clauses": 266109,
+      "seconds": 0.6929,
+      "s_per_check": 0.06929
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323413,
+      "task_kb_clauses": 266110,
+      "seconds": 0.6915,
+      "s_per_check": 0.06915
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323414,
+      "task_kb_clauses": 266111,
+      "seconds": 0.6938,
+      "s_per_check": 0.06938
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 323415,
+      "task_kb_clauses": 266112,
+      "seconds": 0.7578,
+      "s_per_check": 0.06889
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323416,
+      "task_kb_clauses": 266113,
+      "seconds": 0.6837,
+      "s_per_check": 0.06837
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 323417,
+      "task_kb_clauses": 266114,
+      "seconds": 0.7503,
+      "s_per_check": 0.06821
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 2,
+      "checks": 16,
+      "cnf_clauses_loaded": 323418,
+      "task_kb_clauses": 266115,
+      "seconds": 1.0829,
+      "s_per_check": 0.06768
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 323419,
+      "task_kb_clauses": 266116,
+      "seconds": 0.7534,
+      "s_per_check": 0.06849
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323420,
+      "task_kb_clauses": 266117,
+      "seconds": 0.6896,
+      "s_per_check": 0.06896
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323421,
+      "task_kb_clauses": 266118,
+      "seconds": 0.6923,
+      "s_per_check": 0.06923
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323422,
+      "task_kb_clauses": 266119,
+      "seconds": 0.696,
+      "s_per_check": 0.0696
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323423,
+      "task_kb_clauses": 266120,
+      "seconds": 0.6934,
+      "s_per_check": 0.06934
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323424,
+      "task_kb_clauses": 266121,
+      "seconds": 0.6916,
+      "s_per_check": 0.06916
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323425,
+      "task_kb_clauses": 266122,
+      "seconds": 0.6977,
+      "s_per_check": 0.06977
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323426,
+      "task_kb_clauses": 266123,
+      "seconds": 0.6938,
+      "s_per_check": 0.06938
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323427,
+      "task_kb_clauses": 266124,
+      "seconds": 0.6894,
+      "s_per_check": 0.06894
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 323428,
+      "task_kb_clauses": 266125,
+      "seconds": 0.759,
+      "s_per_check": 0.069
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323429,
+      "task_kb_clauses": 266126,
+      "seconds": 0.691,
+      "s_per_check": 0.0691
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 323430,
+      "task_kb_clauses": 266127,
+      "seconds": 0.7627,
+      "s_per_check": 0.06933
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323431,
+      "task_kb_clauses": 266128,
+      "seconds": 0.6928,
+      "s_per_check": 0.06928
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 323432,
+      "task_kb_clauses": 266129,
+      "seconds": 0.7621,
+      "s_per_check": 0.06928
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 323433,
+      "task_kb_clauses": 266130,
+      "seconds": 0.7612,
+      "s_per_check": 0.0692
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323434,
+      "task_kb_clauses": 266131,
+      "seconds": 0.6983,
+      "s_per_check": 0.06983
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 12,
+      "cnf_clauses_loaded": 323435,
+      "task_kb_clauses": 266132,
+      "seconds": 0.8394,
+      "s_per_check": 0.06995
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 323436,
+      "task_kb_clauses": 266133,
+      "seconds": 0.7635,
+      "s_per_check": 0.06941
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323437,
+      "task_kb_clauses": 266134,
+      "seconds": 0.6959,
+      "s_per_check": 0.06959
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323438,
+      "task_kb_clauses": 266135,
+      "seconds": 0.6935,
+      "s_per_check": 0.06935
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323439,
+      "task_kb_clauses": 266136,
+      "seconds": 0.6987,
+      "s_per_check": 0.06987
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 2,
+      "checks": 16,
+      "cnf_clauses_loaded": 323440,
+      "task_kb_clauses": 266137,
+      "seconds": 1.0956,
+      "s_per_check": 0.06847
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323441,
+      "task_kb_clauses": 266138,
+      "seconds": 0.695,
+      "s_per_check": 0.0695
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323442,
+      "task_kb_clauses": 266139,
+      "seconds": 0.6973,
+      "s_per_check": 0.06973
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323443,
+      "task_kb_clauses": 266140,
+      "seconds": 0.7135,
+      "s_per_check": 0.07135
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 323444,
+      "task_kb_clauses": 266141,
+      "seconds": 0.7675,
+      "s_per_check": 0.06977
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323445,
+      "task_kb_clauses": 266142,
+      "seconds": 0.7034,
+      "s_per_check": 0.07034
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323446,
+      "task_kb_clauses": 266143,
+      "seconds": 0.6992,
+      "s_per_check": 0.06992
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323447,
+      "task_kb_clauses": 266144,
+      "seconds": 0.694,
+      "s_per_check": 0.0694
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323448,
+      "task_kb_clauses": 266145,
+      "seconds": 0.7237,
+      "s_per_check": 0.07237
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323449,
+      "task_kb_clauses": 266146,
+      "seconds": 0.7059,
+      "s_per_check": 0.07059
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 323450,
+      "task_kb_clauses": 266147,
+      "seconds": 0.7704,
+      "s_per_check": 0.07004
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323451,
+      "task_kb_clauses": 266148,
+      "seconds": 0.704,
+      "s_per_check": 0.0704
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 323452,
+      "task_kb_clauses": 266149,
+      "seconds": 0.7751,
+      "s_per_check": 0.07046
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323453,
+      "task_kb_clauses": 266150,
+      "seconds": 0.7117,
+      "s_per_check": 0.07117
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323454,
+      "task_kb_clauses": 266151,
+      "seconds": 0.7115,
+      "s_per_check": 0.07115
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323455,
+      "task_kb_clauses": 266152,
+      "seconds": 0.7085,
+      "s_per_check": 0.07085
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 323456,
+      "task_kb_clauses": 266153,
+      "seconds": 0.7795,
+      "s_per_check": 0.07087
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323457,
+      "task_kb_clauses": 266154,
+      "seconds": 0.7142,
+      "s_per_check": 0.07142
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323458,
+      "task_kb_clauses": 266155,
+      "seconds": 0.7024,
+      "s_per_check": 0.07024
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 323459,
+      "task_kb_clauses": 266156,
+      "seconds": 0.7821,
+      "s_per_check": 0.0711
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 323460,
+      "task_kb_clauses": 266157,
+      "seconds": 0.7768,
+      "s_per_check": 0.07062
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 323461,
+      "task_kb_clauses": 266158,
+      "seconds": 0.7769,
+      "s_per_check": 0.07062
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323462,
+      "task_kb_clauses": 266159,
+      "seconds": 0.7095,
+      "s_per_check": 0.07095
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323463,
+      "task_kb_clauses": 266160,
+      "seconds": 0.7135,
+      "s_per_check": 0.07135
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323464,
+      "task_kb_clauses": 266161,
+      "seconds": 0.7016,
+      "s_per_check": 0.07016
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323465,
+      "task_kb_clauses": 266162,
+      "seconds": 0.7039,
+      "s_per_check": 0.07039
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 323466,
+      "task_kb_clauses": 266163,
+      "seconds": 0.7724,
+      "s_per_check": 0.07022
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323467,
+      "task_kb_clauses": 266164,
+      "seconds": 0.7144,
+      "s_per_check": 0.07144
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323468,
+      "task_kb_clauses": 266165,
+      "seconds": 0.7114,
+      "s_per_check": 0.07114
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323469,
+      "task_kb_clauses": 266166,
+      "seconds": 0.7107,
+      "s_per_check": 0.07107
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323470,
+      "task_kb_clauses": 266167,
+      "seconds": 0.7123,
+      "s_per_check": 0.07123
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323471,
+      "task_kb_clauses": 266168,
+      "seconds": 0.7142,
+      "s_per_check": 0.07142
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323472,
+      "task_kb_clauses": 266169,
+      "seconds": 0.7126,
+      "s_per_check": 0.07126
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323473,
+      "task_kb_clauses": 266170,
+      "seconds": 0.7142,
+      "s_per_check": 0.07142
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323474,
+      "task_kb_clauses": 266171,
+      "seconds": 0.7156,
+      "s_per_check": 0.07156
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323475,
+      "task_kb_clauses": 266172,
+      "seconds": 0.714,
+      "s_per_check": 0.0714
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323476,
+      "task_kb_clauses": 266173,
+      "seconds": 0.7183,
+      "s_per_check": 0.07183
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 12,
+      "cnf_clauses_loaded": 323477,
+      "task_kb_clauses": 266174,
+      "seconds": 0.8624,
+      "s_per_check": 0.07187
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 323478,
+      "task_kb_clauses": 266175,
+      "seconds": 0.7878,
+      "s_per_check": 0.07161
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323479,
+      "task_kb_clauses": 266176,
+      "seconds": 0.7169,
+      "s_per_check": 0.07169
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 323480,
+      "task_kb_clauses": 266177,
+      "seconds": 0.7836,
+      "s_per_check": 0.07124
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323481,
+      "task_kb_clauses": 266178,
+      "seconds": 0.717,
+      "s_per_check": 0.0717
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323482,
+      "task_kb_clauses": 266179,
+      "seconds": 0.7148,
+      "s_per_check": 0.07148
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323483,
+      "task_kb_clauses": 266180,
+      "seconds": 0.7189,
+      "s_per_check": 0.07189
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323484,
+      "task_kb_clauses": 266181,
+      "seconds": 0.7259,
+      "s_per_check": 0.07259
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 323485,
+      "task_kb_clauses": 266182,
+      "seconds": 0.7868,
+      "s_per_check": 0.07152
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323486,
+      "task_kb_clauses": 266183,
+      "seconds": 0.7208,
+      "s_per_check": 0.07208
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323487,
+      "task_kb_clauses": 266184,
+      "seconds": 0.7154,
+      "s_per_check": 0.07154
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 323488,
+      "task_kb_clauses": 266185,
+      "seconds": 0.8137,
+      "s_per_check": 0.07397
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323489,
+      "task_kb_clauses": 266186,
+      "seconds": 0.7336,
+      "s_per_check": 0.07336
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323490,
+      "task_kb_clauses": 266187,
+      "seconds": 0.7144,
+      "s_per_check": 0.07144
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 323491,
+      "task_kb_clauses": 266188,
+      "seconds": 0.786,
+      "s_per_check": 0.07146
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 323492,
+      "task_kb_clauses": 266189,
+      "seconds": 0.7918,
+      "s_per_check": 0.07198
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323493,
+      "task_kb_clauses": 266190,
+      "seconds": 0.7092,
+      "s_per_check": 0.07092
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323494,
+      "task_kb_clauses": 266191,
+      "seconds": 0.7162,
+      "s_per_check": 0.07162
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323495,
+      "task_kb_clauses": 266192,
+      "seconds": 0.716,
+      "s_per_check": 0.0716
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323496,
+      "task_kb_clauses": 266193,
+      "seconds": 0.7216,
+      "s_per_check": 0.07216
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323497,
+      "task_kb_clauses": 266194,
+      "seconds": 0.7182,
+      "s_per_check": 0.07182
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323498,
+      "task_kb_clauses": 266195,
+      "seconds": 0.7263,
+      "s_per_check": 0.07263
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323499,
+      "task_kb_clauses": 266196,
+      "seconds": 0.7208,
+      "s_per_check": 0.07208
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 323500,
+      "task_kb_clauses": 266197,
+      "seconds": 0.7919,
+      "s_per_check": 0.07199
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 11,
+      "cnf_clauses_loaded": 323501,
+      "task_kb_clauses": 266198,
+      "seconds": 0.7921,
+      "s_per_check": 0.07201
+     },
+     {
+      "assignments": 313,
+      "ne_literals": 1,
+      "checks": 10,
+      "cnf_clauses_loaded": 323502,
+      "task_kb_clauses": 266199,
+      "seconds": 0.7255,
+      "s_per_check": 0.07255
+     }
+    ],
+    "assignments": {
+     "mean": 313,
+     "min": 313,
+     "max": 313,
+     "sd": 0.0
+    },
+    "ne_literals": {
+     "mean": 1.0215,
+     "min": 1,
+     "max": 2,
+     "sd": 0.1451
+    },
+    "checks": {
+     "mean": 10.4301,
+     "min": 10,
+     "max": 16,
+     "sd": 0.9661
+    },
+    "seconds": {
+     "mean": 0.7357,
+     "min": 0.6837,
+     "max": 1.0956,
+     "sd": 0.0642
+    },
+    "s_per_check": {
+     "mean": 0.0706,
+     "min": 0.06768,
+     "max": 0.07397,
+     "sd": 0.0013
+    },
+    "cnf_clauses_loaded": {
+     "mean": 323456,
+     "min": 323410,
+     "max": 323502,
+     "sd": 26.8452
+    }
+   }
+  }
+ },
+ "Mendonca2009-7": {
+  "n_features": 335,
+  "fm_cnf_clauses": 4417,
+  "fm_cnf_literals": 13445,
+  "strategies": {
+   "rs_1n": {
+    "kb_positives": 201,
+    "negatives_total": 33,
+    "negatives_measured": 33,
+    "generate_seconds": 0.14,
+    "per_negative": [
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 15,
+      "cnf_clauses_loaded": 131034,
+      "task_kb_clauses": 126283,
+      "seconds": 0.409,
+      "s_per_check": 0.02727
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 131035,
+      "task_kb_clauses": 126284,
+      "seconds": 0.359,
+      "s_per_check": 0.02761
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 131036,
+      "task_kb_clauses": 126285,
+      "seconds": 0.3615,
+      "s_per_check": 0.02781
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 14,
+      "cnf_clauses_loaded": 131037,
+      "task_kb_clauses": 126286,
+      "seconds": 0.3896,
+      "s_per_check": 0.02783
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 15,
+      "cnf_clauses_loaded": 131038,
+      "task_kb_clauses": 126287,
+      "seconds": 0.4163,
+      "s_per_check": 0.02775
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 12,
+      "cnf_clauses_loaded": 131039,
+      "task_kb_clauses": 126288,
+      "seconds": 0.3377,
+      "s_per_check": 0.02814
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 15,
+      "cnf_clauses_loaded": 131040,
+      "task_kb_clauses": 126289,
+      "seconds": 0.4149,
+      "s_per_check": 0.02766
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 131041,
+      "task_kb_clauses": 126290,
+      "seconds": 0.3089,
+      "s_per_check": 0.02808
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 15,
+      "cnf_clauses_loaded": 131042,
+      "task_kb_clauses": 126291,
+      "seconds": 0.4174,
+      "s_per_check": 0.02782
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 15,
+      "cnf_clauses_loaded": 131043,
+      "task_kb_clauses": 126292,
+      "seconds": 0.4153,
+      "s_per_check": 0.02768
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 14,
+      "cnf_clauses_loaded": 131044,
+      "task_kb_clauses": 126293,
+      "seconds": 0.3956,
+      "s_per_check": 0.02826
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 131045,
+      "task_kb_clauses": 126294,
+      "seconds": 0.3168,
+      "s_per_check": 0.0288
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 131046,
+      "task_kb_clauses": 126295,
+      "seconds": 0.37,
+      "s_per_check": 0.02847
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 17,
+      "cnf_clauses_loaded": 131047,
+      "task_kb_clauses": 126296,
+      "seconds": 0.4816,
+      "s_per_check": 0.02833
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 16,
+      "cnf_clauses_loaded": 131048,
+      "task_kb_clauses": 126297,
+      "seconds": 0.4553,
+      "s_per_check": 0.02846
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 131049,
+      "task_kb_clauses": 126298,
+      "seconds": 0.3102,
+      "s_per_check": 0.0282
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 131050,
+      "task_kb_clauses": 126299,
+      "seconds": 0.3623,
+      "s_per_check": 0.02787
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 131051,
+      "task_kb_clauses": 126300,
+      "seconds": 0.3101,
+      "s_per_check": 0.02819
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 15,
+      "cnf_clauses_loaded": 131052,
+      "task_kb_clauses": 126301,
+      "seconds": 0.421,
+      "s_per_check": 0.02807
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 131053,
+      "task_kb_clauses": 126302,
+      "seconds": 0.3125,
+      "s_per_check": 0.0284
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 14,
+      "cnf_clauses_loaded": 131054,
+      "task_kb_clauses": 126303,
+      "seconds": 0.3969,
+      "s_per_check": 0.02835
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 15,
+      "cnf_clauses_loaded": 131055,
+      "task_kb_clauses": 126304,
+      "seconds": 0.4172,
+      "s_per_check": 0.02782
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 16,
+      "cnf_clauses_loaded": 131056,
+      "task_kb_clauses": 126305,
+      "seconds": 0.4452,
+      "s_per_check": 0.02783
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 131057,
+      "task_kb_clauses": 126306,
+      "seconds": 0.3699,
+      "s_per_check": 0.02845
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 131058,
+      "task_kb_clauses": 126307,
+      "seconds": 0.3669,
+      "s_per_check": 0.02822
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 131059,
+      "task_kb_clauses": 126308,
+      "seconds": 0.3748,
+      "s_per_check": 0.02883
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 131060,
+      "task_kb_clauses": 126309,
+      "seconds": 0.3624,
+      "s_per_check": 0.02788
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 14,
+      "cnf_clauses_loaded": 131061,
+      "task_kb_clauses": 126310,
+      "seconds": 0.3956,
+      "s_per_check": 0.02826
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 15,
+      "cnf_clauses_loaded": 131062,
+      "task_kb_clauses": 126311,
+      "seconds": 0.4248,
+      "s_per_check": 0.02832
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 131063,
+      "task_kb_clauses": 126312,
+      "seconds": 0.3656,
+      "s_per_check": 0.02813
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 131064,
+      "task_kb_clauses": 126313,
+      "seconds": 0.315,
+      "s_per_check": 0.02864
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 131065,
+      "task_kb_clauses": 126314,
+      "seconds": 0.3677,
+      "s_per_check": 0.02829
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 131066,
+      "task_kb_clauses": 126315,
+      "seconds": 0.3665,
+      "s_per_check": 0.02819
+     }
+    ],
+    "assignments": {
+     "mean": 335,
+     "min": 335,
+     "max": 335,
+     "sd": 0.0
+    },
+    "ne_literals": {
+     "mean": 2,
+     "min": 2,
+     "max": 2,
+     "sd": 0.0
+    },
+    "checks": {
+     "mean": 13.5152,
+     "min": 11,
+     "max": 17,
+     "sd": 1.6166
+    },
+    "seconds": {
+     "mean": 0.3798,
+     "min": 0.3089,
+     "max": 0.4816,
+     "sd": 0.044
+    },
+    "s_per_check": {
+     "mean": 0.0281,
+     "min": 0.02727,
+     "max": 0.02883,
+     "sd": 0.0003
+    },
+    "cnf_clauses_loaded": {
+     "mean": 131050,
+     "min": 131034,
+     "max": 131066,
+     "sd": 9.5219
+    }
+   },
+   "rs_3n": {
+    "kb_positives": 603,
+    "negatives_total": 100,
+    "negatives_measured": 100,
+    "generate_seconds": 0.41,
+    "per_negative": [
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266106,
+      "task_kb_clauses": 261355,
+      "seconds": 0.6818,
+      "s_per_check": 0.05245
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266107,
+      "task_kb_clauses": 261356,
+      "seconds": 0.6958,
+      "s_per_check": 0.05352
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 266108,
+      "task_kb_clauses": 261357,
+      "seconds": 0.5759,
+      "s_per_check": 0.05235
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 15,
+      "cnf_clauses_loaded": 266109,
+      "task_kb_clauses": 261358,
+      "seconds": 0.7815,
+      "s_per_check": 0.0521
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 266110,
+      "task_kb_clauses": 261359,
+      "seconds": 0.5763,
+      "s_per_check": 0.05239
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266111,
+      "task_kb_clauses": 261360,
+      "seconds": 0.6849,
+      "s_per_check": 0.05269
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266112,
+      "task_kb_clauses": 261361,
+      "seconds": 0.7014,
+      "s_per_check": 0.05395
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 17,
+      "cnf_clauses_loaded": 266113,
+      "task_kb_clauses": 261362,
+      "seconds": 0.8776,
+      "s_per_check": 0.05162
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 15,
+      "cnf_clauses_loaded": 266114,
+      "task_kb_clauses": 261363,
+      "seconds": 0.7827,
+      "s_per_check": 0.05218
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 15,
+      "cnf_clauses_loaded": 266115,
+      "task_kb_clauses": 261364,
+      "seconds": 0.7891,
+      "s_per_check": 0.05261
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266116,
+      "task_kb_clauses": 261365,
+      "seconds": 0.6822,
+      "s_per_check": 0.05248
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266117,
+      "task_kb_clauses": 261366,
+      "seconds": 0.6813,
+      "s_per_check": 0.05241
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 12,
+      "cnf_clauses_loaded": 266118,
+      "task_kb_clauses": 261367,
+      "seconds": 0.6347,
+      "s_per_check": 0.05289
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 266119,
+      "task_kb_clauses": 261368,
+      "seconds": 0.5942,
+      "s_per_check": 0.05402
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 15,
+      "cnf_clauses_loaded": 266120,
+      "task_kb_clauses": 261369,
+      "seconds": 0.7767,
+      "s_per_check": 0.05178
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 266121,
+      "task_kb_clauses": 261370,
+      "seconds": 0.5847,
+      "s_per_check": 0.05316
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 15,
+      "cnf_clauses_loaded": 266122,
+      "task_kb_clauses": 261371,
+      "seconds": 0.7819,
+      "s_per_check": 0.05213
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 14,
+      "cnf_clauses_loaded": 266123,
+      "task_kb_clauses": 261372,
+      "seconds": 0.7356,
+      "s_per_check": 0.05254
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266124,
+      "task_kb_clauses": 261373,
+      "seconds": 0.6931,
+      "s_per_check": 0.05332
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 266125,
+      "task_kb_clauses": 261374,
+      "seconds": 0.5866,
+      "s_per_check": 0.05333
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 14,
+      "cnf_clauses_loaded": 266126,
+      "task_kb_clauses": 261375,
+      "seconds": 0.731,
+      "s_per_check": 0.05222
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266127,
+      "task_kb_clauses": 261376,
+      "seconds": 0.689,
+      "s_per_check": 0.053
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266128,
+      "task_kb_clauses": 261377,
+      "seconds": 0.6849,
+      "s_per_check": 0.05268
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266129,
+      "task_kb_clauses": 261378,
+      "seconds": 0.6846,
+      "s_per_check": 0.05266
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 15,
+      "cnf_clauses_loaded": 266130,
+      "task_kb_clauses": 261379,
+      "seconds": 0.7839,
+      "s_per_check": 0.05226
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266131,
+      "task_kb_clauses": 261380,
+      "seconds": 0.6821,
+      "s_per_check": 0.05247
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 266132,
+      "task_kb_clauses": 261381,
+      "seconds": 0.5834,
+      "s_per_check": 0.05304
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 266133,
+      "task_kb_clauses": 261382,
+      "seconds": 0.5844,
+      "s_per_check": 0.05313
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266134,
+      "task_kb_clauses": 261383,
+      "seconds": 0.6797,
+      "s_per_check": 0.05228
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 266135,
+      "task_kb_clauses": 261384,
+      "seconds": 0.5848,
+      "s_per_check": 0.05316
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 266136,
+      "task_kb_clauses": 261385,
+      "seconds": 0.5819,
+      "s_per_check": 0.0529
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 15,
+      "cnf_clauses_loaded": 266137,
+      "task_kb_clauses": 261386,
+      "seconds": 0.7884,
+      "s_per_check": 0.05256
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 266138,
+      "task_kb_clauses": 261387,
+      "seconds": 0.5857,
+      "s_per_check": 0.05325
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266139,
+      "task_kb_clauses": 261388,
+      "seconds": 0.6927,
+      "s_per_check": 0.05328
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 266140,
+      "task_kb_clauses": 261389,
+      "seconds": 0.5844,
+      "s_per_check": 0.05313
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 266141,
+      "task_kb_clauses": 261390,
+      "seconds": 0.5884,
+      "s_per_check": 0.05349
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 16,
+      "cnf_clauses_loaded": 266142,
+      "task_kb_clauses": 261391,
+      "seconds": 0.8364,
+      "s_per_check": 0.05227
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 14,
+      "cnf_clauses_loaded": 266143,
+      "task_kb_clauses": 261392,
+      "seconds": 0.7365,
+      "s_per_check": 0.05261
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 15,
+      "cnf_clauses_loaded": 266144,
+      "task_kb_clauses": 261393,
+      "seconds": 0.7992,
+      "s_per_check": 0.05328
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 266145,
+      "task_kb_clauses": 261394,
+      "seconds": 0.5875,
+      "s_per_check": 0.05341
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266146,
+      "task_kb_clauses": 261395,
+      "seconds": 0.6793,
+      "s_per_check": 0.05225
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 266147,
+      "task_kb_clauses": 261396,
+      "seconds": 0.5792,
+      "s_per_check": 0.05266
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266148,
+      "task_kb_clauses": 261397,
+      "seconds": 0.6852,
+      "s_per_check": 0.05271
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266149,
+      "task_kb_clauses": 261398,
+      "seconds": 0.6822,
+      "s_per_check": 0.05248
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266150,
+      "task_kb_clauses": 261399,
+      "seconds": 0.6905,
+      "s_per_check": 0.05312
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266151,
+      "task_kb_clauses": 261400,
+      "seconds": 0.7006,
+      "s_per_check": 0.0539
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 16,
+      "cnf_clauses_loaded": 266152,
+      "task_kb_clauses": 261401,
+      "seconds": 0.8401,
+      "s_per_check": 0.05251
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266153,
+      "task_kb_clauses": 261402,
+      "seconds": 0.6912,
+      "s_per_check": 0.05317
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266154,
+      "task_kb_clauses": 261403,
+      "seconds": 0.6898,
+      "s_per_check": 0.05306
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266155,
+      "task_kb_clauses": 261404,
+      "seconds": 0.6967,
+      "s_per_check": 0.05359
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 15,
+      "cnf_clauses_loaded": 266156,
+      "task_kb_clauses": 261405,
+      "seconds": 0.8283,
+      "s_per_check": 0.05522
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 15,
+      "cnf_clauses_loaded": 266157,
+      "task_kb_clauses": 261406,
+      "seconds": 0.7902,
+      "s_per_check": 0.05268
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266158,
+      "task_kb_clauses": 261407,
+      "seconds": 0.6921,
+      "s_per_check": 0.05324
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266159,
+      "task_kb_clauses": 261408,
+      "seconds": 0.6954,
+      "s_per_check": 0.0535
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 266160,
+      "task_kb_clauses": 261409,
+      "seconds": 0.5901,
+      "s_per_check": 0.05365
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 12,
+      "cnf_clauses_loaded": 266161,
+      "task_kb_clauses": 261410,
+      "seconds": 0.6375,
+      "s_per_check": 0.05313
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266162,
+      "task_kb_clauses": 261411,
+      "seconds": 0.6881,
+      "s_per_check": 0.05293
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266163,
+      "task_kb_clauses": 261412,
+      "seconds": 0.6912,
+      "s_per_check": 0.05317
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 15,
+      "cnf_clauses_loaded": 266164,
+      "task_kb_clauses": 261413,
+      "seconds": 0.7965,
+      "s_per_check": 0.0531
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 14,
+      "cnf_clauses_loaded": 266165,
+      "task_kb_clauses": 261414,
+      "seconds": 0.7423,
+      "s_per_check": 0.05302
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266166,
+      "task_kb_clauses": 261415,
+      "seconds": 0.6907,
+      "s_per_check": 0.05313
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 266167,
+      "task_kb_clauses": 261416,
+      "seconds": 0.5966,
+      "s_per_check": 0.05423
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 15,
+      "cnf_clauses_loaded": 266168,
+      "task_kb_clauses": 261417,
+      "seconds": 0.7908,
+      "s_per_check": 0.05272
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 12,
+      "cnf_clauses_loaded": 266169,
+      "task_kb_clauses": 261418,
+      "seconds": 0.6505,
+      "s_per_check": 0.05421
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 12,
+      "cnf_clauses_loaded": 266170,
+      "task_kb_clauses": 261419,
+      "seconds": 0.6377,
+      "s_per_check": 0.05314
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 15,
+      "cnf_clauses_loaded": 266171,
+      "task_kb_clauses": 261420,
+      "seconds": 0.795,
+      "s_per_check": 0.053
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266172,
+      "task_kb_clauses": 261421,
+      "seconds": 0.6956,
+      "s_per_check": 0.0535
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266173,
+      "task_kb_clauses": 261422,
+      "seconds": 0.6935,
+      "s_per_check": 0.05335
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 15,
+      "cnf_clauses_loaded": 266174,
+      "task_kb_clauses": 261423,
+      "seconds": 0.7977,
+      "s_per_check": 0.05318
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 15,
+      "cnf_clauses_loaded": 266175,
+      "task_kb_clauses": 261424,
+      "seconds": 0.809,
+      "s_per_check": 0.05394
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266176,
+      "task_kb_clauses": 261425,
+      "seconds": 0.6958,
+      "s_per_check": 0.05352
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 266177,
+      "task_kb_clauses": 261426,
+      "seconds": 0.5993,
+      "s_per_check": 0.05448
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266178,
+      "task_kb_clauses": 261427,
+      "seconds": 0.6947,
+      "s_per_check": 0.05344
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 14,
+      "cnf_clauses_loaded": 266179,
+      "task_kb_clauses": 261428,
+      "seconds": 0.7568,
+      "s_per_check": 0.05406
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266180,
+      "task_kb_clauses": 261429,
+      "seconds": 0.6981,
+      "s_per_check": 0.0537
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266181,
+      "task_kb_clauses": 261430,
+      "seconds": 0.7154,
+      "s_per_check": 0.05503
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266182,
+      "task_kb_clauses": 261431,
+      "seconds": 0.7012,
+      "s_per_check": 0.05394
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 266183,
+      "task_kb_clauses": 261432,
+      "seconds": 0.6093,
+      "s_per_check": 0.05539
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266184,
+      "task_kb_clauses": 261433,
+      "seconds": 0.7222,
+      "s_per_check": 0.05555
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266185,
+      "task_kb_clauses": 261434,
+      "seconds": 0.728,
+      "s_per_check": 0.056
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266186,
+      "task_kb_clauses": 261435,
+      "seconds": 0.713,
+      "s_per_check": 0.05484
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266187,
+      "task_kb_clauses": 261436,
+      "seconds": 0.7162,
+      "s_per_check": 0.05509
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 266188,
+      "task_kb_clauses": 261437,
+      "seconds": 0.6143,
+      "s_per_check": 0.05585
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266189,
+      "task_kb_clauses": 261438,
+      "seconds": 0.7177,
+      "s_per_check": 0.05521
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266190,
+      "task_kb_clauses": 261439,
+      "seconds": 0.7229,
+      "s_per_check": 0.0556
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 266191,
+      "task_kb_clauses": 261440,
+      "seconds": 0.6145,
+      "s_per_check": 0.05587
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 266192,
+      "task_kb_clauses": 261441,
+      "seconds": 0.6108,
+      "s_per_check": 0.05553
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 266193,
+      "task_kb_clauses": 261442,
+      "seconds": 0.618,
+      "s_per_check": 0.05618
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266194,
+      "task_kb_clauses": 261443,
+      "seconds": 0.7301,
+      "s_per_check": 0.05616
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 14,
+      "cnf_clauses_loaded": 266195,
+      "task_kb_clauses": 261444,
+      "seconds": 0.78,
+      "s_per_check": 0.05572
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266196,
+      "task_kb_clauses": 261445,
+      "seconds": 0.7145,
+      "s_per_check": 0.05496
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266197,
+      "task_kb_clauses": 261446,
+      "seconds": 0.7262,
+      "s_per_check": 0.05586
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 12,
+      "cnf_clauses_loaded": 266198,
+      "task_kb_clauses": 261447,
+      "seconds": 0.6644,
+      "s_per_check": 0.05537
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 266199,
+      "task_kb_clauses": 261448,
+      "seconds": 0.6313,
+      "s_per_check": 0.05739
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 266200,
+      "task_kb_clauses": 261449,
+      "seconds": 0.6113,
+      "s_per_check": 0.05558
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266201,
+      "task_kb_clauses": 261450,
+      "seconds": 0.7258,
+      "s_per_check": 0.05583
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 11,
+      "cnf_clauses_loaded": 266202,
+      "task_kb_clauses": 261451,
+      "seconds": 0.6154,
+      "s_per_check": 0.05595
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 13,
+      "cnf_clauses_loaded": 266203,
+      "task_kb_clauses": 261452,
+      "seconds": 0.7169,
+      "s_per_check": 0.05515
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 14,
+      "cnf_clauses_loaded": 266204,
+      "task_kb_clauses": 261453,
+      "seconds": 0.7792,
+      "s_per_check": 0.05565
+     },
+     {
+      "assignments": 335,
+      "ne_literals": 2,
+      "checks": 18,
+      "cnf_clauses_loaded": 266205,
+      "task_kb_clauses": 261454,
+      "seconds": 0.9989,
+      "s_per_check": 0.0555
+     }
+    ],
+    "assignments": {
+     "mean": 335,
+     "min": 335,
+     "max": 335,
+     "sd": 0.0
+    },
+    "ne_literals": {
+     "mean": 2,
+     "min": 2,
+     "max": 2,
+     "sd": 0.0
+    },
+    "checks": {
+     "mean": 12.97,
+     "min": 11,
+     "max": 18,
+     "sd": 1.5196
+    },
+    "seconds": {
+     "mean": 0.6955,
+     "min": 0.5759,
+     "max": 0.9989,
+     "sd": 0.0784
+    },
+    "s_per_check": {
+     "mean": 0.0537,
+     "min": 0.05162,
+     "max": 0.05739,
+     "sd": 0.0013
+    },
+    "cnf_clauses_loaded": {
+     "mean": 266155.5,
+     "min": 266106,
+     "max": 266205,
+     "sd": 28.8661
+    }
+   }
+  }
+ },
+ "Ghamizi2019-light": {
+  "n_features": 3296,
+  "fm_cnf_clauses": 41619,
+  "fm_cnf_literals": 134105,
+  "strategies": {
+   "rs_3n": {
+    "kb_positives": 5933,
+    "negatives_total": 988,
+    "negatives_measured": 2,
+    "generate_seconds": 39.09,
+    "per_negative": [
+     {
+      "assignments": 3296,
+      "ne_literals": 1,
+      "checks": 14,
+      "cnf_clauses_loaded": 19702075,
+      "task_kb_clauses": 19657161,
+      "seconds": 70.0398,
+      "s_per_check": 5.00285
+     },
+     {
+      "assignments": 3296,
+      "ne_literals": 1,
+      "checks": 15,
+      "cnf_clauses_loaded": 19702076,
+      "task_kb_clauses": 19657162,
+      "seconds": 74.8042,
+      "s_per_check": 4.98695
+     }
+    ],
+    "assignments": {
+     "mean": 3296,
+     "min": 3296,
+     "max": 3296,
+     "sd": 0.0
+    },
+    "ne_literals": {
+     "mean": 1,
+     "min": 1,
+     "max": 1,
+     "sd": 0.0
+    },
+    "checks": {
+     "mean": 14.5,
+     "min": 14,
+     "max": 15,
+     "sd": 0.5
+    },
+    "seconds": {
+     "mean": 72.422,
+     "min": 70.0398,
+     "max": 74.8042,
+     "sd": 2.3822
+    },
+    "s_per_check": {
+     "mean": 4.9949,
+     "min": 4.98695,
+     "max": 5.00285,
+     "sd": 0.0079
+    },
+    "cnf_clauses_loaded": {
+     "mean": 19702075.5,
+     "min": 19702075,
+     "max": 19702076,
+     "sd": 0.5
+    }
+   }
+  }
+ }
+}

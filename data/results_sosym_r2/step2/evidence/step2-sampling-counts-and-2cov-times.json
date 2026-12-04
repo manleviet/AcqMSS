@@ -1,0 +1,317 @@
+{
+ "_about": "Per model: valid configurations enumerated up to 3n (valid_more_than_cap=true means more than 3n exist, so RS(3n) can reach its positives), and the positives/negatives each sampling strategy delivers through apps.generate_examples' own dispatch (generate_examples_for_strategy), seed 82, valid_configs unset, m = |2cov set|, as for the committed busybox sets. 'seconds' is generation wall-clock; for 2cov it is the 2-COV generation time (allpairspy 2.5.1 AllPairs n=2, rows classified by the oracle). busybox-1.18.0 is the reference: its counts match the committed data/examples sets. Script: sampling.py in this directory. Measured 2026-12-03, Apple M1 Pro 16 GB, one model at a time.",
+ "models": {
+  "Mendonca2009": {
+   "n": 142,
+   "valid_configs_enumerated": 427,
+   "valid_more_than_cap": true,
+   "cap": 426,
+   "enumerate_seconds": 0.25,
+   "strategies": {
+    "2cov": {
+     "target_total": null,
+     "positive": 0,
+     "negative": 16,
+     "seconds": 2.32,
+     "target_positive": null
+    },
+    "rs_1n": {
+     "target_total": 142,
+     "positive": 128,
+     "negative": 14,
+     "seconds": 0.02,
+     "target_positive": 128
+    },
+    "rs_2n": {
+     "target_total": 284,
+     "positive": 256,
+     "negative": 28,
+     "seconds": 0.05,
+     "target_positive": 256
+    },
+    "rs_3n": {
+     "target_total": 426,
+     "positive": 384,
+     "negative": 42,
+     "seconds": 0.07,
+     "target_positive": 384
+    },
+    "rs_m": {
+     "target_total": 16,
+     "positive": 15,
+     "negative": 1,
+     "seconds": 0.0,
+     "target_positive": 15
+    },
+    "ff": {
+     "target_total": 1420,
+     "positive": 59,
+     "negative": 7,
+     "seconds": 0.04,
+     "target_positive": null
+    }
+   },
+   "total_seconds": 3.0
+  },
+  "Mendonca2009-1204": {
+   "n": 267,
+   "valid_configs_enumerated": 802,
+   "valid_more_than_cap": true,
+   "cap": 801,
+   "enumerate_seconds": 0.62,
+   "strategies": {
+    "2cov": {
+     "target_total": null,
+     "positive": 0,
+     "negative": 18,
+     "seconds": 22.54,
+     "target_positive": null
+    },
+    "rs_1n": {
+     "target_total": 267,
+     "positive": 241,
+     "negative": 26,
+     "seconds": 0.09,
+     "target_positive": 241
+    },
+    "rs_2n": {
+     "target_total": 534,
+     "positive": 481,
+     "negative": 53,
+     "seconds": 0.18,
+     "target_positive": 481
+    },
+    "rs_3n": {
+     "target_total": 801,
+     "positive": 721,
+     "negative": 80,
+     "seconds": 0.27,
+     "target_positive": 721
+    },
+    "rs_m": {
+     "target_total": 18,
+     "positive": 17,
+     "negative": 1,
+     "seconds": 0.01,
+     "target_positive": 17
+    },
+    "ff": {
+     "target_total": 2670,
+     "positive": 76,
+     "negative": 7,
+     "seconds": 0.15,
+     "target_positive": null
+    }
+   },
+   "total_seconds": 24.1
+  },
+  "Knüppel2017": {
+   "n": 313,
+   "valid_configs_enumerated": 940,
+   "valid_more_than_cap": true,
+   "cap": 939,
+   "enumerate_seconds": 1.83,
+   "strategies": {
+    "2cov": {
+     "target_total": null,
+     "positive": 0,
+     "negative": 18,
+     "seconds": 46.12,
+     "target_positive": null
+    },
+    "rs_1n": {
+     "target_total": 313,
+     "positive": 282,
+     "negative": 31,
+     "seconds": 0.93,
+     "target_positive": 282
+    },
+    "rs_2n": {
+     "target_total": 626,
+     "positive": 564,
+     "negative": 62,
+     "seconds": 1.9,
+     "target_positive": 564
+    },
+    "rs_3n": {
+     "target_total": 939,
+     "positive": 846,
+     "negative": 93,
+     "seconds": 2.9,
+     "target_positive": 846
+    },
+    "rs_m": {
+     "target_total": 18,
+     "positive": 17,
+     "negative": 1,
+     "seconds": 0.04,
+     "target_positive": 17
+    },
+    "ff": {
+     "target_total": 3130,
+     "positive": 135,
+     "negative": 7,
+     "seconds": 1.64,
+     "target_positive": null
+    }
+   },
+   "total_seconds": 56.6
+  },
+  "Mendonca2009-7": {
+   "n": 335,
+   "valid_configs_enumerated": 1006,
+   "valid_more_than_cap": true,
+   "cap": 1005,
+   "enumerate_seconds": 1.19,
+   "strategies": {
+    "2cov": {
+     "target_total": null,
+     "positive": 0,
+     "negative": 18,
+     "seconds": 75.73,
+     "target_positive": null
+    },
+    "rs_1n": {
+     "target_total": 335,
+     "positive": 302,
+     "negative": 33,
+     "seconds": 0.14,
+     "target_positive": 302
+    },
+    "rs_2n": {
+     "target_total": 670,
+     "positive": 603,
+     "negative": 67,
+     "seconds": 0.28,
+     "target_positive": 603
+    },
+    "rs_3n": {
+     "target_total": 1005,
+     "positive": 905,
+     "negative": 100,
+     "seconds": 0.42,
+     "target_positive": 905
+    },
+    "rs_m": {
+     "target_total": 18,
+     "positive": 17,
+     "negative": 1,
+     "seconds": 0.01,
+     "target_positive": 17
+    },
+    "ff": {
+     "target_total": 3350,
+     "positive": 115,
+     "negative": 7,
+     "seconds": 0.26,
+     "target_positive": null
+    }
+   },
+   "total_seconds": 78.4
+  },
+  "Pett2023-2015-06-30_18-40-26": {
+   "n": 100,
+   "valid_configs_enumerated": 301,
+   "valid_more_than_cap": true,
+   "cap": 300,
+   "enumerate_seconds": 0.33,
+   "strategies": {
+    "2cov": {
+     "target_total": null,
+     "positive": 0,
+     "negative": 15,
+     "seconds": 1.12,
+     "target_positive": null
+    },
+    "rs_1n": {
+     "target_total": 100,
+     "positive": 90,
+     "negative": 10,
+     "seconds": 0.02,
+     "target_positive": 90
+    },
+    "rs_2n": {
+     "target_total": 200,
+     "positive": 180,
+     "negative": 20,
+     "seconds": 0.04,
+     "target_positive": 180
+    },
+    "rs_3n": {
+     "target_total": 300,
+     "positive": 270,
+     "negative": 30,
+     "seconds": 0.06,
+     "target_positive": 270
+    },
+    "rs_m": {
+     "target_total": 15,
+     "positive": 14,
+     "negative": 1,
+     "seconds": 0.0,
+     "target_positive": 14
+    },
+    "ff": {
+     "target_total": 1000,
+     "positive": 43,
+     "negative": 6,
+     "seconds": 0.03,
+     "target_positive": null
+    }
+   },
+   "total_seconds": 1.9
+  },
+  "busybox-1.18.0": {
+   "n": 854,
+   "valid_configs_enumerated": 2563,
+   "valid_more_than_cap": true,
+   "cap": 2562,
+   "enumerate_seconds": 10.33,
+   "strategies": {
+    "2cov": {
+     "target_total": null,
+     "positive": 0,
+     "negative": 21,
+     "seconds": 1895.14,
+     "target_positive": null
+    },
+    "rs_1n": {
+     "target_total": 854,
+     "positive": 769,
+     "negative": 85,
+     "seconds": 0.61,
+     "target_positive": 769
+    },
+    "rs_2n": {
+     "target_total": 1708,
+     "positive": 1538,
+     "negative": 170,
+     "seconds": 1.21,
+     "target_positive": 1538
+    },
+    "rs_3n": {
+     "target_total": 2562,
+     "positive": 2306,
+     "negative": 256,
+     "seconds": 1.86,
+     "target_positive": 2306
+    },
+    "rs_m": {
+     "target_total": 21,
+     "positive": 19,
+     "negative": 2,
+     "seconds": 0.02,
+     "target_positive": 19
+    },
+    "ff": {
+     "target_total": 8540,
+     "positive": 392,
+     "negative": 9,
+     "seconds": 1.05,
+     "target_positive": null
+    }
+   },
+   "total_seconds": 1910.8
+  }
+ }
+}
