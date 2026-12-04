@@ -11,14 +11,13 @@ Builds model once in __init__(), re-prepares per run() for fresh task.
 import logging
 import random
 import time
-import tracemalloc
 from dataclasses import dataclass, field, replace
 from typing import List, Dict, Optional, Tuple
 
 from conacq.example_generators import QueryProvider
 from explanation.api import build_checker, SolverBackend
 from profiling import profiler_session, ProfilerPreset
-from .base_runner import BaseRunResult, BaseRunner
+from .base_runner import BaseRunResult, BaseRunner, start_memory_trace, stop_memory_trace
 from .metrics import QUACQ_METRICS, collect
 from ..algorithms import QuAcq
 from ..algorithms.quacq.discriminating_generator import DiscriminatingGenerator
@@ -174,7 +173,7 @@ class QuAcqRunner(BaseRunner):
         # Create profiler to collect metrics
         with profiler_session(ProfilerPreset.BENCHMARK) as profiler:
             # Start memory tracking
-            tracemalloc.start()
+            memory_traced = start_memory_trace()
             with profiler.timer("quacq_total_time"):
                 checker = None
                 try:
@@ -213,15 +212,13 @@ class QuAcqRunner(BaseRunner):
                             mode, shuffle_seed)
 
                 finally:
-                    current, peak = tracemalloc.get_traced_memory()
-                    tracemalloc.stop()
+                    memory_peak_mb = stop_memory_trace(memory_traced)
 
                     # Cleanup checker
                     if checker is not None:
                         checker.cleanup()
 
             # Collect metrics declaratively from the profiler + memory (tracemalloc).
-            memory_peak_mb = peak / (1024 * 1024)
             run_metrics = collect(profiler, QUACQ_METRICS, extra={
                 'memory_peak_mb': memory_peak_mb,
             })

@@ -9,7 +9,6 @@ Runs ConGen directly to:
 from typing import List, Dict, Optional
 from dataclasses import dataclass, field, replace
 import random
-import tracemalloc
 import logging
 
 from conacq.algorithms.acqmss.congen import ConGen
@@ -18,7 +17,7 @@ from conacq.algorithms.acqmss.task_preparation import ConGenTaskInput
 from explanation.api import build_checker, SolverBackend
 from profiling import profiler_session, ProfilerPreset
 
-from .base_runner import BaseRunResult, BaseRunner
+from .base_runner import BaseRunResult, BaseRunner, start_memory_trace, stop_memory_trace
 from .metrics import CONGEN_METRICS, collect
 
 
@@ -138,7 +137,7 @@ class ConGenRunner(BaseRunner):
         # Create profiler to collect metrics
         with profiler_session(ProfilerPreset.BENCHMARK) as profiler:
             # Start memory tracking
-            tracemalloc.start()
+            memory_traced = start_memory_trace()
             with profiler.timer("congen_total_time"):
                 checker = None
                 try:
@@ -185,8 +184,7 @@ class ConGenRunner(BaseRunner):
 
                 finally:
                     # Stop memory tracking
-                    current, peak = tracemalloc.get_traced_memory()
-                    tracemalloc.stop()
+                    memory_peak_mb = stop_memory_trace(memory_traced)
 
                     # Cleanup checker
                     if checker is not None:
@@ -194,7 +192,6 @@ class ConGenRunner(BaseRunner):
 
             # Collect metrics declaratively from the profiler + the values that
             # do not live in it (memory from tracemalloc, KB sizes from result).
-            memory_peak_mb = peak / (1024 * 1024)
             run_metrics = collect(profiler, CONGEN_METRICS, extra={
                 'memory_peak_mb': memory_peak_mb,
                 'n_mss': result.n_mss,

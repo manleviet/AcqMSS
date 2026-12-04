@@ -5,11 +5,37 @@ BaseRunResult: Shared result dataclass (common to ConGen, ConMin, and Interactiv
 BaseRunner: ABC defining build-once/run-many/cleanup-once lifecycle.
 """
 
+import math
+import os
+import tracemalloc
 from typing import List, Dict, Any, Optional, Sequence
 from dataclasses import dataclass, field
 from abc import ABC, abstractmethod
 
 from .metrics import RunMetrics
+
+# The ConGen and QuAcq runners trace allocations to report memory_peak_mb. Tracing slows
+# allocation-heavy Python by several times (5.1x on busybox GenerateNE), and every reported
+# runtime includes it. ACQMSS_TRACEMALLOC=0 turns it off to measure that overhead; the run
+# is otherwise unchanged and memory_peak_mb is NaN ("not measured"). Default: on.
+TRACEMALLOC_ENV = 'ACQMSS_TRACEMALLOC'
+
+
+def start_memory_trace() -> bool:
+    """Start tracemalloc unless ACQMSS_TRACEMALLOC=0. Returns whether it was started."""
+    if os.environ.get(TRACEMALLOC_ENV, '1') == '0':
+        return False
+    tracemalloc.start()
+    return True
+
+
+def stop_memory_trace(started: bool) -> float:
+    """Stop a trace started by start_memory_trace; peak in MB, NaN if none was started."""
+    if not started:
+        return math.nan
+    _, peak = tracemalloc.get_traced_memory()
+    tracemalloc.stop()
+    return peak / (1024 * 1024)
 
 
 @dataclass
