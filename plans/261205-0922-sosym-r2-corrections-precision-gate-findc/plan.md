@@ -1,0 +1,124 @@
+---
+title: "SoSyM R2: semantic precision, consistency gate, faithful FindC"
+description: "Three Round 1 corrections folded into the SoSyM minor revision (due 2027-01-22): standard semantic precision (P1), root-consistency gate (P2), faithful QuAcq FindC for the iterative baselines (P3)."
+status: pending
+priority: P1
+effort: "16h code/re-score + 205-335h machine time (P3 runs)"
+tags: [sosym-r2, evaluation, quacq]
+created: 2026-12-05
+---
+
+# SoSyM R2: semantic precision, consistency gate, faithful FindC
+
+## Overview
+Three corrections found after the Round 1 submission are folded into the revision, on branch `feat/sosym-r2`.
+- **P1:** the semantic tier reports the standard precision TP_kb / (TP_kb + FP_kb).
+- **P2:** a theory inconsistent with the root axiom is flagged unusable and never scored.
+- **P3:** the iterative baselines (example-only and example-first) use the corrected, faithful FindC ported from `feat/conmin-r1`. A reproduction gate proves that the all-off path still gives the submitted R1 runs.
+
+R1 is re-scored from its saved theories, with no re-learning (Phase 3). The P3 runs are planned here and run on their own go-ahead (Phase 5).
+
+## Phases
+
+| # | Phase | Item | Status |
+|---|-------|------|--------|
+| 1 | [Semantic precision](./phase-01-semantic-precision.md) | P1 code | Pending |
+| 2 | [Consistency gate](./phase-02-consistency-gate.md) | P2 code | Pending |
+| 3 | [Re-score R1](./phase-03-r1-rescore.md) | P1 + P2 data | Pending |
+| 4 | [FindC port + reproduction gate](./phase-04-findc-port.md) | P3 code | Pending |
+| 5 | [Iterative re-run plan](./phase-05-iterative-rerun.md) | P3 runs (planned only) | Pending |
+
+**Order:**
+- Phases 1, 2 and 4 are independent code changes. They are done one at a time and each is committed separately.
+- Phase 3 needs 1 and 2.
+- Phase 5 needs 2 and 4.
+- No phase runs at the same time as an S3 ConGen sweep or another timing run.
+
+## Per item
+
+| Item | Files touched | Tests that can fail | Acceptance check | Result files that change |
+|---|---|---|---|---|
+| **P1** | `conacq/eval/kb_comparator.py`, `conacq/eval/metrics.py`, `apps/run_compare.py` (summary skips None, provenance keys); None-safe readers in `apps/sosym_r1/paper_tables/{read_results,fragments_congen}.py`, `apps/sosym_r1/check_paper_tables.py`; `tests/test_semantic_scorer_positive_control.py` | P-uses-kb-side (fails on the current code); empty KB gives P None and F1 0; recall and the other tiers unchanged on stored folds | Phase 3 A1 + A2: all 168 cells reproduce `sosym_r1_precision_check.csv` (bg_root) to 1e-9; recall and the description and clause tiers identical over 252 folds | New `data/results_sosym_r2/r1_rescore/**`. The manuscript cells listed in Phase 3. R1 data unchanged. |
+| **P2** | new `conacq/eval/theory_consistency.py`; `apps/run_compare.py` config mode (`compare_model_unified` fold loop, `compute_summary`); `CrossValidationFoldResult` + `fold_result_from_dict` (new optional field); paper-table readers, including accuracy, and gate | root-negating theory gives False; unusable fold not scored and `n_unusable` = 1; R1 unusable set equals the 8 diagnostic rows; a new ConGen run records the flag | Phase 3 A3: exactly the 8 SoSyM-R1 UNSAT folds; the flag survives resume (all ConGen 2cov, 0 positives); annotations as in Addendum 2 | Same as P1. New partials carry `consistent_with_root`. |
+| **P3** | `conacq/algorithms/quacq/{findc,quacq,sat_utils}.py`, `conacq/runners/quacq_runner.py`, `conacq/eval/{cross_validation,cv_partials}.py`, `apps/run_cv.py` (`quacq_variant` key); ported tests; new `apps/sosym_r2/{quacq_reproduction_gate,quacq_soundness}.py` | ported faithful-FindC tests; DIAG counters; variant recorded and restored; t11 golden; tracemalloc switch test | Reproduction gate: 8 of 8 units (KB1-KB4 × 2 modes, each with FindC calls > 0) equal the R1 fold exactly, on both the pre-port and post-port passes. Phase 5: 0 unsound, fallback clauses included. | `data/results_sosym_r2/findc_port/gate.json`; Phase 5 `data/results_sosym_r2/interactive/**` |
+
+**P3 re-run time:** about 205-335 h of machine time. R1 took 61.2 h; KB6 and KB7 with max_queries 1,000 add about 140-185 h. Phase 5 has the breakdown and the calendar risk.
+
+## Key decisions
+1. **P1 cannot be done by swapping TP.** `EvaluationMetrics` has one TP slot, used by both precision and recall (`conacq/eval/metrics.py:48,60`). A `SemanticMetrics` subclass keeps TP_ct for recall and adds TP_kb for precision.
+2. **Empty KB:** P is "—" and F1 = 0. This was adopted on 2026-10-25 in the precision-check report on `feat/conmin-r1`.
+3. **P2's definition includes NE:** KB ∪ NE ∪ BG ∪ root, plus QuAcq's fallback clauses where they exist. This gives 8 unusable R1 folds; without NE it would be 6.
+   - Unusable folds are left out of the quality means: accuracy, the three tiers and |KB|. Runtime and check counts keep them. Both points were confirmed in validation.
+4. **The committed R1 results are not modified.** Re-scoring runs on copies under `data/results_sosym_r2/r1_rescore/`, because `run_compare` writes in place.
+5. **P3 class defaults are ported as `submitted` (F,F,F,F).** The runner's `quacq_variant` is optional; `None` leaves the class alone. Every fold records the effective variant, and resume refuses a mismatch.
+6. **The P3 reproduction gate compares against sosym's own R1 files,** not the ConMin files the conmin-r1 gate used. It runs before the port and after it.
+7. **Provenance is pinned.**
+   - Expected values: `7a827e6`.
+   - Port source: `317f0dd` (fd84762..317f0dd).
+   - Every re-scored or new output records the scorer or HEAD commit, and `precision_formula: "std"`.
+8. **KB6/KB7 iterative `max_queries` = 1,000,** like busybox.
+
+## Findings that differ from the handoff
+- The expected-value files (`sosym_r1_precision_check.{csv,md}` and `consistency_check.csv`) are **not** in this working tree's `data/results_conmin_r1/`, which holds only logs and `quacq_fixed*`. They are committed on `feat/conmin-r1` and are read from there with `git show`.
+- **"13 of 828"** covers both papers: 8 SoSyM-R1 folds (ConGen 2cov) and 5 AAAI-27 ConMin "A" folds. The SoSyM count is **8 of 252**.
+- P1 also changes ConMin's semantic P through `conacq/eval/conmin_slice_scorer.py:62`. ConMin results are not re-scored in this plan.
+
+## Success criteria
+- [ ] Phases 1, 2 and 4: every listed test that can fail is shown to fail on the parent commit and pass after the change. Red set unchanged: 12 hsdag failures plus 1 skip.
+- [ ] Phase 3: A1-A5 hold. Any expected value that cannot be reproduced is reported, not adjusted.
+- [ ] Phase 4: the reproduction gate passes 8 of 8.
+- [ ] Phase 5 (own go-ahead): 240 v2y folds, the v2 folds for collapsed v2y folds, snapshots in every fold, 0 unsound.
+
+## Scope
+- **In scope:** this plan only adds files under `plans/`.
+- **Implementation** (later, on its own go-ahead) touches `conacq/`, `apps/` and `tests/` as listed above. It never touches `../explanation`, `docs/`, committed R1 results, `plans/handoffs/` or `data/results_conmin_r1/`.
+
+## Red Team Review
+
+### Session — 2026-12-05
+**Findings:** 15 after de-duplicating 26 from three reviewers (Failure Mode Analyst, Assumption Destroyer, integrity/Security). 15 accepted, 0 rejected.
+**Severity breakdown:** 4 Critical, 6 High, 5 Medium.
+
+| # | Finding | Severity | Disposition | Applied To |
+|---|---------|----------|-------------|------------|
+| 1 | P2 gate was in `compare_kb`, the CLI path for standalone files that refuses CV files | Critical | Accept | Phase 2 |
+| 2 | P = None crashes `compute_summary` and the `compare_entry` log | Critical | Accept | Phase 1 |
+| 3 | A runner default of `submitted` broke the ported tests; ported class defaults turned direct QuAcq callers into v2 | Critical | Accept (modified: class defaults = submitted, runner variant optional) | Phase 4 |
+| 4 | New fold fields lost in `to_dict` and `fold_result_from_dict` (save and resume) | Critical | Accept (modified: optional keys, schema stays /1) | Phases 2, 4 |
+| 5 | Resume ignores the variant; a single-fold v2 run produces nothing scorable | High | Accept | Phases 4, 5 |
+| 6 | A2's 1e-9 against a CSV rounded to 4 dp | High | Accept | Phase 3 |
+| 7 | A1 impossible on the 8 stripped folds | Medium | Accept | Phase 3 |
+| 8 | Re-scored tree had no `baselines/`; hand-edited configs could overwrite R1; A5 relied on rtk-rewritten `git diff` | Medium | Accept | Phase 3 |
+| 9 | Gate units without FindC calls; `consistency_checks` lives under `performance` | Medium | Accept | Phase 4 |
+| 10 | No pre-port baseline for the gate | Medium | Accept | Phase 4 |
+| 11 | Soundness check ignored v2y fallback clauses | High | Accept | Phases 2, 5 |
+| 12 | Expected values and port source not pinned; no provenance tag | High | Accept | Phases 1, 3, 4 |
+| 13 | Accuracy was missing from "every mean"; the claim about NE in `n_kb` was wrong | Medium | Accept | Phase 2 |
+| 14 | Run-time estimate about 2× low (61.2 h, not 30 h, for R1); KB6/KB7 bound miscounted; Phase 5 overlapped S3 | High | Accept, verified | Phase 5 |
+| 15 | DIAG has 10 new counters, not 3; t9 tests check the `performance` schema; `check_paper_numbers.py` had no `--tree` | Medium | Accept | Phases 1, 3, 4 |
+
+One reviewer concern was rejected: that the red set of 12 hsdag failures conflicts with CLAUDE.md's baseline of 681 passed. The red set was measured on this branch in this session (736 passed, 12 failed, 1 skipped). CLAUDE.md's figure dates from `fff6a48`, 2026-09-20.
+
+**Whole-plan sweep:**
+- Phase numbering and dependencies are consistent: 3 needs 1 and 2; 5 needs 2 and 4.
+- `compare_kb` remains only in the line that explains why it is not used.
+- Every fold field the plan adds (`consistent_with_root`, `quacq_variant`, the snapshot fields and the counters) is listed together with its serialisation path.
+- The run-time figures agree between plan.md and Phase 5.
+
+## Validation Log
+
+### Session 1 — 2026-12-05 (with Viet-Man)
+1. **Red-team findings:** apply all 15. → Applied.
+2. **P2 means:** leave unusable folds out of the quality means only (accuracy, the three tiers, |KB|). Runtime and checks keep all folds. → Phase 2.
+3. **NE in the gate:** include it (KB ∪ NE ∪ BG ∪ root). This gives 8 unusable R1 folds and matches the 2026-10-25 diagnostic. → Phase 2.
+4. **KB6/KB7 iterative max_queries:** 1,000, like busybox. → Phase 5.
+
+**Verification results:**
+- Claims checked by the red team and re-checked here: `run_compare.py:176-235/295-300`, `cross_validation.py:28-97`, `cv_partials.py:36,85,128-167`, `metrics.py:19,48,60,81-93`, `kb_comparator.py:282-334`; the R1 per-fold runtime of 61.2 h; the commits touching the port files; the expected-values commit 7a827e6.
+- Failed: 0 remaining after the edits.
+
+## Open questions
+1. **Calendar:** P3 (about 205-335 h) plus S3 (about 16-55 h) does not fit by 2026-12-31 in weekday night windows alone (about 313 h). Are weekend days available for runs? If not, which part of P3 gives way first?
+2. **ConMin:** P1 also changes ConMin's semantic P (`conmin_slice_scorer.py:62`). The ConMin results are not re-scored here. Is that acceptable for this revision?
+
+<!-- slug: sosym-r2-corrections-precision-gate-findc -->

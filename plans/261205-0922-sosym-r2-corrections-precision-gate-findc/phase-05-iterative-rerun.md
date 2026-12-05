@@ -1,0 +1,90 @@
+---
+phase: 5
+title: "Phase 5: Iterative-baseline re-run plan (P3 runs, planned only)"
+status: todo
+priority: P2
+effort: "205-335h machine time (estimate, recomputed)"
+dependencies: [2, 4]
+---
+
+# Phase 5: Iterative-baseline re-run plan (P3 runs, planned only)
+
+## Goal
+Re-run both iterative modes (example_only and example_first) with faithful FindC on the five R1 KBs and on KB6 and KB7.
+- Every unit uses v2y.
+- v2 is run only where v2y collapsed.
+- Every run keeps its first-collapse snapshot.
+- Every delivered theory passes a soundness check.
+
+**This phase is not run under this plan's handoff. It is run on its own go-ahead after Phases 1-4.**
+
+## Units
+- **KBs and strategies:**
+  - REAL-FM-7, fqa, arcade-game, REAL-FM-4: 6 strategies each (rs_1n, rs_2n, rs_3n, rs_m, 2cov, ff);
+  - busybox-1.18.0: 4 strategies, as in R1 (no rs_2n or rs_3n);
+  - KB6 Mendonca2009-1204 and KB7 Mendonca2009: 6 strategies each, using the S2 inputs.
+- **v2y:** 40 cells × 2 modes × 3 folds = **240 fold-runs**.
+- **v2:** every **cell** (KB × strategy × mode) in which at least one v2y fold has `quacq_collapse_fallbacks > 0` is re-run with v2, all 3 folds. <!-- Red team #5 -->
+  - A cell is the unit that assembles into a CV file `run_compare` can score (`cross_validation.py:403-407`, `run_compare.py:186`). A single fold would leave only an unscorable partial.
+- **Configuration:**
+  - as R1: seed 42, `shuffle_bias`, glucose4 incremental, `verbose = false`, tracemalloc on, `--phase-log`;
+  - `timeout_s = 21600`;
+  - `max_queries` 5000, except 1000 for busybox, both as in R1;
+  - KB6 and KB7 `max_queries`: **1,000, like busybox (decided in validation, 2026-12-05).**
+- **P2 gate active:** every fold records `consistent_with_root`.
+- **Scoring:** with P1, through `run_compare`.
+- **Outputs:** `data/results_sosym_r2/interactive/<variant>/<KB>_<strategy>_cv_incremental_<mode>.json` and their partials.
+- **Resume:** per fold, with the existing partials (`--folds`). A finished fold is never re-run.
+  - Each variant has its own output directory.
+  - Resume refuses a partial whose `quacq_variant` differs from the run's (Phase 4).
+  - The partials of unfinished cells are force-added (`git add -f`) when committed. <!-- Red team #5 -->
+
+## First-collapse snapshot
+- Every fold result carries the fields from the port (`quacq_runner.py`, ported fields about l.47-52):
+  - `first_collapse_kb` (after Reduce);
+  - `first_collapse_n_queries`;
+  - `fallback_clauses`.
+- A run with no collapse stores `null`.
+- The snapshot is also scored, as its own row in the score file, so the paper can report the theory as it stood before the first fallback.
+
+## Soundness check
+- **Script:** new `apps/sosym_r2/quacq_soundness.py`. Its logic is that of `feat/conmin-r1:apps/conmin_r1/quacq_soundness_check.py` (`check()`): every learned clause must be entailed by Cτ ∪ root.
+- **Scope:**
+  - every delivered theory of every v2y and v2 fold, and every first-collapse snapshot;
+  - **both** the learned bias constraints (by name, as in conmin-r1 `quacq_soundness_check.py:66`) **and** every `fallback_clauses` clause. Those clauses are not bias names, and v2y's scope fallback is exactly what adds them. <!-- Red team #11 -->
+- **Output:** `data/results_sosym_r2/interactive/soundness.csv`.
+- **Acceptance:** 0 unsound constraints. Any unsound constraint is reported with its fold, its clause and the query that introduced it.
+- **Test that can fail:** `test_soundness_check_flags_unsound` adds to a stored theory one bias constraint and one fallback clause, neither entailed by Cτ. It expects exactly 2 unsound items.
+
+## Run-time estimate (recomputed from per-fold runtimes) <!-- Red team #14 -->
+- **R1 baseline:** summing `performance.runtime_ms` over every fold in `data/results_sosym_r1/interactive` gives **61.2 h**. The earlier figure of 30 h summed `total_runtime_ms`, which in resumed files covers only the last fold.
+
+  | KB | example_first | example_only |
+  |---|---|---|
+  | REAL-FM-4 | 23.2 h | 0.4 h |
+  | busybox | 23.2 h | 6.2 h |
+  | arcade-game | 6.5 h | 0.0 h |
+  | fqa | 1.6 h | 0.0 h |
+  | REAL-FM-7 | 0.0 h | 0.0 h |
+
+- **v2y on the five KBs: 60-120 h.** Faithful FindC changes the query trail. The upper end assumes example_first doubles.
+- **KB6 and KB7, v2y, max_queries 1,000: about 140-185 h together.**
+  - Scaled from busybox: 1.93 h per example_first fold and 0.52 h per example_only fold.
+  - |B| factor 1.6 (KB6, 10,820) or 2.1 (KB7, 13,732) against busybox's 6,635.
+  - 18 folds per mode.
+  - KB6: about 56 + 15 h. KB7: about 73 + 19 h.
+  - The 6 h per-fold timeout (`timeout_s = 21600`) caps any single fold.
+- **v2 re-runs (whole cells): 5-30 h.**
+- **Total: about 205-335 h of machine time.**
+- **Phase 5 runs exclusively.** It never overlaps an S3 ConGen sweep or any other timing run, so runtime stays a valid column.
+  - S3 needs KB7 6-14 h and KB6 10-41 h on top.
+- **Calendar risk:**
+  - 2026-12-07 to 2026-12-31 has 19 weekday night windows (17:30-08:00, 14.5 h each), about 275 h. Today and tomorrow add about 38 h. The total is about 313 h.
+  - **P3 + S3 (about 220-390 h) does not fit in that unless weekend days are also available,** or P3 starts by about 2026-12-12.
+  - A fold that hits its 6 h timeout late in a window is lost when the window closes. Before each start, the time left in the window is checked against 6 h.
+
+## Acceptance check
+- 240 v2y fold results exist, plus a v2 cell (3 folds) for every cell in which a v2y fold collapsed.
+- Every fold has `quacq_variant`, `consistent_with_root` and the snapshot fields.
+- `soundness.csv` shows 0 unsound.
+- Per-unit table: KB, strategy, fold, mode, variant, queries, convergence reason, collapses, |KB|, accuracy, semantic P/R/F1, runtime.
