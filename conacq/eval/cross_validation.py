@@ -20,6 +20,7 @@ import time
 from .metrics import EvaluationMetrics
 from .accuracy import AccuracyCalculator
 from .folds import FoldData, generate_folds, apply_folds
+from .theory_consistency import consistent_with_root
 from conacq.runners.base_runner import BaseRunner, BaseRunResult
 from conacq.runners.metrics import RunMetrics, aggregate
 
@@ -62,6 +63,10 @@ class CrossValidationFoldResult:
     # ConGen/ConMin on-disk schema is unchanged by their presence here.
     n_queries: Optional[int] = None
     convergence_reason: Optional[str] = None
+    # Is the delivered theory satisfiable with the root axiom? A False fold is unusable
+    # and is never scored. None on a fold built before the gate existed, and then
+    # omitted from to_dict(), so an older fold re-serializes unchanged.
+    consistent_with_root: Optional[bool] = None
     # Full profiler snapshot (pass-through, not aggregated)
     profiler_data: Dict[str, Any] = field(default_factory=dict)
 
@@ -94,6 +99,8 @@ class CrossValidationFoldResult:
             d['n_queries'] = self.n_queries
         if self.convergence_reason is not None:
             d['convergence_reason'] = self.convergence_reason
+        if self.consistent_with_root is not None:
+            d['consistent_with_root'] = self.consistent_with_root
         return d
 
     def to_kb_dict(self) -> dict:
@@ -200,16 +207,22 @@ def _compute_fold(
     run_result = runner.run(train_pos, train_neg,
                             shuffle_seed=fold_shuffle_seed)
 
-    # Test: calculate accuracy on held-out fold (union BG for root constraint).
-    # bg_clauses is a frozen tuple (root_clauses) and kb_clauses a list — coerce
-    # both so the union is list + list, not list + tuple.
     # Delivered theory = learned bias constraints + memorized ¬e⁻ + root
     # (Algorithm 3: KB <- B' u NE; Definition 6 requires it to reject every e⁻).
+    # bg_clauses is a frozen tuple (root_clauses) and kb_clauses a list — coerce
+    # both so the union is list + list, not list + tuple.
     # getattr: only ConGen resolves ne_clauses today.
-    with AccuracyCalculator(list(run_result.kb_clauses)
-                            + [list(c) for c in getattr(run_result, 'ne_clauses', ()) or ()]
-                            + list(run_result.bg_clauses),
-                            variables, solver_name) as calculator:
+    ne_clauses = [list(c) for c in getattr(run_result, 'ne_clauses', ()) or ()]
+    delivered = list(run_result.kb_clauses) + ne_clauses + list(run_result.bg_clauses)
+
+    # Gate right after learning, on the same theory the accuracy is computed from.
+    theory_consistent = consistent_with_root(delivered)
+    if not theory_consistent:
+        logging.warning('Fold %d: delivered theory is inconsistent with the root axiom; '
+                        'the fold is unusable and will not be scored', fold_idx + 1)
+
+    # Test: calculate accuracy on held-out fold.
+    with AccuracyCalculator(delivered, variables, solver_name) as calculator:
         accuracy_result = calculator.calculate(test_pos, test_neg)
 
     fold_accuracy = accuracy_result.metrics.accuracy
@@ -227,7 +240,7 @@ def _compute_fold(
         n_kb=run_result.n_kb,
         ne_constraints=list(getattr(run_result, 'ne_constraints', ()) or ()),
         n_ne=getattr(run_result, 'n_ne', 0),
-        ne_clauses=[list(c) for c in getattr(run_result, 'ne_clauses', ()) or ()],
+        ne_clauses=ne_clauses,
         redundant_ne_constraints=list(
             getattr(run_result, 'redundant_ne_constraints', ()) or ()),
         n_train_pos=len(train_pos),
@@ -237,6 +250,7 @@ def _compute_fold(
         n_mss=getattr(run_result, 'n_mss', None),
         n_queries=getattr(run_result, 'n_queries', None),
         convergence_reason=getattr(run_result, 'convergence_reason', None),
+        consistent_with_root=theory_consistent,
         profiler_data=run_result.profiler_data
     )
 

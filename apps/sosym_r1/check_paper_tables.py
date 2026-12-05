@@ -222,8 +222,9 @@ def check_accuracy_all(a: Audit, d: Path) -> None:
     def want(stem, samp, j):
         if (stem, samp) in NOT_RUN:
             return NA
-        mean, sd = R.accuracy_mean_sd(a.folds(stem, samp, "congen"))
-        return R.fmt_pm(mean, sd)
+        fs = a.folds(stem, samp, "congen")
+        mean, sd = R.accuracy_mean_sd(fs)
+        return R.fmt_unsat(UND if mean is None else R.fmt_pm(mean, sd), R.n_unusable(fs))
     _grid(a, d / "tab_accuracy_all.tex", 1, want, "accuracy_all")
 
 
@@ -240,11 +241,12 @@ def check_comparison_strategies(a: Audit, d: Path) -> None:
     def want(stem, samp, j):
         fs = a.folds(stem, samp, "congen")
         if j < 3:
-            return R.fmt_quality(R.tier_mean(fs, tiers[j], "f1_score"))
-        # P is undefined on an empty-KB fold and left out of the mean; a unit with no
-        # defined P prints "--", as the generator does.
-        value = R.tier_mean(fs, "semantic", "precision" if j == 3 else "recall")
-        return UND if value is None else R.fmt_quality(value)
+            value = R.tier_mean(fs, tiers[j], "f1_score")
+        else:
+            # P is undefined on an empty-KB fold and left out of the mean.
+            value = R.tier_mean(fs, "semantic", "precision" if j == 3 else "recall")
+        return R.fmt_unsat(UND if value is None else R.fmt_quality(value),
+                           R.n_unusable(fs))
 
     _kb_major(a, d / "tab_comparison_strategies.tex", 2, want,
               "comparison_strategies", 5)
@@ -262,7 +264,8 @@ def check_kb_size(a: Audit, d: Path) -> None:
         if (stem, samp) in NOT_RUN:
             return NA
         fs = a.folds(stem, samp, "congen")
-        return R.fmt_count(R.stat_mean(fs, "n_mss" if j == 0 else "n_kb"))
+        value = R.stat_mean(fs, "n_mss" if j == 0 else "n_kb")
+        return R.fmt_unsat(UND if value is None else R.fmt_count(value), R.n_unusable(fs))
     _grid(a, d / "tab_kb_size.tex", 3, want, "kb_size", per_kb=2)
 
 
@@ -327,10 +330,9 @@ def check_iterative_accuracy(a: Audit, d: Path) -> None:
         if (stem, samp) in NOT_RUN:
             return NA
         fs = a.folds(stem, samp, method)
-        if j == 0:
-            mean, _ = R.accuracy_mean_sd(fs)
-            return R.fmt_quality(mean)
-        return R.fmt_one_decimal(R.kb_size_mean(fs))
+        value = R.accuracy_mean_sd(fs)[0] if j == 0 else R.kb_size_mean(fs)
+        fmt = R.fmt_quality if j == 0 else R.fmt_one_decimal
+        return R.fmt_unsat(UND if value is None else fmt(value), R.n_unusable(fs))
     _method_grid(a, d / "tab_iterative_accuracy.tex", 2, want, "iterative_accuracy", 2)
 
 
@@ -347,7 +349,9 @@ def check_iterative_semantic(a: Audit, d: Path) -> None:
             return NA
         fs = a.folds(stem, samp, method)
         if j == 0:
-            return R.fmt_quality(R.tier_mean(fs, "semantic", "f1_score"))
+            value = R.tier_mean(fs, "semantic", "f1_score")
+            return R.fmt_unsat(UND if value is None else R.fmt_quality(value),
+                               R.n_unusable(fs))
         return "" if method == "congen" else R.fmt_count(R.queries_mean(fs))
     _method_grid(a, d / "tab_iterative_semantic.tex", 2, want, "iterative_semantic", 2)
 

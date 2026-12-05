@@ -121,6 +121,8 @@ def fold_result_from_dict(fold: Mapping, algorithm: str) -> CrossValidationFoldR
         redundant_ne_constraints=fold.get('redundant_ne_constraints', []),
         n_queries=fold.get('n_queries'),
         convergence_reason=fold.get('convergence_reason'),
+        # .get: a partial written before the root-consistency gate still loads, as None.
+        consistent_with_root=fold.get('consistent_with_root'),
         profiler_data=profiler_data,
     )
 

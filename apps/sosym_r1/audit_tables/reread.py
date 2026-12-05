@@ -46,6 +46,16 @@ def sample_sd(xs: list[float]) -> float | None:
     return (sum((x - m) ** 2 for x in xs) / (len(xs) - 1)) ** 0.5
 
 
+def usable(f: dict) -> bool:
+    """False for a fold the root-consistency gate flagged. Such a fold is left out of
+    every quality mean below and counted by n_unusable; cost means keep it."""
+    return (f.get("evaluation") or {}).get("usable") is not False
+
+
+def n_unusable(fs: list[dict]) -> int:
+    return sum(1 for f in fs if not usable(f))
+
+
 def metric(fold: dict, tier: str, key: str):
     ev = fold.get("evaluation") or {}
     block = (ev.get(tier) or {}).get("metrics") or {}
@@ -54,16 +64,16 @@ def metric(fold: dict, tier: str, key: str):
 
 def tier_mean(fs: list[dict], tier: str, key: str) -> float | None:
     return avg([metric(f, tier, key) for f in fs
-                if ((f.get("evaluation") or {}).get(tier) or {}).get("metrics")])
+                if usable(f) and ((f.get("evaluation") or {}).get(tier) or {}).get("metrics")])
 
 
 def accuracy_mean_sd(fs: list[dict]) -> tuple[float | None, float | None]:
-    xs = [f.get("accuracy") for f in fs if f.get("accuracy") is not None]
+    xs = [f.get("accuracy") for f in fs if usable(f) and f.get("accuracy") is not None]
     return avg(xs), sample_sd(xs)
 
 
 def stat_mean(fs: list[dict], key: str) -> float | None:
-    return avg([(f.get("statistics") or {}).get(key) for f in fs])
+    return avg([(f.get("statistics") or {}).get(key) for f in fs if usable(f)])
 
 
 def perf_mean(fs: list[dict], key: str) -> float | None:
@@ -132,6 +142,7 @@ def kb_size_mean(fs: list[dict]) -> float | None:
     that recorded no knowledge base is not a fold that learned nothing, and the two
     must not average to the same column.
     """
+    fs = [f for f in fs if usable(f)]
     for f in fs:
         if f.get("kb_constraints") is None:
             raise Absent(f"fold {f.get('fold_index')}: kb_constraints missing")
@@ -169,6 +180,10 @@ def fmt_one_decimal(v) -> str:
 
 def fmt_pm(mean, sd) -> str:
     return "%.3f $\\pm$ %.3f" % (mean, sd)
+
+
+def fmt_unsat(cell: str, n: int) -> str:
+    return f"{cell} ({n} UNSAT)" if n else cell
 
 
 # --------------------------------------------------------------- static inputs

@@ -184,7 +184,7 @@ def accuracy_all(tree: ResultTree, data: Path) -> str:
         if not_run:
             return tex.NA
         mean, sd = tree.accuracy(folds)
-        return tex.plus_minus(mean, sd)
+        return tex.unsat(tex.plus_minus(mean, sd), tree.n_unusable(folds))
     # Centred value columns, as the paper sets them: every cell is "mean $\\pm$ sd"
     # of the same width, so right-alignment buys nothing and reads ragged.
     return tex.tabular("l" + "c" * len(KB_LABELS),
@@ -220,10 +220,12 @@ def comparison_strategies(tree: ResultTree, data: Path) -> str:
                 rows.append([first, samp_label, tex.multicolumn(5, tex.NA)])
                 continue
             folds = tree.require(stem, samp)
+            n = tree.n_unusable(folds)
             rows.append([first, samp_label]
-                        + [tex.quality(tree.tier_f1(folds, t)) for t, _ in TIERS]
-                        + [tex.quality(tree.semantic(folds, "precision")),
-                           tex.quality(tree.semantic(folds, "recall"))])
+                        + [tex.unsat(tex.quality(v), n) for v in
+                           [tree.tier_f1(folds, t) for t, _ in TIERS]
+                           + [tree.semantic(folds, "precision"),
+                              tree.semantic(folds, "recall")]])
     return tex.tabular("ll" + "rrrrr", header, rows, rules)
 
 
@@ -255,7 +257,8 @@ def kb_size(tree: ResultTree, data: Path) -> str:
                 cells.append(tex.multicolumn(2, tex.NA))
                 continue
             folds = tree.require(stem, samp)
-            cells += [tex.count(tree.statistic(folds, "n_mss")),
-                      tex.count(tree.statistic(folds, "n_kb"))]
+            n = tree.n_unusable(folds)
+            cells += [tex.unsat(tex.count(tree.statistic(folds, "n_mss")), n),
+                      tex.unsat(tex.count(tree.statistic(folds, "n_kb")), n)]
         rows.append(cells)
     return tex.tabular("l" + "rr" * len(KB_LABELS), header, rows, rules)

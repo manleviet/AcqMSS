@@ -114,7 +114,9 @@ def iterative_accuracy(tree: ResultTree, data: Path) -> str:
     """
     def cell(folds, _method):
         mean, _sd = tree.accuracy(folds)
-        return tex.quality(mean), tex.one_decimal(tree.kb_size(folds)), mean
+        n = tree.n_unusable(folds)
+        return (tex.unsat(tex.quality(mean), n),
+                tex.unsat(tex.one_decimal(tree.kb_size(folds)), n), mean)
     return _paired_table(tree, cell, ("acc.", "$|KB|$"))
 
 
@@ -131,7 +133,7 @@ def iterative_semantic(tree: ResultTree, data: Path) -> str:
     """
     def cell(folds, method):
         f1 = tree.tier_f1(folds, "semantic")
-        return (tex.quality(f1),
+        return (tex.unsat(tex.quality(f1), tree.n_unusable(folds)),
                 "" if method == "congen" else tex.count(tree.queries(folds)),
                 f1)
     return _paired_table(tree, cell, ("F1", "q"))

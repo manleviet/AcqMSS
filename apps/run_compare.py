@@ -40,6 +40,9 @@ from conacq.config import (
 )
 from conacq.eval.kb_comparator import KBComparator, ComparationStrategy
 from conacq.eval.result_loader import ConGenResultData
+from conacq.eval.theory_consistency import (
+    consistent_with_root, is_usable, unusable_evaluation,
+)
 from conacq.oracle.ground_truth import GroundTruthData
 from conacq.bias import BiasIO
 from apps.run_cv import current_commit
@@ -126,14 +129,37 @@ def exact_equivalence(fold: dict, comparator: KBComparator, bias) -> Optional[bo
 
     if 'ne_clauses' not in fold:
         return None
-    ids = [c['id'] if isinstance(c, dict) else c for c in fold.get('kb_constraints', [])]
-    kb = [list(c) for cid in ids if bias.has_constraint(cid)
-          for c in bias.get_clauses(cid)]
-    kb += [list(c) for c in fold.get('ne_clauses', [])]
+    kb = _bias_clauses(fold, bias) + [list(c) for c in fold.get('ne_clauses', [])]
     ct = [list(c) for c in comparator.ground_truth.clauses]
     bg = [list(c) for c in fold.get('bg_clauses', [])]
     return bool(SemanticEquivalenceChecker(kb_clauses=kb, ct_clauses=ct,
                                            bg_clauses=bg).check_equivalence().is_equivalent)
+
+
+def _bias_clauses(entry: dict, bias) -> List[List[int]]:
+    ids = [c['id'] if isinstance(c, dict) else c for c in entry.get('kb_constraints', [])]
+    return [list(c) for cid in ids if bias.has_constraint(cid)
+            for c in bias.get_clauses(cid)]
+
+
+def theory_is_usable(entry: dict, bias) -> bool:
+    """Is the entry's delivered theory consistent with the root axiom?
+
+    Delivered = learned bias clauses ∪ ¬e⁻ clauses ∪ fallback clauses (QuAcq, where a
+    fold has them) ∪ background clauses. A fold that recorded the flag at learning time
+    must agree with this recomputation; a disagreement means one side reconstructed a
+    different theory, and scoring on would hide it.
+    """
+    usable = consistent_with_root(_bias_clauses(entry, bias),
+                                  [list(c) for c in entry.get('ne_clauses', [])]
+                                  + [list(c) for c in entry.get('fallback_clauses', [])],
+                                  [list(c) for c in entry.get('bg_clauses', [])])
+    recorded = entry.get('consistent_with_root')
+    if recorded is not None and recorded != usable:
+        raise ValueError(
+            f"fold {entry.get('fold_index', '?')}: recorded consistent_with_root="
+            f"{recorded} but the delivered theory re-checks as {usable}")
+    return usable
 
 
 def _mean_std(values: list) -> dict:
@@ -153,12 +179,13 @@ def compute_summary(data: dict, strategies: List[ComparationStrategy]) -> dict:
     defined, P is None rather than 0.0, which would read as a measured zero.
     """
     summary = {}
+    folds = data.get('folds', [])
     for strategy in strategies:
         key = strategy.value
         precisions, recalls, f1s = [], [], []
-        for fold in data.get('folds', []):
+        for fold in folds:
             ev = fold.get('evaluation') or {}
-            if key in ev:
+            if is_usable(fold) and key in ev:
                 m = ev[key].get('metrics', {})
                 if m.get('precision') is not None:
                     precisions.append(m['precision'])
@@ -173,11 +200,13 @@ def compute_summary(data: dict, strategies: List[ComparationStrategy]) -> dict:
         }
     # Attainment counts, not a mean: a rate over 3 folds is less readable than "1/3",
     # and an all-zero cell is a result to print rather than a gap to hide.
-    verdicts = [f['evaluation'].get('exact_equiv') for f in data.get('folds', [])
-                if isinstance(f.get('evaluation'), dict)]
+    verdicts = [f['evaluation'].get('exact_equiv') for f in folds
+                if isinstance(f.get('evaluation'), dict) and is_usable(f)]
     scored = [v for v in verdicts if v is not None]
     summary['exact_equiv'] = {'attained': sum(1 for v in scored if v),
                               'scored': len(scored)}
+    # Folds whose theory contradicts the root: left out of every mean above.
+    summary['n_unusable'] = sum(1 for f in folds if not is_usable(f))
     return summary
 
 
@@ -232,9 +261,14 @@ def compare_model_unified(model, strategies):
         with open(cv_file) as f:
             data = json.load(f)
 
-        # Compare each fold
+        # Compare each fold. The root-consistency gate runs first: an unusable theory
+        # gets no tier metrics and no equivalence verdict, so it cannot be scored.
         for fold in data.get('folds', []):
             label = f"Fold {fold.get('fold_index', '?')}: "
+            if not theory_is_usable(fold, bias):
+                logger.info("    %sinconsistent with the root axiom; not scored", label)
+                fold['evaluation'] = unusable_evaluation(scorer_commit())
+                continue
             fold['evaluation'] = compare_entry(
                 fold, comparator, bias, strategies, label)
             fold['evaluation']['exact_equiv'] = exact_equivalence(fold, comparator, bias)
@@ -242,8 +276,12 @@ def compare_model_unified(model, strategies):
         # Compare intersected KB
         ik = data.get('intersected_kb', {})
         if ik and ik.get('kb_constraints'):
-            ik['evaluation'] = compare_entry(
-                ik, comparator, bias, strategies, "Intersected: ")
+            if theory_is_usable(ik, bias):
+                ik['evaluation'] = compare_entry(
+                    ik, comparator, bias, strategies, "Intersected: ")
+            else:
+                logger.info("    Intersected: inconsistent with the root axiom; not scored")
+                ik['evaluation'] = unusable_evaluation(scorer_commit())
 
         # Compute summary
         data['summary'] = compute_summary(data, strategies)
@@ -251,7 +289,7 @@ def compare_model_unified(model, strategies):
             # summary carries the per-tier P/R/F1 blocks AND the exact-equivalence
             # counts, which have a different shape. Select by shape, not by name, so a
             # future non-tier entry does not crash the log line.
-            if 'precision' not in vals:
+            if not isinstance(vals, dict) or 'precision' not in vals:
                 continue
             p, r, f1 = vals['precision'], vals['recall'], vals['f1_score']
             logger.debug("    Summary(%s): "

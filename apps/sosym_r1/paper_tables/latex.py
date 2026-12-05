@@ -29,6 +29,16 @@ def quality(value: float | None, not_run: bool = False) -> str:
     return f"{value:.3f}"
 
 
+def unsat(cell: str, n_unusable: int) -> str:
+    """Append the number of folds left out because their theory contradicts the root.
+
+    ``-- (3 UNSAT)`` is a unit where no fold could be scored; ``.818 (1 UNSAT)`` a mean
+    over the remaining two. Without the note the two read as an absence and an
+    ordinary three-fold mean.
+    """
+    return f"{cell} ({n_unusable} UNSAT)" if n_unusable else cell
+
+
 def count(value: float | None, not_run: bool = False) -> str:
     """An integer count, rounded, with LaTeX-safe thousands separators."""
     if value is None:

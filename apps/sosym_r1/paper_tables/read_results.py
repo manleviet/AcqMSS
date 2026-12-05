@@ -43,6 +43,16 @@ def _tier(fold: dict, tier: str) -> dict:
     return ((fold.get("evaluation") or {}).get(tier) or {}).get("metrics") or {}
 
 
+def usable(fold: dict) -> bool:
+    """False for a fold whose theory contradicts the root axiom (run_compare's gate).
+
+    Such a fold is left out of every QUALITY mean -- accuracy, the tiers, the sizes of
+    what was learned -- and counted instead. Cost (runtime, checks, queries) keeps it:
+    that work was done.
+    """
+    return (fold.get("evaluation") or {}).get("usable") is not False
+
+
 def mean_sd(values: list[float]) -> tuple[float | None, float | None]:
     if not values:
         return None, None
@@ -70,16 +80,22 @@ class ResultTree:
             self.interactive / f"{stem}_{sampling}_cv_incremental_{mode}.json"))
 
     # ------------------------------------------------------------------ values
+    def n_unusable(self, folds: list[dict]) -> int:
+        return sum(1 for f in folds if not usable(f))
+
     def accuracy(self, folds: list[dict]) -> tuple[float | None, float | None]:
-        return mean_sd([f["accuracy"] for f in folds if f.get("accuracy") is not None])
+        return mean_sd([f["accuracy"] for f in folds
+                        if usable(f) and f.get("accuracy") is not None])
 
     def tier_f1(self, folds: list[dict], tier: str) -> float | None:
-        vals = [_tier(f, tier).get("f1_score") for f in folds if _tier(f, tier)]
+        vals = [_tier(f, tier).get("f1_score") for f in folds
+                if usable(f) and _tier(f, tier)]
         vals = [v for v in vals if v is not None]
         return st.mean(vals) if vals else None
 
     def semantic(self, folds: list[dict], key: str) -> float | None:
-        vals = [_tier(f, "semantic").get(key) for f in folds if _tier(f, "semantic")]
+        vals = [_tier(f, "semantic").get(key) for f in folds
+                if usable(f) and _tier(f, "semantic")]
         vals = [v for v in vals if v is not None]
         return st.mean(vals) if vals else None
 
@@ -91,7 +107,7 @@ class ResultTree:
         return len(attained), len(scored)
 
     def statistic(self, folds: list[dict], key: str) -> float | None:
-        vals = [(f.get("statistics") or {}).get(key) for f in folds]
+        vals = [(f.get("statistics") or {}).get(key) for f in folds if usable(f)]
         vals = [v for v in vals if v is not None]
         return st.mean(vals) if vals else None
 
@@ -113,7 +129,8 @@ class ResultTree:
         acquired; counting them would make a method look more productive the more
         often it was wrong.
         """
-        vals = [len(f["kb_constraints"]) for f in folds if f.get("kb_constraints") is not None]
+        vals = [len(f["kb_constraints"]) for f in folds
+                if usable(f) and f.get("kb_constraints") is not None]
         return st.mean(vals) if vals else None
 
     def queries(self, folds: list[dict]) -> float | None:
