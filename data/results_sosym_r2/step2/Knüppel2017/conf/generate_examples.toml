@@ -1,0 +1,9 @@
+[general]
+seed = 82
+output_dir = "data/results_sosym_r2/step2/Knüppel2017/examples"
+verbose = true
+strategies = ["rs_1n"]
+
+[[models]]
+path = "data/results_sosym_r2/step2/Knüppel2017/Knüppel2017.uvl"
+n = 313

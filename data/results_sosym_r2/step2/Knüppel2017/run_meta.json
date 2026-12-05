@@ -1,0 +1,48 @@
+{
+ "cmd": [
+  "env",
+  "PYTHONPATH=.",
+  "uv",
+  "run",
+  "--no-sync",
+  "python",
+  "-m",
+  "apps.run_cv",
+  "data/results_sosym_r2/step2/Kn\u00fcppel2017/conf/run_cv.toml",
+  "-o",
+  "data/results_sosym_r2/step2/Kn\u00fcppel2017",
+  "--folds",
+  "0",
+  "--phase-log",
+  "data/results_sosym_r2/step2/Kn\u00fcppel2017/phases.jsonl",
+  "--phase-log-interval",
+  "300"
+ ],
+ "cap_s": 49508.0,
+ "start": "2026-12-04T18:14:51+01:00",
+ "top_cpu_before": [
+  "36.9 /System/Library/ExtensionKit/Extensions/AssetMetricsExtension.appex/Contents/MacOS/AssetMetricsExtension",
+  "34.1 /System/Library/PrivateFrameworks/CoreSuggestions.framework/Versions/A/Support/suggestd",
+  "34.0 /Users/manleviet/.local/bin/claude",
+  "27.1 /Users/manleviet/Applications/PyCharm.app/Contents/MacOS/pycharm",
+  "17.9 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+  "15.8 /System/Library/PrivateFrameworks/PhotoLibraryServices.framework/Versions/A/Support/photolibraryd",
+  "15.7 /System/Library/PrivateFrameworks/CoreEmbeddedSpeechRecognition.framework/Versions/A/XPCServices/com.apple.siri.embeddedspeech.xpc/Contents/MacOS/com.apple.siri.embeddedspeech",
+  "6.3 /System/Library/ExtensionKit/Extensions/WallpaperAerialsExtension.appex/Contents/MacOS/WallpaperAerialsExtension"
+ ],
+ "pid": 18549,
+ "cap_hit": false,
+ "end": "2026-12-05T01:16:43+01:00",
+ "wall_s": 25312.3,
+ "returncode": 0,
+ "top_cpu_after": [
+  "20.0 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+  "8.0 /System/Library/ExtensionKit/Extensions/WallpaperAerialsExtension.appex/Contents/MacOS/WallpaperAerialsExtension",
+  "4.4 /System/Library/Frameworks/VideoToolbox.framework/Versions/A/XPCServices/VTDecoderXPCService.xpc/Contents/MacOS/VTDecoderXPCService",
+  "0.6 ps",
+  "0.5 /Users/manleviet/Development/GitHub/AcqMSS/.venv/bin/python",
+  "0.4 /usr/sbin/bluetoothd",
+  "0.3 /usr/libexec/locationd",
+  "0.3 /usr/sbin/distnoted"
+ ]
+}

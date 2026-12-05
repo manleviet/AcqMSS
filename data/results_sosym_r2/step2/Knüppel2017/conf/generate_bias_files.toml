@@ -1,0 +1,8 @@
+[settings]
+output_dir = "data/results_sosym_r2/step2/Knüppel2017/bias"
+output_format = "both"
+save_statistics = true
+verbose = true
+
+[[models]]
+config = "data/results_sosym_r2/step2/Knüppel2017/bias-config/Knüppel2017.yaml"
