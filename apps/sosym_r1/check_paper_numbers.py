@@ -704,8 +704,11 @@ else:
 print('\n11. portability: no tracked config names a path only this machine has')
 _abs = re.compile(r'=\s*"(?:[/~]|[A-Za-z]:[\\/])')
 try:
-    _tomls = subprocess.run(['git', 'ls-files', '*.toml'], cwd=REPO,
-                            capture_output=True, text=True, check=True).stdout.split()
+    # -z: NUL-separated and never C-quoted. Without it git quotes a non-ASCII path
+    # ("Kn\303\274ppel2017/...") and the scan opens a file that does not exist.
+    _tomls = [t for t in subprocess.run(['git', 'ls-files', '-z', '*.toml'], cwd=REPO,
+                                        capture_output=True, text=True,
+                                        check=True).stdout.split('\0') if t]
 except Exception as exc:                        # not a git checkout
     failures.append(f'portability scan unavailable ({exc}) -- check skipped')
 else:
