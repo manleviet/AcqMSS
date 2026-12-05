@@ -1,7 +1,7 @@
 ---
 phase: 2
 title: "Phase 2: Consistency gate (P2)"
-status: todo
+status: done
 priority: P1
 effort: "4h"
 dependencies: []

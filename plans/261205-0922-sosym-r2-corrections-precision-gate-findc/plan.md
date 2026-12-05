@@ -23,7 +23,7 @@ R1 is re-scored from its saved theories, with no re-learning (Phase 3). The P3 r
 | # | Phase | Item | Status |
 |---|-------|------|--------|
 | 1 | [Semantic precision](./phase-01-semantic-precision.md) | P1 code | Done ([report](./reports/phase-01-semantic-precision-report.md)) |
-| 2 | [Consistency gate](./phase-02-consistency-gate.md) | P2 code | Pending |
+| 2 | [Consistency gate](./phase-02-consistency-gate.md) | P2 code | Done ([report](./reports/phase-02-consistency-gate-report.md)) |
 | 3 | [Re-score R1](./phase-03-r1-rescore.md) | P1 + P2 data | Pending |
 | 4 | [FindC port + reproduction gate](./phase-04-findc-port.md) | P3 code | Pending |
 | 5 | [Iterative re-run plan](./phase-05-iterative-rerun.md) | P3 runs (planned only) | Pending |
