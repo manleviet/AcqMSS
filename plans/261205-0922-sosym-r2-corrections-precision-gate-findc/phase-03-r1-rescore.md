@@ -1,7 +1,7 @@
 ---
 phase: 3
 title: "Phase 3: Re-score Round 1 from saved theories (P1 + P2 data)"
-status: todo
+status: done
 priority: P1
 effort: "3h"
 dependencies: [1, 2]
