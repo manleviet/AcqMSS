@@ -2,6 +2,7 @@
 """Re-derive every cell of every emitted fragment, from the JSON, independently.
 
     python3 apps/sosym_r1/check_paper_tables.py --tables data/results_sosym_r1/tables/paper
+    python3 apps/sosym_r1/check_paper_tables.py --tree <copy>   # checks <copy>/tables/paper
 
 Green means: every cell the paper will print was recomputed from the committed
 result files by code that shares no aggregation with the generator, and matched
@@ -44,7 +45,8 @@ DATA = REPO / "data"
 
 
 class Audit:
-    def __init__(self) -> None:
+    def __init__(self, tree: Path = TREE) -> None:
+        self.tree = tree
         self.checked = 0
         self.bad: list[str] = []
         self.properties: tuple[int, float | None] | None = None
@@ -57,8 +59,8 @@ class Audit:
     # ------------------------------------------------------------ result access
     def folds(self, stem: str, samp: str, method: str) -> list[dict]:
         if method == "congen":
-            return R.folds(TREE / "congen" / f"{stem}_{samp}_cv_incremental.json")
-        return R.folds(TREE / "interactive"
+            return R.folds(self.tree / "congen" / f"{stem}_{samp}_cv_incremental.json")
+        return R.folds(self.tree / "interactive"
                        / f"{stem}_{samp}_cv_incremental_{method}.json")
 
 
@@ -212,8 +214,8 @@ def check_cost_properties(a: Audit, d: Path) -> None:
     # stronger object: timing_scopes checks the containment on all 84 folds in the
     # JSON, where the scopes actually live. Dropping the table-level version removes
     # a restatement, not a check.
-    failures += PR.timing_scopes(TREE / "congen")
-    failures += PR.fold_counts(TREE / "congen", DECLARED_FOLDS)
+    failures += PR.timing_scopes(a.tree / "congen")
+    failures += PR.fold_counts(a.tree / "congen", DECLARED_FOLDS)
     a.properties = (len(rows), None)
     a.bad += failures
 
@@ -290,10 +292,10 @@ def _method_grid(a: Audit, path: Path, header_lines: int, want_cell, label: str,
 
 def check_significance(a: Audit, d: Path) -> None:
     from significance_tests import ALPHA, compute, floor_p, holm
-    family = {r["name"].split()[0] for r in holm(compute()) if True}
-    rejected = {r["name"].split()[0] for r in holm(compute()) if r["reject"]}
+    family = {r["name"].split()[0] for r in holm(compute(a.tree)) if True}
+    rejected = {r["name"].split()[0] for r in holm(compute(a.tree)) if r["reject"]}
     rows = P.body_rows(d / "tab_significance.tex", 1)
-    results = {r["name"].split()[0]: r for r in compute()}
+    results = {r["name"].split()[0]: r for r in compute(a.tree)}
     if len(rows) != len(results):
         a.bad.append(f"significance: {len(rows)} rows for {len(results)} claims")
         return
@@ -374,7 +376,7 @@ def check_rule_learners(a: Audit, d: Path) -> None:
     found.
     """
     import json
-    doc = json.loads((TREE / "baselines" / "baselines.json").read_text())
+    doc = json.loads((a.tree / "baselines" / "baselines.json").read_text())
     by: dict[tuple[str, str, str], list[dict]] = {}
     for row in doc["rows"]:
         unit = row["kb"]
@@ -406,10 +408,10 @@ def check_rule_learners(a: Audit, d: Path) -> None:
             i += 1
 def check_significance(a: Audit, d: Path) -> None:
     from significance_tests import ALPHA, compute, floor_p, holm
-    family = {r["name"].split()[0] for r in holm(compute()) if True}
-    rejected = {r["name"].split()[0] for r in holm(compute()) if r["reject"]}
+    family = {r["name"].split()[0] for r in holm(compute(a.tree)) if True}
+    rejected = {r["name"].split()[0] for r in holm(compute(a.tree)) if r["reject"]}
     rows = P.body_rows(d / "tab_significance.tex", 1)
-    results = {r["name"].split()[0]: r for r in compute()}
+    results = {r["name"].split()[0]: r for r in compute(a.tree)}
     if len(rows) != len(results):
         a.bad.append(f"significance: {len(rows)} rows for {len(results)} claims")
         return
@@ -451,11 +453,15 @@ MINIMUM_CELLS = 1000
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--tables", default=str(TREE / "tables" / "paper"))
+    ap.add_argument("--tree", type=Path, default=TREE,
+                    help="result tree the cells re-derive from "
+                         "(default: data/results_sosym_r1)")
+    ap.add_argument("--tables", type=Path, default=None,
+                    help="fragments to check (default: <tree>/tables/paper)")
     args = ap.parse_args()
-    d = Path(args.tables)
+    d = args.tables or args.tree / "tables" / "paper"
 
-    audit = Audit()
+    audit = Audit(args.tree)
     for check in CHECKS:
         try:
             check(audit, d)

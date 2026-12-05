@@ -20,10 +20,11 @@ TWO THINGS THIS SCRIPT PRINTS THAT A PLAIN p-VALUE TABLE WOULD HIDE
    design never let it speak. The script flags these as UNTESTABLE rather than
    letting them read as negative results.
 
-Run: PYTHONPATH=. python3 apps/sosym_r1/significance_tests.py
+Run: PYTHONPATH=. python3 apps/sosym_r1/significance_tests.py [--tree DIR]
 """
 from __future__ import annotations
 
+import argparse
 import glob
 import json
 import os
@@ -79,22 +80,25 @@ def floor_p(n: int) -> float:
     return 2.0 / (2 ** n) if n else 1.0
 
 
-def compute() -> list:
+def compute(tree: Path = T) -> list:
     """The five paired tests, as data. main() prints; check_paper_numbers asserts.
+
+    ``tree`` is the result tree read, ``data/results_sosym_r1`` unless a caller
+    scores a copy elsewhere.
 
     Returned rather than printed so the suite asserts THESE numbers rather than a
     second implementation of them -- a table computed twice is the pairing defect
     this effort has hit twice already.
     """
     cells = [os.path.basename(f).replace('_cv_incremental.json', '')
-             for f in sorted(glob.glob(str(T / 'congen' / '*.json')))]
+             for f in sorted(glob.glob(str(tree / 'congen' / '*.json')))]
     D = {}
     for c in cells:
         D[c] = {
-            'cg': cell_mean(T / 'congen' / f'{c}_cv_incremental.json'),
-            'cg_desc': cell_mean(T / 'congen' / f'{c}_cv_incremental.json', 'description'),
-            'eo': cell_mean(T / 'interactive' / f'{c}_cv_incremental_example_only.json'),
-            'ef': cell_mean(T / 'interactive' / f'{c}_cv_incremental_example_first.json'),
+            'cg': cell_mean(tree / 'congen' / f'{c}_cv_incremental.json'),
+            'cg_desc': cell_mean(tree / 'congen' / f'{c}_cv_incremental.json', 'description'),
+            'eo': cell_mean(tree / 'interactive' / f'{c}_cv_incremental_example_only.json'),
+            'ef': cell_mean(tree / 'interactive' / f'{c}_cv_incremental_example_first.json'),
         }
 
     results = []
@@ -153,7 +157,11 @@ def holm(results: list) -> list:
 
 
 def main() -> int:
-    results = compute()
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('--tree', type=Path, default=T,
+                    help='result tree to read (default: data/results_sosym_r1)')
+    results = compute(ap.parse_args().tree)
     print(f"{'claim':40}{'n':>4}{'median D':>11}{'wins':>8}{'p':>12}  note")
     for r in results:
         fl = floor_p(r['n'])

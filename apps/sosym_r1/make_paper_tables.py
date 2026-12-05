@@ -2,6 +2,7 @@
 """Emit one LaTeX fragment per table the paper prints, from the committed JSON.
 
     python3 apps/sosym_r1/make_paper_tables.py --out data/results_sosym_r1/tables/paper
+    python3 apps/sosym_r1/make_paper_tables.py --tree <copy>   # writes <copy>/tables/paper
 
 Every cell the paper prints comes from here. A cell that reaches the paper by any
 other route is a defect, including a cell that happens to be correct: the paper's
@@ -34,12 +35,11 @@ from apps.sosym_r1.paper_tables.read_results import ResultTree  # noqa: E402
 
 TREE = REPO / "data" / "results_sosym_r1"
 DATA = REPO / "data"
-BASELINES = TREE / "baselines" / "baselines.json"
 
 
-def build_all(out: Path) -> list[tuple[str, int]]:
+def build_all(out: Path, tree_dir: Path = TREE) -> list[tuple[str, int]]:
     """Write every fragment; return (filename, cell count) per fragment."""
-    tree = ResultTree(TREE)
+    tree = ResultTree(tree_dir)
     out.mkdir(parents=True, exist_ok=True)
 
     fragments: dict[str, str] = {
@@ -55,13 +55,14 @@ def build_all(out: Path) -> list[tuple[str, int]]:
         "tab_iterative_accuracy": cmp_.iterative_accuracy(tree, DATA),
         "tab_iterative_semantic": cmp_.iterative_semantic(tree, DATA),
         "tab_runtime_comparison": cmp_.runtime_comparison(tree, DATA),
-        "tab_rule_learners": cmp_.rule_learners(tree, DATA, BASELINES),
+        "tab_rule_learners": cmp_.rule_learners(
+            tree, DATA, tree_dir / "baselines" / "baselines.json"),
         # ARTIFACT-ONLY, NOT PRINTED. The 2026-09-23 review moved the significance
         # results into S6.2.5's prose and dropped the table. The fragment stays: the
         # Wilcoxon medians, the Holm family and the exclusion of claim 2 are asserted
         # against it, and a reader who wants the per-claim rows has nowhere else to
         # look. It is the one fragment with no table in the paper.
-        "tab_significance": _significance(),
+        "tab_significance": _significance(tree_dir),
     }
 
     written = []
@@ -72,9 +73,9 @@ def build_all(out: Path) -> list[tuple[str, int]]:
     return written
 
 
-def _significance() -> str:
+def _significance(tree_dir: Path) -> str:
     from significance_tests import ALPHA, compute, floor_p, holm
-    return cmp_.significance(compute, holm, floor_p, ALPHA)
+    return cmp_.significance(lambda: compute(tree_dir), holm, floor_p, ALPHA)
 
 
 def _cells(body: str) -> int:
@@ -87,12 +88,17 @@ def _cells(body: str) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--out", default=str(TREE / "tables" / "paper"),
-                    help="directory the fragments are written to")
+    ap.add_argument("--tree", type=Path, default=TREE,
+                    help="result tree to read (default: data/results_sosym_r1)")
+    ap.add_argument("--out", type=Path, default=None,
+                    help="directory the fragments are written to "
+                         "(default: <tree>/tables/paper)")
     args = ap.parse_args()
 
-    out = Path(args.out)
-    written = build_all(out)
+    # Derived from --tree, so a copy scored elsewhere never writes into the
+    # submitted tables by default.
+    out = args.out or args.tree / "tables" / "paper"
+    written = build_all(out, args.tree)
     for name, cells in written:
         print(f"  {name:34s} {cells:4d} cells")
     print(f"{len(written)} fragments -> {out}")

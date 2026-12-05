@@ -9,6 +9,7 @@
 | `text_bound.py` | Lower bound on \|B\| from the `.uvl` text, for rows flamapy did not finish |
 | `shortlist.py` | The probe shortlist rule |
 | `ne_probe.py`, `run_probe.py` | GenerateNE cost probe and its projection over 6 strategies x 3 folds |
+| `r1_rescore_check.py` | Checks the Round 1 re-score (`data/results_sosym_r2/r1_rescore`) against the feat/conmin-r1 diagnostics copied to its `expected/` -> `rescore_check.{csv,md}` |
 
 ## Columns of `candidates.csv`
 
@@ -51,6 +52,16 @@ PYTHONPATH=. python -m apps.sosym_r2.shortlist data/results_sosym_r2/candidates/
 PYTHONPATH=. python -m apps.sosym_r2.run_probe data/results_sosym_r2/candidates/candidates.csv \
     --uvlhub-root ../llm-ao --softvare-root <softvare-extract-dir> --cap 1800 \
     --target database/berkeleydb:Hierons2020 [--target <family>:<model> ...]   # -> data/results_sosym_r2/probe/
+
+# Round 1 re-score: score copies (never data/results_sosym_r1), rebuild tables, check
+D=data/results_sosym_r2/r1_rescore
+python tools/sosym_r1/make_score_configs.py --cv-dir $D --out $D/configs/
+PYTHONPATH=. python -m apps.run_compare $D/configs/score_congen.toml
+PYTHONPATH=. python -m apps.run_compare $D/configs/score_interactive.toml
+PYTHONPATH=. python apps/sosym_r1/make_paper_tables.py --tree $D       # -> $D/tables/paper
+PYTHONPATH=. python apps/sosym_r1/significance_tests.py --tree $D > $D/tables/significance.txt
+PYTHONPATH=. python apps/sosym_r1/check_paper_tables.py --tree $D
+PYTHONPATH=. python -m apps.sosym_r2.r1_rescore_check
 ```
 
 The probe's per-strategy |E-| comes from the sampling rules, not from generated sets:

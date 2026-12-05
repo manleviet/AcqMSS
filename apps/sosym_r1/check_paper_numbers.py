@@ -22,11 +22,15 @@ It ASSERTS rather than prints, so it doubles as a regression test: if a future
 re-run moves a number that reached the paper, this fails loudly instead of
 letting the paper and the data drift apart silently.
 
-Run:  PYTHONPATH=. python3 apps/sosym_r1/check_paper_numbers.py
+Run:  PYTHONPATH=. python3 apps/sosym_r1/check_paper_numbers.py [--tree DIR]
+      --tree reads a copy of data/results_sosym_r1 instead (its congen/, interactive/
+      and the significance tests); the pins stay the published values, so a re-scored
+      copy reports exactly the numbers that moved.
 Exit: 0 = every number in the notes still holds. 1 = at least one moved.
 """
 from __future__ import annotations
 
+import argparse
 import glob
 import json
 import os
@@ -37,7 +41,11 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-R1 = REPO / 'data' / 'results_sosym_r1' / 'congen'
+_ap = argparse.ArgumentParser(description='Assert every number the revision notes quote.')
+_ap.add_argument('--tree', type=Path, default=REPO / 'data' / 'results_sosym_r1',
+                 help='result tree to read (default: data/results_sosym_r1)')
+TREE = _ap.parse_args().tree.resolve()
+R1 = TREE / 'congen'
 OLD = REPO / 'data' / 'results' / 'congen'
 OLD_INT = REPO / 'data' / 'results' / 'interactive'
 FMS = REPO / 'data' / 'fms'
@@ -442,10 +450,12 @@ if not (_SIBLINGS / 'measure_corrected_gap_table.py').exists():
 sys.path.insert(0, str(_SIBLINGS))
 from measure_corrected_gap_table import (  # noqa: E402
     TREES, STEMS, SAMPLINGS, MODES, cell, collapsed, published)
+TREES['new'] = TREE   # the corrected side is the tree under test
 
 check('OLD tree is data/results', str(TREES['old'].relative_to(REPO)), 'data/results')
+# relpath, not relative_to: a --tree copy elsewhere must report here, not abort the run.
 check('NEW tree is data/results_sosym_r1',
-      str(TREES['new'].relative_to(REPO)), 'data/results_sosym_r1')
+      os.path.relpath(TREES['new'], REPO), 'data/results_sosym_r1')
 
 new_cells = [(st_, sm) for st_ in STEMS for sm in SAMPLINGS
              if all(cell(TREES['new'], st_, sm, m) for m in MODES)]
@@ -471,7 +481,7 @@ check('mode-collapsed cells in NEW', sum(1 for c in new_cells if collapsed(TREES
 # Three stopping rules, three different kinds of fact. no_query is the strong one:
 # the active baseline asked every question available to it and still lost.
 stops: dict = {}
-for _b, _d, fo in folds_of('*_cv_*.json', REPO / 'data' / 'results_sosym_r1' / 'interactive'):
+for _b, _d, fo in folds_of('*_cv_*.json', TREE / 'interactive'):
     r = fo.get('convergence_reason')
     stops[r] = stops.get(r, 0) + 1
 check('folds stopping on max_queries (budget-limited)', stops.get('max_queries'), 66)
@@ -488,7 +498,7 @@ check('interactive folds total', sum(stops.values()), 168)
 # halves are checked per fold, and the budget is read from the folds that hit it rather
 # than from a constant, so a re-run at another cap moves the check rather than passing.
 by_mode: dict = {}
-for _b, _d, fo in folds_of('*_cv_*.json', REPO / 'data' / 'results_sosym_r1' / 'interactive'):
+for _b, _d, fo in folds_of('*_cv_*.json', TREE / 'interactive'):
     mode = 'example_first' if 'example_first' in _b else 'example_only'
     by_mode.setdefault(mode, []).append((_b.split('_cv_')[0], fo))
 check('example-only folds NOT stopping on an exhausted pool',
@@ -624,7 +634,7 @@ try:
 except ImportError as exc:                      # scipy absent, or the tool moved
     failures.append(f'significance tests unavailable ({exc}) -- checks skipped')
 else:
-    sig = {r['name'].split()[0]: r for r in _sig_compute()}
+    sig = {r['name'].split()[0]: r for r in _sig_compute(TREE)}
     for claim, n, med in (('1a', 28, 0.6312), ('1b', 28, 0.3142), ('3', 28, 0.3568),
                           ('5', 28, 0.1461), ('2', 5, 0.0445)):
         check(f'claim {claim}: n', sig[claim]['n'], n)
@@ -647,7 +657,7 @@ else:
     for claim in ('1a', '1b', '3', '5'):
         check(f'claim {claim}: p below 1e-7', bool(sig[claim]['p'] < 1e-7), True)
 
-    fam = _holm(_sig_compute())
+    fam = _holm(_sig_compute(TREE))
     check('claims in the Holm family', len(fam), 4)
     check('Holm rejections', sum(1 for r in fam if r['reject']), 4)
     check('Holm adjusted p is non-decreasing (step-down)',
