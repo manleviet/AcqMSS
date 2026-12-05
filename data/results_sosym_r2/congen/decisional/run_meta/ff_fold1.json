@@ -1,0 +1,62 @@
+{
+ "cmd": [
+  "/Users/manleviet/Development/GitHub/AcqMSS/.venv/bin/python",
+  "-m",
+  "apps.run_cv",
+  "data/results_sosym_r2/congen/decisional/conf/run_cv_decisional_ff.toml",
+  "-o",
+  "data/results_sosym_r2/congen/decisional",
+  "--phase-log",
+  "data/results_sosym_r2/congen/decisional/phases/ff_fold1.jsonl",
+  "--folds",
+  "1"
+ ],
+ "start": "2026-12-05T18:14:31+01:00",
+ "before": {
+  "loadavg": [
+   2.43,
+   2.07,
+   1.78
+  ],
+  "top": [
+   "  PID  %CPU %MEM     ELAPSED COMM",
+   "  431   8.6  0.5 01-04:55:23 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+   "15779   5.5  0.1       00:01 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+   "22550   4.6  1.9    22:41:16 /Applications/Claude.app/Contents/MacOS/Claude",
+   "22592   3.9  5.5    22:41:13 /Applications/Claude.app/Contents/Frameworks/Claude Helper (Renderer).app/Contents/MacOS/Claude Helper (Renderer)",
+   "  434   3.0  0.0 01-04:55:23 /usr/sbin/cfprefsd",
+   "13087   2.8  8.8 01-00:41:49 /Users/manleviet/Applications/PyCharm.app/Contents/MacOS/pycharm",
+   "  424   1.4  0.2 01-04:55:23 /usr/sbin/bluetoothd",
+   "  702   0.6  0.2 01-04:55:13 /usr/libexec/sharingd"
+  ],
+  "power": [
+   "Now drawing from 'Battery Power'",
+   " -InternalBattery-0 (id=24576099)\t85%; discharging; 5:26 remaining present: true"
+  ]
+ },
+ "end": "2026-12-05T18:18:47+01:00",
+ "wall_s": 256.3,
+ "returncode": 0,
+ "after": {
+  "loadavg": [
+   2.08,
+   2.22,
+   1.92
+  ],
+  "top": [
+   "  PID  %CPU %MEM     ELAPSED COMM",
+   "  431  27.8  0.5 01-04:59:39 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+   "22592  16.8  5.6    22:45:29 /Applications/Claude.app/Contents/Frameworks/Claude Helper (Renderer).app/Contents/MacOS/Claude Helper (Renderer)",
+   "22550  12.4  1.9    22:45:32 /Applications/Claude.app/Contents/MacOS/Claude",
+   "22556   6.8  0.4    22:45:30 /Applications/Claude.app/Contents/Frameworks/Claude Helper.app/Contents/MacOS/Claude Helper",
+   "13087   2.5  9.0 01-00:46:05 /Users/manleviet/Applications/PyCharm.app/Contents/MacOS/pycharm",
+   "  582   2.2  0.1 01-04:59:36 /Library/SystemExtensions/CFAF3DB8-4FA6-4751-8674-1CBD49B2C3B9/com.cisco.anyconnect.macos.acsockext.systemextension/Contents/MacOS/com.cisco.anyconnect.macos.acsockext",
+   "22557   1.9  0.3    22:45:30 /Applications/Claude.app/Contents/Frameworks/Claude Helper.app/Contents/MacOS/Claude Helper",
+   "  681   1.6  0.1 01-04:59:29 /System/Library/PrivateFrameworks/UniversalAccess.framework/Versions/A/Resources/AXVisualSupportAgent.app/Contents/MacOS/AXVisualSupportAgent"
+  ],
+  "power": [
+   "Now drawing from 'Battery Power'",
+   " -InternalBattery-0 (id=24576099)\t83%; discharging; 4:36 remaining present: true"
+  ]
+ }
+}

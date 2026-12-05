@@ -1,0 +1,62 @@
+{
+ "cmd": [
+  "/Users/manleviet/Development/GitHub/AcqMSS/.venv/bin/python",
+  "-m",
+  "apps.run_cv",
+  "data/results_sosym_r2/congen/decisional/conf/run_cv_decisional_rs_3n.toml",
+  "-o",
+  "data/results_sosym_r2/congen/decisional",
+  "--phase-log",
+  "data/results_sosym_r2/congen/decisional/phases/rs_3n_fold2.jsonl",
+  "--folds",
+  "2"
+ ],
+ "start": "2026-12-05T22:28:13+01:00",
+ "before": {
+  "loadavg": [
+   2.58,
+   2.68,
+   2.8
+  ],
+  "top": [
+   "  PID  %CPU %MEM     ELAPSED COMM",
+   "45075  98.4  0.2       15:22 /System/Library/Frameworks/CoreSpotlight.framework/spotlightknowledged",
+   "14128   0.5  0.1    04:49:51 /Users/manleviet/Development/GitHub/AcqMSS/.venv/bin/python",
+   "  724   0.2  0.3 01-09:08:54 /System/Library/CoreServices/ControlCenter.app/Contents/MacOS/ControlCenter",
+   "  477   0.2  0.0 01-09:09:04 /usr/libexec/clocksyncd",
+   "  435   0.1  0.3 01-09:09:05 /System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow",
+   " 3611   0.1  0.9 01-09:07:15 /Applications/Docker.app/Contents/MacOS/com.docker.backend",
+   "45374   0.0  0.4       12:23 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent",
+   "45373   0.0  0.1       12:23 /System/Cryptexes/App/usr/libexec/SafariNotificationAgent"
+  ],
+  "power": [
+   "Now drawing from 'AC Power'",
+   " -InternalBattery-0 (id=24576099)\t100%; charged; 0:00 remaining present: true"
+  ]
+ },
+ "end": "2026-12-05T23:34:55+01:00",
+ "wall_s": 4002.0,
+ "returncode": 0,
+ "after": {
+  "loadavg": [
+   6.72,
+   6.13,
+   5.05
+  ],
+  "top": [
+   "  PID  %CPU %MEM     ELAPSED COMM",
+   "  775  70.2  1.4 01-10:15:35 /System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/mediaanalysisd",
+   "  758  68.2  0.4 01-10:15:36 /System/Library/PrivateFrameworks/CoreSuggestions.framework/Versions/A/Support/suggestd",
+   "  431  20.2  0.7 01-10:15:47 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+   "22556   8.9  0.5 01-04:01:38 /Applications/Claude.app/Contents/Frameworks/Claude Helper.app/Contents/MacOS/Claude Helper",
+   "22592   6.9  6.3 01-04:01:37 /Applications/Claude.app/Contents/Frameworks/Claude Helper (Renderer).app/Contents/MacOS/Claude Helper (Renderer)",
+   "  389   2.0  0.1 01-10:15:47 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds",
+   "48411   1.3  0.1       06:51 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+   "  518   1.2  0.5 01-10:15:46 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores"
+  ],
+  "power": [
+   "Now drawing from 'AC Power'",
+   " -InternalBattery-0 (id=24576099)\t100%; charged; 0:00 remaining present: true"
+  ]
+ }
+}

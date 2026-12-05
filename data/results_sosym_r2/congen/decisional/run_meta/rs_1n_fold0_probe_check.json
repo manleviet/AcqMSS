@@ -1,0 +1,10 @@
+{
+ "n_kb": 1464,
+ "n_kb_probe": 1464,
+ "accuracy": 0.2708333333333333,
+ "accuracy_probe": 0.2708333333333333,
+ "kb_identical_to_probe": true,
+ "ne_identical_to_probe": true,
+ "consistent_with_root": true,
+ "reproduces": true
+}

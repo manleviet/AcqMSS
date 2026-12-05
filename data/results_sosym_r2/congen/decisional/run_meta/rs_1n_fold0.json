@@ -1,0 +1,62 @@
+{
+ "cmd": [
+  "/Users/manleviet/Development/GitHub/AcqMSS/.venv/bin/python",
+  "-m",
+  "apps.run_cv",
+  "data/results_sosym_r2/congen/decisional/conf/run_cv_decisional_rs_1n.toml",
+  "-o",
+  "data/results_sosym_r2/congen/decisional",
+  "--phase-log",
+  "data/results_sosym_r2/congen/decisional/phases/rs_1n_fold0.jsonl",
+  "--folds",
+  "0"
+ ],
+ "start": "2026-12-05T17:24:18+01:00",
+ "before": {
+  "loadavg": [
+   1.67,
+   2.16,
+   2.4
+  ],
+  "top": [
+   "  PID  %CPU %MEM     ELAPSED COMM",
+   "14014  24.5  3.1    23:50:37 /Users/manleviet/.local/bin/claude",
+   "13087  16.7 11.5    23:51:36 /Users/manleviet/Applications/PyCharm.app/Contents/MacOS/pycharm",
+   "  431   9.5  0.5 01-04:05:10 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+   "  721   5.0  0.4 01-04:04:59 /Applications/Warp.app/Contents/MacOS/stable",
+   "  442   1.2  0.2 01-04:05:10 /usr/libexec/runningboardd",
+   "  364   1.0  0.0 01-04:05:10 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A/Support/fseventsd",
+   "  519   0.9  0.1 01-04:05:09 /usr/libexec/syspolicyd",
+   "  569   0.9  0.2 01-04:05:08 /System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/com.apple.DriverKit-AppleBCMWLAN"
+  ],
+  "power": [
+   "Now drawing from 'Battery Power'",
+   " -InternalBattery-0 (id=24576099)\t100%; discharging; 5:59 remaining present: true"
+  ]
+ },
+ "end": "2026-12-05T17:38:14+01:00",
+ "wall_s": 835.5,
+ "returncode": 0,
+ "after": {
+  "loadavg": [
+   2.23,
+   1.84,
+   1.98
+  ],
+  "top": [
+   "  PID  %CPU %MEM     ELAPSED COMM",
+   "    1  28.2  0.1 01-04:19:33 /sbin/launchd",
+   "  431   4.9  0.7 01-04:19:06 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+   "13087   3.9 10.7 01-00:05:32 /Users/manleviet/Applications/PyCharm.app/Contents/MacOS/pycharm",
+   "22592   2.2  4.4    22:04:56 /Applications/Claude.app/Contents/Frameworks/Claude Helper (Renderer).app/Contents/MacOS/Claude Helper (Renderer)",
+   "22550   1.6  1.5    22:04:59 /Applications/Claude.app/Contents/MacOS/Claude",
+   "22556   0.5  0.4    22:04:57 /Applications/Claude.app/Contents/Frameworks/Claude Helper.app/Contents/MacOS/Claude Helper",
+   "12233   0.3  1.9       17:36 /Users/manleviet/.local/bin/claude",
+   "  945   0.3  0.1 01-04:18:47 /System/Library/Services/AppleSpell.service/Contents/MacOS/AppleSpell"
+  ],
+  "power": [
+   "Now drawing from 'Battery Power'",
+   " -InternalBattery-0 (id=24576099)\t96%; discharging; 6:41 remaining present: true"
+  ]
+ }
+}

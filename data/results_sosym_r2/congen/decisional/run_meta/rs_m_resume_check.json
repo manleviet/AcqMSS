@@ -1,0 +1,16 @@
+{
+ "fold0_sha_unchanged": true,
+ "fold0_mtime_unchanged": true,
+ "fold0_not_recomputed": true,
+ "merged_written": true,
+ "log_says_fold0_restored": true,
+ "note": "Re-evaluated from the logs after the first evaluation expected the line \"Folds: 0 done\"; run_cv prints the NUMBER of folds done (\"Folds: 1 done, computing [1, 2]\"). Nothing was re-run.",
+ "resumed_log_lines": [
+  "INFO: Folds: 3",
+  "INFO:   Restored 1/3 folds from data/results_sosym_r2/congen/decisional/congen/partials",
+  "INFO:   Folds: 1 done, computing [1, 2]",
+  "INFO: === ConGen Fold 2/3 ===",
+  "INFO: === ConGen Fold 3/3 ===",
+  "Folds: 3"
+ ]
+}

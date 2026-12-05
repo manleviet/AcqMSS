@@ -1,0 +1,62 @@
+{
+ "cmd": [
+  "/Users/manleviet/Development/GitHub/AcqMSS/.venv/bin/python",
+  "-m",
+  "apps.run_cv",
+  "data/results_sosym_r2/congen/decisional/conf/run_cv_decisional_rs_2n.toml",
+  "-o",
+  "data/results_sosym_r2/congen/decisional",
+  "--phase-log",
+  "data/results_sosym_r2/congen/decisional/phases/rs_2n_fold1.jsonl",
+  "--folds",
+  "1"
+ ],
+ "start": "2026-12-05T19:02:01+01:00",
+ "before": {
+  "loadavg": [
+   2.86,
+   4.47,
+   4.45
+  ],
+  "top": [
+   "  PID  %CPU %MEM     ELAPSED COMM",
+   "  758  96.1  0.5 01-05:42:42 /System/Library/PrivateFrameworks/CoreSuggestions.framework/Versions/A/Support/suggestd",
+   "  484  54.7  0.3 01-05:42:52 /usr/libexec/mobileassetd",
+   "  431  25.6  0.8 01-05:42:53 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+   "  619  19.2  0.1 01-05:42:49 /System/Library/PrivateFrameworks/ModelCatalogRuntime.framework/Versions/A/modelcatalogd",
+   "37228  16.9  1.1       00:13 /System/Applications/Calendar.app/Contents/MacOS/Calendar",
+   "  401   4.0  0.1 01-05:42:53 /usr/libexec/opendirectoryd",
+   "  681   2.2  0.1 01-05:42:43 /System/Library/PrivateFrameworks/UniversalAccess.framework/Versions/A/Resources/AXVisualSupportAgent.app/Contents/MacOS/AXVisualSupportAgent",
+   "13087   1.4  8.8 01-01:29:19 /Users/manleviet/Applications/PyCharm.app/Contents/MacOS/pycharm"
+  ],
+  "power": [
+   "Now drawing from 'AC Power'",
+   " -InternalBattery-0 (id=24576099)\t89%; charging; 0:35 remaining present: true"
+  ]
+ },
+ "end": "2026-12-05T19:37:19+01:00",
+ "wall_s": 2118.2,
+ "returncode": 0,
+ "after": {
+  "loadavg": [
+   7.64,
+   7.35,
+   5.81
+  ],
+  "top": [
+   "  PID  %CPU %MEM     ELAPSED COMM",
+   "  775 228.2  1.8 01-06:17:59 /System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/mediaanalysisd",
+   " 2481   2.2  1.6    03:01:06 /usr/libexec/spotlightknowledged.updater",
+   "13087   1.0  9.8 01-02:04:37 /Users/manleviet/Applications/PyCharm.app/Contents/MacOS/pycharm",
+   "  569   1.0  0.2 01-06:18:09 /System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/com.apple.DriverKit-AppleBCMWLAN",
+   "  721   0.4  0.7 01-06:18:00 /Applications/Warp.app/Contents/MacOS/stable",
+   "14014   0.3  1.6 01-02:03:38 /Users/manleviet/.local/bin/claude",
+   "  734   0.3  1.6 01-06:18:00 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/corespotlightd",
+   "  431   0.2  0.3 01-06:18:11 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer"
+  ],
+  "power": [
+   "Now drawing from 'AC Power'",
+   " -InternalBattery-0 (id=24576099)\t100%; finishing charge; 0:09 remaining present: true"
+  ]
+ }
+}

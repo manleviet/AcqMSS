@@ -1,0 +1,23 @@
+# S3 (SoSyM R2): ConGen on KB7 (decisional) under rs_3n. Settings of the five evaluated
+# models (data/results_sosym/configs/congen_*.toml, tools/sosym_r1/sweep_queue.py):
+# seed 42, glucose4 incremental, shuffle_bias; tracemalloc at its default (on).
+# Inputs from data/results_sosym_r2/inputs/ (commit 1012b59). Run one fold per call:
+#   python -m apps.run_cv <this> -o data/results_sosym_r2/congen/decisional --folds K --phase-log data/results_sosym_r2/congen/decisional/phases/rs_3n_foldK.jsonl
+[general]
+seed = 42
+output_dir = "data/results_sosym_r2/congen/decisional"
+verbose = false
+
+[evaluation]
+algorithm = "congen"
+n_folds = 3
+solver_name = "glucose4"
+solver_mode = "incremental"
+shuffle_bias = true
+
+[[models]]
+name = "decisional_rs_3n"
+oracle = "data/fms/decisional.uvl"
+bias = "data/results_sosym_r2/inputs/bias/decisional-bias.json"
+examples = "data/results_sosym_r2/inputs/examples/decisional_rs_3n.json"
+folds_path = "data/results_sosym_r2/inputs/folds/decisional_rs_3n_folds.json"

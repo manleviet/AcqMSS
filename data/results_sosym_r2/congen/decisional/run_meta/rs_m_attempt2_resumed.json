@@ -1,0 +1,60 @@
+{
+ "cmd": [
+  "/Users/manleviet/Development/GitHub/AcqMSS/.venv/bin/python",
+  "-m",
+  "apps.run_cv",
+  "data/results_sosym_r2/congen/decisional/conf/run_cv_decisional_rs_m.toml",
+  "-o",
+  "data/results_sosym_r2/congen/decisional",
+  "--phase-log",
+  "data/results_sosym_r2/congen/decisional/phases/rs_m_attempt2_resumed.jsonl"
+ ],
+ "start": "2026-12-05T17:20:30+01:00",
+ "before": {
+  "loadavg": [
+   1.57,
+   2.06,
+   2.42
+  ],
+  "top": [
+   "  PID  %CPU %MEM     ELAPSED COMM",
+   "13087   1.6 11.2    23:47:48 /Users/manleviet/Applications/PyCharm.app/Contents/MacOS/pycharm",
+   "  431   1.6  0.5 01-04:01:22 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+   "  488   0.4  0.1 01-04:01:21 /usr/libexec/airportd",
+   "  424   0.2  0.2 01-04:01:22 /usr/sbin/bluetoothd",
+   "  477   0.2  0.0 01-04:01:21 /usr/libexec/clocksyncd",
+   "  569   0.2  0.2 01-04:01:20 /System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/com.apple.DriverKit-AppleBCMWLAN",
+   "  724   0.2  0.3 01-04:01:11 /System/Library/CoreServices/ControlCenter.app/Contents/MacOS/ControlCenter",
+   "  427   0.1  0.0 01-04:01:22 /usr/libexec/corebrightnessd"
+  ],
+  "power": [
+   "Now drawing from 'Battery Power'",
+   " -InternalBattery-0 (id=24576099)\t100%; discharging; 6:29 remaining present: true"
+  ]
+ },
+ "end": "2026-12-05T17:23:53+01:00",
+ "wall_s": 202.9,
+ "returncode": 0,
+ "after": {
+  "loadavg": [
+   2.14,
+   2.28,
+   2.45
+  ],
+  "top": [
+   "  PID  %CPU %MEM     ELAPSED COMM",
+   "13087   9.7 10.7    23:51:11 /Users/manleviet/Applications/PyCharm.app/Contents/MacOS/pycharm",
+   "  431   9.2  0.5 01-04:04:45 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+   "  477   0.2  0.0 01-04:04:44 /usr/libexec/clocksyncd",
+   "22550   0.2  1.6    21:50:38 /Applications/Claude.app/Contents/MacOS/Claude",
+   "  724   0.2  0.3 01-04:04:34 /System/Library/CoreServices/ControlCenter.app/Contents/MacOS/ControlCenter",
+   "  569   0.1  0.2 01-04:04:43 /System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/com.apple.DriverKit-AppleBCMWLAN",
+   "  364   0.1  0.0 01-04:04:45 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A/Support/fseventsd",
+   "  427   0.1  0.0 01-04:04:45 /usr/libexec/corebrightnessd"
+  ],
+  "power": [
+   "Now drawing from 'Battery Power'",
+   " -InternalBattery-0 (id=24576099)\t100%; discharging; 5:59 remaining present: true"
+  ]
+ }
+}

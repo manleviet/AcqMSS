@@ -1,0 +1,62 @@
+{
+ "cmd": [
+  "/Users/manleviet/Development/GitHub/AcqMSS/.venv/bin/python",
+  "-m",
+  "apps.run_cv",
+  "data/results_sosym_r2/congen/decisional/conf/run_cv_decisional_rs_1n.toml",
+  "-o",
+  "data/results_sosym_r2/congen/decisional",
+  "--phase-log",
+  "data/results_sosym_r2/congen/decisional/phases/rs_1n_fold2.jsonl",
+  "--folds",
+  "2"
+ ],
+ "start": "2026-12-05T17:54:37+01:00",
+ "before": {
+  "loadavg": [
+   1.77,
+   1.88,
+   1.88
+  ],
+  "top": [
+   "  PID  %CPU %MEM     ELAPSED COMM",
+   "  431   1.9  0.5 01-04:35:29 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+   "13087   1.8  7.6 01-00:21:55 /Users/manleviet/Applications/PyCharm.app/Contents/MacOS/pycharm",
+   "14128   0.9  0.1       16:15 /Users/manleviet/Development/GitHub/AcqMSS/.venv/bin/python",
+   "  550   0.6  0.1 01-04:35:27 /usr/libexec/searchpartyd",
+   "22550   0.5  1.8    22:21:22 /Applications/Claude.app/Contents/MacOS/Claude",
+   "14864   0.3  0.1       00:01 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+   "  749   0.3  0.1 01-04:35:18 /System/Library/PrivateFrameworks/FileProvider.framework/Support/fileproviderd",
+   "  477   0.2  0.0 01-04:35:28 /usr/libexec/clocksyncd"
+  ],
+  "power": [
+   "Now drawing from 'Battery Power'",
+   " -InternalBattery-0 (id=24576099)\t90%; discharging; 5:26 remaining present: true"
+  ]
+ },
+ "end": "2026-12-05T18:10:09+01:00",
+ "wall_s": 931.4,
+ "returncode": 0,
+ "after": {
+  "loadavg": [
+   1.2,
+   1.36,
+   1.5
+  ],
+  "top": [
+   "  PID  %CPU %MEM     ELAPSED COMM",
+   "13087   2.8 10.1 01-00:37:27 /Users/manleviet/Applications/PyCharm.app/Contents/MacOS/pycharm",
+   " 3073   0.3  0.2 01-04:49:59 /Users/manleviet/Library/Application Support/JetBrains/Daemon/bundles/current/jetbrainsd.app/Contents/MacOS/jetbrainsd",
+   " 2939   0.2  1.2 01-04:50:14 /Applications/JetBrains Toolbox.app/Contents/MacOS/jetbrains-toolbox",
+   "  724   0.2  0.3 01-04:50:50 /System/Library/CoreServices/ControlCenter.app/Contents/MacOS/ControlCenter",
+   "  488   0.2  0.2 01-04:51:00 /usr/libexec/airportd",
+   "  477   0.2  0.0 01-04:51:00 /usr/libexec/clocksyncd",
+   "  431   0.2  0.6 01-04:51:01 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+   "  918   0.1  0.1 01-04:50:43 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.GPU.xpc/Contents/MacOS/com.apple.WebKit.GPU"
+  ],
+  "power": [
+   "Now drawing from 'Battery Power'",
+   " -InternalBattery-0 (id=24576099)\t87%; discharging; 6:00 remaining present: true"
+  ]
+ }
+}

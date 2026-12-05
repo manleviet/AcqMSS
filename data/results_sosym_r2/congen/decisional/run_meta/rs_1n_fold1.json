@@ -1,0 +1,62 @@
+{
+ "cmd": [
+  "/Users/manleviet/Development/GitHub/AcqMSS/.venv/bin/python",
+  "-m",
+  "apps.run_cv",
+  "data/results_sosym_r2/congen/decisional/conf/run_cv_decisional_rs_1n.toml",
+  "-o",
+  "data/results_sosym_r2/congen/decisional",
+  "--phase-log",
+  "data/results_sosym_r2/congen/decisional/phases/rs_1n_fold1.jsonl",
+  "--folds",
+  "1"
+ ],
+ "start": "2026-12-05T17:38:22+01:00",
+ "before": {
+  "loadavg": [
+   3.56,
+   2.13,
+   2.08
+  ],
+  "top": [
+   "  PID  %CPU %MEM     ELAPSED COMM",
+   "13087 140.5 10.8 01-00:05:40 /Users/manleviet/Applications/PyCharm.app/Contents/MacOS/pycharm",
+   "14014  35.1  2.7 01-00:04:41 /Users/manleviet/.local/bin/claude",
+   " 2939  19.7  1.2 01-04:18:27 /Applications/JetBrains Toolbox.app/Contents/MacOS/jetbrains-toolbox",
+   "22592   8.7  4.4    22:05:04 /Applications/Claude.app/Contents/Frameworks/Claude Helper (Renderer).app/Contents/MacOS/Claude Helper (Renderer)",
+   "  431   7.4  0.7 01-04:19:14 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+   "22550   6.1  1.5    22:05:07 /Applications/Claude.app/Contents/MacOS/Claude",
+   "14110   5.9  0.0       00:00 /bin/zsh",
+   "  684   3.0  0.1 01-04:19:04 /usr/libexec/trustd"
+  ],
+  "power": [
+   "Now drawing from 'Battery Power'",
+   " -InternalBattery-0 (id=24576099)\t96%; discharging; 6:41 remaining present: true"
+  ]
+ },
+ "end": "2026-12-05T17:54:37+01:00",
+ "wall_s": 974.5,
+ "returncode": 0,
+ "after": {
+  "loadavg": [
+   1.77,
+   1.88,
+   1.88
+  ],
+  "top": [
+   "  PID  %CPU %MEM     ELAPSED COMM",
+   "  431   2.2  0.5 01-04:35:29 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+   "13087   2.1  7.6 01-00:21:55 /Users/manleviet/Applications/PyCharm.app/Contents/MacOS/pycharm",
+   "  550   0.9  0.1 01-04:35:27 /usr/libexec/searchpartyd",
+   "22550   0.8  1.8    22:21:22 /Applications/Claude.app/Contents/MacOS/Claude",
+   "14864   0.6  0.1       00:01 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+   "  424   0.4  0.2 01-04:35:29 /usr/sbin/bluetoothd",
+   "  408   0.3  0.1 01-04:35:29 /usr/libexec/locationd",
+   "  477   0.2  0.0 01-04:35:28 /usr/libexec/clocksyncd"
+  ],
+  "power": [
+   "Now drawing from 'Battery Power'",
+   " -InternalBattery-0 (id=24576099)\t90%; discharging; 5:26 remaining present: true"
+  ]
+ }
+}
