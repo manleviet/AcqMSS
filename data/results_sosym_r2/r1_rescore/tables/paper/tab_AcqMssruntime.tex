@@ -1,0 +1,84 @@
+% Cost per (knowledge base, sampling) unit. Every value is the MEAN OVER THE THREE
+% FOLDS of the quantity named, computed from data/results_sosym_r1/congen/<unit>.json.
+%
+% column              unit    source / expression
+% ------------------  ------  --------------------------------------------------------
+% AcqMss checks       checks  folds[].performance.profiler.paper_consistency_checks
+% AcqMss ms           ms      DERIVED: performance.congen_runtime_ms
+%                                      - performance.reduce_runtime_ms
+% Reduce checks       checks  folds[].performance.redundancy_consistency_checks
+% Reduce ms           ms      folds[].performance.reduce_runtime_ms
+% GenNE/QX checks     checks  profiler.shared_preprocessing_quickxplain_checks
+% GenNE/QX ms         ms      profiler.shared_preprocessing_runtime.total x 1000
+% total checks        checks  DERIVED: AcqMss + Reduce + GenNE/QX checks
+% total ms            ms      folds[].performance.runtime_ms
+%
+% SCOPES, measured over all 84 folds rather than assumed -- this is the containment
+% the one derived duration depends on, and getting it backwards printed a NEGATIVE
+% AcqMss runtime for KB2 before it was checked:
+%   reduce_runtime_ms is INSIDE congen_runtime_ms          (0 folds violate)
+%   shared_preprocessing_runtime is DISJOINT from it       (0 folds violate)
+%   congen_runtime_ms + preprocessing <= runtime_ms        (0 folds violate)
+%   profiler.congen_total_time == performance.runtime_ms   (0 folds violate)
+% So AcqMss is the acquisition loop minus Reduce, and preprocessing is NOT subtracted
+% from the loop: it never was part of it.
+%
+% EVERY CELL IS A MEAN OVER ALL THREE FOLDS. Five folds carry no GenNE/QX counters
+% at all: GenerateNE explains negative examples, and a training split with none never
+% runs it, so generate_ne.py returns before the counters are created. Those folds
+% contribute a measured ZERO and still count -- the phase ran zero times and cost
+% zero, which is a measurement, not a gap. Reading the absence as "no data" and
+% averaging over two folds instead would overstate the KB1 RS(m) preprocessing cost
+% by half. The correspondence is exact in both directions over all 84 folds: the
+% counters are absent in precisely the 5 folds whose training split has 0 negatives.
+% A counter missing while negatives ARE present is a different fault, and both the
+% generator and the gate raise on it rather than defaulting to zero.
+%
+% The three phase durations therefore sum to LESS than the total. The remainder is
+% setup and teardown outside all three timing scopes (5.8 ms to 11.8 s across the
+% folds); it is left unattributed rather than folded into a phase that did not spend it.
+%
+% profiler.acqmss_runtime is NOT used. It accumulates over thousands of nested
+% recursive calls -- 149.9 s against a 15.2 s run on KB3 RS(n) -- so it is not a
+% duration, and printing it beside one inflates AcqMss against Reduce, which is the
+% one comparison this table exists to support.
+\begin{tabular}{llrrrrr}
+\toprule
+KB & Strategy & \textsc{AcqMss} & \textsc{Reduce} & \textsc{GenerateNE} & total checks & total runtime \\
+\midrule
+\multirow{6}{*}{$KB_1$} & RS($n$) & 515 & 92 & 6 & 613 & 194 \\
+ & RS($2n$) & 538 & 70 & 11 & 619 & 394 \\
+ & RS($3n$) & 544 & 64 & 20 & 628 & 623 \\
+ & RS($m$) & 466 & 132 & 6 & 604 & 125 \\
+ & 2-COV & 10 & 300 & 48 & 358 & 75 \\
+ & FF & 464 & 135 & 15 & 614 & 125 \\
+\midrule
+\multirow{6}{*}{$KB_2$} & RS($n$) & 706 & 236 & 165 & 1{,}107 & 5{,}188 \\
+ & RS($2n$) & 713 & 239 & 343 & 1{,}296 & 16{,}509 \\
+ & RS($3n$) & 744 & 237 & 521 & 1{,}502 & 34{,}086 \\
+ & RS($m$) & 476 & 345 & 11 & 832 & 239 \\
+ & 2-COV & 10 & 469 & 167 & 645 & 715 \\
+ & FF & 641 & 274 & 71 & 985 & 1{,}423 \\
+\midrule
+\multirow{6}{*}{$KB_3$} & RS($n$) & 3{,}090 & 545 & 32 & 3{,}667 & 16{,}172 \\
+ & RS($2n$) & 3{,}241 & 380 & 74 & 3{,}695 & 36{,}644 \\
+ & RS($3n$) & 3{,}290 & 326 & 109 & 3{,}726 & 55{,}001 \\
+ & RS($m$) & 2{,}187 & 1{,}168 & 5 & 3{,}360 & 2{,}106 \\
+ & 2-COV & 1{,}429 & 1{,}383 & 85 & 2{,}897 & 922 \\
+ & FF & 2{,}702 & 856 & 31 & 3{,}589 & 4{,}236 \\
+\midrule
+\multirow{6}{*}{$KB_4$} & RS($n$) & 3{,}591 & 735 & 269 & 4{,}595 & 186{,}496 \\
+ & RS($2n$) & 3{,}751 & 604 & 508 & 4{,}863 & 668{,}107 \\
+ & RS($3n$) & 3{,}786 & 567 & 745 & 5{,}098 & 1{,}550{,}234 \\
+ & RS($m$) & 2{,}526 & 1{,}422 & 11 & 3{,}958 & 4{,}755 \\
+ & 2-COV & 1{,}612 & 1{,}690 & 115 & 3{,}417 & 1{,}823 \\
+ & FF & 3{,}427 & 874 & 55 & 4{,}355 & 41{,}810 \\
+\midrule
+\multirow{6}{*}{$KB_5$} & RS($n$) & 11{,}107 & 2{,}599 & 780 & 14{,}486 & 15{,}142{,}443 \\
+ & RS($2n$) & \multicolumn{5}{c}{n/a} \\
+ & RS($3n$) & \multicolumn{5}{c}{n/a} \\
+ & RS($m$) & 7{,}742 & 4{,}639 & 17 & 12{,}398 & 44{,}204 \\
+ & 2-COV & 14 & 6{,}648 & 161 & 6{,}823 & 7{,}447 \\
+ & FF & 9{,}691 & 3{,}582 & 79 & 13{,}351 & 2{,}938{,}079 \\
+\bottomrule
+\end{tabular}

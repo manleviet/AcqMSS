@@ -1,0 +1,31 @@
+\begin{tabular}{llrrrrrrrrrr}
+\toprule
+ &  & \multicolumn{2}{c}{$KB_1$} & \multicolumn{2}{c}{$KB_2$} & \multicolumn{2}{c}{$KB_3$} & \multicolumn{2}{c}{$KB_4$} & \multicolumn{2}{c}{$KB_5$} \\
+\cmidrule(lr){3-4} \cmidrule(lr){5-6} \cmidrule(lr){7-8} \cmidrule(lr){9-10} \cmidrule(lr){11-12}
+Strategy & Method & F1 & q & F1 & q & F1 & q & F1 & q & F1 & q \\
+\midrule
+\multirow{3}{*}{RS($n$)} & \textsc{ConGen} & \textbf{0.851} &  & \textbf{0.945} &  & 0.624 &  & \textbf{0.804} &  & \textbf{0.821} &  \\
+ & example-only & 0.322 & 17 & 0.053 & 103 & 0.064 & 52 & 0.037 & 148 & 0.627 & 416 \\
+ & example-first & 0.666 & 1{,}134 & 0.200 & 5{,}000 & \textbf{0.630} & 5{,}000 & 0.107 & 5{,}000 & 0.634 & 1{,}000 \\
+\midrule
+\multirow{3}{*}{RS($2n$)} & \textsc{ConGen} & \textbf{0.888} &  & \textbf{0.938} &  & 0.552 &  & \textbf{0.862} &  & \multicolumn{2}{c}{n/a} \\
+ & example-only & 0.000 & 26 & 0.064 & 84 & 0.069 & 96 & 0.040 & 164 & \multicolumn{2}{c}{n/a} \\
+ & example-first & 0.561 & 1{,}011 & 0.202 & 5{,}000 & \textbf{0.564} & 5{,}000 & 0.251 & 5{,}000 & \multicolumn{2}{c}{n/a} \\
+\midrule
+\multirow{3}{*}{RS($3n$)} & \textsc{ConGen} & \textbf{0.949} &  & \textbf{0.951} &  & 0.574 &  & \textbf{0.885} &  & \multicolumn{2}{c}{n/a} \\
+ & example-only & 0.000 & 30 & 0.064 & 91 & 0.129 & 118 & 0.040 & 195 & \multicolumn{2}{c}{n/a} \\
+ & example-first & 0.666 & 953 & 0.176 & 5{,}000 & \textbf{0.749} & 5{,}000 & 0.090 & 5{,}000 & \multicolumn{2}{c}{n/a} \\
+\midrule
+\multirow{3}{*}{RS($m$)} & \textsc{ConGen} & \textbf{0.677} &  & \textbf{0.937} &  & \textbf{0.759} &  & \textbf{0.786} &  & \textbf{0.831} &  \\
+ & example-only & 0.000 & 11 & 0.000 & 9 & 0.040 & 14 & 0.000 & 16 & 0.000 & 25 \\
+ & example-first & 0.574 & 1{,}075 & 0.190 & 5{,}000 & 0.515 & 5{,}000 & 0.088 & 5{,}000 & 0.622 & 1{,}000 \\
+\midrule
+\multirow{3}{*}{2-COV} & \textsc{ConGen} & -- (3 UNSAT) &  & \textbf{0.838} &  & \textbf{0.818 (1 UNSAT)} &  & \textbf{0.877 (1 UNSAT)} &  & -- (3 UNSAT) &  \\
+ & example-only & 0.322 & 32 & 0.049 & 37 & 0.151 & 36 & 0.036 & 19 & 0.413 & 35 \\
+ & example-first & \textbf{0.680} & 2{,}386 & 0.141 & 5{,}000 & 0.441 & 5{,}000 & 0.072 & 5{,}000 & \textbf{0.419} & 1{,}000 \\
+\midrule
+\multirow{3}{*}{FF} & \textsc{ConGen} & \textbf{0.777} &  & \textbf{0.917} &  & \textbf{0.679} &  & \textbf{0.791} &  & \textbf{0.814} &  \\
+ & example-only & 0.500 & 18 & 0.049 & 45 & 0.045 & 33 & 0.023 & 59 & 0.620 & 189 \\
+ & example-first & 0.638 & 1{,}316 & 0.196 & 5{,}000 & 0.560 & 5{,}000 & 0.210 & 5{,}000 & 0.631 & 1{,}000 \\
+\bottomrule
+\end{tabular}

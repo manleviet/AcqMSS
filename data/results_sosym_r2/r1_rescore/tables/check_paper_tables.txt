@@ -1,0 +1,8 @@
+
+cost-table properties: 30 units checked for negative
+  durations and for check parts summing to their total; phase-scope
+  containment is checked on the JSON over all 84 folds
+
+1041 cells checked, 0 mismatched
+  [skip] README.md states no cells count here
+OK: every cell the paper prints re-derives from the committed results.

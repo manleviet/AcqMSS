@@ -1,0 +1,7 @@
+Expected values for the Round 1 re-score, copied verbatim with
+  git show 7a827e6:data/results_conmin_r1/<file>
+commit 7a827e694cfd95f748fe7ebabdc12f442d055dfa (feat/conmin-r1), the last commit touching all three files.
+
+4ba3d7c16636621efba7ef18813915288a43c323  consistency_check.csv  (git blob)
+55da5b64f84651f4d3b3be2e52e59ee59ef94795  sosym_r1_precision_check.csv  (git blob)
+3719541c077a8ae144293e491d1a2329548fcf34  sosym_r1_precision_check.md  (git blob)
