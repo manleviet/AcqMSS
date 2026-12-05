@@ -241,8 +241,10 @@ def check_comparison_strategies(a: Audit, d: Path) -> None:
         fs = a.folds(stem, samp, "congen")
         if j < 3:
             return R.fmt_quality(R.tier_mean(fs, tiers[j], "f1_score"))
-        return R.fmt_quality(R.tier_mean(fs, "semantic",
-                                         "precision" if j == 3 else "recall"))
+        # P is undefined on an empty-KB fold and left out of the mean; a unit with no
+        # defined P prints "--", as the generator does.
+        value = R.tier_mean(fs, "semantic", "precision" if j == 3 else "recall")
+        return UND if value is None else R.fmt_quality(value)
 
     _kb_major(a, d / "tab_comparison_strategies.tex", 2, want,
               "comparison_strategies", 5)

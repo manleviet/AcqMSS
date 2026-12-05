@@ -1,7 +1,7 @@
 ---
 title: "SoSyM R2: semantic precision, consistency gate, faithful FindC"
 description: "Three Round 1 corrections folded into the SoSyM minor revision (due 2027-01-22): standard semantic precision (P1), root-consistency gate (P2), faithful QuAcq FindC for the iterative baselines (P3)."
-status: pending
+status: in-progress
 priority: P1
 effort: "16h code/re-score + 205-335h machine time (P3 runs)"
 tags: [sosym-r2, evaluation, quacq]
@@ -22,7 +22,7 @@ R1 is re-scored from its saved theories, with no re-learning (Phase 3). The P3 r
 
 | # | Phase | Item | Status |
 |---|-------|------|--------|
-| 1 | [Semantic precision](./phase-01-semantic-precision.md) | P1 code | Pending |
+| 1 | [Semantic precision](./phase-01-semantic-precision.md) | P1 code | Done ([report](./reports/phase-01-semantic-precision-report.md)) |
 | 2 | [Consistency gate](./phase-02-consistency-gate.md) | P2 code | Pending |
 | 3 | [Re-score R1](./phase-03-r1-rescore.md) | P1 + P2 data | Pending |
 | 4 | [FindC port + reproduction gate](./phase-04-findc-port.md) | P3 code | Pending |

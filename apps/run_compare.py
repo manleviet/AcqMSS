@@ -28,6 +28,7 @@ import json
 import logging
 import statistics
 import sys
+from functools import lru_cache
 from pathlib import Path
 from typing import List, Optional
 
@@ -41,8 +42,30 @@ from conacq.eval.kb_comparator import KBComparator, ComparationStrategy
 from conacq.eval.result_loader import ConGenResultData
 from conacq.oracle.ground_truth import GroundTruthData
 from conacq.bias import BiasIO
+from apps.run_cv import current_commit
 
 logger = logging.getLogger(__name__)
+
+# The semantic tier's precision is TP_kb / (TP_kb + FP_kb). Round 1 files were scored
+# with TP_ct / (TP_ct + FP_kb) and carry neither key below, so a block that has them can
+# never be mistaken for a Round 1 value.
+SEMANTIC_PRECISION_FORMULA = "std"
+
+
+@lru_cache(maxsize=1)
+def scorer_commit() -> Optional[str]:
+    return current_commit()
+
+
+def _fmt_rate(value: Optional[float]) -> str:
+    return "—" if value is None else f"{value:.4f}"
+
+
+def _stamp_provenance(block: dict, strategy: ComparationStrategy) -> dict:
+    if strategy == ComparationStrategy.SEMANTIC:
+        block['precision_formula'] = SEMANTIC_PRECISION_FORMULA
+        block['scorer_commit'] = scorer_commit()
+    return block
 
 
 def get_strategies(strategy_config: str) -> List[ComparationStrategy]:
@@ -76,10 +99,11 @@ def compare_entry(entry: dict, comparator: KBComparator,
     eval_dict = {}
     for strategy in strategies:
         com_result = comparator.compare(result_data, strategy)
-        eval_dict[strategy.value] = com_result.to_enriched_dict(bias)
+        eval_dict[strategy.value] = _stamp_provenance(
+            com_result.to_enriched_dict(bias), strategy)
         m = com_result.metrics
-        logger.debug("    %s%s: P=%.4f, R=%.4f, F1=%.4f",
-                     label, strategy.value, m.precision, m.recall, m.f1_score)
+        logger.debug("    %s%s: P=%s, R=%.4f, F1=%.4f",
+                     label, strategy.value, _fmt_rate(m.precision), m.recall, m.f1_score)
     return eval_dict
 
 
@@ -122,7 +146,12 @@ def _mean_std(values: list) -> dict:
 
 
 def compute_summary(data: dict, strategies: List[ComparationStrategy]) -> dict:
-    """Compute mean/std of P, R, F1 across folds per strategy."""
+    """Compute mean/std of P, R, F1 across folds per strategy.
+
+    A fold whose precision is undefined (semantic tier, empty KB) is left out of the P
+    mean only; ``n_precision_defined`` says how many folds the P mean is over. With none
+    defined, P is None rather than 0.0, which would read as a measured zero.
+    """
     summary = {}
     for strategy in strategies:
         key = strategy.value
@@ -131,13 +160,16 @@ def compute_summary(data: dict, strategies: List[ComparationStrategy]) -> dict:
             ev = fold.get('evaluation') or {}
             if key in ev:
                 m = ev[key].get('metrics', {})
-                precisions.append(m.get('precision', 0.0))
+                if m.get('precision') is not None:
+                    precisions.append(m['precision'])
                 recalls.append(m.get('recall', 0.0))
                 f1s.append(m.get('f1_score', 0.0))
         summary[key] = {
-            'precision': _mean_std(precisions),
+            'precision': (_mean_std(precisions) if precisions
+                          else {'mean': None, 'std': None}),
             'recall': _mean_std(recalls),
             'f1_score': _mean_std(f1s),
+            'n_precision_defined': len(precisions),
         }
     # Attainment counts, not a mean: a rate over 3 folds is less readable than "1/3",
     # and an all-zero cell is a result to print rather than a gap to hide.
@@ -223,8 +255,9 @@ def compare_model_unified(model, strategies):
                 continue
             p, r, f1 = vals['precision'], vals['recall'], vals['f1_score']
             logger.debug("    Summary(%s): "
-                         "P=%.4f+/-%.4f, R=%.4f+/-%.4f, F1=%.4f+/-%.4f",
-                         key, p['mean'], p['std'], r['mean'], r['std'],
+                         "P=%s+/-%s (n=%d), R=%.4f+/-%.4f, F1=%.4f+/-%.4f",
+                         key, _fmt_rate(p['mean']), _fmt_rate(p['std']),
+                         vals['n_precision_defined'], r['mean'], r['std'],
                          f1['mean'], f1['std'])
 
         # Write back (idempotent)
@@ -340,10 +373,10 @@ def compare_kb(kb_path: Path, comparator: KBComparator,
     eval_result = {}
     for strategy in strategies:
         com_result = comparator.compare(result_data, strategy)
-        eval_result[strategy.value] = com_result.to_dict()
+        eval_result[strategy.value] = _stamp_provenance(com_result.to_dict(), strategy)
         m = com_result.metrics
-        logger.debug("  %s: P=%.4f, R=%.4f, F1=%.4f",
-                     strategy.value, m.precision, m.recall, m.f1_score)
+        logger.debug("  %s: P=%s, R=%.4f, F1=%.4f",
+                     strategy.value, _fmt_rate(m.precision), m.recall, m.f1_score)
 
     eval_file = output_dir / f"{kb_path.stem}_eval.json"
     eval_data = {

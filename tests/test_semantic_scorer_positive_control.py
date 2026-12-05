@@ -41,11 +41,12 @@ def score(kb_clauses, ct_clauses, bg_clauses=None):
     result = SemanticEquivalenceChecker(
         kb_clauses=kb_clauses, ct_clauses=ct_clauses,
         bg_clauses=bg_clauses or []).check_equivalence()
-    tp = result.n_ct_checked - len(result.unentailed_ct)
+    tp_ct = result.n_ct_checked - len(result.unentailed_ct)
     fn = len(result.unentailed_ct)
-    fp = len(result.unentailed_kb)
-    recall = tp / (tp + fn) if (tp + fn) else 0.0
-    precision = tp / (tp + fp) if (tp + fp) else 0.0
+    tp_kb = result.n_kb_checked - len(result.unentailed_kb)
+    fp_kb = len(result.unentailed_kb)
+    recall = tp_ct / (tp_ct + fn) if (tp_ct + fn) else 0.0
+    precision = tp_kb / (tp_kb + fp_kb) if (tp_kb + fp_kb) else None
     return recall, precision, result
 
 

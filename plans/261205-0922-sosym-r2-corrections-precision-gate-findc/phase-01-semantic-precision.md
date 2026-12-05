@@ -1,7 +1,7 @@
 ---
 phase: 1
 title: "Phase 1: Semantic precision (P1)"
-status: todo
+status: done
 priority: P1
 effort: "3h"
 dependencies: []

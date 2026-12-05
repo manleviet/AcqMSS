@@ -7,7 +7,7 @@ Supports two comparation strategies:
 """
 
 from dataclasses import dataclass
-from typing import List, Set, Tuple
+from typing import List, Optional, Set, Tuple
 from pathlib import Path
 from enum import Enum
 import logging
@@ -25,6 +25,62 @@ class ComparationStrategy(Enum):
     SEMANTIC = "semantic"        # SAT-based semantic equivalence
 
 
+@dataclass(frozen=True)
+class SemanticStandardPrecision:
+    """Standard precision of the semantic tier, over the LEARNED clauses.
+
+    P_std = TP_kb / (TP_kb + FP_kb), with TP_kb = KB clauses entailed by Cτ ∪ bg, from the
+    same entailment call that gives recall. On an empty KB ``precision`` is None
+    (undefined, reported "—") and ``f1`` is 0 by convention (nothing learned); the recall
+    still counts what bg alone entails. Same class as on feat/conmin-r1 (bf4bde2), so the
+    formula exists once on both branches.
+    """
+    n_kb_checked: int
+    n_kb_entailed: int
+    n_ct_checked: int
+    n_ct_entailed: int
+
+    @property
+    def precision(self) -> Optional[float]:
+        return self.n_kb_entailed / self.n_kb_checked if self.n_kb_checked else None
+
+    @property
+    def recall(self) -> float:
+        return self.n_ct_entailed / self.n_ct_checked if self.n_ct_checked else 0.0
+
+    @property
+    def f1(self) -> Optional[float]:
+        p, r = self.precision, self.recall
+        if p is None:                 # empty KB: F1 = 0 by convention
+            return 0.0
+        return 2 * p * r / (p + r) if p + r else 0.0
+
+    def to_dict(self) -> dict:
+        return {'n_kb_checked': self.n_kb_checked, 'n_kb_entailed': self.n_kb_entailed,
+                'n_ct_checked': self.n_ct_checked, 'n_ct_entailed': self.n_ct_entailed,
+                'precision': self.precision, 'recall': self.recall, 'f1': self.f1}
+
+
+@dataclass
+class SemanticMetrics(EvaluationMetrics):
+    """Semantic-tier metrics: precision and F1 are READ from the standard breakdown.
+
+    The base class has a single TP slot shared by precision and recall. Here TP stays
+    TP_ct (Cτ clauses entailed by the KB), so recall = TP_ct / (TP_ct + FN) is the
+    base-class formula, while precision is TP_kb / (TP_kb + FP_kb) from ``standard``.
+    Putting TP_kb in the slot instead would move recall.
+    """
+    standard: SemanticStandardPrecision
+
+    @property
+    def precision(self) -> Optional[float]:
+        return self.standard.precision
+
+    @property
+    def f1_score(self) -> float:
+        return self.standard.f1
+
+
 @dataclass
 class ComparationResult:
     """
@@ -38,6 +94,8 @@ class ComparationResult:
         missed_constraints: FN - in ground truth but not KB
         extra_constraints: FP - in KB but not ground truth
         kb_reduction_ratio: 1 - (n_kb / n_bias)
+        standard_precision: semantic tier only, the breakdown its precision and F1 are
+            read from (see SemanticMetrics); None for the description/clause tiers.
     """
     strategy: str
     metrics: EvaluationMetrics
@@ -46,6 +104,12 @@ class ComparationResult:
     missed_constraints: List[str]
     extra_constraints: List[str]
     kb_reduction_ratio: float
+    standard_precision: Optional[SemanticStandardPrecision] = None
+
+    def _standard_precision_entry(self) -> dict:
+        # Added key only when set, so description/clause serialisations are unchanged.
+        return ({'standard_precision': self.standard_precision.to_dict()}
+                if self.standard_precision is not None else {})
 
     def to_dict(self) -> dict:
         """Convert to dictionary for JSON serialization."""
@@ -57,6 +121,7 @@ class ComparationResult:
             'missed_constraints': self.missed_constraints,
             'extra_constraints': self.extra_constraints,
             'kb_reduction_ratio': self.kb_reduction_ratio,
+            **self._standard_precision_entry(),
         }
 
     def to_enriched_dict(self, bias) -> dict:
@@ -81,6 +146,7 @@ class ComparationResult:
             'tp': _enrich_ids(self.matched_constraints),
             'fp': _enrich_ids(self.extra_constraints),
             'fn': fn,
+            **self._standard_precision_entry(),
         }
 
 
@@ -310,15 +376,19 @@ class KBComparator:
         )
         sem_result = checker.check_equivalence()
 
-        # Map to EvaluationMetrics: entailed ct = recall proxy, entailed kb = precision proxy
+        # Entailed Cτ clauses drive recall; entailed KB clauses drive precision.
         n_ct_entailed = sem_result.n_ct_checked - len(sem_result.unentailed_ct)
         n_kb_entailed = sem_result.n_kb_checked - len(sem_result.unentailed_kb)
+        standard = SemanticStandardPrecision(
+            n_kb_checked=sem_result.n_kb_checked, n_kb_entailed=n_kb_entailed,
+            n_ct_checked=sem_result.n_ct_checked, n_ct_entailed=n_ct_entailed)
 
-        metrics = EvaluationMetrics(
+        metrics = SemanticMetrics(
             true_positives=n_ct_entailed,
             false_negatives=len(sem_result.unentailed_ct),
             false_positives=len(sem_result.unentailed_kb),
-            true_negatives=0
+            true_negatives=0,
+            standard=standard,
         )
 
         reduction = 1 - (result.n_kb / result.n_bias) if result.n_bias > 0 else 0
@@ -330,7 +400,8 @@ class KBComparator:
             matched_constraints=[],
             missed_constraints=[str(list(c)) for c in sem_result.unentailed_ct[:20]],
             extra_constraints=[str(list(c)) for c in sem_result.unentailed_kb[:20]],
-            kb_reduction_ratio=reduction
+            kb_reduction_ratio=reduction,
+            standard_precision=standard,
         )
 
     @classmethod
