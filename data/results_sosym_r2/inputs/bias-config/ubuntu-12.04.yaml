@@ -1,0 +1,1523 @@
+# Bias Config for ubuntu-12.04 Feature Model
+# Auto-generated from feature model
+
+name: ubuntu-12.04
+
+# List of all features in the model
+features:
+  - Accessibility
+  - Appearance
+  - Look
+  - Background
+  - DelicatePetals1920x1280
+  - MorningDew1920x1280
+  - Ubuntu1920x1280
+  - PrecisePagolin1920x1280
+  - TwillightFrost1920x1280
+  - EarlyBlossom1920x1280
+  - Theme
+  - HighContrastInverse
+  - AmbianceDefault
+  - Radiance
+  - HighContrast
+  - LauncherIconSize
+  - _48
+  - _64
+  - _32
+  - Behavoir
+  - RevealLocation
+  - Left
+  - TopLeftCorner
+  - RevealSensitivity
+  - Low1
+  - High1
+  - AutoHideTheLauncher
+  - BrightnessAndLock
+  - Brightness
+  - TurnScreenOffWhenInactiveFor
+  - _1Hour
+  - _10Minutes
+  - _1Minute
+  - _3Minutes
+  - _2Minutes
+  - Never
+  - _30Minutes
+  - DimSceenToSavePower
+  - Lock
+  - LockScreenAfter
+  - _1Minute_
+  - _5Minutes_
+  - _2Minutes_
+  - _30Minutes_
+  - ScreenTurnsOff
+  - _30Seconds
+  - _10Minutes_
+  - _1Hour_
+  - RequireMyPasswordWhenWakingFromSuspend
+  - Displays1
+  - Resolution
+  - Counterclockwise
+  - _180Degres
+  - Clockwise
+  - Normal1
+  - Rotation
+  - LauncherPlacement
+  - AllDisplays
+  - Laptop
+  - StickyEdges
+  - UniversalAccess1
+  - Seeing
+  - Displays2
+  - Contrast
+  - Low2
+  - High2
+  - HighInverse
+  - Normal2
+  - TextSize
+  - ScreenReader
+  - BeepWhenCapsAndNumLockAreUsed
+  - Hearing
+  - UseAVisualIndicationWhenAnAlertSoundOccurs
+  - FlashTheWindowTitle
+  - FlashTheEntireScreen
+  - VisualAlerts
+  - Typing1
+  - TypingAssistant
+  - TurnOnAccessibilityFeaturesFromTheKeyboard
+  - StickyKeys
+  - SlowKeys
+  - AcceptanceDelay1
+  - Short1
+  - Long1
+  - BeepWhenAKeysIs
+  - Accepted
+  - Pressed
+  - Rejected
+  - BounceKeys
+  - AcceptanceDelay2
+  - Long2
+  - Short2
+  - BeepWhenAKeyIsRejected
+  - KeyboardSetting
+  - Typing2
+  - Typing2_1
+  - CursorBlinking
+  - RepeatKeys
+  - CursorBlinksInTextFields
+  - Speed2
+  - Fast2
+  - Slow2
+  - Delay1
+  - Short3
+  - Long3
+  - Speed1
+  - Fast1
+  - Slow1
+  - KeyPressesRepeatWhenKeyIsHeldDown
+  - LayoutSettings
+  - AllowDifferentLayoutsForIndividualWindows
+  - UseTheSameLayoutForAllWindows
+  - NewWindowsUseTheDefaultLayout
+  - NewWindowsUseThePreviousWindowsLayout
+  - Shortcuts
+  - Launchers
+  - KeyToShowTheHUD
+  - LauncherTerminal
+  - Alt_T
+  - Ctrl_Alt_T
+  - Navigation
+  - MoveWindowToWorkspace
+  - Disabled2
+  - Screenshots
+  - TakeAScreenshotOfAWindow
+  - CopyAScreenshotToClipboard
+  - TakeAScreenshot
+  - TakeAScreenshotOfAnArea
+  - CopyAScreenhotOfAnAreaToClipboard
+  - CopyAScreenshotOfAwindowToClipboard
+  - Alt_Print
+  - Ctrl_Print
+  - Print
+  - Shift_Print
+  - Shift_Ctrl_Print
+  - Ctrl_Alt_Print
+  - SoundAndMedia
+  - System
+  - LogOut
+  - LockScreen
+  - Ctr_Alt_Delete
+  - Ctrl_Alt_L
+  - Typing3
+  - AlternativeCharactersKey
+  - ComposeKey
+  - SwitchToPreviousSource
+  - SwitchToNextSource
+  - Disabled4
+  - Disabled3
+  - Shift_Super_Space
+  - Super_Space
+  - UniversalAccess2
+  - DecreaseTextSize
+  - HighContrastOnOrOff
+  - IncreaseTextSize
+  - ZoomIn
+  - ZoomOut
+  - TurnOnScreenKeyboardOnOrOff
+  - TurnZoomOnOrOff
+  - TurnScreenReaderOnOrOff
+  - Disabled7
+  - Disabled8
+  - Disabled6
+  - Alt_Super_plusEqual
+  - Alt_Super_plusMinus
+  - Disabled5
+  - Alt_Super_plus8
+  - Alt_Super_plusS
+  - Windows
+  - MoveWindow
+  - ActivateTheWindowMenu
+  - CloseWindow
+  - MaximiseWindow
+  - ToggleFullscreenMode
+  - ResizeWindow
+  - RaiseWindowAboveOtherWindows
+  - ToggleShadedState
+  - ToggleMaximisationState
+  - LowerWindowBelowOtherWindows
+  - MinimizeWindow
+  - RestoreWindow
+  - Alt_F7
+  - Alt_Space
+  - Alt_F4
+  - Ctrl_Super_Up
+  - Disabled9
+  - Alt_F8
+  - Disabled10
+  - Ctrl_Alt_S
+  - Ctrl_Alt_5
+  - Disabled11
+  - Ctrl_Alt_0
+  - Ctrl_Super_Down
+  - CustomShortcuts
+  - PointingAndClicking
+  - MouseKeys
+  - SimulatedSecondaryCLick
+  - AcceptanceDelay3
+  - Short4
+  - Long4
+  - HoverClick
+  - Delay2
+  - Long5
+  - Short5
+  - MotionThreshold
+  - Large1
+  - Small1
+  - MouseSettings
+  - Mouse
+  - Mouse_2
+  - PointerSpeed1
+  - DragAndDrop
+  - DoubleClickTimeOut
+  - Acceleration1
+  - Slow3
+  - Fast3
+  - Sensitivity1
+  - Low3
+  - High3
+  - Tbreshold
+  - Small2
+  - Large2
+  - TimeOut
+  - Long6
+  - Short6
+  - General1
+  - General1_1
+  - RightHanded
+  - LeftHanded
+  - ShowPositionOfPointerWhenTheControlKeyIsPressed
+  - Touchpad
+  - Scrolling
+  - Scrolling_1
+  - Disabled1
+  - TwoFingerScrolling
+  - AdgeScrolling
+  - EnableHorizontalScrolling
+  - General2
+  - DisableTouchpadWhileTyping
+  - EnableMouseClicksWithTouchpad
+  - PointerSpeed2
+  - Acceleration2
+  - Slow4
+  - Fast4
+  - Sensitivity2
+  - High4
+  - Low4
+  - Displays
+  - Low
+  - Normal
+  - High
+  - AcceptanceDelay
+  - Short
+  - Long
+  - Typing
+  - Speed
+  - Slow
+  - Fast
+  - UniversalAccess
+  - Disabled
+  - Delay
+  - Small
+  - Large
+  - General
+  - PointerSpeed
+  - Acceleration
+  - Sensitivity
+
+# Leaf features (features with no children)
+leaf_features:
+  - DelicatePetals1920x1280
+  - MorningDew1920x1280
+  - Ubuntu1920x1280
+  - PrecisePagolin1920x1280
+  - TwillightFrost1920x1280
+  - EarlyBlossom1920x1280
+  - HighContrastInverse
+  - AmbianceDefault
+  - Radiance
+  - HighContrast
+  - _48
+  - _64
+  - _32
+  - Left
+  - TopLeftCorner
+  - Low1
+  - High1
+  - AutoHideTheLauncher
+  - _1Hour
+  - _10Minutes
+  - _1Minute
+  - _3Minutes
+  - _2Minutes
+  - Never
+  - _30Minutes
+  - DimSceenToSavePower
+  - _1Minute_
+  - _5Minutes_
+  - _2Minutes_
+  - _30Minutes_
+  - ScreenTurnsOff
+  - _30Seconds
+  - _10Minutes_
+  - _1Hour_
+  - RequireMyPasswordWhenWakingFromSuspend
+  - Counterclockwise
+  - _180Degres
+  - Clockwise
+  - Normal1
+  - Rotation
+  - AllDisplays
+  - Laptop
+  - StickyEdges
+  - Low2
+  - High2
+  - HighInverse
+  - Normal2
+  - TextSize
+  - ScreenReader
+  - BeepWhenCapsAndNumLockAreUsed
+  - FlashTheWindowTitle
+  - FlashTheEntireScreen
+  - VisualAlerts
+  - TypingAssistant
+  - TurnOnAccessibilityFeaturesFromTheKeyboard
+  - StickyKeys
+  - Short1
+  - Long1
+  - Accepted
+  - Pressed
+  - Rejected
+  - Long2
+  - Short2
+  - BeepWhenAKeyIsRejected
+  - CursorBlinksInTextFields
+  - Fast2
+  - Slow2
+  - Short3
+  - Long3
+  - Fast1
+  - Slow1
+  - KeyPressesRepeatWhenKeyIsHeldDown
+  - UseTheSameLayoutForAllWindows
+  - NewWindowsUseTheDefaultLayout
+  - NewWindowsUseThePreviousWindowsLayout
+  - Alt_T
+  - Ctrl_Alt_T
+  - Disabled2
+  - Alt_Print
+  - Ctrl_Print
+  - Print
+  - Shift_Print
+  - Shift_Ctrl_Print
+  - Ctrl_Alt_Print
+  - SoundAndMedia
+  - Ctr_Alt_Delete
+  - Ctrl_Alt_L
+  - Disabled4
+  - Disabled3
+  - Shift_Super_Space
+  - Super_Space
+  - Disabled7
+  - Disabled8
+  - Disabled6
+  - Alt_Super_plusEqual
+  - Alt_Super_plusMinus
+  - Disabled5
+  - Alt_Super_plus8
+  - Alt_Super_plusS
+  - Alt_F7
+  - Alt_Space
+  - Alt_F4
+  - Ctrl_Super_Up
+  - Disabled9
+  - Alt_F8
+  - Disabled10
+  - Ctrl_Alt_S
+  - Ctrl_Alt_5
+  - Disabled11
+  - Ctrl_Alt_0
+  - Ctrl_Super_Down
+  - CustomShortcuts
+  - MouseKeys
+  - Short4
+  - Long4
+  - Long5
+  - Short5
+  - Large1
+  - Small1
+  - Slow3
+  - Fast3
+  - Low3
+  - High3
+  - Small2
+  - Large2
+  - Long6
+  - Short6
+  - RightHanded
+  - LeftHanded
+  - ShowPositionOfPointerWhenTheControlKeyIsPressed
+  - Disabled1
+  - TwoFingerScrolling
+  - AdgeScrolling
+  - EnableHorizontalScrolling
+  - DisableTouchpadWhileTyping
+  - EnableMouseClicksWithTouchpad
+  - Slow4
+  - Fast4
+  - High4
+  - Low4
+  - Displays
+  - Low
+  - Normal
+  - High
+  - AcceptanceDelay
+  - Short
+  - Long
+  - Typing
+  - Speed
+  - Slow
+  - Fast
+  - UniversalAccess
+  - Disabled
+  - Delay
+  - Small
+  - Large
+  - General
+  - PointerSpeed
+  - Acceleration
+  - Sensitivity
+
+# Hierarchical relationship candidates
+# The generator will create constraints with allowed operators based on relationship_type
+hierarchical_candidates:
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Accessibility
+    children: [Appearance]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Appearance
+    children: [Look]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Look
+    children: [Background]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: Background
+    children: [DelicatePetals1920x1280, MorningDew1920x1280, Ubuntu1920x1280, PrecisePagolin1920x1280, TwillightFrost1920x1280, EarlyBlossom1920x1280]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Look
+    children: [Theme]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: Theme
+    children: [HighContrastInverse, AmbianceDefault, Radiance, HighContrast]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Look
+    children: [LauncherIconSize]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: LauncherIconSize
+    children: [_48, _64, _32]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Appearance
+    children: [Behavoir]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Behavoir
+    children: [RevealLocation]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: RevealLocation
+    children: [Left, TopLeftCorner]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Behavoir
+    children: [RevealSensitivity]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: RevealSensitivity
+    children: [Low1, High1]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Behavoir
+    children: [AutoHideTheLauncher]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Accessibility
+    children: [BrightnessAndLock]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: BrightnessAndLock
+    children: [Brightness]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Brightness
+    children: [TurnScreenOffWhenInactiveFor]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: TurnScreenOffWhenInactiveFor
+    children: [_1Hour, _10Minutes, _1Minute, _3Minutes, _2Minutes, Never, _30Minutes]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Brightness
+    children: [DimSceenToSavePower]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: BrightnessAndLock
+    children: [Lock]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Lock
+    children: [LockScreenAfter]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: LockScreenAfter
+    children: [_1Minute_, _5Minutes_, _2Minutes_, _30Minutes_, ScreenTurnsOff, _30Seconds, _10Minutes_, _1Hour_]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: BrightnessAndLock
+    children: [RequireMyPasswordWhenWakingFromSuspend]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Accessibility
+    children: [Displays1]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Displays1
+    children: [Resolution]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: Resolution
+    children: [Counterclockwise, _180Degres, Clockwise, Normal1]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Displays1
+    children: [Rotation]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Displays1
+    children: [LauncherPlacement]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: LauncherPlacement
+    children: [AllDisplays, Laptop]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Displays1
+    children: [StickyEdges]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Accessibility
+    children: [UniversalAccess1]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: UniversalAccess1
+    children: [Seeing]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Seeing
+    children: [Displays2]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Displays2
+    children: [Contrast]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: Contrast
+    children: [Low2, High2, HighInverse, Normal2]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Displays2
+    children: [TextSize]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Seeing
+    children: [ScreenReader]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Seeing
+    children: [BeepWhenCapsAndNumLockAreUsed]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: UniversalAccess1
+    children: [Hearing]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Hearing
+    children: [UseAVisualIndicationWhenAnAlertSoundOccurs]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: UseAVisualIndicationWhenAnAlertSoundOccurs
+    children: [FlashTheWindowTitle, FlashTheEntireScreen]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Hearing
+    children: [VisualAlerts]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: UniversalAccess1
+    children: [Typing1]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Typing1
+    children: [TypingAssistant]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Typing1
+    children: [TurnOnAccessibilityFeaturesFromTheKeyboard]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Typing1
+    children: [StickyKeys]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Typing1
+    children: [SlowKeys]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: SlowKeys
+    children: [AcceptanceDelay1]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: AcceptanceDelay1
+    children: [Short1, Long1]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: SlowKeys
+    children: [BeepWhenAKeysIs]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: BeepWhenAKeysIs
+    children: [Accepted, Pressed, Rejected]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Typing1
+    children: [BounceKeys]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: BounceKeys
+    children: [AcceptanceDelay2]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: AcceptanceDelay2
+    children: [Long2, Short2]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: BounceKeys
+    children: [BeepWhenAKeyIsRejected]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Typing1
+    children: [KeyboardSetting]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: KeyboardSetting
+    children: [Typing2]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Typing2
+    children: [Typing2_1]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: Typing2_1
+    children: [CursorBlinking, RepeatKeys]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: CursorBlinking
+    children: [CursorBlinksInTextFields]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: CursorBlinking
+    children: [Speed2]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: Speed2
+    children: [Fast2, Slow2]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: RepeatKeys
+    children: [Delay1]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: Delay1
+    children: [Short3, Long3]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: RepeatKeys
+    children: [Speed1]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: Speed1
+    children: [Fast1, Slow1]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: RepeatKeys
+    children: [KeyPressesRepeatWhenKeyIsHeldDown]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Typing2
+    children: [LayoutSettings]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: LayoutSettings
+    children: [AllowDifferentLayoutsForIndividualWindows, UseTheSameLayoutForAllWindows]
+    relationship_type: group
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: AllowDifferentLayoutsForIndividualWindows
+    children: [NewWindowsUseTheDefaultLayout, NewWindowsUseThePreviousWindowsLayout]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: KeyboardSetting
+    children: [Shortcuts]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Shortcuts
+    children: [Launchers]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: Launchers
+    children: [KeyToShowTheHUD, LauncherTerminal]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: KeyToShowTheHUD
+    children: [Alt_T]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: LauncherTerminal
+    children: [Ctrl_Alt_T]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Shortcuts
+    children: [Navigation]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Navigation
+    children: [MoveWindowToWorkspace]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: MoveWindowToWorkspace
+    children: [Disabled2]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Shortcuts
+    children: [Screenshots]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: Screenshots
+    children: [TakeAScreenshotOfAWindow, CopyAScreenshotToClipboard, TakeAScreenshot, TakeAScreenshotOfAnArea, CopyAScreenhotOfAnAreaToClipboard, CopyAScreenshotOfAwindowToClipboard]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: TakeAScreenshotOfAWindow
+    children: [Alt_Print]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: CopyAScreenshotToClipboard
+    children: [Ctrl_Print]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: TakeAScreenshot
+    children: [Print]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: TakeAScreenshotOfAnArea
+    children: [Shift_Print]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: CopyAScreenhotOfAnAreaToClipboard
+    children: [Shift_Ctrl_Print]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: CopyAScreenshotOfAwindowToClipboard
+    children: [Ctrl_Alt_Print]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Shortcuts
+    children: [SoundAndMedia]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Shortcuts
+    children: [System]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: System
+    children: [LogOut, LockScreen]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: LogOut
+    children: [Ctr_Alt_Delete]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: LockScreen
+    children: [Ctrl_Alt_L]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Shortcuts
+    children: [Typing3]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: Typing3
+    children: [AlternativeCharactersKey, ComposeKey, SwitchToPreviousSource, SwitchToNextSource]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: AlternativeCharactersKey
+    children: [Disabled4]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: ComposeKey
+    children: [Disabled3]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: SwitchToPreviousSource
+    children: [Shift_Super_Space]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: SwitchToNextSource
+    children: [Super_Space]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Shortcuts
+    children: [UniversalAccess2]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: UniversalAccess2
+    children: [DecreaseTextSize, HighContrastOnOrOff, IncreaseTextSize, ZoomIn, ZoomOut, TurnOnScreenKeyboardOnOrOff, TurnZoomOnOrOff, TurnScreenReaderOnOrOff]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: DecreaseTextSize
+    children: [Disabled7]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: HighContrastOnOrOff
+    children: [Disabled8]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: IncreaseTextSize
+    children: [Disabled6]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: ZoomIn
+    children: [Alt_Super_plusEqual]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: ZoomOut
+    children: [Alt_Super_plusMinus]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: TurnOnScreenKeyboardOnOrOff
+    children: [Disabled5]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: TurnZoomOnOrOff
+    children: [Alt_Super_plus8]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: TurnScreenReaderOnOrOff
+    children: [Alt_Super_plusS]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Shortcuts
+    children: [Windows]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: Windows
+    children: [MoveWindow, ActivateTheWindowMenu, CloseWindow, MaximiseWindow, ToggleFullscreenMode, ResizeWindow, RaiseWindowAboveOtherWindows, ToggleShadedState, ToggleMaximisationState, LowerWindowBelowOtherWindows, MinimizeWindow, RestoreWindow]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: MoveWindow
+    children: [Alt_F7]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: ActivateTheWindowMenu
+    children: [Alt_Space]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: CloseWindow
+    children: [Alt_F4]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: MaximiseWindow
+    children: [Ctrl_Super_Up]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: ToggleFullscreenMode
+    children: [Disabled9]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: ResizeWindow
+    children: [Alt_F8]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: RaiseWindowAboveOtherWindows
+    children: [Disabled10]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: ToggleShadedState
+    children: [Ctrl_Alt_S]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: ToggleMaximisationState
+    children: [Ctrl_Alt_5]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: LowerWindowBelowOtherWindows
+    children: [Disabled11]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: MinimizeWindow
+    children: [Ctrl_Alt_0]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: RestoreWindow
+    children: [Ctrl_Super_Down]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Shortcuts
+    children: [CustomShortcuts]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: UniversalAccess1
+    children: [PointingAndClicking]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: PointingAndClicking
+    children: [MouseKeys]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: PointingAndClicking
+    children: [SimulatedSecondaryCLick]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: SimulatedSecondaryCLick
+    children: [AcceptanceDelay3]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: AcceptanceDelay3
+    children: [Short4, Long4]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: PointingAndClicking
+    children: [HoverClick]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: HoverClick
+    children: [Delay2]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: Delay2
+    children: [Long5, Short5]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: HoverClick
+    children: [MotionThreshold]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: MotionThreshold
+    children: [Large1, Small1]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: PointingAndClicking
+    children: [MouseSettings]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: MouseSettings
+    children: [Mouse]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Mouse
+    children: [Mouse_2]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: Mouse_2
+    children: [PointerSpeed1, DragAndDrop, DoubleClickTimeOut]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: PointerSpeed1
+    children: [Acceleration1]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: Acceleration1
+    children: [Slow3, Fast3]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: PointerSpeed1
+    children: [Sensitivity1]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: Sensitivity1
+    children: [Low3, High3]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: DragAndDrop
+    children: [Tbreshold]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: Tbreshold
+    children: [Small2, Large2]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: DoubleClickTimeOut
+    children: [TimeOut]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: TimeOut
+    children: [Long6, Short6]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Mouse
+    children: [General1]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: General1
+    children: [General1_1]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: General1_1
+    children: [RightHanded, LeftHanded]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: General1
+    children: [ShowPositionOfPointerWhenTheControlKeyIsPressed]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: MouseSettings
+    children: [Touchpad]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Touchpad
+    children: [Scrolling]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Scrolling
+    children: [Scrolling_1]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: Scrolling_1
+    children: [Disabled1, TwoFingerScrolling, AdgeScrolling]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Scrolling
+    children: [EnableHorizontalScrolling]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Touchpad
+    children: [General2]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: General2
+    children: [DisableTouchpadWhileTyping]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: General2
+    children: [EnableMouseClicksWithTouchpad]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Touchpad
+    children: [PointerSpeed2]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: PointerSpeed2
+    children: [Acceleration2]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: Acceleration2
+    children: [Slow4, Fast4]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: PointerSpeed2
+    children: [Sensitivity2]
+    relationship_type: binary
+
+  # Group relationships: will generate with alternative and or operators
+  - parent: Sensitivity2
+    children: [High4, Low4]
+    relationship_type: group
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Accessibility
+    children: [Displays]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Accessibility
+    children: [Low]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Accessibility
+    children: [Normal]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Accessibility
+    children: [High]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Accessibility
+    children: [AcceptanceDelay]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Accessibility
+    children: [Short]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Accessibility
+    children: [Long]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Accessibility
+    children: [Typing]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Accessibility
+    children: [Speed]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Accessibility
+    children: [Slow]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Accessibility
+    children: [Fast]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Accessibility
+    children: [UniversalAccess]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Accessibility
+    children: [Disabled]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Accessibility
+    children: [Delay]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Accessibility
+    children: [Small]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Accessibility
+    children: [Large]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Accessibility
+    children: [General]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Accessibility
+    children: [PointerSpeed]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Accessibility
+    children: [Acceleration]
+    relationship_type: binary
+
+  # Binary relationships: will generate with mandatory and optional operators
+  - parent: Accessibility
+    children: [Sensitivity]
+    relationship_type: binary
+
+# Cross-tree constraint candidates
+# Original cross-tree constraints from feature model:
+#   (Constraint 0) OR[NOT[Slow4][]][Slow]
+#   (Constraint 1) OR[NOT[High1][]][High]
+#   (Constraint 2) OR[OR[NOT[General][]][General1]][General2]
+#   (Constraint 3) OR[NOT[Disabled4][]][Disabled]
+#   (Constraint 4) OR[NOT[Normal1][]][Normal]
+#   (Constraint 5) OR[NOT[Acceleration1][]][Acceleration]
+#   (Constraint 6) OR[NOT[Long6][]][Long]
+#   (Constraint 7) OR[NOT[High3][]][High]
+#   (Constraint 8) OR[NOT[Disabled7][]][Disabled]
+#   (Constraint 9) OR[NOT[Short4][]][Short]
+#   (Constraint 10) OR[OR[NOT[Large][]][Large1]][Large2]
+#   (Constraint 11) OR[OR[OR[OR[NOT[Low][]][Low1]][Low2]][Low3]][Low4]
+#   (Constraint 12) OR[NOT[Disabled10][]][Disabled]
+#   (Constraint 13) OR[NOT[Small2][]][Small]
+#   (Constraint 14) OR[NOT[Long1][]][Long]
+#   (Constraint 15) OR[NOT[Typing1][]][Typing]
+#   (Constraint 16) OR[NOT[Small1][]][Small]
+#   (Constraint 17) OR[NOT[General2][]][General]
+#   (Constraint 18) OR[NOT[Long3][]][Long]
+#   (Constraint 19) OR[NOT[Sensitivity2][]][Sensitivity]
+#   (Constraint 20) OR[NOT[Short5][]][Short]
+#   (Constraint 21) OR[NOT[Slow3][]][Slow]
+#   (Constraint 22) OR[OR[NOT[Delay][]][Delay1]][Delay2]
+#   (Constraint 23) OR[NOT[Short1][]][Short]
+#   (Constraint 24) OR[NOT[UniversalAccess1][]][UniversalAccess]
+#   (Constraint 25) OR[NOT[Disabled2][]][Disabled]
+#   (Constraint 26) OR[NOT[Short2][]][Short]
+#   (Constraint 27) OR[NOT[Low2][]][Low]
+#   (Constraint 28) OR[NOT[High4][]][High]
+#   (Constraint 29) OR[NOT[Low3][]][Low]
+#   (Constraint 30) OR[OR[NOT[Acceleration][]][Acceleration1]][Acceleration2]
+#   (Constraint 31) OR[NOT[Large1][]][Large]
+#   (Constraint 32) OR[NOT[Long4][]][Long]
+#   (Constraint 33) OR[NOT[Low1][]][Low]
+#   (Constraint 34) OR[NOT[Displays2][]][Displays]
+#   (Constraint 35) OR[OR[NOT[Displays][]][Displays1]][Displays2]
+#   (Constraint 36) OR[NOT[Speed1][]][Speed]
+#   (Constraint 37) OR[NOT[Slow2][]][Slow]
+#   (Constraint 38) OR[NOT[Typing3][]][Typing]
+#   (Constraint 39) OR[NOT[Delay1][]][Delay]
+#   (Constraint 40) OR[OR[OR[OR[OR[OR[NOT[Long][]][Long1]][Long2]][Long3]][Long4]][Long5]][Long6]
+#   (Constraint 41) OR[NOT[Disabled1][]][Disabled]
+#   (Constraint 42) OR[NOT[Delay2][]][Delay]
+#   (Constraint 43) OR[NOT[Fast4][]][Fast]
+#   (Constraint 44) OR[NOT[AcceptanceDelay1][]][AcceptanceDelay]
+#   (Constraint 45) OR[NOT[General1][]][General]
+#   (Constraint 46) OR[OR[OR[OR[OR[OR[OR[OR[OR[OR[OR[NOT[Disabled][]][Disabled1]][Disabled2]][Disabled3]][Disabled4]][Disabled5]][Disabled6]][Disabled7]][Disabled8]][Disabled9]][Disabled10]][Disabled11]
+#   (Constraint 47) OR[NOT[Large2][]][Large]
+#   (Constraint 48) OR[NOT[Disabled11][]][Disabled]
+#   (Constraint 49) OR[NOT[Slow1][]][Slow]
+#   (Constraint 50) OR[NOT[Normal2][]][Normal]
+#   (Constraint 51) OR[NOT[Disabled6][]][Disabled]
+#   (Constraint 52) OR[NOT[AcceptanceDelay2][]][AcceptanceDelay]
+#   (Constraint 53) OR[NOT[AcceptanceDelay3][]][AcceptanceDelay]
+#   (Constraint 54) OR[NOT[Displays1][]][Displays]
+#   (Constraint 55) OR[NOT[Speed2][]][Speed]
+#   (Constraint 56) OR[OR[NOT[Sensitivity][]][Sensitivity1]][Sensitivity2]
+#   (Constraint 57) OR[OR[OR[OR[NOT[Slow][]][Slow1]][Slow2]][Slow3]][Slow4]
+#   (Constraint 58) OR[NOT[Disabled5][]][Disabled]
+#   (Constraint 59) OR[NOT[Short6][]][Short]
+#   (Constraint 60) OR[NOT[UniversalAccess2][]][UniversalAccess]
+#   (Constraint 61) OR[NOT[High2][]][High]
+#   (Constraint 62) OR[NOT[Acceleration2][]][Acceleration]
+#   (Constraint 63) OR[OR[OR[OR[NOT[High][]][High1]][High2]][High3]][High4]
+#   (Constraint 64) OR[NOT[Typing2][]][Typing]
+#   (Constraint 65) OR[NOT[Disabled9][]][Disabled]
+#   (Constraint 66) OR[OR[NOT[Speed][]][Speed1]][Speed2]
+#   (Constraint 67) OR[OR[NOT[Small][]][Small1]][Small2]
+#   (Constraint 68) OR[NOT[Short3][]][Short]
+#   (Constraint 69) OR[OR[OR[NOT[AcceptanceDelay][]][AcceptanceDelay1]][AcceptanceDelay2]][AcceptanceDelay3]
+#   (Constraint 70) OR[OR[NOT[Normal][]][Normal1]][Normal2]
+#   (Constraint 71) OR[NOT[Low4][]][Low]
+#   (Constraint 72) OR[NOT[Disabled3][]][Disabled]
+#   (Constraint 73) OR[NOT[Disabled8][]][Disabled]
+#   (Constraint 74) OR[NOT[Fast2][]][Fast]
+#   (Constraint 75) OR[NOT[Long5][]][Long]
+#   (Constraint 76) OR[OR[OR[NOT[Typing][]][Typing1]][Typing2]][Typing3]
+#   (Constraint 77) OR[OR[NOT[UniversalAccess][]][UniversalAccess1]][UniversalAccess2]
+#   (Constraint 78) OR[NOT[Sensitivity1][]][Sensitivity]
+#   (Constraint 79) OR[NOT[Fast1][]][Fast]
+#   (Constraint 80) OR[OR[OR[OR[OR[OR[NOT[Short][]][Short1]][Short2]][Short3]][Short4]][Short5]][Short6]
+#   (Constraint 81) OR[NOT[Long2][]][Long]
+#   (Constraint 82) OR[NOT[Fast3][]][Fast]
+#   (Constraint 83) OR[OR[OR[OR[NOT[Fast][]][Fast1]][Fast2]][Fast3]][Fast4]
+#
+# cross_tree_mode: 'all' generates requires/excludes for all feature pairs
+#                  'leaf' generates only between leaf features
+#                  'extracted' generates only between features from CTCs
+cross_tree_candidates:
+  cross_tree_mode: extracted
+  cross_tree_features:
+    - Acceleration
+    - Acceleration1
+    - Acceleration2
+    - AcceptanceDelay
+    - AcceptanceDelay1
+    - AcceptanceDelay2
+    - AcceptanceDelay3
+    - Delay
+    - Delay1
+    - Delay2
+    - Disabled
+    - Disabled1
+    - Disabled10
+    - Disabled11
+    - Disabled2
+    - Disabled3
+    - Disabled4
+    - Disabled5
+    - Disabled6
+    - Disabled7
+    - Disabled8
+    - Disabled9
+    - Displays
+    - Displays1
+    - Displays2
+    - Fast
+    - Fast1
+    - Fast2
+    - Fast3
+    - Fast4
+    - General
+    - General1
+    - General2
+    - High
+    - High1
+    - High2
+    - High3
+    - High4
+    - Large
+    - Large1
+    - Large2
+    - Long
+    - Long1
+    - Long2
+    - Long3
+    - Long4
+    - Long5
+    - Long6
+    - Low
+    - Low1
+    - Low2
+    - Low3
+    - Low4
+    - Normal
+    - Normal1
+    - Normal2
+    - Sensitivity
+    - Sensitivity1
+    - Sensitivity2
+    - Short
+    - Short1
+    - Short2
+    - Short3
+    - Short4
+    - Short5
+    - Short6
+    - Slow
+    - Slow1
+    - Slow2
+    - Slow3
+    - Slow4
+    - Small
+    - Small1
+    - Small2
+    - Speed
+    - Speed1
+    - Speed2
+    - Typing
+    - Typing1
+    - Typing2
+    - Typing3
+    - UniversalAccess
+    - UniversalAccess1
+    - UniversalAccess2

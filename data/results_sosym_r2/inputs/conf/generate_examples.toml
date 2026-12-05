@@ -1,0 +1,17 @@
+# Same generator settings as apps/conf/generate_examples_config.toml (seed 82, six strategies).
+# m = |2-COV set|, as measured in data/results_sosym_r2/step2/evidence/step2-sampling-counts-and-2cov-times.json.
+[general]
+seed = 82
+output_dir = "data/results_sosym_r2/inputs/examples"
+verbose = false
+strategies = ["rs_1n", "rs_2n", "rs_3n", "rs_m", "2cov", "ff"]
+
+[[models]]
+path = "data/fms/decisional.uvl"
+n = 142
+m = 16
+
+[[models]]
+path = "data/fms/ubuntu-12.04.uvl"
+n = 267
+m = 18

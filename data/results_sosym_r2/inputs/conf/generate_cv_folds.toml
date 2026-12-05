@@ -1,0 +1,53 @@
+# Same settings as apps/conf/generate_cv_folds_config.toml (seed 82, three folds).
+[folds]
+seed = 82
+n_folds = 3
+output_dir = "data/results_sosym_r2/inputs/folds"
+
+[[models]]
+name = "decisional_rs_1n"
+examples = "data/results_sosym_r2/inputs/examples/decisional_rs_1n.json"
+
+[[models]]
+name = "decisional_rs_2n"
+examples = "data/results_sosym_r2/inputs/examples/decisional_rs_2n.json"
+
+[[models]]
+name = "decisional_rs_3n"
+examples = "data/results_sosym_r2/inputs/examples/decisional_rs_3n.json"
+
+[[models]]
+name = "decisional_rs_m"
+examples = "data/results_sosym_r2/inputs/examples/decisional_rs_m.json"
+
+[[models]]
+name = "decisional_2cov"
+examples = "data/results_sosym_r2/inputs/examples/decisional_2cov.json"
+
+[[models]]
+name = "decisional_ff"
+examples = "data/results_sosym_r2/inputs/examples/decisional_ff.json"
+
+[[models]]
+name = "ubuntu-12.04_rs_1n"
+examples = "data/results_sosym_r2/inputs/examples/ubuntu-12.04_rs_1n.json"
+
+[[models]]
+name = "ubuntu-12.04_rs_2n"
+examples = "data/results_sosym_r2/inputs/examples/ubuntu-12.04_rs_2n.json"
+
+[[models]]
+name = "ubuntu-12.04_rs_3n"
+examples = "data/results_sosym_r2/inputs/examples/ubuntu-12.04_rs_3n.json"
+
+[[models]]
+name = "ubuntu-12.04_rs_m"
+examples = "data/results_sosym_r2/inputs/examples/ubuntu-12.04_rs_m.json"
+
+[[models]]
+name = "ubuntu-12.04_2cov"
+examples = "data/results_sosym_r2/inputs/examples/ubuntu-12.04_2cov.json"
+
+[[models]]
+name = "ubuntu-12.04_ff"
+examples = "data/results_sosym_r2/inputs/examples/ubuntu-12.04_ff.json"

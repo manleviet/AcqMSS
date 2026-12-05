@@ -1,0 +1,11 @@
+[settings]
+output_dir = "data/results_sosym_r2/inputs/bias"
+output_format = "both"
+save_statistics = true
+verbose = false
+
+[[models]]
+config = "data/results_sosym_r2/inputs/bias-config/decisional.yaml"
+
+[[models]]
+config = "data/results_sosym_r2/inputs/bias-config/ubuntu-12.04.yaml"
