@@ -38,7 +38,7 @@ R1 is re-scored from its saved theories, with no re-learning (Phase 3). The P3 r
 
 | Item | Files touched | Tests that can fail | Acceptance check | Result files that change |
 |---|---|---|---|---|
-| **P1** | `conacq/eval/kb_comparator.py`, `conacq/eval/metrics.py`, `apps/run_compare.py` (summary skips None, provenance keys); None-safe readers in `apps/sosym_r1/paper_tables/{read_results,fragments_congen}.py`, `apps/sosym_r1/check_paper_tables.py`; `tests/test_semantic_scorer_positive_control.py` | P-uses-kb-side (fails on the current code); empty KB gives P None and F1 0; recall and the other tiers unchanged on stored folds | Phase 3 A1 + A2: all 168 cells reproduce `sosym_r1_precision_check.csv` (bg_root) to 1e-9; recall and the description and clause tiers identical over 252 folds | New `data/results_sosym_r2/r1_rescore/**`. The manuscript cells listed in Phase 3. R1 data unchanged. |
+| **P1** | `conacq/eval/kb_comparator.py`, `conacq/eval/metrics.py`, `apps/run_compare.py` (summary skips None, provenance keys); None-safe readers in `apps/sosym_r1/paper_tables/{read_results,fragments_congen}.py`, `apps/sosym_r1/check_paper_tables.py`; `tests/test_semantic_scorer_positive_control.py` | P-uses-kb-side (fails on the current code); empty KB gives P None and F1 0; recall and the other tiers unchanged on stored folds | Phase 3 A2: all 168 cells reproduce `7a827e6:sosym_r1_precision_check.csv` (bg_root) within 5e-5 (the CSV is rounded to 4 dp). Phase 3 A1: semantic recall and the description and clause tiers identical over the 244 usable folds. <!-- Gate edit 1, 2026-12-05 --> | New `data/results_sosym_r2/r1_rescore/**`. The manuscript cells listed in Phase 3. R1 data unchanged. |
 | **P2** | new `conacq/eval/theory_consistency.py`; `apps/run_compare.py` config mode (`compare_model_unified` fold loop, `compute_summary`); `CrossValidationFoldResult` + `fold_result_from_dict` (new optional field); paper-table readers, including accuracy, and gate | root-negating theory gives False; unusable fold not scored and `n_unusable` = 1; R1 unusable set equals the 8 diagnostic rows; a new ConGen run records the flag | Phase 3 A3: exactly the 8 SoSyM-R1 UNSAT folds; the flag survives resume (all ConGen 2cov, 0 positives); annotations as in Addendum 2 | Same as P1. New partials carry `consistent_with_root`. |
 | **P3** | `conacq/algorithms/quacq/{findc,quacq,sat_utils}.py`, `conacq/runners/quacq_runner.py`, `conacq/eval/{cross_validation,cv_partials}.py`, `apps/run_cv.py` (`quacq_variant` key); ported tests; new `apps/sosym_r2/{quacq_reproduction_gate,quacq_soundness}.py` | ported faithful-FindC tests; DIAG counters; variant recorded and restored; t11 golden; tracemalloc switch test | Reproduction gate: 8 of 8 units (KB1-KB4 × 2 modes, each with FindC calls > 0) equal the R1 fold exactly, on both the pre-port and post-port passes. Phase 5: 0 unsound, fallback clauses included. | `data/results_sosym_r2/findc_port/gate.json`; Phase 5 `data/results_sosym_r2/interactive/**` |
 
@@ -117,8 +117,16 @@ One reviewer concern was rejected: that the red set of 12 hsdag failures conflic
 - Claims checked by the red team and re-checked here: `run_compare.py:176-235/295-300`, `cross_validation.py:28-97`, `cv_partials.py:36,85,128-167`, `metrics.py:19,48,60,81-93`, `kb_comparator.py:282-334`; the R1 per-fold runtime of 61.2 h; the commits touching the port files; the expected-values commit 7a827e6.
 - Failed: 0 remaining after the edits.
 
+## Decisions after the plan gate (Cowork, 2026-12-05)
+- **Calendar (was open question 1):**
+  - This weekend (5-6 December) is available all day. Later weekends are not decided.
+  - The plan counts on weekday nights (17:30-08:00) plus this weekend.
+  - A shortfall is handled by the 2026-12-20 checkpoint in Phase 5.
+- **ConMin (was open question 2):** answered. ConMin is not re-scored in this effort, and that is accepted.
+  - `conacq/eval/conmin_slice_scorer.py` behaves as the P1 fix makes it.
+  - The Phase 1 report names the ConMin files the fix would affect on re-scoring. <!-- Gate edit 3 -->
+
 ## Open questions
-1. **Calendar:** P3 (about 205-335 h) plus S3 (about 16-55 h) does not fit by 2026-12-31 in weekday night windows alone (about 313 h). Are weekend days available for runs? If not, which part of P3 gives way first?
-2. **ConMin:** P1 also changes ConMin's semantic P (`conmin_slice_scorer.py:62`). The ConMin results are not re-scored here. Is that acceptable for this revision?
+None open at the plan gate.
 
 <!-- slug: sosym-r2-corrections-precision-gate-findc -->

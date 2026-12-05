@@ -39,6 +39,17 @@ Re-run both iterative modes (example_only and example_first) with faithful FindC
   - Resume refuses a partial whose `quacq_variant` differs from the run's (Phase 4).
   - The partials of unfinished cells are force-added (`git add -f`) when committed. <!-- Red team #5 -->
 
+## Run order and checkpoint (decided by Viet-Man, 2026-12-05) <!-- Gate edit 2 -->
+- **Order:**
+  1. the five Round 1 KBs (KB1-KB5);
+  2. then KB7 (decisional);
+  3. then KB6 (ubuntu).
+- **Measurement for the checkpoint:** the measured wall time of the first example_first folds on KB7 is recorded in `data/results_sosym_r2/interactive/kb7_first_folds_timing.json` as soon as they finish. It replaces the |B|-scaled estimate in the projection.
+- **Checkpoint on 2026-12-20:**
+  - Re-project the remaining Phase 5 work and S3, from measured fold times only, against the windows left before 2026-12-31.
+  - **If it does not fit,** the KB6/KB7 baseline scope is cut to fewer sampling strategies. The cut is stated in the article, the same way RS(2n)/RS(3n) are stated as not run for KB5.
+  - Which strategies are dropped is decided at the checkpoint, from the measured times, and recorded in this phase file.
+
 ## First-collapse snapshot
 - Every fold result carries the fields from the port (`quacq_runner.py`, ported fields about l.47-52):
   - `first_collapse_kb` (after Reduce);
