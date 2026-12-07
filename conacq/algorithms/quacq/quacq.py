@@ -38,9 +38,10 @@ class QuAcqResult:
     # Bias ids removed by the liveness band-aid (never learned, never refuted by the oracle).
     bandaid_dropped_ids: List[int] = field(default_factory=list)
     # Collapse handling (``QuAcq.collapse_fallback``): QuAcq stops at the first collapse (Δ = ∅);
-    # its state there is kept (Reduce applied) beside the continued run. ``fallback_configs`` are
-    # the negative queries whose ¬e⁻ was added as a fallback clause, one per collapse.
-    first_collapse_kb_ids: Optional[List[int]] = None
+    # its state there is kept beside the continued run, as learned: Reduce is NOT applied, the
+    # caller does that outside the run it times. ``fallback_configs`` are the negative queries
+    # whose ¬e⁻ was added as a fallback clause, one per collapse.
+    first_collapse_learned_ids: Optional[List[int]] = None
     first_collapse_n_queries: Optional[int] = None
     fallback_configs: List[Dict[str, bool]] = field(default_factory=list)
     learned_before_reduce_ids: List[int] = field(default_factory=list)
@@ -322,17 +323,13 @@ class QuAcq:
             set_bg=set_b,
             negation_map=negation_map
         )
-        first_kb = None
-        if first_collapse is not None:
-            _, first_kb = reduce.reduce(set_b_prime=first_collapse[0], set_neg_tv=[],
-                                        set_bg=set_b, negation_map=negation_map)
 
         self.result = QuAcqResult(
             kb_assumption_ids=kb,
             n_queries=n_queries,
             convergence_reason=convergence_reason,
             bandaid_dropped_ids=bandaid_dropped,
-            first_collapse_kb_ids=first_kb,
+            first_collapse_learned_ids=None if first_collapse is None else first_collapse[0],
             first_collapse_n_queries=None if first_collapse is None else first_collapse[1],
             fallback_configs=fallback_configs,
             learned_before_reduce_ids=list(learned_kb),

@@ -16,10 +16,11 @@ from typing import List, Dict, Optional, Tuple
 
 from conacq.example_generators import QueryProvider
 from explanation.api import build_checker, SolverBackend
-from profiling import profiler_session, ProfilerPreset
+from profiling import NullProfiler, profiler_session, ProfilerPreset
 from .base_runner import BaseRunResult, BaseRunner, start_memory_trace, stop_memory_trace
 from .metrics import QUACQ_METRICS, collect
 from ..algorithms import QuAcq
+from ..algorithms.acqmss.reduce import Reduce
 from ..algorithms.quacq.discriminating_generator import DiscriminatingGenerator
 from ..algorithms.quacq.findc import FindC
 from ..algorithms.quacq.task_preparation import QuAcqTaskInput
@@ -299,6 +300,9 @@ class QuAcqRunner(BaseRunner):
 
             profiler_snapshot = profiler.to_dict()
 
+            first_collapse_kb_ids = self._reduce_first_collapse(
+                task, result.first_collapse_learned_ids)
+
             # Diagnostic counters (cheap; read straight off the profiler, no extra SAT calls).
             diagnostics = {k: profiler.get_metric(k, 0) for k in (
                 'quacq_bandaid_drops', 'quacq_findc_unconfirmed', 'quacq_findc_pick_any',
@@ -330,9 +334,9 @@ class QuAcqRunner(BaseRunner):
                 diagnostics=diagnostics,
                 bandaid_dropped=[prepared.describe.get_description(i)
                                  for i in result.bandaid_dropped_ids],
-                first_collapse_kb=(None if result.first_collapse_kb_ids is None else
+                first_collapse_kb=(None if first_collapse_kb_ids is None else
                                    [prepared.describe.get_description(i)
-                                    for i in result.first_collapse_kb_ids]),
+                                    for i in first_collapse_kb_ids]),
                 first_collapse_n_queries=result.first_collapse_n_queries,
                 fallback_clauses=[[-self.model.name_to_id[f] if v else self.model.name_to_id[f]
                                    for f, v in sorted(cfg.items())]
@@ -348,6 +352,28 @@ class QuAcqRunner(BaseRunner):
                           len(result.kb_assumption_ids), result.n_queries, runtime_ms)
 
         return run_result
+
+    def _reduce_first_collapse(self, task, learned_ids: Optional[List[int]]
+                               ) -> Optional[List[int]]:
+        """Reduce the KB as it stood at the first collapse; None if the run had none.
+
+        Bookkeeping about the run, not part of it: called after the run's timer, memory
+        trace and metrics are closed, with its own checker and a NullProfiler, so no cost
+        the run reports includes it. The checker has none of the run's fallback clauses,
+        which Reduce never enables.
+        """
+        if learned_ids is None:
+            return None
+        checker = build_checker(
+            task, SolverBackend.from_flags(use_incremental=self.use_incremental),
+            self.solver_name, NullProfiler())
+        try:
+            _, kb_ids = Reduce(checker, NullProfiler()).reduce(
+                set_b_prime=learned_ids, set_neg_tv=[],
+                set_bg=task.set_b, negation_map=task.negation_map)
+            return kb_ids
+        finally:
+            checker.cleanup()
 
     def _deadline(self) -> Optional[float]:
         """Wall-clock guard expiry, or None when disabled.
