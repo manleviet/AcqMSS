@@ -1,0 +1,62 @@
+{
+ "cmd": [
+  "/Users/manleviet/Development/GitHub/AcqMSS/.venv/bin/python",
+  "-m",
+  "apps.run_cv",
+  "data/results_sosym_r2/congen/ubuntu-12.04/conf/run_cv_ubuntu-12.04_rs_2n.toml",
+  "-o",
+  "data/results_sosym_r2/congen/ubuntu-12.04",
+  "--phase-log",
+  "data/results_sosym_r2/congen/ubuntu-12.04/phases/rs_2n_fold0.jsonl",
+  "--folds",
+  "0"
+ ],
+ "start": "2026-12-06T02:39:27+01:00",
+ "before": {
+  "loadavg": [
+   2.9,
+   2.69,
+   3.0
+  ],
+  "top": [
+   "  PID  %CPU %MEM     ELAPSED COMM",
+   "61199 108.6  2.1    01:02:40 /System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/mediaanalysisd",
+   "13087   1.2  8.3 01-09:06:45 /Users/manleviet/Applications/PyCharm.app/Contents/MacOS/pycharm",
+   "  569   1.0  0.2 01-13:20:17 /System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/com.apple.DriverKit-AppleBCMWLAN",
+   "  684   0.8  0.1 01-13:20:09 /usr/libexec/trustd",
+   "22550   0.3  1.5 01-07:06:12 /Applications/Claude.app/Contents/MacOS/Claude",
+   "  425   0.3  0.0 01-13:20:19 /usr/sbin/notifyd",
+   "  505   0.3  0.1 01-13:20:18 /usr/libexec/symptomsd",
+   "  477   0.2  0.0 01-13:20:18 /usr/libexec/clocksyncd"
+  ],
+  "power": [
+   "Now drawing from 'AC Power'",
+   " -InternalBattery-0 (id=24576099)\t100%; charged; 0:00 remaining present: true"
+  ]
+ },
+ "end": "2026-12-06T04:53:11+01:00",
+ "wall_s": 8024.3,
+ "returncode": 0,
+ "after": {
+  "loadavg": [
+   1.4,
+   1.46,
+   1.4
+  ],
+  "top": [
+   "  PID  %CPU %MEM     ELAPSED COMM",
+   "  550   1.7  0.1 01-15:34:01 /usr/libexec/searchpartyd",
+   "  424   1.7  0.1 01-15:34:03 /usr/sbin/bluetoothd",
+   "  685   0.8  0.1 01-15:33:53 /usr/libexec/rapportd",
+   "  702   0.7  0.2 01-15:33:53 /usr/libexec/sharingd",
+   "  812   0.6  0.0 01-15:33:50 /usr/libexec/nearbyd",
+   " 2883   0.5  0.0 01-15:33:18 /usr/libexec/milod",
+   "  408   0.4  0.1 01-15:34:03 /usr/libexec/locationd",
+   "  477   0.2  0.0 01-15:34:02 /usr/libexec/clocksyncd"
+  ],
+  "power": [
+   "Now drawing from 'AC Power'",
+   " -InternalBattery-0 (id=24576099)\t100%; charged; 0:00 remaining present: true"
+  ]
+ }
+}

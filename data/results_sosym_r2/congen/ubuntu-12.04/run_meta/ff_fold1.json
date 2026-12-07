@@ -1,0 +1,62 @@
+{
+ "cmd": [
+  "/Users/manleviet/Development/GitHub/AcqMSS/.venv/bin/python",
+  "-m",
+  "apps.run_cv",
+  "data/results_sosym_r2/congen/ubuntu-12.04/conf/run_cv_ubuntu-12.04_ff.toml",
+  "-o",
+  "data/results_sosym_r2/congen/ubuntu-12.04",
+  "--phase-log",
+  "data/results_sosym_r2/congen/ubuntu-12.04/phases/ff_fold1.jsonl",
+  "--folds",
+  "1"
+ ],
+ "start": "2026-12-06T00:27:58+01:00",
+ "before": {
+  "loadavg": [
+   4.42,
+   4.46,
+   4.7
+  ],
+  "top": [
+   "  PID  %CPU %MEM     ELAPSED COMM",
+   "  758  90.7  0.2 01-11:08:40 /System/Library/PrivateFrameworks/CoreSuggestions.framework/Versions/A/Support/suggestd",
+   "  431   8.0  0.6 01-11:08:51 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+   "22592   7.1  5.4 01-04:54:41 /Applications/Claude.app/Contents/Frameworks/Claude Helper (Renderer).app/Contents/MacOS/Claude Helper (Renderer)",
+   "22550   4.2  2.0 01-04:54:44 /Applications/Claude.app/Contents/MacOS/Claude",
+   "  569   1.7  0.2 01-11:08:49 /System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/com.apple.DriverKit-AppleBCMWLAN",
+   "13087   1.5  4.9 01-06:55:17 /Users/manleviet/Applications/PyCharm.app/Contents/MacOS/pycharm",
+   "22556   1.3  0.4 01-04:54:42 /Applications/Claude.app/Contents/Frameworks/Claude Helper.app/Contents/MacOS/Claude Helper",
+   "  943   0.9  0.1 01-11:08:32 /System/Library/Input Methods/VietnameseIM.app/Contents/PlugIns/VIM_Extension.appex/Contents/MacOS/VIM_Extension"
+  ],
+  "power": [
+   "Now drawing from 'AC Power'",
+   " -InternalBattery-0 (id=24576099)\t100%; charged; 0:00 remaining present: true"
+  ]
+ },
+ "end": "2026-12-06T00:34:04+01:00",
+ "wall_s": 365.2,
+ "returncode": 0,
+ "after": {
+  "loadavg": [
+   3.74,
+   4.64,
+   4.7
+  ],
+  "top": [
+   "  PID  %CPU %MEM     ELAPSED COMM",
+   "  758  94.0  0.2 01-11:14:45 /System/Library/PrivateFrameworks/CoreSuggestions.framework/Versions/A/Support/suggestd",
+   "13087  50.4  8.4 01-07:01:22 /Users/manleviet/Applications/PyCharm.app/Contents/MacOS/pycharm",
+   "  431   0.6  0.5 01-11:14:56 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+   "  488   0.5  0.1 01-11:14:55 /usr/libexec/airportd",
+   " 3073   0.5  0.2 01-11:13:54 /Users/manleviet/Library/Application Support/JetBrains/Daemon/bundles/current/jetbrainsd.app/Contents/MacOS/jetbrainsd",
+   "  359   0.3  0.1 01-11:14:56 /usr/libexec/logd",
+   "57345   0.3  0.1       07:24 /usr/libexec/routined",
+   "  415   0.3  0.0 01-11:14:56 /usr/sbin/distnoted"
+  ],
+  "power": [
+   "Now drawing from 'AC Power'",
+   " -InternalBattery-0 (id=24576099)\t100%; charged; 0:00 remaining present: true"
+  ]
+ }
+}

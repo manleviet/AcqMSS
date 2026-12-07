@@ -1,0 +1,62 @@
+{
+ "cmd": [
+  "/Users/manleviet/Development/GitHub/AcqMSS/.venv/bin/python",
+  "-m",
+  "apps.run_cv",
+  "data/results_sosym_r2/congen/ubuntu-12.04/conf/run_cv_ubuntu-12.04_rs_2n.toml",
+  "-o",
+  "data/results_sosym_r2/congen/ubuntu-12.04",
+  "--phase-log",
+  "data/results_sosym_r2/congen/ubuntu-12.04/phases/rs_2n_fold2.jsonl",
+  "--folds",
+  "2"
+ ],
+ "start": "2026-12-06T07:06:23+01:00",
+ "before": {
+  "loadavg": [
+   1.1,
+   1.24,
+   1.35
+  ],
+  "top": [
+   "  PID  %CPU %MEM     ELAPSED COMM",
+   "    1   1.9  0.1 01-17:47:42 /sbin/launchd",
+   "  389   1.8  0.1 01-17:47:15 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds",
+   "  408   1.4  0.1 01-17:47:15 /usr/libexec/locationd",
+   "56202   1.3  0.1    06:48:48 /Users/manleviet/Development/GitHub/AcqMSS/.venv/bin/python",
+   "  518   1.0  0.4 01-17:47:14 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores",
+   "  425   1.0  0.0 01-17:47:15 /usr/sbin/notifyd",
+   "  401   0.8  0.1 01-17:47:15 /usr/libexec/opendirectoryd",
+   "  434   0.7  0.0 01-17:47:15 /usr/sbin/cfprefsd"
+  ],
+  "power": [
+   "Now drawing from 'AC Power'",
+   " -InternalBattery-0 (id=24576099)\t100%; charged; 0:00 remaining present: true"
+  ]
+ },
+ "end": "2026-12-06T09:18:10+01:00",
+ "wall_s": 7907.1,
+ "returncode": 0,
+ "after": {
+  "loadavg": [
+   1.75,
+   2.35,
+   2.35
+  ],
+  "top": [
+   "  PID  %CPU %MEM     ELAPSED COMM",
+   "  431   0.8  0.9 01-19:59:02 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+   "14014   0.7  3.0 01-15:44:29 /Users/manleviet/.local/bin/claude",
+   "13087   0.5 12.7 01-15:45:28 /Users/manleviet/Applications/PyCharm.app/Contents/MacOS/pycharm",
+   "  477   0.2  0.0 01-19:59:01 /usr/libexec/clocksyncd",
+   "  891   0.2  0.2 01-19:58:45 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.Networking.xpc/Contents/MacOS/com.apple.WebKit.Networking",
+   "  724   0.2  0.3 01-19:58:51 /System/Library/CoreServices/ControlCenter.app/Contents/MacOS/ControlCenter",
+   "22550   0.1  1.6 01-13:44:55 /Applications/Claude.app/Contents/MacOS/Claude",
+   "79540   0.0  0.0       03:36 /System/Library/Frameworks/Metal.framework/Versions/A/XPCServices/MTLCompilerService.xpc/Contents/MacOS/MTLCompilerService"
+  ],
+  "power": [
+   "Now drawing from 'AC Power'",
+   " -InternalBattery-0 (id=24576099)\t100%; charged; 0:00 remaining present: true"
+  ]
+ }
+}

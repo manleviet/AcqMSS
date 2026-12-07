@@ -1,0 +1,62 @@
+{
+ "cmd": [
+  "/Users/manleviet/Development/GitHub/AcqMSS/.venv/bin/python",
+  "-m",
+  "apps.run_cv",
+  "data/results_sosym_r2/congen/ubuntu-12.04/conf/run_cv_ubuntu-12.04_2cov.toml",
+  "-o",
+  "data/results_sosym_r2/congen/ubuntu-12.04",
+  "--phase-log",
+  "data/results_sosym_r2/congen/ubuntu-12.04/phases/2cov_fold1.jsonl",
+  "--folds",
+  "1"
+ ],
+ "start": "2026-12-06T00:17:51+01:00",
+ "before": {
+  "loadavg": [
+   13.51,
+   6.48,
+   5.16
+  ],
+  "top": [
+   "  PID  %CPU %MEM     ELAPSED COMM",
+   "56251  92.7  0.1       00:02 /System/Library/PrivateFrameworks/StreamingExtractor.framework/Versions/A/XPCServices/STExtractionService.privileged.xpc/Contents/MacOS/STExtractionService.privileged",
+   "  758  74.4  0.5 01-10:58:32 /System/Library/PrivateFrameworks/CoreSuggestions.framework/Versions/A/Support/suggestd",
+   "13087   7.9  8.1 01-06:45:09 /Users/manleviet/Applications/PyCharm.app/Contents/MacOS/pycharm",
+   "  431   7.0  0.6 01-10:58:43 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+   "  569   5.8  0.2 01-10:58:41 /System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/com.apple.DriverKit-AppleBCMWLAN",
+   "55878   4.1  0.1       00:42 /usr/libexec/nsurlsessiond",
+   "  442   3.5  0.1 01-10:58:43 /usr/libexec/runningboardd",
+   "56106   2.4  0.1       00:22 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared"
+  ],
+  "power": [
+   "Now drawing from 'AC Power'",
+   " -InternalBattery-0 (id=24576099)\t100%; charged; 0:00 remaining present: true"
+  ]
+ },
+ "end": "2026-12-06T00:18:07+01:00",
+ "wall_s": 15.3,
+ "returncode": 0,
+ "after": {
+  "loadavg": [
+   12.12,
+   6.51,
+   5.2
+  ],
+  "top": [
+   "  PID  %CPU %MEM     ELAPSED COMM",
+   "  758  81.5  0.5 01-10:58:48 /System/Library/PrivateFrameworks/CoreSuggestions.framework/Versions/A/Support/suggestd",
+   "13087  19.6  7.7 01-06:45:25 /Users/manleviet/Applications/PyCharm.app/Contents/MacOS/pycharm",
+   "  431  12.8  0.7 01-10:58:59 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+   "37097   1.9  0.2    05:19:14 /System/Library/CoreServices/Dock.app/Contents/XPCServices/DockHelper.xpc/Contents/MacOS/DockHelper",
+   "14014   1.9  2.1 01-06:44:26 /Users/manleviet/.local/bin/claude",
+   "56268   1.7  0.1       00:01 /System/Library/PrivateFrameworks/CascadeSets.framework/Versions/A/XPCServices/SetStoreUpdateService.xpc/Contents/MacOS/SetStoreUpdateService",
+   "47848   1.7  1.7    01:00:27 /System/Applications/Mail.app/Contents/MacOS/Mail",
+   "  688   1.6  0.2 01-10:58:49 /System/Library/CoreServices/MenuBarAgent.app/Contents/MacOS/MenuBarAgent"
+  ],
+  "power": [
+   "Now drawing from 'AC Power'",
+   " -InternalBattery-0 (id=24576099)\t100%; charged; 0:00 remaining present: true"
+  ]
+ }
+}

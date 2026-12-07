@@ -1,0 +1,62 @@
+{
+ "cmd": [
+  "/Users/manleviet/Development/GitHub/AcqMSS/.venv/bin/python",
+  "-m",
+  "apps.run_cv",
+  "data/results_sosym_r2/congen/ubuntu-12.04/conf/run_cv_ubuntu-12.04_rs_m.toml",
+  "-o",
+  "data/results_sosym_r2/congen/ubuntu-12.04",
+  "--phase-log",
+  "data/results_sosym_r2/congen/ubuntu-12.04/phases/rs_m_fold1.jsonl",
+  "--folds",
+  "1"
+ ],
+ "start": "2026-12-06T00:19:31+01:00",
+ "before": {
+  "loadavg": [
+   7.16,
+   6.5,
+   5.33
+  ],
+  "top": [
+   "  PID  %CPU %MEM     ELAPSED COMM",
+   "57005  58.0  0.1       00:01 /usr/libexec/findmybeaconingd",
+   "56999  51.6  0.2       00:02 /usr/libexec/searchpartyuseragent",
+   "57006  23.9  0.1       00:01 /System/Library/Frameworks/Contacts.framework/Support/contactsd",
+   "  670  16.8  0.2 01-11:00:13 /System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/cloudd",
+   " 4235  12.6  0.7 01-10:57:56 /System/Library/ExtensionKit/Extensions/TGOnDeviceInferenceProviderService.appex/Contents/MacOS/TGOnDeviceInferenceProviderService",
+   "  431  11.0  0.5 01-11:00:23 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+   "  402   8.1  0.1 01-11:00:23 /System/Library/PrivateFrameworks/ApplePushService.framework/apsd",
+   "  684   7.5  0.1 01-11:00:13 /usr/libexec/trustd"
+  ],
+  "power": [
+   "Now drawing from 'AC Power'",
+   " -InternalBattery-0 (id=24576099)\t100%; charged; 0:00 remaining present: true"
+  ]
+ },
+ "end": "2026-12-06T00:20:40+01:00",
+ "wall_s": 69.1,
+ "returncode": 0,
+ "after": {
+  "loadavg": [
+   5.2,
+   6.03,
+   5.25
+  ],
+  "top": [
+   "  PID  %CPU %MEM     ELAPSED COMM",
+   "  758  92.1  0.3 01-11:01:21 /System/Library/PrivateFrameworks/CoreSuggestions.framework/Versions/A/Support/suggestd",
+   "  431  16.4  0.5 01-11:01:32 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+   "56542   2.5  0.8       02:26 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent",
+   " 4235   2.2  0.2 01-10:59:05 /System/Library/ExtensionKit/Extensions/TGOnDeviceInferenceProviderService.appex/Contents/MacOS/TGOnDeviceInferenceProviderService",
+   "13087   1.7  3.6 01-06:47:58 /Users/manleviet/Applications/PyCharm.app/Contents/MacOS/pycharm",
+   "56537   1.7  0.4       02:27 /Applications/MarkEdit.app/Contents/MacOS/MarkEdit",
+   "  572   1.0  0.1 01-11:01:30 /usr/libexec/aned",
+   "  424   0.7  0.1 01-11:01:32 /usr/sbin/bluetoothd"
+  ],
+  "power": [
+   "Now drawing from 'AC Power'",
+   " -InternalBattery-0 (id=24576099)\t100%; charged; 0:00 remaining present: true"
+  ]
+ }
+}

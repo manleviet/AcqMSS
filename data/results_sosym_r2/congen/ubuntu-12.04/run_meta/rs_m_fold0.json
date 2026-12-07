@@ -1,0 +1,62 @@
+{
+ "cmd": [
+  "/Users/manleviet/Development/GitHub/AcqMSS/.venv/bin/python",
+  "-m",
+  "apps.run_cv",
+  "data/results_sosym_r2/congen/ubuntu-12.04/conf/run_cv_ubuntu-12.04_rs_m.toml",
+  "-o",
+  "data/results_sosym_r2/congen/ubuntu-12.04",
+  "--phase-log",
+  "data/results_sosym_r2/congen/ubuntu-12.04/phases/rs_m_fold0.jsonl",
+  "--folds",
+  "0"
+ ],
+ "start": "2026-12-06T00:18:23+01:00",
+ "before": {
+  "loadavg": [
+   12.94,
+   6.99,
+   5.39
+  ],
+  "top": [
+   "  PID  %CPU %MEM     ELAPSED COMM",
+   "  758  77.1  0.3 01-10:59:05 /System/Library/PrivateFrameworks/CoreSuggestions.framework/Versions/A/Support/suggestd",
+   "  431  22.3  0.5 01-10:59:16 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+   " 2801  15.2  0.6 01-10:58:44 /System/Library/ExtensionKit/Extensions/TGOnDeviceInferenceProviderService.appex/Contents/MacOS/TGOnDeviceInferenceProviderService",
+   "13087  10.3  6.0 01-06:45:42 /Users/manleviet/Applications/PyCharm.app/Contents/MacOS/pycharm",
+   "51478   8.1  0.1       26:44 /System/Library/PrivateFrameworks/ModelCatalogRuntime.framework/Versions/A/modelcatalogd",
+   "  638   3.2  0.1 01-10:59:10 /usr/libexec/modelmanagerd",
+   "  734   3.0  0.2 01-10:59:05 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/corespotlightd",
+   "56542   2.8  1.0       00:10 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent"
+  ],
+  "power": [
+   "Now drawing from 'AC Power'",
+   " -InternalBattery-0 (id=24576099)\t100%; charged; 0:00 remaining present: true"
+  ]
+ },
+ "end": "2026-12-06T00:19:31+01:00",
+ "wall_s": 67.4,
+ "returncode": 0,
+ "after": {
+  "loadavg": [
+   7.16,
+   6.5,
+   5.33
+  ],
+  "top": [
+   "  PID  %CPU %MEM     ELAPSED COMM",
+   "56999  65.1  0.2       00:02 /usr/libexec/searchpartyuseragent",
+   "57005  58.5  0.1       00:01 /usr/libexec/findmybeaconingd",
+   "57006  28.6  0.1       00:01 /System/Library/Frameworks/Contacts.framework/Support/contactsd",
+   " 4235  18.2  0.7 01-10:57:56 /System/Library/ExtensionKit/Extensions/TGOnDeviceInferenceProviderService.appex/Contents/MacOS/TGOnDeviceInferenceProviderService",
+   "  431  16.5  0.5 01-11:00:23 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+   "  670  14.5  0.2 01-11:00:13 /System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/cloudd",
+   "57000   8.6  0.1       00:02 /usr/libexec/findmydevice-user-agent",
+   "  684   7.0  0.1 01-11:00:13 /usr/libexec/trustd"
+  ],
+  "power": [
+   "Now drawing from 'AC Power'",
+   " -InternalBattery-0 (id=24576099)\t100%; charged; 0:00 remaining present: true"
+  ]
+ }
+}

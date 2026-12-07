@@ -1,0 +1,19 @@
+# S3 (SoSyM R2): ConGen CV on ubuntu-12.04 (KB6), strategy rs_1n, same settings as KB7 (data/results_sosym_r2/congen/decisional)
+[general]
+seed = 42
+output_dir = "data/results_sosym_r2/congen/ubuntu-12.04"
+verbose = false
+
+[evaluation]
+algorithm = "congen"
+n_folds = 3
+solver_name = "glucose4"
+solver_mode = "incremental"
+shuffle_bias = true
+
+[[models]]
+name = "ubuntu-12.04_rs_1n"
+oracle = "data/fms/ubuntu-12.04.uvl"
+bias = "data/results_sosym_r2/inputs/bias/ubuntu-12.04-bias.json"
+examples = "data/results_sosym_r2/inputs/examples/ubuntu-12.04_rs_1n.json"
+folds_path = "data/results_sosym_r2/inputs/folds/ubuntu-12.04_rs_1n_folds.json"

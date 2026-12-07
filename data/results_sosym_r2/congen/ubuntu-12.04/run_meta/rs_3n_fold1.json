@@ -1,0 +1,62 @@
+{
+ "cmd": [
+  "/Users/manleviet/Development/GitHub/AcqMSS/.venv/bin/python",
+  "-m",
+  "apps.run_cv",
+  "data/results_sosym_r2/congen/ubuntu-12.04/conf/run_cv_ubuntu-12.04_rs_3n.toml",
+  "-o",
+  "data/results_sosym_r2/congen/ubuntu-12.04",
+  "--phase-log",
+  "data/results_sosym_r2/congen/ubuntu-12.04/phases/rs_3n_fold1.jsonl",
+  "--folds",
+  "1"
+ ],
+ "start": "2026-12-06T19:21:33+01:00",
+ "before": {
+  "loadavg": [
+   3.16,
+   2.23,
+   1.93
+  ],
+  "top": [
+   "  PID  %CPU %MEM     ELAPSED COMM",
+   "61199  82.7  1.5    17:44:46 /System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/mediaanalysisd",
+   "14014  22.2  2.9 02-01:47:52 /Users/manleviet/.local/bin/claude",
+   "13087  18.0 11.3 02-01:48:51 /Users/manleviet/Applications/PyCharm.app/Contents/MacOS/pycharm",
+   " 5607  17.4  0.2       00:00 (Python)",
+   " 5606  14.9  0.2       00:00 (Python)",
+   " 5605  14.5  0.2       00:00 (Python)",
+   " 5614   8.1  0.1       00:00 uv",
+   "  431   6.8  0.6 02-06:02:25 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer"
+  ],
+  "power": [
+   "Now drawing from 'AC Power'",
+   " -InternalBattery-0 (id=24576099)\t100%; charged; 0:00 remaining present: true"
+  ]
+ },
+ "end": "2026-12-07T00:02:48+01:00",
+ "wall_s": 16875.1,
+ "returncode": 0,
+ "after": {
+  "loadavg": [
+   3.33,
+   3.46,
+   3.31
+  ],
+  "top": [
+   "  PID  %CPU %MEM     ELAPSED COMM",
+   "61199  86.0  1.4    22:26:01 /System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/mediaanalysisd",
+   "  431  20.9  0.6 02-10:43:40 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+   "22592  16.2  6.2 02-04:29:30 /Applications/Claude.app/Contents/Frameworks/Claude Helper (Renderer).app/Contents/MacOS/Claude Helper (Renderer)",
+   "22550   7.6  2.0 02-04:29:33 /Applications/Claude.app/Contents/MacOS/Claude",
+   "22556   3.4  0.5 02-04:29:31 /Applications/Claude.app/Contents/Frameworks/Claude Helper.app/Contents/MacOS/Claude Helper",
+   "  688   2.7  0.2 02-10:43:30 /System/Library/CoreServices/MenuBarAgent.app/Contents/MacOS/MenuBarAgent",
+   "17141   2.0  0.1       06:48 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+   " 3019   1.5  0.0 02-10:42:46 /System/Library/CoreServices/UniversalControl.app/Contents/MacOS/UniversalControl"
+  ],
+  "power": [
+   "Now drawing from 'AC Power'",
+   " -InternalBattery-0 (id=24576099)\t100%; charged; 0:00 remaining present: true"
+  ]
+ }
+}

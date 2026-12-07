@@ -1,0 +1,62 @@
+{
+ "cmd": [
+  "/Users/manleviet/Development/GitHub/AcqMSS/.venv/bin/python",
+  "-m",
+  "apps.run_cv",
+  "data/results_sosym_r2/congen/ubuntu-12.04/conf/run_cv_ubuntu-12.04_rs_2n.toml",
+  "-o",
+  "data/results_sosym_r2/congen/ubuntu-12.04",
+  "--phase-log",
+  "data/results_sosym_r2/congen/ubuntu-12.04/phases/rs_2n_fold1.jsonl",
+  "--folds",
+  "1"
+ ],
+ "start": "2026-12-06T04:53:11+01:00",
+ "before": {
+  "loadavg": [
+   1.4,
+   1.46,
+   1.4
+  ],
+  "top": [
+   "  PID  %CPU %MEM     ELAPSED COMM",
+   "  389   1.0  0.1 01-15:34:03 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds",
+   "  550   1.0  0.1 01-15:34:01 /usr/libexec/searchpartyd",
+   "  424   1.0  0.1 01-15:34:03 /usr/sbin/bluetoothd",
+   "56202   0.8  0.1    04:35:36 /Users/manleviet/Development/GitHub/AcqMSS/.venv/bin/python",
+   "  518   0.7  0.4 01-15:34:02 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores",
+   "69406   0.6  0.1       00:49 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+   "  569   0.4  0.2 01-15:34:01 /System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/com.apple.DriverKit-AppleBCMWLAN",
+   "  685   0.4  0.1 01-15:33:53 /usr/libexec/rapportd"
+  ],
+  "power": [
+   "Now drawing from 'AC Power'",
+   " -InternalBattery-0 (id=24576099)\t100%; charged; 0:00 remaining present: true"
+  ]
+ },
+ "end": "2026-12-06T07:06:23+01:00",
+ "wall_s": 7991.6,
+ "returncode": 0,
+ "after": {
+  "loadavg": [
+   1.1,
+   1.24,
+   1.35
+  ],
+  "top": [
+   "  PID  %CPU %MEM     ELAPSED COMM",
+   "  408   2.4  0.1 01-17:47:15 /usr/libexec/locationd",
+   "  721   0.7  0.5 01-17:47:04 /Applications/Warp.app/Contents/MacOS/stable",
+   "94905   0.3  0.1    17:42:39 /usr/libexec/PerfPowerServices",
+   "  569   0.2  0.2 01-17:47:13 /System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/com.apple.DriverKit-AppleBCMWLAN",
+   "  477   0.2  0.0 01-17:47:14 /usr/libexec/clocksyncd",
+   "14014   0.2  1.6 01-13:32:42 /Users/manleviet/.local/bin/claude",
+   "  523   0.2  0.1 01-17:47:14 /usr/sbin/mDNSResponder",
+   "  724   0.2  0.3 01-17:47:04 /System/Library/CoreServices/ControlCenter.app/Contents/MacOS/ControlCenter"
+  ],
+  "power": [
+   "Now drawing from 'AC Power'",
+   " -InternalBattery-0 (id=24576099)\t100%; charged; 0:00 remaining present: true"
+  ]
+ }
+}

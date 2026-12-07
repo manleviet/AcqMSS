@@ -1,0 +1,62 @@
+{
+ "cmd": [
+  "/Users/manleviet/Development/GitHub/AcqMSS/.venv/bin/python",
+  "-m",
+  "apps.run_cv",
+  "data/results_sosym_r2/congen/ubuntu-12.04/conf/run_cv_ubuntu-12.04_ff.toml",
+  "-o",
+  "data/results_sosym_r2/congen/ubuntu-12.04",
+  "--phase-log",
+  "data/results_sosym_r2/congen/ubuntu-12.04/phases/ff_fold2.jsonl",
+  "--folds",
+  "2"
+ ],
+ "start": "2026-12-06T00:34:04+01:00",
+ "before": {
+  "loadavg": [
+   3.74,
+   4.64,
+   4.7
+  ],
+  "top": [
+   "  PID  %CPU %MEM     ELAPSED COMM",
+   "  758  94.0  0.2 01-11:14:45 /System/Library/PrivateFrameworks/CoreSuggestions.framework/Versions/A/Support/suggestd",
+   "13087  50.4  8.4 01-07:01:22 /Users/manleviet/Applications/PyCharm.app/Contents/MacOS/pycharm",
+   "  431   0.6  0.5 01-11:14:56 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+   "  488   0.5  0.1 01-11:14:55 /usr/libexec/airportd",
+   " 3073   0.5  0.2 01-11:13:54 /Users/manleviet/Library/Application Support/JetBrains/Daemon/bundles/current/jetbrainsd.app/Contents/MacOS/jetbrainsd",
+   "  359   0.3  0.1 01-11:14:56 /usr/libexec/logd",
+   "57345   0.3  0.1       07:24 /usr/libexec/routined",
+   "  415   0.3  0.0 01-11:14:56 /usr/sbin/distnoted"
+  ],
+  "power": [
+   "Now drawing from 'AC Power'",
+   " -InternalBattery-0 (id=24576099)\t100%; charged; 0:00 remaining present: true"
+  ]
+ },
+ "end": "2026-12-06T00:40:24+01:00",
+ "wall_s": 380.4,
+ "returncode": 0,
+ "after": {
+  "loadavg": [
+   3.17,
+   3.7,
+   4.21
+  ],
+  "top": [
+   "  PID  %CPU %MEM     ELAPSED COMM",
+   "  758  90.7  0.3 01-11:21:05 /System/Library/PrivateFrameworks/CoreSuggestions.framework/Versions/A/Support/suggestd",
+   "  431   7.2  0.7 01-11:21:16 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+   "58122   3.6  0.9       00:09 /System/Applications/Calendar.app/Contents/MacOS/Calendar",
+   "  670   1.5  0.2 01-11:21:06 /System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/cloudd",
+   "  424   0.8  0.1 01-11:21:16 /usr/sbin/bluetoothd",
+   "57019   0.7  0.1       20:52 /System/Cryptexes/App/usr/libexec/SafariBookmarksSyncAgent",
+   " 3073   0.6  0.2 01-11:20:14 /Users/manleviet/Library/Application Support/JetBrains/Daemon/bundles/current/jetbrainsd.app/Contents/MacOS/jetbrainsd",
+   "  435   0.6  0.2 01-11:21:16 /System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow"
+  ],
+  "power": [
+   "Now drawing from 'AC Power'",
+   " -InternalBattery-0 (id=24576099)\t100%; charged; 0:00 remaining present: true"
+  ]
+ }
+}

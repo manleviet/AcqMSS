@@ -1,0 +1,62 @@
+{
+ "cmd": [
+  "/Users/manleviet/Development/GitHub/AcqMSS/.venv/bin/python",
+  "-m",
+  "apps.run_cv",
+  "data/results_sosym_r2/congen/ubuntu-12.04/conf/run_cv_ubuntu-12.04_rs_3n.toml",
+  "-o",
+  "data/results_sosym_r2/congen/ubuntu-12.04",
+  "--phase-log",
+  "data/results_sosym_r2/congen/ubuntu-12.04/phases/rs_3n_fold0.jsonl",
+  "--folds",
+  "0"
+ ],
+ "start": "2026-12-06T09:18:10+01:00",
+ "before": {
+  "loadavg": [
+   1.75,
+   2.35,
+   2.35
+  ],
+  "top": [
+   "  PID  %CPU %MEM     ELAPSED COMM",
+   "  389   1.2  0.1 01-19:59:02 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds",
+   "14014   0.7  3.0 01-15:44:29 /Users/manleviet/.local/bin/claude",
+   "13087   0.5 12.7 01-15:45:28 /Users/manleviet/Applications/PyCharm.app/Contents/MacOS/pycharm",
+   "  431   0.5  0.9 01-19:59:02 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+   "  364   0.4  0.0 01-19:59:02 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A/Support/fseventsd",
+   "  425   0.4  0.0 01-19:59:02 /usr/sbin/notifyd",
+   "  891   0.2  0.2 01-19:58:45 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.Networking.xpc/Contents/MacOS/com.apple.WebKit.Networking",
+   "  477   0.2  0.0 01-19:59:01 /usr/libexec/clocksyncd"
+  ],
+  "power": [
+   "Now drawing from 'AC Power'",
+   " -InternalBattery-0 (id=24576099)\t100%; charged; 0:00 remaining present: true"
+  ]
+ },
+ "end": "2026-12-06T13:50:42+01:00",
+ "wall_s": 16352.2,
+ "returncode": 0,
+ "after": {
+  "loadavg": [
+   1.64,
+   1.65,
+   1.74
+  ],
+  "top": [
+   "  PID  %CPU %MEM     ELAPSED COMM",
+   " 2939   4.0  1.8 02-00:30:47 /Applications/JetBrains Toolbox.app/Contents/MacOS/jetbrains-toolbox",
+   "  389   0.4  0.1 02-00:31:34 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds",
+   "  408   0.3  0.1 02-00:31:34 /usr/libexec/locationd",
+   "  518   0.2  0.9 02-00:31:33 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores",
+   "  724   0.2  0.3 02-00:31:23 /System/Library/CoreServices/ControlCenter.app/Contents/MacOS/ControlCenter",
+   "91515   0.2  0.1       00:12 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+   "  477   0.2  0.0 02-00:31:33 /usr/libexec/clocksyncd",
+   "22550   0.1  1.5 01-18:17:27 /Applications/Claude.app/Contents/MacOS/Claude"
+  ],
+  "power": [
+   "Now drawing from 'AC Power'",
+   " -InternalBattery-0 (id=24576099)\t100%; charged; 0:00 remaining present: true"
+  ]
+ }
+}

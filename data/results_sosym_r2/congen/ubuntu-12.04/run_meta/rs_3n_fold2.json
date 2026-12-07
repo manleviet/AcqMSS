@@ -1,0 +1,62 @@
+{
+ "cmd": [
+  "/Users/manleviet/Development/GitHub/AcqMSS/.venv/bin/python",
+  "-m",
+  "apps.run_cv",
+  "data/results_sosym_r2/congen/ubuntu-12.04/conf/run_cv_ubuntu-12.04_rs_3n.toml",
+  "-o",
+  "data/results_sosym_r2/congen/ubuntu-12.04",
+  "--phase-log",
+  "data/results_sosym_r2/congen/ubuntu-12.04/phases/rs_3n_fold2.jsonl",
+  "--folds",
+  "2"
+ ],
+ "start": "2026-12-07T01:37:44+01:00",
+ "before": {
+  "loadavg": [
+   3.06,
+   2.56,
+   2.81
+  ],
+  "top": [
+   "  PID  %CPU %MEM     ELAPSED COMM",
+   "13087  49.7  8.8 02-08:05:02 /Users/manleviet/Applications/PyCharm.app/Contents/MacOS/pycharm",
+   "    1  43.8  0.1 02-12:19:03 /sbin/launchd",
+   "14014  31.3  2.5 02-08:04:03 /Users/manleviet/.local/bin/claude",
+   "25536  18.7  0.2       00:00 /Library/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python",
+   "25538  18.2  0.2       00:00 /Library/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python",
+   "  431  15.7  0.7 02-12:18:36 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+   "25537  15.0  0.2       00:00 /Library/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python",
+   "  721  10.4  0.5 02-12:18:25 /Applications/Warp.app/Contents/MacOS/stable"
+  ],
+  "power": [
+   "Now drawing from 'AC Power'",
+   " -InternalBattery-0 (id=24576099)\t100%; charged; 0:00 remaining present: true"
+  ]
+ },
+ "end": "2026-12-07T06:22:18+01:00",
+ "wall_s": 17073.4,
+ "returncode": 0,
+ "after": {
+  "loadavg": [
+   1.53,
+   1.47,
+   1.38
+  ],
+  "top": [
+   "  PID  %CPU %MEM     ELAPSED COMM",
+   "13087   8.8  7.8 02-12:49:36 /Users/manleviet/Applications/PyCharm.app/Contents/MacOS/pycharm",
+   "  569   0.8  0.2 02-17:03:08 /System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/com.apple.DriverKit-AppleBCMWLAN",
+   "  724   0.2  0.3 02-17:02:59 /System/Library/CoreServices/ControlCenter.app/Contents/MacOS/ControlCenter",
+   "  389   0.2  0.1 02-17:03:10 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds",
+   "  488   0.2  0.2 02-17:03:09 /usr/libexec/airportd",
+   "36777   0.2  0.1       00:04 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+   "  477   0.2  0.0 02-17:03:09 /usr/libexec/clocksyncd",
+   "  359   0.1  0.2 02-17:03:10 /usr/libexec/logd"
+  ],
+  "power": [
+   "Now drawing from 'AC Power'",
+   " -InternalBattery-0 (id=24576099)\t100%; charged; 0:00 remaining present: true"
+  ]
+ }
+}

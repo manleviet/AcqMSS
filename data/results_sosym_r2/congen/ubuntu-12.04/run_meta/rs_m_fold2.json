@@ -1,0 +1,62 @@
+{
+ "cmd": [
+  "/Users/manleviet/Development/GitHub/AcqMSS/.venv/bin/python",
+  "-m",
+  "apps.run_cv",
+  "data/results_sosym_r2/congen/ubuntu-12.04/conf/run_cv_ubuntu-12.04_rs_m.toml",
+  "-o",
+  "data/results_sosym_r2/congen/ubuntu-12.04",
+  "--phase-log",
+  "data/results_sosym_r2/congen/ubuntu-12.04/phases/rs_m_fold2.jsonl",
+  "--folds",
+  "2"
+ ],
+ "start": "2026-12-06T00:20:40+01:00",
+ "before": {
+  "loadavg": [
+   5.2,
+   6.03,
+   5.25
+  ],
+  "top": [
+   "  PID  %CPU %MEM     ELAPSED COMM",
+   "  758  92.1  0.3 01-11:01:21 /System/Library/PrivateFrameworks/CoreSuggestions.framework/Versions/A/Support/suggestd",
+   "  431  16.4  0.5 01-11:01:32 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+   "56542   2.5  0.8       02:26 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent",
+   " 4235   2.2  0.2 01-10:59:05 /System/Library/ExtensionKit/Extensions/TGOnDeviceInferenceProviderService.appex/Contents/MacOS/TGOnDeviceInferenceProviderService",
+   "13087   1.7  3.7 01-06:47:58 /Users/manleviet/Applications/PyCharm.app/Contents/MacOS/pycharm",
+   "56537   1.7  0.4       02:27 /Applications/MarkEdit.app/Contents/MacOS/MarkEdit",
+   "  572   1.0  0.1 01-11:01:30 /usr/libexec/aned",
+   "  424   0.7  0.1 01-11:01:32 /usr/sbin/bluetoothd"
+  ],
+  "power": [
+   "Now drawing from 'AC Power'",
+   " -InternalBattery-0 (id=24576099)\t100%; charged; 0:00 remaining present: true"
+  ]
+ },
+ "end": "2026-12-06T00:21:52+01:00",
+ "wall_s": 72.2,
+ "returncode": 0,
+ "after": {
+  "loadavg": [
+   4.66,
+   5.73,
+   5.19
+  ],
+  "top": [
+   "  PID  %CPU %MEM     ELAPSED COMM",
+   "  758  87.1  0.2 01-11:02:33 /System/Library/PrivateFrameworks/CoreSuggestions.framework/Versions/A/Support/suggestd",
+   "  431  23.0  0.5 01-11:02:44 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+   "13087  14.8  4.4 01-06:49:10 /Users/manleviet/Applications/PyCharm.app/Contents/MacOS/pycharm",
+   "56537   1.7  0.4       03:39 /Applications/MarkEdit.app/Contents/MacOS/MarkEdit",
+   "56542   1.5  0.8       03:38 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent",
+   "  424   0.8  0.1 01-11:02:44 /usr/sbin/bluetoothd",
+   "56543   0.7  0.2       03:38 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.GPU.xpc/Contents/MacOS/com.apple.WebKit.GPU",
+   "  569   0.4  0.2 01-11:02:42 /System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/com.apple.DriverKit-AppleBCMWLAN"
+  ],
+  "power": [
+   "Now drawing from 'AC Power'",
+   " -InternalBattery-0 (id=24576099)\t100%; charged; 0:00 remaining present: true"
+  ]
+ }
+}
