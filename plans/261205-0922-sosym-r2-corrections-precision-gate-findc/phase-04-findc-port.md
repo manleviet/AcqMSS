@@ -1,7 +1,7 @@
 ---
 phase: 4
 title: "Phase 4: Port faithful FindC + reproduction gate (P3 code)"
-status: todo
+status: done
 priority: P1
 effort: "6h"
 dependencies: []
