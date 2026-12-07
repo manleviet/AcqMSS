@@ -450,12 +450,15 @@ if not (_SIBLINGS / 'measure_corrected_gap_table.py').exists():
 sys.path.insert(0, str(_SIBLINGS))
 from measure_corrected_gap_table import (  # noqa: E402
     TREES, STEMS, SAMPLINGS, MODES, cell, collapsed, published)
+# Read BEFORE the override below: afterwards the sibling's own path is gone, and the check
+# would only compare --tree with itself.
+new_trees = {TREES['new'], TREE}
 TREES['new'] = TREE   # the corrected side is the tree under test
 
 check('OLD tree is data/results', str(TREES['old'].relative_to(REPO)), 'data/results')
 # relpath, not relative_to: a --tree copy elsewhere must report here, not abort the run.
-check('NEW tree is data/results_sosym_r1',
-      os.path.relpath(TREES['new'], REPO), 'data/results_sosym_r1')
+check('NEW tree is data/results_sosym_r1, here and in the sibling module',
+      sorted(os.path.relpath(t, REPO) for t in new_trees), ['data/results_sosym_r1'])
 
 new_cells = [(st_, sm) for st_ in STEMS for sm in SAMPLINGS
              if all(cell(TREES['new'], st_, sm, m) for m in MODES)]
