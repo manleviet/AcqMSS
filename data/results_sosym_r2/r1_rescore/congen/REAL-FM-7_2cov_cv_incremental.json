@@ -488,7 +488,7 @@
       "evaluation": {
         "usable": false,
         "unusable_reason": "inconsistent_with_root",
-        "scorer_commit": "466ce58234abb56c4e74f365d23bd2755aa0a8e8"
+        "scorer_commit": "e045dd842fa354c526a24446bf8a32e2325fe2cf"
       }
     },
     {
@@ -967,7 +967,7 @@
       "evaluation": {
         "usable": false,
         "unusable_reason": "inconsistent_with_root",
-        "scorer_commit": "466ce58234abb56c4e74f365d23bd2755aa0a8e8"
+        "scorer_commit": "e045dd842fa354c526a24446bf8a32e2325fe2cf"
       }
     },
     {
@@ -1440,7 +1440,7 @@
       "evaluation": {
         "usable": false,
         "unusable_reason": "inconsistent_with_root",
-        "scorer_commit": "466ce58234abb56c4e74f365d23bd2755aa0a8e8"
+        "scorer_commit": "e045dd842fa354c526a24446bf8a32e2325fe2cf"
       }
     }
   ],
@@ -1522,12 +1522,12 @@
         "std": null
       },
       "recall": {
-        "mean": 0.0,
-        "std": 0.0
+        "mean": null,
+        "std": null
       },
       "f1_score": {
-        "mean": 0.0,
-        "std": 0.0
+        "mean": null,
+        "std": null
       },
       "n_precision_defined": 0
     },
@@ -1537,12 +1537,12 @@
         "std": null
       },
       "recall": {
-        "mean": 0.0,
-        "std": 0.0
+        "mean": null,
+        "std": null
       },
       "f1_score": {
-        "mean": 0.0,
-        "std": 0.0
+        "mean": null,
+        "std": null
       },
       "n_precision_defined": 0
     },
@@ -1552,12 +1552,12 @@
         "std": null
       },
       "recall": {
-        "mean": 0.0,
-        "std": 0.0
+        "mean": null,
+        "std": null
       },
       "f1_score": {
-        "mean": 0.0,
-        "std": 0.0
+        "mean": null,
+        "std": null
       },
       "n_precision_defined": 0
     },
