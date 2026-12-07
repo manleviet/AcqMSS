@@ -176,8 +176,11 @@ def compute_summary(data: dict, strategies: List[ComparationStrategy]) -> dict:
 
     A fold whose precision is undefined (semantic tier, empty KB) is left out of the P
     mean only; ``n_precision_defined`` says how many folds the P mean is over. With none
-    defined, P is None rather than 0.0, which would read as a measured zero.
+    defined, P is None rather than 0.0, which would read as a measured zero. The same
+    holds for R and F1 when no fold is scored at all, as in a cell whose every fold is
+    unusable.
     """
+    undefined = {'mean': None, 'std': None}
     summary = {}
     folds = data.get('folds', [])
     for strategy in strategies:
@@ -192,10 +195,9 @@ def compute_summary(data: dict, strategies: List[ComparationStrategy]) -> dict:
                 recalls.append(m.get('recall', 0.0))
                 f1s.append(m.get('f1_score', 0.0))
         summary[key] = {
-            'precision': (_mean_std(precisions) if precisions
-                          else {'mean': None, 'std': None}),
-            'recall': _mean_std(recalls),
-            'f1_score': _mean_std(f1s),
+            'precision': _mean_std(precisions) if precisions else dict(undefined),
+            'recall': _mean_std(recalls) if recalls else dict(undefined),
+            'f1_score': _mean_std(f1s) if f1s else dict(undefined),
             'n_precision_defined': len(precisions),
         }
     # Attainment counts, not a mean: a rate over 3 folds is less readable than "1/3",
@@ -292,11 +294,10 @@ def compare_model_unified(model, strategies):
             if not isinstance(vals, dict) or 'precision' not in vals:
                 continue
             p, r, f1 = vals['precision'], vals['recall'], vals['f1_score']
-            logger.debug("    Summary(%s): "
-                         "P=%s+/-%s (n=%d), R=%.4f+/-%.4f, F1=%.4f+/-%.4f",
+            logger.debug("    Summary(%s): P=%s+/-%s (n=%d), R=%s+/-%s, F1=%s+/-%s",
                          key, _fmt_rate(p['mean']), _fmt_rate(p['std']),
-                         vals['n_precision_defined'], r['mean'], r['std'],
-                         f1['mean'], f1['std'])
+                         vals['n_precision_defined'], _fmt_rate(r['mean']),
+                         _fmt_rate(r['std']), _fmt_rate(f1['mean']), _fmt_rate(f1['std']))
 
         # Write back (idempotent)
         write_json_atomic(cv_file, data)

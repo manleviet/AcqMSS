@@ -12,10 +12,10 @@ from pathlib import Path
 
 import pytest
 
-from apps.run_compare import run_config_mode, theory_is_usable
+from apps.run_compare import compute_summary, get_strategies, run_config_mode, theory_is_usable
 from conacq.bias import BiasIO
 from conacq.eval.cv_partials import load_partials, partial_filename
-from conacq.eval.theory_consistency import consistent_with_root, is_usable
+from conacq.eval.theory_consistency import consistent_with_root, is_usable, unusable_evaluation
 from tests.resource_paths import DATA_DIR, REPO_ROOT
 
 ENABLED_TESTS = {
@@ -23,6 +23,7 @@ ENABLED_TESTS = {
     'unusable_fold_not_scored': True,
     'r1_unusable_folds': True,
     'new_run_records_consistency': True,
+    'all_unusable_summary_undefined': True,
 }
 
 R1 = DATA_DIR / 'results_sosym_r1'
@@ -93,6 +94,19 @@ kb_dir = "{cv_file}"
                 f'{tier} {key}'
         assert summary[tier]['n_precision_defined'] == 1
     assert summary['exact_equiv']['scored'] == 1
+
+
+@pytest.mark.skipif(not ENABLED_TESTS['all_unusable_summary_undefined'], reason="disabled")
+def test_summary_of_an_all_unusable_cell_is_undefined_not_zero():
+    """Every fold unusable: P, R and F1 are all undefined. A 0.0 would read as measured."""
+    folds = [{'fold_index': i, 'evaluation': unusable_evaluation('test')} for i in range(3)]
+    summary = compute_summary({'folds': folds}, get_strategies('all'))
+    assert summary['n_unusable'] == 3
+    for tier in ('description', 'clause', 'semantic'):
+        for key in ('precision', 'recall', 'f1_score'):
+            assert summary[tier][key] == {'mean': None, 'std': None}, f'{tier} {key}'
+        assert summary[tier]['n_precision_defined'] == 0
+    assert summary['exact_equiv'] == {'attained': 0, 'scored': 0}
 
 
 def _unit_of(path: Path) -> tuple:
