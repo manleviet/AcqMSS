@@ -69,3 +69,23 @@ The probe's per-strategy |E-| comes from the sampling rules, not from generated 
 rs_* exactly (max(1, total // 10)); 2cov as twice the minimum pairwise covering array,
 all rows negative; rs_m from that; ff as ceil(log2 2n) + 1. Each is >= the committed
 count on the five evaluated models (tested).
+
+## QuAcq oracle mode differs from ConMin's for the same KB
+
+On this branch, oracle-mode QuAcq (QuAcq-active, `mode='automated'`) does not reproduce
+the ConMin results on `feat/conmin-r1` for the same KB, bias and budget, even with every
+variant switch off (`submitted`). The cause is fa9c990: `QueryProvider.generate_from_sat`
+skips a candidate whose SAT query was already proposed. That provider also serves oracle
+mode, while its commit message only states that example_only is untouched; conmin-r1 does
+not contain the commit. On REAL-FM-7 (glucose4, incremental, `max_queries` 5,000):
+
+| Commit | Constraints | Queries | Band-aid drops |
+|---|---|---|---|
+| fd84762, 317f0dd (conmin-r1), fa9c990~1 | 12 | 272 | 10 |
+| fa9c990 and later on this branch | 12 | 296 | 13 |
+
+No SoSyM Round 1 number is affected: Round 1 has no oracle-mode runs, and its
+example_first runs (2026-08-26/27) already include fa9c990. Any oracle-mode QuAcq number
+produced here must not be compared with, or substituted for, the ConMin one for the same
+KB. `tests/test_quacq_faithful_findc.py::test_disabled_findc_reproduces_submitted_run`
+pins this branch's value.
