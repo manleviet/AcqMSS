@@ -5,13 +5,18 @@ constructs in ``DROPPED`` (all entailed by the target) are taken out of the bias
 that violates one of them leaves FindC with no candidate.
 """
 import json
+from types import SimpleNamespace
 
 import pytest
+from pysat.solvers import Solver
 
 from conacq.algorithms.acqmss.reduce import Reduce
+from conacq.algorithms.quacq.sat_utils import add_guarded_clause
 from conacq.examples import ExampleIO
+from conacq.oracle.ground_truth import GroundTruthData
 from conacq.runners import QuAcqRunner
-from profiling import get_global_profiler
+from explanation.api import SolverBackend, build_checker
+from profiling import NullProfiler, get_global_profiler
 from tests.resource_paths import BIAS_PATH, EXAMPLES_RS_1N_PATH, FM_PATH
 
 DROPPED = {'c1', 'c2', 'c3', 'c4', 'c6', 'c7'}
@@ -67,3 +72,111 @@ def test_snapshot_reduce_is_not_charged_to_the_run(collapse_bias, variant, monke
     assert {k: values[k] for k in cost} == counters_at_call[1]   # as they stood before it
     assert {k: get_global_profiler().get_metric(src, 0) for k, src in cost.items()} == \
         counters_at_call[1]                                      # and still after it
+
+
+@pytest.fixture(scope='module')
+def runs(collapse_bias):
+    return {v: _run(collapse_bias, v) for v in ('submitted', 'v2', 'v2y')}
+
+
+@pytest.fixture(scope='module')
+def feature_ids():
+    return {f['name']: f['id'] for f in json.loads(BIAS_PATH.read_text())['features']}
+
+
+@pytest.fixture(scope='module')
+def target():
+    return [list(c) for c in GroundTruthData.from_uvl(FM_PATH).clauses]
+
+
+def _main_negatives(history, feature_ids):
+    """The negative main queries, in order, each as the set of literals it makes true."""
+    return [{feature_ids[f] if v else -feature_ids[f] for f, v in config.items()}
+            for config, answer, source in history if source == 'main' and not answer]
+
+
+def _falsified(clause, literals):
+    return all(-lit in literals for lit in clause)
+
+
+def test_submitted_has_no_fallback_and_no_snapshot(runs):
+    res = runs['submitted']
+    assert (res.fallback_clauses, res.first_collapse_kb, res.first_collapse_n_queries) == \
+        ([], None, None)
+
+
+@pytest.mark.parametrize('variant', ['v2', 'v2y'])
+def test_every_fallback_clause_is_entailed_by_the_target(runs, target, variant):
+    res = runs[variant]
+    assert len(res.fallback_clauses) == res.diagnostics['quacq_collapse_fallbacks'] > 0
+    with Solver(name='glucose4', bootstrap_with=target) as solver:
+        assert solver.solve()
+        unsound = [c for c in res.fallback_clauses
+                   if solver.solve(assumptions=[-lit for lit in c])]
+    assert unsound == []
+
+
+def test_v2_negates_the_whole_query(runs, feature_ids):
+    negatives = _main_negatives(runs['v2'].query_history, feature_ids)
+    assert len(negatives[0]) == len(feature_ids)
+    for clause in runs['v2'].fallback_clauses:
+        assert {-lit for lit in clause} in negatives, clause
+
+
+def test_v2y_negates_the_query_on_the_violated_scope_only(runs, target, feature_ids):
+    """FindScope's Y is the scope of one violated target clause, so ¬e⁻[Y] IS that clause."""
+    negatives = _main_negatives(runs['v2y'].query_history, feature_ids)
+    clauses = {frozenset(c) for c in target}
+    for clause in runs['v2y'].fallback_clauses:
+        assert len(clause) < len(feature_ids)
+        assert frozenset(clause) in clauses, clause
+        assert any(_falsified(clause, e) for e in negatives), clause
+
+
+@pytest.mark.parametrize('variant', ['v2', 'v2y'])
+def test_a_fallback_clause_holds_for_every_later_query(runs, feature_ids, variant):
+    """Once added, the clause excludes its violation: exactly one negative main query, the
+    one that collapsed, falsifies it."""
+    negatives = _main_negatives(runs[variant].query_history, feature_ids)
+    for clause in runs[variant].fallback_clauses:
+        assert sum(_falsified(clause, e) for e in negatives) == 1, clause
+
+
+@pytest.mark.parametrize('variant', ['v2', 'v2y'])
+def test_snapshot_is_the_state_at_the_first_collapse(runs, feature_ids, variant):
+    res = runs[variant]
+    n = res.first_collapse_n_queries
+    assert 0 < n < res.n_queries
+    # Before the collapse each negative main query added one constraint; none is redundant.
+    negatives = _main_negatives(res.query_history[:n], feature_ids)
+    assert _falsified(res.fallback_clauses[0], negatives[-1])
+    assert res.diagnostics['quacq_findc_inner_learned'] == 0
+    assert res.first_collapse_kb == res.learned_before_reduce[:len(negatives) - 1]
+    assert 0 < len(res.first_collapse_kb) < len(res.learned_before_reduce)
+
+
+def test_snapshot_does_not_depend_on_the_fallback_form(runs):
+    """v2 and v2y differ only in what happens after a collapse."""
+    v2, v2y = runs['v2'], runs['v2y']
+    assert (v2.first_collapse_kb, v2.first_collapse_n_queries) == \
+        (v2y.first_collapse_kb, v2y.first_collapse_n_queries)
+    assert v2.fallback_clauses != v2y.fallback_clauses
+
+
+@pytest.mark.parametrize('incremental', [True, False])
+def test_guarded_clause_binds_only_when_its_selector_is_assumed(incremental):
+    task = SimpleNamespace(set_kb=[[1, 2, 3]], assumptions=[])
+    checker = build_checker(task, SolverBackend.from_flags(use_incremental=incremental),
+                            'glucose4', NullProfiler())
+    try:
+        first = add_guarded_clause(checker, [-1])
+        second = add_guarded_clause(checker, [-2])
+        assert len({1, 2, 3, first, second}) == 5          # fresh, distinct selectors
+        assert checker.is_consistent([1, 2])               # neither selector assumed
+        assert not checker.is_consistent([first, 1])
+        assert checker.is_consistent([first, 2])
+        assert not checker.is_consistent([second, 2])
+        model = checker.find_model([first, second])
+        assert -1 in model and -2 in model and 3 in model
+    finally:
+        checker.cleanup()
