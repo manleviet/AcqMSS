@@ -59,6 +59,16 @@ class FindC:
         self.generator = generator
         self.task = task
         self.assignment_map = assignment_map
+        # The root is selected in every configuration and ``_rejects`` assumes it. The oracle
+        # reads only what a partial query lists, so construct-aware FindC lists the root in
+        # every query it asks: both sides then judge "root = true plus the rest".
+        self.root_vars = self._background_features() if self.construct_aware else frozenset()
+
+    def _background_features(self) -> frozenset:
+        """Names of the features in the background (root) clause; empty without a task."""
+        guard = -self.root_assumption
+        clause = next((cl for cl in getattr(self.task, 'set_kb', ()) if guard in cl), ())
+        return frozenset(self.model.id_to_name[abs(lit)] for lit in clause if lit != guard)
 
     @measure_time('findc_runtime')
     @count_calls('findc_calls')
@@ -163,7 +173,8 @@ class FindC:
                 keys = scope
                 if self.construct_aware:          # a construct may span more than Y
                     keys = (scope | self.model.get_constraint_vars(self.task, c_i)
-                            | self.model.get_constraint_vars(self.task, c_j))
+                            | self.model.get_constraint_vars(self.task, c_j)
+                            | self.root_vars)
                 if self.construct_aware and frozenset(keys) in self.ancestors:
                     continue                      # an enclosing call already asks on this scope
                 e_y = {f: v for f, v in e.items() if f in keys}
@@ -218,10 +229,11 @@ class FindC:
         strictly smaller, a FindC on S. Returns ('here', None) | ('found', c ∈ Δ) |
         ('learned', c ∉ Δ, appended to L) | ('unresolved', None)."""
         from .findscope import FindScope
+        free = set(keys) - self.root_vars      # the root stays in every sub-query, as R
         sub = set(FindScope(self.oracle, self.checker, self.assignment_map, self.profiler,
                             self.record_query, self.root_assumption).run(
-            e=e_q, R=set(), Y=set(keys), ask_query=False, remaining_bias=remaining_bias))
-        if not sub or sub >= set(keys):
+            e=e_q, R=set(self.root_vars), Y=free, ask_query=False, remaining_bias=remaining_bias))
+        if not sub or sub >= free:
             return 'here', None
         if self.depth + 1 > self.MAX_DEPTH:
             return 'unresolved', None
@@ -242,13 +254,14 @@ class FindC:
         return 'learned', c
 
     def _construct_candidates(self, e: dict, scope: set, remaining_bias: dict) -> list:
-        """Remaining constructs related to Y by scope (⊇ or ⊆) that e[Y] alone rejects."""
+        """Remaining constructs related to Y by scope (⊇, or ⊆ given the root) that e[Y] alone
+        rejects."""
         e_y = {f: v for f, v in e.items() if f in scope}
         base = [self.root_assumption] + config_to_assignment_assumptions(e_y, self.assignment_map)
         out = []
         for aid in remaining_bias:
             c_vars = self.model.get_constraint_vars(self.task, aid)
-            if c_vars and (c_vars >= scope or c_vars <= scope):
+            if c_vars and (c_vars >= scope or c_vars <= scope | self.root_vars):
                 self.profiler.increment("findc_consistency_checks")
                 if not self.checker.is_consistent(base + [aid]):
                     out.append(aid)
