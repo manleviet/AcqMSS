@@ -83,7 +83,8 @@ P, instead of 0.0. A deep diff of the file before and after:
 - Four `scorer_commit` stamps moved from `537da70` to `680e018`: the three unusable folds and
   the intersected KB's semantic block.
 - The intersected KB's description-tier `fn` list came back in a different order. It holds the
-  same 113 items, and every metric is unchanged. See Findings.
+  same 113 items, and every metric is unchanged. This came from unsorted set order, fixed
+  later in `e045dd8` (see Findings).
 - Nothing else changed. The other five KB7 files were not re-scored.
 
 ### Unusable folds
@@ -235,9 +236,16 @@ each SAT call, not in the number of calls. KB6's rs_3n training sets are about t
     `tests/test_theory_consistency_gate.py` fails on the earlier code (recall
     `{'mean': 0.0, 'std': 0.0}`) and passes now.
   - Suite: 12 failed, 763 passed, 1 skipped. The 12 are the `test_diagnosis_hsdag.py` red set.
-  - **Not re-scored:** Round 1's all-unusable cells in `data/results_sosym_r2/r1_rescore/`
-    (REAL-FM-7 2cov, busybox-1.18.0 2cov) still read 0.0. The Phase 3 printing shows them as
-    `-- (3 UNSAT)` either way.
+  - **Resolved in `f3023e3`: Round 1's all-unusable cells were re-scored.** These are
+    REAL-FM-7 2cov and busybox-1.18.0 2cov in `data/results_sosym_r2/r1_rescore/`. They were
+    re-scored at `e045dd8`, and only those two files.
+    - In each file, the 12 summary values for R and F1 went from 0.0 to null.
+    - The `scorer_commit` of the six unusable folds moved from `466ce58` to `e045dd8`.
+    - Nothing else changed. Both intersected KBs are empty and unscored.
+    - `r1_rescore_check.py`: A1–A5 hold with 0 mismatched, and `rescore_check.csv` and `.md`
+      are byte-identical to the committed files.
+    - No expected value had to be read differently. The check never reads `summary`: it
+      recomputes each cell from the usable folds.
 - **Fixed in `680e018`: score configs for Round 2 are generated.**
   - `tools/sosym_r1/make_score_configs.py` now knows `decisional` and `ubuntu-12.04`.
     - Their bias is under `data/results_sosym_r2/inputs/bias/`.
@@ -251,15 +259,26 @@ each SAT call, not in the number of calls. KB6's rs_3n training sets are about t
   - **KB7 config:** the regenerated file parses equal to the hand-written one; only the
     header comment differs. `--kbs decisional` and `--cv-dir .../decisional` produce the same
     file.
-- **The description tier's `fn` order is not reproducible.**
-  - `conacq/eval/kb_comparator.py:225` takes a set difference of description strings, and
-    `:237` turns it into a list. Python randomizes string hashes per process, so the order of
-    `fn` changes from run to run.
-  - Contents and metrics are unaffected. A byte-level diff of a re-scored file will still show
-    the reorder.
-  - Pre-existing. Not changed here.
-
-## Unresolved questions
-- Should the two all-unusable Round 1 cells in `r1_rescore/` be re-scored, so that their
-  summaries also read R and F1 as null?
-- Should the description tier sort `fn`, so that re-scoring a file is byte-stable?
+- **Resolved in `e045dd8`: scoring is byte-reproducible.**
+  - **Cause:** `conacq/eval/kb_comparator.py` took the description tier's `fn` straight from a
+    set of strings. Python randomizes string hashes per process, so the order of `fn` changed
+    from run to run.
+  - **Fix:** the list is now sorted. So is the clause tier's sibling list, which is also
+    built from a set difference, and which is now sorted before its cut to 20. The semantic
+    tier's lists follow list order and needed no change.
+  - **Test:** `tests/test_kb_comparator_reproducible.py` scores the same KB in three processes
+    with `PYTHONHASHSEED` 1, 2 and 3, and compares the serialised evaluation blocks. It fails
+    on the earlier comparator.
+  - **Metrics:** the 32 usable REAL-FM-7 and arcade-game folds of `r1_rescore` were scored
+    before and after the fix, 96 tier results in all.
+    - No metric, tp or fp entry changed.
+    - Description `fn` lists keep the same items, in a new order.
+    - The 17 clause `fn` lists that are cut at 20 now list a different 20. Their lengths
+      are unchanged.
+  - **Suite:** 12 failed, 764 passed, 1 skipped. The 12 are the `test_diagnosis_hsdag.py`
+    red set.
+  - **Files already scored keep the old order.** This covers the KB7 and KB6 CV files scored
+    in `6d9dcee` and `677e5a3`, and every other `r1_rescore` file. They keep the old `fn`
+    order, and the old clause-tier selection of 20, until the whole Round 2 tree is re-scored
+    in one pass before the final tables. Their metrics are already final; only those lists
+    will change on that pass.
