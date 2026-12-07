@@ -60,8 +60,8 @@ class FindScope:
         """
         if ask_query:
             partial = {k: e[k] for k in sorted(R) if k in e}  # canonical order (R is a set)
-            self.profiler.increment("paper_consistency_checks")
             is_consistent = self.oracle.is_valid(partial)
+            self.profiler.increment("paper_consistency_checks")
             self.record_query(partial, is_consistent, 'findscope')
 
             if is_consistent:

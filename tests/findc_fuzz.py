@@ -5,14 +5,18 @@ to three cross-tree constraints, and a bias with every pairwise and group constr
 those features. About half the models get a clause that no bias construct states, and about 30%
 lose a random 15% of their bias, so a model may or may not be covered (``Fuzz.group``).
 
-    PYTHONPATH=. python -m tests.findc_fuzz START STOP [OUT.json]     # a range of models
+``pattern`` models are all covered: an `or` group of three to five features, at least two
+of which exclude each other, and the complete bias. FindC explains the exclusion with queries
+whose "no" may be about the group instead.
+
+    PYTHONPATH=. python -m tests.findc_fuzz START STOP [OUT.json] [--pattern]   # a range of models
 """
+import argparse
 import itertools
 import json
 import logging
 import random
 import signal
-import sys
 import tempfile
 import time
 from collections import Counter
@@ -30,7 +34,8 @@ from conacq.runners.quacq_runner import QuAcqRunResult
 
 NAMES = 'abcdef'
 VARIANTS = ('v2', 'v2y')
-MODES = ('automated', 'example_first')
+MODES = ('automated', 'example_first', 'example_only')
+MAX_QUERIES = 3000
 
 
 def entails(premises, clauses):
@@ -74,7 +79,29 @@ def _feature_model(rng):
     return '\n'.join(lines) + '\n'
 
 
-def _bias(rng, ids):
+def _pattern_model(rng):
+    """The UVL text of a ``pattern`` model."""
+    names = list(NAMES)
+    rng.shuffle(names)
+    size = rng.choice([3, 3, 4, 5])
+    group, rest = names[:size], names[size:]
+    if rng.random() < .5:                        # the group is under the root
+        lines = ['\t\tor'] + [f'\t\t\t{n}' for n in group] + ['\t\toptional']
+    else:
+        kind, parent = rng.choice(['optional', 'mandatory']), rest.pop(0)
+        lines = ([f'\t\t{kind}', f'\t\t\t{parent}', '\t\t\t\tor']
+                 + [f'\t\t\t\t\t{n}' for n in group]
+                 + ['\t\toptional'] * (kind == 'mandatory' and bool(rest)))
+    pairs = list(itertools.combinations(group, 2))
+    cross_tree = [f'\t!{x} | !{y}' for x, y in rng.sample(pairs, rng.choice([1, 1, 2]))]
+    for _ in range(rng.choice([0, 1, 2])):
+        x, y = rng.sample(list(NAMES), 2)
+        cross_tree.append(rng.choice([f'\t{x} => {y}', f'\t!{x} | !{y}']))
+    return '\n'.join(['features', '\tR', *lines, *(f'\t\t\t{n}' for n in rest),
+                      '', 'constraints', *cross_tree]) + '\n'
+
+
+def _bias(rng, ids, complete=False):
     constructs = []
 
     def add(operator, parent, children, clauses):
@@ -101,7 +128,7 @@ def _bias(rng, ids):
                     either + [[-a, -b] for a, b in itertools.combinations(kids, 2)])
     for x, y in itertools.combinations(NAMES, 2):
         add('excludes', x, [y], [[-ids[x], -ids[y]]])
-    if rng.random() < .3:
+    if not complete and rng.random() < .3:
         constructs = [c for c in constructs if rng.random() < .85]
     return constructs
 
@@ -112,6 +139,9 @@ class Outcome:
     unsound: list                # learned constructs the target does not entail
     equivalent: bool             # learned theory + fallback clauses + root ≡ target
     repeated: list               # negatives explained twice on one chain of nested FindC calls
+    reasked: list                # queries whose "no" an earlier fallback clause already gives
+    n_answers: int               # answers the oracle gave
+    cap: int                     # max_queries
     seconds: float
     problems: list = field(init=False)
 
@@ -119,21 +149,24 @@ class Outcome:
         d = self.result.diagnostics
         found = {'unsound': self.unsound, 'not equivalent': not self.equivalent,
                  'collapse': d['quacq_findc_collapse'], 'repeated negative': self.repeated,
+                 'known negative asked again': self.reasked,
+                 'uncounted answer': not (self.n_answers == self.result.n_queries
+                                          == len(self.result.query_history) <= self.cap),
                  'depth limit': d.get('quacq_findc_depth_limit', 0),
                  'stopped early': self.result.convergence_reason in ('timeout', 'max_queries')}
         self.problems = [k for k, v in found.items() if v]
 
 
 class Fuzz:
-    """Fuzz model ``i``, written to ``directory``."""
+    """Fuzz model ``i`` (or ``pattern`` model ``i``), written to ``directory``."""
 
-    def __init__(self, i, directory):
+    def __init__(self, i, directory, pattern=False):
         rng = random.Random(i)
         self.i, self.uvl = i, Path(directory) / f'm{i}.uvl'
-        self.uvl.write_text(_feature_model(rng))
+        self.uvl.write_text(_pattern_model(rng) if pattern else _feature_model(rng))
         truth = GroundTruthData.from_uvl(self.uvl)
         self.target, self.ids = [list(c) for c in truth.clauses], truth.feature_map
-        bias = _bias(rng, self.ids)
+        bias = _bias(rng, self.ids, complete=pattern)
         self.constructs = {c['id']: c for c in bias}
         self.bias = Path(directory) / f'b{i}.json'
         self.bias.write_text(json.dumps({
@@ -160,15 +193,26 @@ class Fuzz:
                                        if entails(self.target, c['clauses']) for x in c['clauses']]
         return 'semantic only' if entails(implied, self.target) else 'not covered'
 
-    def run(self, variant, mode):
+    def run(self, variant, mode, max_queries=MAX_QUERIES):
         def valid(e):
             literals = {self.ids[f] if v else -self.ids[f] for f, v in e.items()}
             return all(literals.intersection(c) for c in self.target)
 
         rng = random.Random(1000 + self.i)
         pool = [{f: (f == 'R' or rng.random() < .5) for f in self.ids} for _ in range(40)]
+        if mode == 'example_only':     # it asks nothing outside its pool, so all configurations
+            others = [f for f in self.ids if f != 'R']
+            pool = [{'R': True, **dict(zip(others, values))}
+                    for values in itertools.product([True, False], repeat=len(others))]
         runner = QuAcqRunner(str(self.bias), str(self.uvl), 'glucose4', query_mode=mode,
-                             max_queries=3000, timeout_s=20, quacq_variant=variant)
+                             max_queries=max_queries, timeout_s=20, quacq_variant=variant)
+        answers, is_valid = [], runner.oracle.is_valid
+
+        def counted(e):
+            answers.append(is_valid(e))
+            return answers[-1]
+
+        runner.oracle.is_valid = counted
         start = time.monotonic()
         try:
             with repeated_negatives() as repeated:
@@ -178,10 +222,27 @@ class Fuzz:
             runner.cleanup()
         theory = [list(c) for c in (*res.kb_clauses, *res.fallback_clauses)] + [[self.ids['R']]]
         return Outcome(
-            result=res, repeated=repeated, seconds=time.monotonic() - start,
+            result=res, repeated=repeated, reasked=self._reasked(res),
+            n_answers=len(answers), cap=max_queries, seconds=time.monotonic() - start,
             unsound=[self.constructs[c]['description'] for c in res.learned_before_reduce
                      if not entails(self.target, self.constructs[c]['clauses'])],
             equivalent=entails(theory, self.target) and entails(self.target, theory))
+
+
+    def _reasked(self, res):
+        """The queries that falsify a fallback clause after the negative main query that the
+        clause comes from (the last main query to falsify it) has been dealt with."""
+        sources = [source for *_, source in res.query_history]
+        found = []
+        for clause in res.fallback_clauses:
+            hits = [k for k, (e, *_) in enumerate(res.query_history)
+                    if all(e.get(f) is (v not in clause) for f, v in self.ids.items()
+                           if v in clause or -v in clause)]
+            origin = max(k for k in hits if sources[k] == 'main')
+            done = next((k for k in range(origin + 1, len(sources)) if sources[k] == 'main'),
+                        len(sources))
+            found += [res.query_history[k] for k in hits if k > done]
+        return found
 
 
 @contextmanager
@@ -207,7 +268,7 @@ def repeated_negatives():
         FindC.run = run
 
 
-def main(start, stop, out=None):
+def main(start, stop, out=None, pattern=False):
     logging.disable(logging.CRITICAL)
     groups, rows = {}, []
 
@@ -217,13 +278,13 @@ def main(start, stop, out=None):
     signal.signal(signal.SIGALRM, alarm)
     with tempfile.TemporaryDirectory() as directory:
         for i in range(start, stop):
-            fuzz = Fuzz(i, directory)
+            fuzz = Fuzz(i, directory, pattern)
             if not fuzz.satisfiable:
                 rows.append({'model': i, 'group': 'unsatisfiable'})
                 continue
             group = fuzz.group
             for variant, mode in itertools.product(VARIANTS, MODES):
-                row = {'model': i, 'group': group, 'variant': variant, 'mode': mode}
+                row: dict = {'model': i, 'group': group, 'variant': variant, 'mode': mode}
                 signal.alarm(60)
                 try:
                     o = fuzz.run(variant, mode)
@@ -238,7 +299,8 @@ def main(start, stop, out=None):
                 rows.append(row)
     for row in rows:
         if 'variant' in row:
-            g = groups.setdefault(row['group'], {'runs': 0, 'q': 0, 'problems': Counter()})
+            g = groups.setdefault(f"{row['group']}, {row['mode']}",
+                                  {'runs': 0, 'q': 0, 'problems': Counter()})
             g['runs'] += 1
             g['q'] += row['q']
             g['problems'].update(row['problems'])
@@ -254,4 +316,9 @@ def main(start, stop, out=None):
 
 
 if __name__ == '__main__':
-    main(int(sys.argv[1]), int(sys.argv[2]), *sys.argv[3:4])
+    parser = argparse.ArgumentParser()
+    parser.add_argument('start', type=int)
+    parser.add_argument('stop', type=int)
+    parser.add_argument('out', nargs='?')
+    parser.add_argument('--pattern', action='store_true')
+    main(**vars(parser.parse_args()))

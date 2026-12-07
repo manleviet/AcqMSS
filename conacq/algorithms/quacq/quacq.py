@@ -54,6 +54,26 @@ class QuAcqResult:
                 f"convergence_reason='{self.convergence_reason}')")
 
 
+class QueryBudgetExhausted(Exception):
+    """A membership query was about to exceed the run's ``max_queries``."""
+
+
+class _CappedOracle:
+    """The run's oracle, limited to ``max_queries`` answers: the next one raises."""
+
+    def __init__(self, oracle: MembershipOracle, max_queries: int) -> None:
+        self.oracle = oracle
+        self.max_queries = max_queries
+        self.n_answers = 0
+
+    def is_valid(self, assignments: Dict[str, bool]) -> bool:
+        if self.n_answers >= self.max_queries:
+            raise QueryBudgetExhausted
+        answer = self.oracle.is_valid(assignments)
+        self.n_answers += 1
+        return answer
+
+
 class QuAcq:
     """
     QuAcq algorithm for interactive constraint acquisition.
@@ -73,6 +93,8 @@ class QuAcq:
     # False (default, the submitted Round 1 behaviour): the liveness band-aid (oracle mode drops
     # the tested constraint). Defaults are the submitted values for every direct caller; the
     # corrected variants are selected by name through ``QuAcqRunner(quacq_variant=...)``.
+    # True also makes ``max_queries`` a hard cap: no oracle call after it, so q counts every answer
+    # the run used. The submitted runs finish the FindScope/FindC in flight without counting it.
     collapse_fallback = False
     # False: the fallback is ¬e⁻ over the whole negative query (excludes one configuration).
     # True: ¬e⁻[Y] over FindScope's scope Y only (sound — e[Y] is a negative partial query —
@@ -186,6 +208,7 @@ class QuAcq:
                 query_history.append((config.copy(), answer, source))
 
         all_variables = set(self.model.name_to_id.keys()) if self.model else set()
+        oracle = _CappedOracle(self.oracle, max_queries) if self.collapse_fallback else self.oracle
 
         logging.info('QuAcq starting: Bias=%d constraints, mode=%s', len(remaining_bias), mode)
 
@@ -234,7 +257,7 @@ class QuAcq:
 
             # Step 2: Check with oracle
             self.profiler.increment("paper_consistency_checks")
-            answer = self.oracle.is_valid(query)
+            answer = oracle.is_valid(query)
 
             record_query(query, answer)
             logging.debug('Query %d: answer=%s, mode=%s', n_queries, answer, mode)
@@ -248,27 +271,33 @@ class QuAcq:
                     convergence_reason = 'max_queries'
                     break
 
-                find_scope = FindScope(self.oracle, self.checker, self.assignment_map, self.profiler,
+                find_scope = FindScope(oracle, self.checker, self.assignment_map, self.profiler,
                                        record_query, set_b[0])
-                scope_vars = find_scope.run(
-                    e=query, R=set(), Y=all_variables,
-                    ask_query=False,
-                    remaining_bias=remaining_bias,
-                )
+                find_c = FindC(oracle, self.checker, self.model,
+                               self.profiler, record_query, set_b[0],
+                               generator=self.discriminating_generator,
+                               task=self.task, assignment_map=self.assignment_map)
+                find_c.fallbacks = tuple(fallback_sels)
+                c_id = None
+                try:
+                    scope = set(find_scope.run(
+                        e=query, R=set(), Y=all_variables,
+                        ask_query=False,
+                        remaining_bias=remaining_bias,
+                    ))
+                    if scope:
+                        c_id = find_c.run(
+                            e=query, scope=scope,
+                            remaining_bias=remaining_bias,
+                            learned_kb=learned_kb,
+                        )
+                except QueryBudgetExhausted:
+                    convergence_reason = 'max_queries'
+                    logging.info('Reached max queries limit inside FindScope/FindC: %d', max_queries)
+                    break
 
-                scope = set(scope_vars)
                 # Adds scope-derived constraint to knowledge base or falls back to tested constraint
                 if scope:
-                    find_c = FindC(self.oracle, self.checker, self.model,
-                                   self.profiler, record_query, set_b[0],
-                                   generator=self.discriminating_generator,
-                                   task=self.task, assignment_map=self.assignment_map)
-                    c_id = find_c.run(
-                        e=query, scope=scope,
-                        remaining_bias=remaining_bias,
-                        learned_kb=learned_kb,
-                    )
-
                     if c_id is not None:
                         if c_id not in learned_kb:
                             self.profiler.increment('quacq_learned_additions')  # diagnostic counter
@@ -319,6 +348,11 @@ class QuAcq:
         if not remaining_bias:
             convergence_reason = 'empty_bias'
             logging.info('Bias exhausted - converged')
+
+        if isinstance(oracle, _CappedOracle) and not (
+                oracle.n_answers == n_queries == len(query_history) <= max_queries):
+            raise RuntimeError(f'QuAcq counted {n_queries} queries and recorded {len(query_history)}, '
+                               f'but the oracle gave {oracle.n_answers} answers (cap {max_queries})')
 
         reduce = Reduce(self.checker, self.profiler)
         redundant, kb = reduce.reduce(

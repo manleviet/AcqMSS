@@ -45,6 +45,10 @@ class FindC:
     # child → parent clause FindScope localises, so an exact/subset scope match misses it.
     construct_aware = False
     depth = 0         # > 0: a FindC called by FindC to learn the constraint behind a negative e'
+    # Selectors of the ¬e⁻ fallback clauses added at earlier collapses. The target entails them,
+    # so FindC's queries satisfy them like the learned constraints: the answer to a query
+    # that violates one is already known.
+    fallbacks = ()
     # Selectors of ¬e[Y] for the negatives the enclosing FindC calls are explaining. A query
     # that repeats one is already known to be negative, so a nested call never asks it: no
     # chain of nested calls can come back to the same negative (termination).
@@ -106,6 +110,8 @@ class FindC:
         Returns:
             Constraint ID (int) or None
         """
+        self.depth_limit_hit = False
+        self.negative = self.negative_sel = None
         # Get candidate constraints: bias constraints whose scope matches
         if self.faithful and self.construct_aware:
             candidates = self._construct_candidates(e, scope, remaining_bias)
@@ -178,11 +184,11 @@ class FindC:
         """QuAcq FindC on Δ = candidates (all reject e). Requires the generator."""
         while len(candidates) > 1:
             e_y, rejecting = None, None
+            known = learned_kb + list(self.fallbacks) + list(self.known_negatives)
             for c_i, c_j in itertools.permutations(candidates, 2):
                 # e ⊨ c_i, e ⊭ c_j. A construct may span more than Y, so the query is wider than
                 # Y and must satisfy L on all of it, or a "no" may be about a learned constraint.
-                e = self.generator.generate(c_i, c_j, learned_kb + list(self.known_negatives),
-                                            None if self.construct_aware else scope)
+                e = self.generator.generate(c_i, c_j, known, None if self.construct_aware else scope)
                 if e is None:
                     continue
                 keys = scope
@@ -199,8 +205,8 @@ class FindC:
                 logging.debug('FindC: %d indistinguishable candidates → pick %s',
                               len(candidates), candidates[0])
                 return candidates[0]
-            self.profiler.increment("paper_consistency_checks")
             is_valid = self.oracle.is_valid(e_y)
+            self.profiler.increment("paper_consistency_checks")
             self.record_query(e_y, is_valid, 'findc')
             if is_valid:
                 # Every candidate rejecting a positive partial example is not in the target.
@@ -211,9 +217,9 @@ class FindC:
                 if self.construct_aware:
                     # QuAcq's FindC on a negative e': localise it first. A violation on a strictly
                     # smaller scope is another target constraint — learn it, then discriminate
-                    # again under the larger L; only a violation needing the whole asked scope
-                    # licenses Δ ∩ κ_Δ(e'). (Without this, e' over Y ∪ scopes can be negative
-                    # for an unrelated cross-tree clause and the wrong group is kept.)
+                    # again under the larger L; only a violation needing the whole asked scope,
+                    # by a constraint of Δ, licenses Δ ∩ κ_Δ(e'). (Without this, e' over Y ∪ scopes
+                    # can be negative for an unrelated clause and the wrong group is kept.)
                     outcome, c = self._localise_negative(e_y, keys, candidates, remaining_bias,
                                                          learned_kb)
                     if outcome == 'found':
@@ -243,15 +249,22 @@ class FindC:
 
     def _localise_negative(self, e_q: dict, keys: set, candidates: list, remaining_bias: dict,
                            learned_kb: list):
-        """FindScope on the negative partial e_q within ``keys``; if the violated scope S is
-        strictly smaller, a FindC on S. Returns ('here', None) | ('found', c ∈ Δ) |
-        ('learned', c ∉ Δ, appended to L) | ('unresolved', None)."""
+        """FindScope on the negative partial e_q within ``keys``, then a FindC on the violated
+        scope S, unless e_q is about Δ itself. Returns ('here', None) | ('found', c ∈ Δ) |
+        ('learned', c ∉ Δ, appended to L) | ('unresolved', None).
+
+        'here' licenses Δ ← Δ ∩ κ_Δ(e_q), QuAcq2's FindC line 15 (arXiv 2003.06649, Algorithm 3).
+        There S = Y, and Δ holds every remaining constraint on Y (line 2), so one of them is the
+        violated one. Here the query may be wider than Y, so S ⊇ ``keys`` is not enough: a
+        remaining constraint outside Δ may reject e_q[S] too, and the "no" may be about it.
+        Then, as for a smaller S, the constraint on S is learned first (line 14)."""
         from .findscope import FindScope
         free = set(keys) - self.root_vars      # the root stays in every sub-query, as R
         sub = set(FindScope(self.oracle, self.checker, self.assignment_map, self.profiler,
                             self.record_query, self.root_assumption).run(
             e=e_q, R=set(self.root_vars), Y=free, ask_query=False, remaining_bias=remaining_bias))
-        if not sub or sub >= free:
+        if not sub or (sub >= free and set(candidates).issuperset(
+                self._construct_candidates(e_q, sub, remaining_bias))):
             return 'here', None
         if self.depth + 1 > self.MAX_DEPTH:
             self.profiler.increment('quacq_findc_depth_limit')  # diagnostic counter
@@ -267,6 +280,7 @@ class FindC:
             n2i = self.model.name_to_id
             self.negative_sel = add_guarded_clause(
                 self.checker, [-n2i[f] if v else n2i[f] for f, v in self.negative.items()])
+        inner.fallbacks = self.fallbacks
         inner.known_negatives = self.known_negatives + (self.negative_sel,)
         c = inner.run(e=e_q, scope=sub, remaining_bias=remaining_bias, learned_kb=learned_kb)
         if c is None:

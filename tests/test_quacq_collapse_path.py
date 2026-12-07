@@ -147,10 +147,10 @@ def test_snapshot_is_the_state_at_the_first_collapse(runs, feature_ids, variant)
     res = runs[variant]
     n = res.first_collapse_n_queries
     assert 0 < n < res.n_queries
-    # Before the collapse each negative main query added one constraint; none is redundant.
+    # Before the collapse each negative main query added one constraint; none is redundant. A
+    # nested FindC may add a second one, but in these runs it does so only after the collapse.
     negatives = _main_negatives(res.query_history[:n], feature_ids)
     assert _falsified(res.fallback_clauses[0], negatives[-1])
-    assert res.diagnostics['quacq_findc_inner_learned'] == 0
     assert res.first_collapse_kb == res.learned_before_reduce[:len(negatives) - 1]
     assert 0 < len(res.first_collapse_kb) < len(res.learned_before_reduce)
 
