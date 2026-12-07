@@ -234,7 +234,9 @@ class KBComparator:
         # Find constraint IDs for matched/extra
         matched = [cid for cid, desc in kb_to_description.items() if desc in tp]
         extra = [cid for cid, desc in kb_to_description.items() if desc in fp]
-        missed = list(fn)  # Just descriptions (no IDs in FM)
+        # Sorted: a set of strings iterates in a per-process hash order, so a plain
+        # list(fn) made every re-scored file differ byte for byte.
+        missed = sorted(fn)  # Just descriptions (no IDs in FM)
 
         # KB reduction ratio
         reduction = 1 - (result.n_kb / result.n_bias) if result.n_bias > 0 else 0
@@ -328,7 +330,9 @@ class KBComparator:
     ) -> List[str]:
         """Find ground-truth clauses not in KB as string descriptions."""
         missed_clauses = self.ground_truth.clause_set - kb_clauses
-        return [str(list(c)) for c in list(missed_clauses)[:20]]  # Limit to 20
+        # Sorted before the cut, so the 20 listed are the same 20 on every run and
+        # Python version, not whichever the set happens to yield first.
+        return [str(list(c)) for c in sorted(missed_clauses)[:20]]  # Limit to 20
 
     def _find_extra_constraints(
             self,
