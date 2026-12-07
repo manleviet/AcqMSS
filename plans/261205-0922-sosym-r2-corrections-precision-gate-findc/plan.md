@@ -25,7 +25,7 @@ R1 is re-scored from its saved theories, with no re-learning (Phase 3). The P3 r
 | 1 | [Semantic precision](./phase-01-semantic-precision.md) | P1 code | Done ([report](./reports/phase-01-semantic-precision-report.md)) |
 | 2 | [Consistency gate](./phase-02-consistency-gate.md) | P2 code | Done ([report](./reports/phase-02-consistency-gate-report.md)) |
 | 3 | [Re-score R1](./phase-03-r1-rescore.md) | P1 + P2 data | Done ([report](./reports/phase-03-r1-rescore-report.md)) |
-| 4 | [FindC port + reproduction gate](./phase-04-findc-port.md) | P3 code | Done ([report](./reports/phase-04-findc-port-report.md)) |
+| 4 | [FindC port + reproduction gate](./phase-04-findc-port.md) | P3 code | Done ([report](./reports/phase-04-findc-port-report.md), [FindC soundness](./reports/findc-soundness-report.md)) |
 | 5 | [Iterative re-run plan](./phase-05-iterative-rerun.md) | P3 runs (planned only) | Pending |
 
 **Order:**
@@ -67,7 +67,7 @@ R1 is re-scored from its saved theories, with no re-learning (Phase 3). The P3 r
 - [ ] Phases 1, 2 and 4: every listed test that can fail is shown to fail on the parent commit and pass after the change. Red set unchanged: 12 hsdag failures plus 1 skip. (Phase 4's part: shown, see its report.)
 - [x] Phase 3: A1-A5 hold. Any expected value that cannot be reproduced is reported, not adjusted.
 - [x] Phase 4: the reproduction gate passes 8 of 8 (before the port at `68a18c7` and after it at `3fcf720`).
-- [ ] Phase 5 (own go-ahead): 240 v2y folds, the v2 folds for collapsed v2y folds, snapshots in every fold, 0 unsound.
+- [ ] Phase 5 (own go-ahead): 240 v2y folds, the v2 folds for collapsed v2y folds, snapshots in every fold, 0 unsound on KB1, KB2, KB3 and KB7 (reported on KB4 to KB6).
 
 ## Scope
 - **In scope:** this plan only adds files under `plans/`.

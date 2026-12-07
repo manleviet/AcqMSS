@@ -64,7 +64,7 @@ Re-run both iterative modes (example_only and example_first) with faithful FindC
   - every delivered theory of every v2y and v2 fold, and every first-collapse snapshot;
   - **both** the learned bias constraints (by name, as in conmin-r1 `quacq_soundness_check.py:66`) **and** every `fallback_clauses` clause. Those clauses are not bias names, and v2y's scope fallback is exactly what adds them. <!-- Red team #11 -->
 - **Output:** `data/results_sosym_r2/interactive/soundness.csv`.
-- **Acceptance:** 0 unsound constraints. Any unsound constraint is reported with its fold, its clause and the query that introduced it.
+- **Acceptance:** 0 unsound constraints on KB1, KB2, KB3 and KB7. On KB4, KB5 and KB6 the bias does not cover the target, so a non-zero count is reported and is not a failure of the run ([why](./reports/findc-soundness-report.md)). Any unsound constraint is reported with its fold, its clause and the query that introduced it.
 - **Test that can fail:** `test_soundness_check_flags_unsound` adds to a stored theory one bias constraint and one fallback clause, neither entailed by Cτ. It expects exactly 2 unsound items.
 
 ## Run-time estimate (recomputed from per-fold runtimes) <!-- Red team #14 -->
@@ -97,5 +97,5 @@ Re-run both iterative modes (example_only and example_first) with faithful FindC
 ## Acceptance check
 - 240 v2y fold results exist, plus a v2 cell (3 folds) for every cell in which a v2y fold collapsed.
 - Every fold has `quacq_variant`, `consistent_with_root` and the snapshot fields.
-- `soundness.csv` shows 0 unsound.
+- `soundness.csv` shows 0 unsound on KB1, KB2, KB3 and KB7; the counts on KB4, KB5 and KB6 are reported.
 - Per-unit table: KB, strategy, fold, mode, variant, queries, convergence reason, collapses, |KB|, accuracy, semantic P/R/F1, runtime.

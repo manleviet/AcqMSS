@@ -1,0 +1,93 @@
+seed 20261207 sample [42, 87, 100, 107, 213, 221, 271, 287]
+
+== model 42 v2 automated: depth 0 Y=['a', 'b', 'd'] e[Y]={'a': True, 'b': False, 'd': False} learned UNSOUND "alternative a ['b', 'd']"
+   target clauses falsified by e[Y]: ['!a | b | d']
+   implied constructs with that clause: [] | any construct with it: 2
+      mandatory a ['d'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (39, {'R': 1, 'a': 1, 'd': 0}, ['!a | d'])
+      requires a ['d'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (39, {'R': 1, 'a': 1, 'd': 0}, ['!a | d'])
+      optional b ['a'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (10, {'R': 1, 'a': 1, 'b': 0}, ['!a | b'])
+      mandatory R ['b'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (4, {'R': 1, 'b': 0}, ['!R | b'])
+      or R ['b', 'd'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (23, {'R': 1, 'b': 0, 'e': 1, 'c': 0, 'd': 0}, ['!R | b | d'])
+      alternative R ['b', 'd'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (23, {'R': 1, 'b': 0, 'e': 1, 'c': 0, 'd': 0}, ['!R | b | d'])
+      mandatory d ['a'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (39, {'R': 1, 'a': 1, 'd': 0}, ['!a | d'])
+      or d ['a', 'e'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (23, {'R': 1, 'b': 0, 'e': 1, 'c': 0, 'd': 0}, ['!e | d'])
+      or d ['a', 'f'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (26, {'R': 1, 'b': 1, 'f': 1, 'c': 1, 'd': 0}, ['!f | d'])
+      alternative d ['a', 'f'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (26, {'R': 1, 'b': 1, 'f': 1, 'c': 1, 'd': 0}, ['!f | d'])
+      or d ['a', 'e', 'f'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (23, {'R': 1, 'b': 0, 'e': 1, 'c': 0, 'd': 0}, ['!e | d'])
+      alternative d ['a', 'e', 'f'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (23, {'R': 1, 'b': 0, 'e': 1, 'c': 0, 'd': 0}, ['!e | d'])
+   dead ['a', 'e', 'f', 'd']
+
+== model 87 v2 automated: depth 4 Y=['a', 'c', 'f'] e[Y]={'a': True, 'c': False, 'f': False} learned UNSOUND "or a ['c', 'f']"
+   target clauses falsified by e[Y]: ['!a | c | f']
+   implied constructs with that clause: [] | any construct with it: 2
+      requires a ['c'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (31, {'R': 1, 'a': 1, 'b': 0, 'c': 0}, ['!a | c'])
+      requires a ['f'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (37, {'R': 1, 'a': 1, 'f': 0}, ['!a | f'])
+      optional c ['a'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (31, {'R': 1, 'a': 1, 'b': 0, 'c': 0}, ['!a | c'])
+      optional f ['a'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (37, {'R': 1, 'a': 1, 'f': 0}, ['!a | f'])
+   dead ['a']
+
+== model 100 v2 example_first: depth 0 Y=['b', 'c', 'f'] e[Y]={'b': False, 'c': False, 'f': True} learned UNSOUND "or f ['b', 'c']"
+   target clauses falsified by e[Y]: ['!f | b | c']
+   implied constructs with that clause: [] | any construct with it: 2
+      optional c ['f'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (7, {'c': 0, 'f': 1}, ['!f | c'])
+      requires f ['c'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (7, {'c': 0, 'f': 1}, ['!f | c'])
+   dead []
+
+== model 107 v2 example_first: depth 0 Y=['b', 'e', 'f'] e[Y]={'b': False, 'e': False, 'f': True} learned UNSOUND "or f ['b', 'e']"
+   target clauses falsified by e[Y]: ['!f | e | b']
+   implied constructs with that clause: [] | any construct with it: 2
+      optional e ['f'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (59, {'R': 1, 'e': 0, 'f': 1}, ['!f | e'])
+      requires f ['e'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (59, {'R': 1, 'e': 0, 'f': 1}, ['!f | e'])
+   dead []
+
+== model 213 v2 automated: depth 3 Y=['d', 'e'] e[Y]={'d': True, 'e': True} learned UNSOUND "alternative b ['d', 'e']"
+   target clauses falsified by e[Y]: ['!e | !d']
+   implied constructs with that clause: [] | any construct with it: 36
+   dead ['c']
+
+== model 221 v2 automated: depth 2 Y=['b', 'd', 'f'] e[Y]={'b': False, 'd': True, 'f': False} learned UNSOUND "or d ['b', 'f']"
+   target clauses falsified by e[Y]: ['!d | f | b']
+   implied constructs with that clause: [] | any construct with it: 2
+      optional b ['d'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (36, {'R': 1, 'b': 0, 'd': 1}, ['!d | b'])
+      requires d ['b'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (36, {'R': 1, 'b': 0, 'd': 1}, ['!d | b'])
+   dead ['f']
+
+== model 271 v2 automated: depth 0 Y=['a', 'b', 'c', 'f'] e[Y]={'a': False, 'b': False, 'c': False, 'f': True} learned UNSOUND "or f ['a', 'b', 'c']"
+   target clauses falsified by e[Y]: ['!f | a | c | b']
+   implied constructs with that clause: [] | any construct with it: 2
+      optional a ['f'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (6, {'R': 1, 'a': 0, 'b': 0, 'f': 1}, ['!f | a'])
+      or a ['c', 'f'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (6, {'R': 1, 'a': 0, 'b': 0, 'f': 1}, ['!f | a'])
+      or a ['d', 'f'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (6, {'R': 1, 'a': 0, 'b': 0, 'f': 1}, ['!f | a'])
+      or a ['b', 'c', 'f'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (6, {'R': 1, 'a': 0, 'b': 0, 'f': 1}, ['!f | a'])
+      or a ['b', 'd', 'f'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (6, {'R': 1, 'a': 0, 'b': 0, 'f': 1}, ['!f | a'])
+      or a ['c', 'd', 'f'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (6, {'R': 1, 'a': 0, 'b': 0, 'f': 1}, ['!f | a'])
+      or a ['c', 'e', 'f'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (6, {'R': 1, 'a': 0, 'b': 0, 'f': 1}, ['!f | a'])
+      or a ['d', 'e', 'f'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (6, {'R': 1, 'a': 0, 'b': 0, 'f': 1}, ['!f | a'])
+      or a ['b', 'c', 'd', 'f'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (6, {'R': 1, 'a': 0, 'b': 0, 'f': 1}, ['!f | a'])
+      or a ['b', 'c', 'e', 'f'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (6, {'R': 1, 'a': 0, 'b': 0, 'f': 1}, ['!f | a'])
+      or a ['b', 'd', 'e', 'f'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (6, {'R': 1, 'a': 0, 'b': 0, 'f': 1}, ['!f | a'])
+      or a ['c', 'd', 'e', 'f'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (6, {'R': 1, 'a': 0, 'b': 0, 'f': 1}, ['!f | a'])
+      or a ['b', 'c', 'd', 'e', 'f'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (6, {'R': 1, 'a': 0, 'b': 0, 'f': 1}, ['!f | a'])
+      optional c ['f'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (8, {'c': 0, 'f': 1}, ['!f | c'])
+      or c ['a', 'f'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (8, {'c': 0, 'f': 1}, ['!f | c'])
+      or c ['d', 'f'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (8, {'c': 0, 'f': 1}, ['!f | c'])
+      or c ['a', 'b', 'f'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (8, {'c': 0, 'f': 1}, ['!f | c'])
+      or c ['a', 'd', 'f'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (8, {'c': 0, 'f': 1}, ['!f | c'])
+      or c ['a', 'e', 'f'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (8, {'c': 0, 'f': 1}, ['!f | c'])
+      or c ['b', 'd', 'f'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (8, {'c': 0, 'f': 1}, ['!f | c'])
+      or c ['d', 'e', 'f'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (8, {'c': 0, 'f': 1}, ['!f | c'])
+      or c ['a', 'b', 'd', 'f'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (8, {'c': 0, 'f': 1}, ['!f | c'])
+      or c ['a', 'b', 'e', 'f'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (8, {'c': 0, 'f': 1}, ['!f | c'])
+      or c ['a', 'd', 'e', 'f'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (8, {'c': 0, 'f': 1}, ['!f | c'])
+      or c ['b', 'd', 'e', 'f'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (8, {'c': 0, 'f': 1}, ['!f | c'])
+      or c ['a', 'b', 'd', 'e', 'f'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (8, {'c': 0, 'f': 1}, ['!f | c'])
+      requires f ['a'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (6, {'R': 1, 'a': 0, 'b': 0, 'f': 1}, ['!f | a'])
+      requires f ['c'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (8, {'c': 0, 'f': 1}, ['!f | c'])
+   dead []
+
+== model 287 v2 automated: depth 1 Y=['b', 'd', 'f'] e[Y]={'b': False, 'd': True, 'f': False} learned UNSOUND "or d ['b', 'f']"
+   target clauses falsified by e[Y]: ['!d | b | f']
+   implied constructs with that clause: [] | any construct with it: 2
+      optional b ['d'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (9, {'R': 1, 'a': 0, 'b': 0, 'c': 0, 'd': 1}, ['!d | b'])
+      requires d ['b'] | only target clauses: False | holds t: False | in bias before/after call: False False | in L: False | refuted by yes: (9, {'R': 1, 'a': 0, 'b': 0, 'c': 0, 'd': 1}, ['!d | b'])
+   dead []
