@@ -197,13 +197,17 @@ class FindC:
                                                          learned_kb)
                     if outcome == 'found':
                         return c
-                    if outcome == 'learned':
-                        continue
-                    if outcome == 'unresolved':
+                    # The localisation's positive sub-queries may have refuted candidates, and
+                    # a refuted constraint must be neither kept nor returned: Δ stays ⊆ bias.
+                    candidates[:] = [c for c in candidates if c in remaining_bias]
+                    rejecting = [c for c in rejecting if c in remaining_bias]
+                    if outcome == 'unresolved' or not candidates:
                         self.profiler.increment('quacq_findc_unresolved')  # diagnostic counter
                         if self.depth == 0:     # ends this negative trail like a collapse
                             self.profiler.increment('quacq_findc_collapse')
                         return None
+                    if outcome == 'learned' or not rejecting:   # e' says nothing about Δ
+                        continue
                 # Negative on the asked scope: a candidate's violation — Δ ∩ κ_Δ(e').
                 candidates[:] = rejecting
         return candidates[0]
