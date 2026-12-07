@@ -37,21 +37,21 @@ class DiscriminatingGenerator:
     @measure_time('dis_gen_runtime')
     @count_calls('dis_gen_calls')
     def generate(self, c_i: int, c_j: int,
-                 learned_kb: List[int], scope: Set[str]) -> Optional[Dict[str, bool]]:
+                 learned_kb: List[int], scope: Optional[Set[str]]) -> Optional[Dict[str, bool]]:
         """Find e' s.t. e' in sol(BG + C_L[Y]) and e' |= c_i and e' |/= c_j.
 
         Args:
             c_i: Constraint ID that e' must satisfy
             c_j: Constraint ID that e' must violate
             learned_kb: Currently learned constraint IDs
-            scope: Variable scope Y (feature names)
+            scope: Variable scope Y (feature names); None to satisfy all of learned_kb
 
         Returns:
             Config dict if SAT, None if UNSAT
         """
         # C_L[Y]: assumption IDs of learned constraints whose vars are in scope
-        cl_y = [c_id for c_id in learned_kb
-                if self.model.get_constraint_vars(self.task, c_id).issubset(scope)]
+        cl_y = [c_id for c_id in learned_kb if scope is None
+                or self.model.get_constraint_vars(self.task, c_id).issubset(scope)]
 
         # Get negated assumption for c_j (from the prepared task's negation map)
         neg_j = self.task.negation_map.get(c_j)

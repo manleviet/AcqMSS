@@ -12,10 +12,12 @@ import logging
 import random
 import time
 from dataclasses import dataclass, field, replace
+from pathlib import Path
 from typing import List, Dict, Optional, Tuple
 
 from conacq.example_generators import QueryProvider
 from explanation.api import build_checker, SolverBackend
+from pysat.solvers import Solver
 from profiling import NullProfiler, profiler_session, ProfilerPreset
 from .base_runner import BaseRunResult, BaseRunner, start_memory_trace, stop_memory_trace
 from .metrics import QUACQ_METRICS, collect
@@ -24,6 +26,7 @@ from ..algorithms.acqmss.reduce import Reduce
 from ..algorithms.quacq.discriminating_generator import DiscriminatingGenerator
 from ..algorithms.quacq.findc import FindC
 from ..algorithms.quacq.task_preparation import QuAcqTaskInput
+from ..oracle.ground_truth import GroundTruthData
 
 # The four QuAcq switches, in the order of the variant tuples below.
 _SWITCHES = ((FindC, 'faithful'), (FindC, 'construct_aware'),
@@ -312,6 +315,16 @@ class QuAcqRunner(BaseRunner):
                 'quacq_findc_inner_collapse',
                 'quacq_empty_scope_appends',
                 'quacq_prune_partial_pruned', 'quacq_prune_complete_pruned')}
+            if FindC.construct_aware:     # the submitted runs' record keeps its keys
+                for k in ('quacq_findc_depth_limit', 'quacq_findc_max_depth'):
+                    diagnostics[k] = profiler.get_metric(k, 0)
+                diagnostics['quacq_learned_not_entailed'] = self._count_not_entailed(
+                    task, result.learned_before_reduce_ids)
+                logging.info('QuAcq %s: collapses=%d, depth-limit hits=%d, max nesting depth=%d, '
+                             'learned constraints not entailed by the target=%d', variant,
+                             *(diagnostics[k] for k in (
+                                 'quacq_findc_collapse', 'quacq_findc_depth_limit',
+                                 'quacq_findc_max_depth', 'quacq_learned_not_entailed')))
 
             # Resolve KB names and clauses, get BG clauses
             kb_names, kb_clauses = self.model.resolve_kb(prepared.describe, result.kb_assumption_ids)
@@ -374,6 +387,19 @@ class QuAcqRunner(BaseRunner):
             return kb_ids
         finally:
             checker.cleanup()
+
+    def _count_not_entailed(self, task, learned_ids: List[int]) -> int:
+        """How many learned constraints (before Reduce) the target feature model does not entail.
+
+        Bookkeeping about the run, like ``_reduce_first_collapse``: not part of its cost. Not
+        necessarily a failure of the run: when a target clause is in no bias constraint that
+        the target supports, FindC can learn a constraint that only resembles it.
+        """
+        with Solver(name='glucose4',
+                    bootstrap_with=GroundTruthData.from_uvl(Path(self.fm_path)).clauses) as target:
+            return sum(any(target.solve(assumptions=[-lit for lit in clause])
+                           for clause in task.constraint_clauses[c_id])
+                       for c_id in learned_ids)
 
     def _deadline(self) -> Optional[float]:
         """Wall-clock guard expiry, or None when disabled.

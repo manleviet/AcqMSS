@@ -17,6 +17,7 @@ import logging
 from explanation.api import ConsistencyChecker, config_to_assignment_assumptions
 from conacq.oracle import MembershipOracle
 from profiling import measure_time, count_calls
+from .sat_utils import add_guarded_clause
 
 
 class FindC:
@@ -44,8 +45,18 @@ class FindC:
     # child → parent clause FindScope localises, so an exact/subset scope match misses it.
     construct_aware = False
     depth = 0         # > 0: a FindC called by FindC to learn the constraint behind a negative e'
-    ancestors = frozenset()   # asked scopes of the enclosing FindC calls (termination)
-    MAX_DEPTH = 8
+    # Selectors of ¬e[Y] for the negatives the enclosing FindC calls are explaining. A query
+    # that repeats one is already known to be negative, so a nested call never asks it: no
+    # chain of nested calls can come back to the same negative (termination).
+    known_negatives = ()
+    negative = None           # e[Y], the negative this call explains
+    negative_sel = None       # selector of its ¬e[Y], added when the call first nests
+    # Safety net only. The published FindC has no depth limit, and known_negatives already
+    # makes the nesting finite; but it can grow with the number of target clauses, and on a
+    # large KB that could exceed Python's recursion limit. Reaching it is NOT a collapse (Δ is
+    # not empty): FindC returns no constraint and sets depth_limit_hit.
+    MAX_DEPTH = 64
+    depth_limit_hit = False
 
     def __init__(self, oracle: MembershipOracle, checker: ConsistencyChecker, model, profiler,
                  record_query, root_assumption: int, generator=None,
@@ -113,6 +124,7 @@ class FindC:
             return candidates[0]
 
         if self.faithful and self.construct_aware:   # every candidate already rejects e[Y] ⊆ e
+            self.negative = {f: e[f] for f in sorted(scope)}   # known negative: e[Y]
             return self._find_c_faithful(list(candidates), remaining_bias, learned_kb, scope)
 
         # Filter to constraints that actually reject e (SAT-based)
@@ -167,7 +179,10 @@ class FindC:
         while len(candidates) > 1:
             e_y, rejecting = None, None
             for c_i, c_j in itertools.permutations(candidates, 2):
-                e = self.generator.generate(c_i, c_j, learned_kb, scope)   # e ⊨ c_i, e ⊭ c_j
+                # e ⊨ c_i, e ⊭ c_j. A construct may span more than Y, so the query is wider than
+                # Y and must satisfy L on all of it, or a "no" may be about a learned constraint.
+                e = self.generator.generate(c_i, c_j, learned_kb + list(self.known_negatives),
+                                            None if self.construct_aware else scope)
                 if e is None:
                     continue
                 keys = scope
@@ -175,16 +190,11 @@ class FindC:
                     keys = (scope | self.model.get_constraint_vars(self.task, c_i)
                             | self.model.get_constraint_vars(self.task, c_j)
                             | self.root_vars)
-                if self.construct_aware and frozenset(keys) in self.ancestors:
-                    continue                      # an enclosing call already asks on this scope
                 e_y = {f: v for f, v in e.items() if f in keys}
                 rejecting = [c for c in candidates if self._rejects(c, e_y)]
-                if self.construct_aware and len(rejecting) in (0, len(candidates)):
-                    e_y = None                    # this e' separates nothing: try the next pair
-                    continue
                 break
             if e_y is None:
-                # No e' in sol(L[Y]) separates any pair: the candidates are equivalent given L.
+                # No e' satisfying L separates any pair: the candidates are equivalent given L.
                 self.profiler.increment('quacq_findc_pick_any')  # diagnostic counter
                 logging.debug('FindC: %d indistinguishable candidates → pick %s',
                               len(candidates), candidates[0])
@@ -208,11 +218,19 @@ class FindC:
                                                          learned_kb)
                     if outcome == 'found':
                         return c
+                    # A call nested more than one level down may have learned one of Δ. It left
+                    # the bias because it was learned, not refuted, and it explains e[Y].
+                    learned = next((c for c in candidates if c in learned_kb), None)
+                    if learned is not None:
+                        return learned
                     # The localisation's positive sub-queries may have refuted candidates, and
                     # a refuted constraint must be neither kept nor returned: Δ stays ⊆ bias.
                     candidates[:] = [c for c in candidates if c in remaining_bias]
                     rejecting = [c for c in rejecting if c in remaining_bias]
                     if outcome == 'unresolved' or not candidates:
+                        if candidates and self.depth_limit_hit:
+                            return None         # gave up with Δ ≠ ∅: not a collapse
+                        self.depth_limit_hit = False
                         self.profiler.increment('quacq_findc_unresolved')  # diagnostic counter
                         if self.depth == 0:     # ends this negative trail like a collapse
                             self.profiler.increment('quacq_findc_collapse')
@@ -236,14 +254,23 @@ class FindC:
         if not sub or sub >= free:
             return 'here', None
         if self.depth + 1 > self.MAX_DEPTH:
+            self.profiler.increment('quacq_findc_depth_limit')  # diagnostic counter
+            self.depth_limit_hit = True
             return 'unresolved', None
         inner = FindC(self.oracle, self.checker, self.model, self.profiler, self.record_query,
                       self.root_assumption, generator=self.generator, task=self.task,
                       assignment_map=self.assignment_map)
         inner.depth = self.depth + 1
-        inner.ancestors = self.ancestors | {frozenset(keys)}
+        if inner.depth > self.profiler.get_metric('quacq_findc_max_depth', 0):
+            self.profiler.increment('quacq_findc_max_depth')  # deepest nesting (grows by 1)
+        if self.negative_sel is None:
+            n2i = self.model.name_to_id
+            self.negative_sel = add_guarded_clause(
+                self.checker, [-n2i[f] if v else n2i[f] for f, v in self.negative.items()])
+        inner.known_negatives = self.known_negatives + (self.negative_sel,)
         c = inner.run(e=e_q, scope=sub, remaining_bias=remaining_bias, learned_kb=learned_kb)
         if c is None:
+            self.depth_limit_hit = inner.depth_limit_hit
             return 'unresolved', None
         if c in candidates:
             return 'found', c

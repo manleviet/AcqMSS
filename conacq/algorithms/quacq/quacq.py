@@ -280,7 +280,10 @@ class QuAcq:
                         if self.collapse_fallback:
                             # Collapse: the violated constraint is not in what remains of the bias.
                             # Remove nothing; QuAcq would stop here (snapshot), we continue with ¬e⁻.
-                            if first_collapse is None:
+                            # FindC's depth limit is not a collapse, but it too needs ¬e⁻: without
+                            # it the same query could come back forever.
+                            collapsed = not find_c.depth_limit_hit
+                            if collapsed and first_collapse is None:
                                 first_collapse = (list(learned_kb), n_queries)
                             n2i = self.model.name_to_id
                             negated = ({f: v for f, v in query.items() if f in scope}
@@ -288,7 +291,8 @@ class QuAcq:
                             fallback_sels.append(add_guarded_clause(
                                 self.checker, [-n2i[f] if v else n2i[f] for f, v in negated.items()]))
                             fallback_configs.append(negated)
-                            self.profiler.increment('quacq_collapse_fallbacks')  # diagnostic counter
+                            if collapsed:
+                                self.profiler.increment('quacq_collapse_fallbacks')  # diagnostic
                             continue
                         # Liveness (oracle mode only): FindC could not isolate a bias constraint for
                         # the localized scope, so drop tested_c_id to force progress — else
