@@ -423,16 +423,16 @@
       ]
     },
     "post_port": {
-      "head": "2aa1c2f9742a78da8a848b8248a092a80baa0e71",
+      "head": "7ef42faf4217d97ff47e16e012397532aae2386b",
       "library_dirty_paths": [],
-      "started_utc": "2026-12-07T13:56:13+00:00",
-      "finished_utc": "2026-12-07T14:32:36+00:00",
+      "started_utc": "2026-12-07T16:28:57+00:00",
+      "finished_utc": "2026-12-07T17:02:09+00:00",
       "python": "3.11.14",
       "cwd": "/Users/manleviet/Development/GitHub/AcqMSS",
       "n_units": 8,
       "n_match": 8,
       "passed": true,
-      "total_wall_s": 2182.888,
+      "total_wall_s": 1992.042,
       "units": [
         {
           "unit": "REAL-FM-7_2cov example_only fold 0",
@@ -462,7 +462,7 @@
             "findc_calls": 4
           },
           "wall_s": 0.344,
-          "runtime_ms": 274.33516702149063,
+          "runtime_ms": 263.16695800051093,
           "r1_runtime_ms": 261.86725008301437
         },
         {
@@ -495,8 +495,8 @@
             "consistency_checks": 264,
             "findc_calls": 25
           },
-          "wall_s": 0.842,
-          "runtime_ms": 820.663082995452,
+          "wall_s": 0.822,
+          "runtime_ms": 802.4489590025041,
           "r1_runtime_ms": 777.377791935578
         },
         {
@@ -529,8 +529,8 @@
             "consistency_checks": 117,
             "findc_calls": 6
           },
-          "wall_s": 5.515,
-          "runtime_ms": 5383.728582994081,
+          "wall_s": 5.584,
+          "runtime_ms": 5452.927665988682,
           "r1_runtime_ms": 5465.67641699221
         },
         {
@@ -579,8 +579,8 @@
             "consistency_checks": 5004,
             "findc_calls": 319
           },
-          "wall_s": 226.06,
-          "runtime_ms": 225792.47970800498,
+          "wall_s": 188.95,
+          "runtime_ms": 188690.5130840023,
           "r1_runtime_ms": 188032.72991697304
         },
         {
@@ -613,8 +613,8 @@
             "consistency_checks": 109,
             "findc_calls": 5
           },
-          "wall_s": 16.089,
-          "runtime_ms": 15943.559917010134,
+          "wall_s": 13.216,
+          "runtime_ms": 13090.348875004565,
           "r1_runtime_ms": 13395.037457928993
         },
         {
@@ -690,8 +690,8 @@
             "consistency_checks": 5011,
             "findc_calls": 329
           },
-          "wall_s": 165.523,
-          "runtime_ms": 165315.686499991,
+          "wall_s": 135.5,
+          "runtime_ms": 135308.9192500047,
           "r1_runtime_ms": 131996.05770793278
         },
         {
@@ -726,8 +726,8 @@
             "consistency_checks": 228,
             "findc_calls": 8
           },
-          "wall_s": 298.726,
-          "runtime_ms": 298330.21775001544,
+          "wall_s": 256.081,
+          "runtime_ms": 255720.7222910074,
           "r1_runtime_ms": 257319.54008399043
         },
         {
@@ -775,8 +775,8 @@
             "consistency_checks": 5003,
             "findc_calls": 295
           },
-          "wall_s": 1469.789,
-          "runtime_ms": 1469161.2351250078,
+          "wall_s": 1391.545,
+          "runtime_ms": 1390953.6768329854,
           "r1_runtime_ms": 1282539.1897920053
         }
       ]
