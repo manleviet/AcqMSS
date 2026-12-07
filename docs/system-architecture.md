@@ -946,13 +946,13 @@ Combined: 500-1000x speedup over naive approaches.
 
 ```
 tests/
-├── test_diagnosis_*.py      # per-algorithm (T13 split): fastdiag, hsdag, kbdiag, quickxplain(_wtc), redundancy
 ├── test_congen.py           # CONGEN, ACQMSS, REDUCE, GenerateNE
 ├── test_quacq.py            # QuAcq, QuAcqTask, QueryGenerator, FindScope/FindC
 ├── test_evaluation.py       # CrossValidation, AccuracyCalculator
-├── test_profiler.py         # Profiling infrastructure
 └── test_*.py                # Other component tests
 ```
+
+Framework tests (diagnosis algorithms, profiler) live in `../explanation/tests/`.
 
 Tests run in both Incremental and NonIncremental modes. Control via `ENABLED_TESTS`/`ENABLED_PARAMS` dicts.
 

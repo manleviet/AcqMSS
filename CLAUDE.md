@@ -57,10 +57,12 @@ PYTHONPATH=. pytest tests/ -k "test_name" -v         # Pattern match
 - **Checker building**: Checker is built from a Task via `build_checker(task, backend=...)` (imported from `explanation.api`); models are pure KB containers with no checker protocol
 - **Test control**: `ENABLED_TESTS` and `ENABLED_PARAMS` dicts at top of test files toggle specific tests
 - **Known pytest warnings**: `TestSuiteReader` triggers PytestCollectionWarning (has `__init__`). The `slow` marker is registered in `pyproject.toml` `[tool.pytest.ini_options]`; shared fixtures/paths live in `tests/conftest.py` + `tests/resource_paths.py`.
-- **Suite baseline — `681 passed, 1 skipped`** (682 collected), measured at commit
-  `fff6a48` on 2026-09-20 under the environment below. `../explanation` is
-  `275 passed, 0 skipped` (measured 2026-08-23, unchanged since).
-  (Was `680 passed, 1 skipped` at `e39ad37` on 2026-09-05. The added case is
+- **Suite baseline — `593 passed + 1 skipped on feat/sosym-r2`** (594 collected), measured
+  on 2026-12-08 under the environment below, on `13e537e` plus the commit that removed the
+  framework-test copies (860 -> 594 collected, the 12 HSDAG failures gone with them).
+  `../explanation` runs those tests: `286 passed, 0 skipped` at `8750e17` (v0.1.1).
+  (Was `681 passed, 1 skipped` at `fff6a48` on 2026-09-20, and `680 passed, 1 skipped` at
+  `e39ad37` on 2026-09-05. The case added between these two is
   `test_bias_config_readme_is_the_render_of_the_configs`: `data/bias-config/README.md`
   is now rendered from the YAML configs rather than pasted from a console log, and the
   test holds it to them. Before that it was `683 passed, 1 skipped` at `c0f448f`
