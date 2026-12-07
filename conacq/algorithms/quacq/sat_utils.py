@@ -53,3 +53,28 @@ def prune_rejecting(
         profiler.increment('quacq_prune_complete_pruned' if include_bg else 'quacq_prune_partial_pruned',
                            len(pruned))
     return pruned
+
+
+def add_guarded_clause(checker, clause) -> int:
+    """Add ``sel → clause`` to the checker under a fresh selector ``sel`` and return it.
+
+    The selector is used like a learned constraint's assumption id: passed in ``set_c`` it
+    enforces ``clause``; left out it is free (``find_model`` only pins the task's own
+    assumptions), so it never constrains a call that does not ask for it. The checker protocol
+    has no clause-addition method, so this extends the PySAT backends' ``set_kb`` (rebuilt by the
+    non-incremental backend on every call, and by ``copy``) and the incremental backend's live
+    solver. Raises if the backend exposes neither.
+    """
+    if not hasattr(checker, 'set_kb'):
+        raise TypeError(f'{type(checker).__name__} cannot take guarded clauses')
+    top = getattr(checker, '_guarded_top_var', None)
+    if top is None:
+        top = max([abs(lit) for cl in checker.set_kb for lit in cl] +
+                  [abs(a) for a in getattr(checker, 'assumptions', ())] + [0])
+    sel = top + 1
+    checker._guarded_top_var = sel
+    guarded = [-sel] + [int(lit) for lit in clause]
+    checker.set_kb = list(checker.set_kb) + [guarded]
+    if getattr(checker, 'solver', None) is not None:
+        checker.solver.add_clause(guarded)
+    return sel

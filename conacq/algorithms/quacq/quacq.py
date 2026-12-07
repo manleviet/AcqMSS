@@ -18,7 +18,7 @@ from typing import List, Dict, Mapping, Optional, Sequence, Tuple, Literal
 from conacq.oracle import MembershipOracle
 from conacq.example_generators import QueryProvider
 from .findscope import FindScope
-from .sat_utils import prune_rejecting
+from .sat_utils import add_guarded_clause, prune_rejecting
 from .findc import FindC
 from .discriminating_generator import DiscriminatingGenerator
 from conacq.algorithms.acqmss.reduce import Reduce
@@ -35,6 +35,16 @@ class QuAcqResult:
     kb_assumption_ids: List[int] = field(default_factory=list)
     n_queries: int = 0
     convergence_reason: str = ""
+    # Bias ids removed by the liveness band-aid (never learned, never refuted by the oracle).
+    bandaid_dropped_ids: List[int] = field(default_factory=list)
+    # Collapse handling (``QuAcq.collapse_fallback``): QuAcq stops at the first collapse (Δ = ∅);
+    # its state there is kept (Reduce applied) beside the continued run. ``fallback_configs`` are
+    # the negative queries whose ¬e⁻ was added as a fallback clause, one per collapse.
+    first_collapse_kb_ids: Optional[List[int]] = None
+    first_collapse_n_queries: Optional[int] = None
+    fallback_configs: List[Dict[str, bool]] = field(default_factory=list)
+    learned_before_reduce_ids: List[int] = field(default_factory=list)
+    remaining_ids: List[int] = field(default_factory=list)
     query_history: List[Tuple[Dict[str, bool], bool, str]] = field(default_factory=list)
 
     def __repr__(self) -> str:
@@ -56,6 +66,17 @@ class QuAcq:
         discriminating_generator: For FindC discriminating examples (required for oracle mode)
         profiler_instance: Optional profiler
     """
+
+    # True: on a FindC collapse (Δ = ∅) remove nothing, snapshot the first collapse and add the
+    # negative query's ¬e⁻ as a fallback clause the query generator must satisfy (all modes).
+    # False (default, the submitted Round 1 behaviour): the liveness band-aid (oracle mode drops
+    # the tested constraint). Defaults are the submitted values for every direct caller; the
+    # corrected variants are selected by name through ``QuAcqRunner(quacq_variant=...)``.
+    collapse_fallback = False
+    # False: the fallback is ¬e⁻ over the whole negative query (excludes one configuration).
+    # True: ¬e⁻[Y] over FindScope's scope Y only (sound — e[Y] is a negative partial query —
+    # and it excludes every configuration that repeats the same uncovered violation).
+    fallback_on_scope = False
 
     def __init__(self, checker: ConsistencyChecker,
                  oracle: MembershipOracle,
@@ -150,6 +171,10 @@ class QuAcq:
         # silently discard the shuffle (values are unused).
         remaining_bias = dict.fromkeys(set_c)
         learned_kb: List[int] = []
+        bandaid_dropped: List[int] = []
+        fallback_sels: List[int] = []                 # selectors of the ¬e⁻ fallback clauses
+        fallback_configs: List[Dict[str, bool]] = []
+        first_collapse: Optional[Tuple[List[int], int]] = None
         n_queries = 0
         query_history: List[Tuple[Dict[str, bool], bool, str]] = []
 
@@ -181,18 +206,18 @@ class QuAcq:
             if mode == 'oracle':
                 query, tested_c_id = self.query_provider.generate_from_sat(
                     remaining_bias=remaining_bias,
-                    learned_kb=learned_kb,
+                    learned_kb=learned_kb + fallback_sels,
                     set_b=set_b,
                     negation_map=negation_map)
             elif mode == 'example_only':
                 query, tested_c_id = self.query_provider.generate_from_pool(
                     remaining_bias=remaining_bias,
-                    learned_kb=learned_kb,
+                    learned_kb=learned_kb + fallback_sels,
                     set_b=set_b)
             else:  # example_first
                 query, tested_c_id = self.query_provider.generate(
                     remaining_bias=remaining_bias,
-                    learned_kb=learned_kb,
+                    learned_kb=learned_kb + fallback_sels,
                     set_b=set_b,
                     negation_map=negation_map)
 
@@ -245,11 +270,25 @@ class QuAcq:
 
                     if c_id is not None:
                         if c_id not in learned_kb:
+                            self.profiler.increment('quacq_learned_additions')  # diagnostic counter
                             learned_kb.append(c_id)
                         remaining_bias.pop(c_id, None)
                         logging.debug('FindScope/FindC added constraint: %s', c_id)
                     else:
                         logging.warning('FindC returned no constraint for scope %s', scope)
+                        if self.collapse_fallback:
+                            # Collapse: the violated constraint is not in what remains of the bias.
+                            # Remove nothing; QuAcq would stop here (snapshot), we continue with ¬e⁻.
+                            if first_collapse is None:
+                                first_collapse = (list(learned_kb), n_queries)
+                            n2i = self.model.name_to_id
+                            negated = ({f: v for f, v in query.items() if f in scope}
+                                       if self.fallback_on_scope else dict(query))
+                            fallback_sels.append(add_guarded_clause(
+                                self.checker, [-n2i[f] if v else n2i[f] for f, v in negated.items()]))
+                            fallback_configs.append(negated)
+                            self.profiler.increment('quacq_collapse_fallbacks')  # diagnostic counter
+                            continue
                         # Liveness (oracle mode only): FindC could not isolate a bias constraint for
                         # the localized scope, so drop tested_c_id to force progress — else
                         # generate_from_sat re-proposes the identical query forever (max_queries spin
@@ -261,6 +300,8 @@ class QuAcq:
                         # shares the same spin and is NOT covered here — a separate, pre-existing issue.
                         if mode == 'oracle' and tested_c_id is not None:
                             self.profiler.increment('quacq_bandaid_drops')  # diagnostic counter
+                            logging.warning('QuAcq band-aid drops tested constraint %s', tested_c_id)
+                            bandaid_dropped.append(tested_c_id)
                             remaining_bias.pop(tested_c_id, None)
                 else:
                     logging.warning('FindScope returned empty scope for negative example')
@@ -281,11 +322,21 @@ class QuAcq:
             set_bg=set_b,
             negation_map=negation_map
         )
+        first_kb = None
+        if first_collapse is not None:
+            _, first_kb = reduce.reduce(set_b_prime=first_collapse[0], set_neg_tv=[],
+                                        set_bg=set_b, negation_map=negation_map)
 
         self.result = QuAcqResult(
             kb_assumption_ids=kb,
             n_queries=n_queries,
             convergence_reason=convergence_reason,
+            bandaid_dropped_ids=bandaid_dropped,
+            first_collapse_kb_ids=first_kb,
+            first_collapse_n_queries=None if first_collapse is None else first_collapse[1],
+            fallback_configs=fallback_configs,
+            learned_before_reduce_ids=list(learned_kb),
+            remaining_ids=list(remaining_bias),
             query_history=query_history
         )
 

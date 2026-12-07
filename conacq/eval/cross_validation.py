@@ -67,6 +67,16 @@ class CrossValidationFoldResult:
     # and is never scored. None on a fold built before the gate existed, and then
     # omitted from to_dict(), so an older fold re-serializes unchanged.
     consistent_with_root: Optional[bool] = None
+    # QuAcq only. The variant the fold ran (read back from the four switches), the state
+    # at its first FindC collapse (Reduce applied; None when it never collapsed), the ¬e⁻
+    # fallback clauses that are part of the delivered theory, and the diagnostic counters.
+    # quacq_variant None marks a non-QuAcq fold (or one learned before the variant was
+    # recorded): then none of the four keys is written, so other schemas are unchanged.
+    quacq_variant: Optional[str] = None
+    first_collapse_kb: Optional[List[str]] = None
+    first_collapse_n_queries: Optional[int] = None
+    fallback_clauses: List[List[int]] = field(default_factory=list)
+    quacq_diagnostics: Optional[Dict[str, int]] = None
     # Full profiler snapshot (pass-through, not aggregated)
     profiler_data: Dict[str, Any] = field(default_factory=dict)
 
@@ -101,6 +111,12 @@ class CrossValidationFoldResult:
             d['convergence_reason'] = self.convergence_reason
         if self.consistent_with_root is not None:
             d['consistent_with_root'] = self.consistent_with_root
+        if self.quacq_variant is not None:
+            d['quacq_variant'] = self.quacq_variant
+            d['first_collapse_kb'] = self.first_collapse_kb
+            d['first_collapse_n_queries'] = self.first_collapse_n_queries
+            d['fallback_clauses'] = self.fallback_clauses
+            d['quacq_diagnostics'] = self.quacq_diagnostics
         return d
 
     def to_kb_dict(self) -> dict:
@@ -213,7 +229,11 @@ def _compute_fold(
     # both so the union is list + list, not list + tuple.
     # getattr: only ConGen resolves ne_clauses today.
     ne_clauses = [list(c) for c in getattr(run_result, 'ne_clauses', ()) or ()]
-    delivered = list(run_result.kb_clauses) + ne_clauses + list(run_result.bg_clauses)
+    # QuAcq's ¬e⁻ fallback clauses (v2/v2y collapses) are delivered with the KB, so the
+    # consistency gate and the accuracy see the same theory. Empty for submitted.
+    fallback_clauses = [list(c) for c in getattr(run_result, 'fallback_clauses', ()) or ()]
+    delivered = (list(run_result.kb_clauses) + ne_clauses + fallback_clauses
+                 + list(run_result.bg_clauses))
 
     # Gate right after learning, on the same theory the accuracy is computed from.
     theory_consistent = consistent_with_root(delivered)
@@ -251,6 +271,13 @@ def _compute_fold(
         n_queries=getattr(run_result, 'n_queries', None),
         convergence_reason=getattr(run_result, 'convergence_reason', None),
         consistent_with_root=theory_consistent,
+        quacq_variant=getattr(run_result, 'quacq_variant', None),
+        first_collapse_kb=getattr(run_result, 'first_collapse_kb', None),
+        first_collapse_n_queries=getattr(run_result, 'first_collapse_n_queries', None),
+        fallback_clauses=fallback_clauses,
+        quacq_diagnostics=(dict(getattr(run_result, 'diagnostics', {}))
+                           if getattr(run_result, 'quacq_variant', None) is not None
+                           else None),
         profiler_data=run_result.profiler_data
     )
 
@@ -569,7 +596,8 @@ def n_fold_cross_validation_interactive(
         timeout_s: Optional[float] = None,
         fold_indices: Optional[Sequence[int]] = None,
         on_fold: Optional[Callable[[CrossValidationFoldResult], None]] = None,
-        done_folds: Optional[Mapping[int, CrossValidationFoldResult]] = None
+        done_folds: Optional[Mapping[int, CrossValidationFoldResult]] = None,
+        quacq_variant: Optional[str] = None
 ) -> Optional[CrossValidationResult]:
     """
     n-fold cross validation using interactive (QuAcq) learning.
@@ -599,6 +627,8 @@ def n_fold_cross_validation_interactive(
         fold_indices: Folds to compute this call (``None`` = all)
         on_fold: Durability hook, called with each finished fold result
         done_folds: Fold results restored from partials, keyed by fold index
+        quacq_variant: QuAcq variant (``QuAcqRunner``'s ``quacq_variant``); ``None``
+            leaves the class switches alone, which by default is ``submitted``
 
     Returns:
         The CrossValidationResult, or ``None`` when the folds available do not
@@ -630,7 +660,8 @@ def n_fold_cross_validation_interactive(
         max_queries=max_queries,
         query_mode=query_mode,
         use_incremental=use_incremental,
-        timeout_s=timeout_s
+        timeout_s=timeout_s,
+        quacq_variant=quacq_variant
     )
     try:
         return _run_cv_loop(

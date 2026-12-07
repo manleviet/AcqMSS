@@ -33,6 +33,7 @@ from conacq.eval import (
 from conacq.config import load_pipeline_config, parse_models
 from conacq.examples import ExampleIO
 from conacq.bias import BiasIO
+from conacq.runners.quacq_runner import SELECTABLE_VARIANTS, effective_quacq_variant
 
 logger = logging.getLogger(__name__)
 
@@ -158,6 +159,12 @@ Example:
     # cross_validation.n_fold_cross_validation_interactive for why the two must not be
     # confused: max_queries is reproducible, this is not.
     timeout_s = interactive_config.get('timeout_s') or None
+    # QuAcq variant (QuAcqRunner.quacq_variant). Absent = the class defaults, 'submitted'.
+    quacq_variant = interactive_config.get('quacq_variant')
+    if quacq_variant is not None and quacq_variant not in SELECTABLE_VARIANTS:
+        logger.error("[evaluation.interactive] quacq_variant must be one of %s, got %r",
+                     SELECTABLE_VARIANTS, quacq_variant)
+        sys.exit(2)
 
     # ConGen-specific settings. neg_mode is GenerateNE's negative encoding:
     # 'reduced' (default, QuickXplain against the oracle) or 'raw' (negate the full
@@ -210,6 +217,7 @@ Example:
         logger.info("Max queries: %s (stopping rule)", max_queries)
         logger.info("Query mode: %s", query_mode)
         logger.info("Wall-clock guard: %s", f"{timeout_s} s" if timeout_s else "disabled")
+        logger.info("QuAcq variant: %s", quacq_variant or effective_quacq_variant())
 
     success_count = 0
     deferred_count = 0
@@ -263,8 +271,10 @@ Example:
                     partial_dir = output_dir / 'partials'
                     qm = query_mode if algorithm == 'interactive' else None
                     nm = neg_mode if algorithm == 'congen' else None
+                    qv = ((quacq_variant or effective_quacq_variant())
+                          if algorithm == 'interactive' else None)
                     done_folds = load_partials(partial_dir, model_config.name, mode_name,
-                                               algorithm, actual_n_folds, qm, nm)
+                                               algorithm, actual_n_folds, qm, nm, qv)
                     requested = (list(range(actual_n_folds)) if fold_indices is None
                                  else fold_indices)
                     todo = [] if args.merge_only else [i for i in requested
@@ -324,7 +334,8 @@ Example:
                             use_incremental=is_incremental,
                             fold_data=fold_data,
                             shuffle_bias=shuffle_bias,
-                            fold_indices=todo, on_fold=on_fold, done_folds=done_folds
+                            fold_indices=todo, on_fold=on_fold, done_folds=done_folds,
+                            quacq_variant=quacq_variant
                         )
                     else:
                         logger.error("Unknown algorithm: %s", algorithm)

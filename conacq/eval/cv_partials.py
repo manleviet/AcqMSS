@@ -123,6 +123,12 @@ def fold_result_from_dict(fold: Mapping, algorithm: str) -> CrossValidationFoldR
         convergence_reason=fold.get('convergence_reason'),
         # .get: a partial written before the root-consistency gate still loads, as None.
         consistent_with_root=fold.get('consistent_with_root'),
+        # .get: QuAcq keys exist only on folds learned after the variant was recorded.
+        quacq_variant=fold.get('quacq_variant'),
+        first_collapse_kb=fold.get('first_collapse_kb'),
+        first_collapse_n_queries=fold.get('first_collapse_n_queries'),
+        fallback_clauses=[list(c) for c in fold.get('fallback_clauses', [])],
+        quacq_diagnostics=fold.get('quacq_diagnostics'),
         profiler_data=profiler_data,
     )
 
@@ -130,7 +136,8 @@ def fold_result_from_dict(fold: Mapping, algorithm: str) -> CrossValidationFoldR
 def load_partials(partial_dir: Path, model_name: str, mode_name: str,
                   algorithm: str, n_folds: int,
                   query_mode: Optional[str] = None,
-                  neg_mode: Optional[str] = None
+                  neg_mode: Optional[str] = None,
+                  quacq_variant: Optional[str] = None
                   ) -> Dict[int, CrossValidationFoldResult]:
     """Restore whichever folds are already on disk, keyed by fold index.
 
@@ -138,7 +145,11 @@ def load_partials(partial_dir: Path, model_name: str, mode_name: str,
     predates the switch and was computed under the only encoding that then existed,
     'reduced'. The partial's filename does not carry the mode, so without this check a
     raw run pointed at a directory of reduced partials would skip those folds as done
-    and merge them — a mixed result that looks perfectly well-formed."""
+    and merge them — a mixed result that looks perfectly well-formed.
+
+    ``quacq_variant``, when given, must equal the fold's recorded variant, for the same
+    reason. A QuAcq fold without the key was learned before the variants existed, under
+    the only behaviour there was, 'submitted'."""
     found: Dict[int, CrossValidationFoldResult] = {}
     if not partial_dir.is_dir():
         return found
@@ -167,6 +178,12 @@ def load_partials(partial_dir: Path, model_name: str, mode_name: str,
                 f"{path}: partial was computed with neg_mode "
                 f"{payload.get('neg_mode', 'reduced')!r}, this run is {neg_mode!r}. "
                 f"Write the other encoding to its own output directory.")
+        stored_variant = payload['fold'].get('quacq_variant', 'submitted')
+        if quacq_variant is not None and stored_variant != quacq_variant:
+            raise ValueError(
+                f"{path}: partial was learned with quacq_variant {stored_variant!r}, "
+                f"this run is {quacq_variant!r}. Write each variant to its own output "
+                f"directory.")
         found[fold_idx] = fold_result_from_dict(payload['fold'], algorithm)
 
     if found:

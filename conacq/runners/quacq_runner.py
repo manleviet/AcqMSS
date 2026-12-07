@@ -21,7 +21,34 @@ from .base_runner import BaseRunResult, BaseRunner, start_memory_trace, stop_mem
 from .metrics import QUACQ_METRICS, collect
 from ..algorithms import QuAcq
 from ..algorithms.quacq.discriminating_generator import DiscriminatingGenerator
+from ..algorithms.quacq.findc import FindC
 from ..algorithms.quacq.task_preparation import QuAcqTaskInput
+
+# The four QuAcq switches, in the order of the variant tuples below.
+_SWITCHES = ((FindC, 'faithful'), (FindC, 'construct_aware'),
+             (QuAcq, 'collapse_fallback'), (QuAcq, 'fallback_on_scope'))
+# Named variants as (faithful, construct_aware, collapse_fallback, fallback_on_scope);
+# the same table as feat/conmin-r1 apps/conmin_r1/quacq_fixed_learn.py.
+QUACQ_VARIANTS: Dict[str, Tuple[bool, bool, bool, bool]] = {
+    'submitted': (False, False, False, False),
+    'v1': (True, False, False, False),
+    'v2': (True, True, True, False),
+    'v2y': (True, True, True, True),
+}
+# The variants a run may request. v1 is named for reading back, not offered for runs.
+SELECTABLE_VARIANTS = ('submitted', 'v2', 'v2y')
+
+
+def effective_quacq_variant() -> str:
+    """Name of the variant the four class switches currently select.
+
+    A combination outside ``QUACQ_VARIANTS`` (a test toggling one switch) is named by its
+    bits, so a fold can never be recorded under a variant it did not run."""
+    state = tuple(bool(getattr(cls, name)) for cls, name in _SWITCHES)
+    for variant, bits in QUACQ_VARIANTS.items():
+        if bits == state:
+            return variant
+    return 'custom:' + ''.join('T' if b else 'F' for b in state)
 
 
 @dataclass
@@ -40,6 +67,18 @@ class QuAcqRunResult(BaseRunResult):
     # adding them to the CV aggregate would break the frozen on-disk ConGen schema test against
     # un-regenerable recorded data. Surfaced in the per-row CSV; not serialized in to_dict.
     diagnostics: Dict[str, int] = field(default_factory=dict)
+    # Names of the bias constraints removed by QuAcq's liveness band-aid (oracle mode).
+    bandaid_dropped: List[str] = field(default_factory=list)
+    # Collapse handling (QuAcq.collapse_fallback): names learned at the FIRST collapse (QuAcq
+    # stops there; Reduce applied) and its query count — None if no collapse; the ¬e⁻ fallback
+    # clauses (feature variables) added at the collapses; learned-before-Reduce and remaining bias.
+    first_collapse_kb: Optional[List[str]] = None
+    first_collapse_n_queries: Optional[int] = None
+    fallback_clauses: List[List[int]] = field(default_factory=list)
+    learned_before_reduce: List[str] = field(default_factory=list)
+    remaining_bias: List[str] = field(default_factory=list)
+    # Variant the run actually used, read back from the four switches while it ran.
+    quacq_variant: Optional[str] = None
 
     # The extended profiler metrics live in the inherited ``metrics`` RunMetrics
     # bundle (built via ``collect(profiler, QUACQ_METRICS)``), not hand-listed here.
@@ -89,7 +128,8 @@ class QuAcqRunner(BaseRunner):
             max_queries: int = 1000,
             query_mode: str = 'example_only',
             use_incremental: bool = True,
-            timeout_s: Optional[float] = None
+            timeout_s: Optional[float] = None,
+            quacq_variant: Optional[str] = None
     ):
         """
         Initialize runner with file paths. Builds model once (expensive negation here).
@@ -109,7 +149,15 @@ class QuAcqRunner(BaseRunner):
                 is recorded as convergence_reason='timeout', which is distinct from
                 'max_queries' precisely so a run stopped by the clock can never be mistaken
                 for a run stopped by the budget. ``None`` (default) disables it.
+            quacq_variant: One of ``SELECTABLE_VARIANTS``, applied to the four QuAcq class
+                switches for the duration of each ``run()`` and restored afterwards, also
+                on an exception. ``None`` (default) leaves the switches as they are, which
+                with the class defaults is ``submitted``. The switches are process-global
+                class attributes, so two runners must not run concurrently in one process.
         """
+        if quacq_variant is not None and quacq_variant not in SELECTABLE_VARIANTS:
+            raise ValueError(f"quacq_variant must be one of {SELECTABLE_VARIANTS} or None, "
+                             f"got {quacq_variant!r}")
         super().__init__(bias_path, fm_path, solver_name, use_incremental=use_incremental)
 
         # Build model once (expensive negation computed here, not per run)
@@ -121,6 +169,7 @@ class QuAcqRunner(BaseRunner):
         self.max_queries = max_queries
         self.query_mode = query_mode
         self.timeout_s = timeout_s
+        self.quacq_variant = quacq_variant
 
     @property
     def feature_ids(self) -> Dict[str, int]:
@@ -128,6 +177,28 @@ class QuAcqRunner(BaseRunner):
         return self.model.name_to_id
 
     def run(
+            self,
+            positive_examples: Optional[List[Dict[str, bool]]] = None,
+            negative_examples: Optional[List[Dict[str, bool]]] = None,
+            mode: Optional[str] = None,
+            shuffle_seed: Optional[int] = None
+    ) -> QuAcqRunResult:
+        """Run QuAcq under ``self.quacq_variant`` (see ``_run`` for the arguments).
+
+        A named variant is set on the class switches before the run and the previous
+        values are put back in ``finally``; ``None`` touches nothing."""
+        if self.quacq_variant is None:
+            return self._run(positive_examples, negative_examples, mode, shuffle_seed)
+        saved = [getattr(cls, name) for cls, name in _SWITCHES]
+        try:
+            for (cls, name), value in zip(_SWITCHES, QUACQ_VARIANTS[self.quacq_variant]):
+                setattr(cls, name, value)
+            return self._run(positive_examples, negative_examples, mode, shuffle_seed)
+        finally:
+            for (cls, name), value in zip(_SWITCHES, saved):
+                setattr(cls, name, value)
+
+    def _run(
             self,
             positive_examples: Optional[List[Dict[str, bool]]] = None,
             negative_examples: Optional[List[Dict[str, bool]]] = None,
@@ -168,7 +239,8 @@ class QuAcqRunner(BaseRunner):
                 f"Mode '{mode}' requires positive_examples and negative_examples"
             )
 
-        logging.debug('>>> QuAcqRunner.run(mode=%s)', mode)
+        variant = effective_quacq_variant()
+        logging.debug('>>> QuAcqRunner.run(mode=%s, variant=%s)', mode, variant)
 
         # Create profiler to collect metrics
         with profiler_session(ProfilerPreset.BENCHMARK) as profiler:
@@ -229,7 +301,12 @@ class QuAcqRunner(BaseRunner):
 
             # Diagnostic counters (cheap; read straight off the profiler, no extra SAT calls).
             diagnostics = {k: profiler.get_metric(k, 0) for k in (
-                'quacq_bandaid_drops', 'quacq_findc_unconfirmed', 'quacq_empty_scope_appends',
+                'quacq_bandaid_drops', 'quacq_findc_unconfirmed', 'quacq_findc_pick_any',
+                'quacq_findc_no_candidate', 'quacq_findc_no_candidate_superset',
+                'quacq_learned_additions', 'quacq_findc_collapse', 'quacq_findc_no_rejecting',
+                'quacq_collapse_fallbacks', 'quacq_findc_unresolved', 'quacq_findc_inner_learned',
+                'quacq_findc_inner_collapse',
+                'quacq_empty_scope_appends',
                 'quacq_prune_partial_pruned', 'quacq_prune_complete_pruned')}
 
             # Resolve KB names and clauses, get BG clauses
@@ -251,6 +328,20 @@ class QuAcqRunner(BaseRunner):
                 profiler_data=profiler_snapshot,
                 query_history=result.query_history,
                 diagnostics=diagnostics,
+                bandaid_dropped=[prepared.describe.get_description(i)
+                                 for i in result.bandaid_dropped_ids],
+                first_collapse_kb=(None if result.first_collapse_kb_ids is None else
+                                   [prepared.describe.get_description(i)
+                                    for i in result.first_collapse_kb_ids]),
+                first_collapse_n_queries=result.first_collapse_n_queries,
+                fallback_clauses=[[-self.model.name_to_id[f] if v else self.model.name_to_id[f]
+                                   for f, v in sorted(cfg.items())]
+                                  for cfg in result.fallback_configs],
+                learned_before_reduce=[prepared.describe.get_description(i)
+                                       for i in result.learned_before_reduce_ids],
+                remaining_bias=[prepared.describe.get_description(i)
+                                for i in result.remaining_ids],
+                quacq_variant=variant,
             )
 
             logging.debug('<<< QuAcqRunner: KB=%d, queries=%d, runtime=%.2fms',
@@ -310,9 +401,10 @@ class QuAcqRunner(BaseRunner):
             assignment_map=assignment_map,
             profiler_instance=profiler)
 
-        # For example_first, also need discrim_gen
+        # example_first needs discrim_gen; so does QuAcq's faithful FindC (it discriminates the
+        # candidates of a scope by partial queries, as FindScope already does in example_only).
         discrim_gen = None
-        if mode == 'example_first':
+        if mode == 'example_first' or FindC.faithful:
             discrim_gen = DiscriminatingGenerator(
                 checker=checker,
                 model=self.model,
