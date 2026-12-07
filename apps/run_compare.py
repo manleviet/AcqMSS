@@ -113,9 +113,10 @@ def compare_entry(entry: dict, comparator: KBComparator,
 def exact_equivalence(fold: dict, comparator: KBComparator, bias) -> Optional[bool]:
     """Is the DELIVERED theory logically equivalent to the target model?
 
-    Delivered means Algorithm 3's KB u NE plus the background axiom — not the bias
-    constraints alone, which is what the three tiers score (kb_comparator.py, where the
-    same asymmetry is commented from the other side). Two objects by contract: the tiers
+    Delivered means Algorithm 3's KB u NE plus the background axiom, and the fallback
+    clauses of a QuAcq fold that has them — not the bias constraints alone, which is
+    what the three tiers score (kb_comparator.py, where the same asymmetry is commented
+    from the other side). Two objects by contract: the tiers
     measure what was LEARNED from the bias vocabulary and exclude the memorized ¬e⁻ and
     the root axiom; equivalence measures what was DELIVERED and includes them. The tiers exclude the
     memorized ¬e⁻ deliberately (they measure what was learned), so a theory can score
@@ -129,7 +130,8 @@ def exact_equivalence(fold: dict, comparator: KBComparator, bias) -> Optional[bo
 
     if 'ne_clauses' not in fold:
         return None
-    kb = _bias_clauses(fold, bias) + [list(c) for c in fold.get('ne_clauses', [])]
+    kb = (_bias_clauses(fold, bias) + [list(c) for c in fold.get('ne_clauses', [])]
+          + [list(c) for c in fold.get('fallback_clauses', [])])
     ct = [list(c) for c in comparator.ground_truth.clauses]
     bg = [list(c) for c in fold.get('bg_clauses', [])]
     return bool(SemanticEquivalenceChecker(kb_clauses=kb, ct_clauses=ct,
