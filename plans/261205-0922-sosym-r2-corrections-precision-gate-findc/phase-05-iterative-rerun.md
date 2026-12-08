@@ -49,7 +49,8 @@ Re-run both iterative modes (example_only and example_first) with faithful FindC
 - **Before KB5 (decided by Viet-Man, 2026-12-08):** one timing fold, KB7 rs_1n example_first fold 0, v2y, cap 5,000. It counts as a finished fold and is not re-run. Then a stop for the go-ahead.
 - **After KB4 and the timing fold (decided by Viet-Man, 2026-12-08). This replaces "v2 after v2y within each KB":**
   1. v2y on KB5, then KB7, then KB6, without a go-ahead between them unless a stop rule applies;
-  2. then v2 on KB5, then KB6, for every cell in which a v2y fold collapsed, all 3 folds.
+  2. then the three side experiments of Round 1 on KB6 and KB7 (rule learners, the CABSC condition, Reduce-order sensitivity with 20 orders), so that every analysis in the article covers seven KBs. They get their own phase and run only once Viet-Man has checked it;
+  3. then v2 on KB5, then KB6, for every cell in which a v2y fold collapsed, all 3 folds.
   - Reason: if time runs short, only v2 is cut. The first-collapse snapshot of each v2y fold then stands in for it.
 - **Machine availability (from Viet-Man, 2026-12-08):**
   - until Wednesday 9 December 08:00, then weekdays 17:30-08:00 and weekends without interruption. Days worked from home are announced and are free too;
