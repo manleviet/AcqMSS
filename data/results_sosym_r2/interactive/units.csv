@@ -197,3 +197,4 @@ KB4,ff,1,example_first,v2,delivered,5000,max_queries,cap,76,0,1,0,101,76,True,2,
 KB4,ff,1,example_first,v2,first_collapse,906,,,,,,,35,0,True,2,1.0000,1.0000,0.2009,0.3346,,
 KB4,ff,2,example_first,v2,delivered,5000,max_queries,cap,90,0,1,0,85,90,True,2,1.0000,1.0000,0.4813,0.6498,False,3391.7
 KB4,ff,2,example_first,v2,first_collapse,501,,,,,,,20,0,True,2,1.0000,1.0000,0.1238,0.2204,,
+KB7,rs_1n,0,example_first,v2y,delivered,3014,no_query,,0,0,1,0,114,0,True,5,1.0000,,,,,5537.7

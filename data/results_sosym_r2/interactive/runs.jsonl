@@ -160,3 +160,4 @@
 {"cell": "v2_example_first_REAL-FM-4_ff", "kb": "KB4", "fold": 0, "commit": "9fc92e6d042a1b00ae2f3bf71df412e046fb3733", "start": "2026-12-08T19:15:00+01:00", "wall_s": 1160.6, "returncode": 0, "loadavg_before": [2.22, 2.74, 2.83]}
 {"cell": "v2_example_first_REAL-FM-4_ff", "kb": "KB4", "fold": 1, "commit": "9fc92e6d042a1b00ae2f3bf71df412e046fb3733", "start": "2026-12-08T19:34:20+01:00", "wall_s": 2109.2, "returncode": 0, "loadavg_before": [4.86, 5.32, 4.1]}
 {"cell": "v2_example_first_REAL-FM-4_ff", "kb": "KB4", "fold": 2, "commit": "9fc92e6d042a1b00ae2f3bf71df412e046fb3733", "start": "2026-12-08T20:09:30+01:00", "wall_s": 3393.2, "returncode": 0, "loadavg_before": [1.87, 2.81, 3.38]}
+{"cell": "v2y_example_first_decisional_rs_1n", "kb": "KB7", "fold": 0, "commit": "ff3c235d8e8276a32c1500b6a8f4617b4fcf20db", "start": "2026-12-08T21:06:21+01:00", "wall_s": 5539.2, "returncode": 0, "loadavg_before": [1.69, 2.16, 2.33]}

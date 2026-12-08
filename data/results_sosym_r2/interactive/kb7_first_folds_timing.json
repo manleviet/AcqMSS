@@ -1,0 +1,22 @@
+[
+ {
+  "cell": "v2y_example_first_decisional_rs_1n",
+  "kb": "KB7",
+  "fold": 0,
+  "commit": "ff3c235d8e8276a32c1500b6a8f4617b4fcf20db",
+  "start": "2026-12-08T21:06:21+01:00",
+  "wall_s": 5539.2,
+  "returncode": 0,
+  "loadavg_before": [
+   1.69,
+   2.16,
+   2.33
+  ],
+  "max_queries": 5000,
+  "timeout_s": 21600,
+  "n_queries": 3014,
+  "convergence_reason": "no_query",
+  "n_kb": 114,
+  "runtime_s": 5537.679250624962
+ }
+]
