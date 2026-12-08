@@ -47,6 +47,18 @@ Re-run both iterative modes (example_only and example_first) with faithful FindC
   2. then KB7 (decisional);
   3. then KB6 (ubuntu).
 - **Before KB5 (decided by Viet-Man, 2026-12-08):** one timing fold, KB7 rs_1n example_first fold 0, v2y, cap 5,000. It counts as a finished fold and is not re-run. Then a stop for the go-ahead.
+- **After KB4 and the timing fold (decided by Viet-Man, 2026-12-08). This replaces "v2 after v2y within each KB":**
+  1. v2y on KB5, then KB7, then KB6, without a go-ahead between them unless a stop rule applies;
+  2. then v2 on KB5, then KB6, for every cell in which a v2y fold collapsed, all 3 folds.
+  - Reason: if time runs short, only v2 is cut. The first-collapse snapshot of each v2y fold then stands in for it.
+- **Machine availability (from Viet-Man, 2026-12-08):**
+  - until Wednesday 9 December 08:00, then weekdays 17:30-08:00 and weekends without interruption. Days worked from home are announced and are free too;
+  - no fold starts less than 6 h before the next interruption. A fold still running when the lid closes is lost and re-run from scratch.
+- **Stop and report if:**
+  - KB7 raises a flag (unsound constraint, collapse or depth-limit hit);
+  - a code defect appears;
+  - after the first three KB5 example_first folds, the remaining v2y runs plus S3 no longer fit before 31 December.
+  - A learned-not-entailed constraint on KB5 or KB6 does not stop the sweep. Each one is traced (fold, clause, query).
 - **Measurement for the checkpoint:** the measured wall time of the first example_first folds on KB7 is recorded in `data/results_sosym_r2/interactive/kb7_first_folds_timing.json` as soon as they finish. It replaces the |B|-scaled estimate in the projection.
 - **Checkpoint on 2026-12-20:**
   - Re-project the remaining Phase 5 work and S3, from measured fold times only, against the windows left before 2026-12-31.
@@ -91,7 +103,7 @@ Re-run both iterative modes (example_only and example_first) with faithful FindC
 - **v2 re-runs (whole cells): 5-30 h.**
 - **Total: about 205-335 h of machine time.**
 - **Phase 5 runs exclusively.** It never overlaps an S3 ConGen sweep or any other timing run, so runtime stays a valid column.
-  - S3 needs KB7 6-14 h and KB6 10-41 h on top.
+  - (Superseded: the S3 ConGen sweeps on KB7 and KB6 finished on 2026-12-07 and need no further sweep time, see [the S3 report](../reports/sosym-r2-s3-congen-kb6-kb7.md). The calendar risk below predates that and the availability of 2026-12-08.)
 - **Calendar risk:**
   - 2026-12-07 to 2026-12-31 has 19 weekday night windows (17:30-08:00, 14.5 h each), about 275 h. Today and tomorrow add about 38 h. The total is about 313 h.
   - **P3 + S3 (about 220-390 h) does not fit in that unless weekend days are also available,** or P3 starts by about 2026-12-12.

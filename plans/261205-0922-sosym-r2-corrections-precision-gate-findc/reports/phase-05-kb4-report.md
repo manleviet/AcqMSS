@@ -16,7 +16,7 @@ Nothing unsound was found, and no stop condition was met.
 - **v2 example_first:** none did. All 18 folds were cut off by the cap of 5,000 queries.
 - **KB7 timing fold:** 3,014 queries in 1.54 h, ended on its own.
 - **Remaining work:** about 130 h for v2y on KB5, KB7 and KB6, and about 145 h more if v2 is run on
-  KB5 and KB6. v2 does not fit before 31 December.
+  KB5 and KB6.
 
 ## KB4 by mode and variant
 Means over 18 folds. Round 1 is the corrected re-score (`r1_rescore`).
@@ -88,6 +88,10 @@ How the projection is made:
   upper end is 6 h per fold, the timeout.
 - **example_only:** Round 1 times for KB5; scaled by pool size for KB6 and KB7.
 - **v2:** 1.77 times v2y, as on KB4, and at most 6 h per fold.
+
+**Correction, 2026-12-08, 23:30.** The paragraph below is out of date on two points. S3 needs no more
+sweep time: its ConGen sweeps on KB7 and KB6 finished on 7 December. Weekends are free too, which
+gives about 376 h until 31 December, at least 280 h of them usable. So v2 may fit as well.
 
 **Calendar.** After Wednesday 08:00 there are 16 weekday nights before 31 December, 232 h at most. A fold
 may not start after 02:00, so about 170 h are usable. S3 needs 16 to 55 h of that. The v2y runs fit if
