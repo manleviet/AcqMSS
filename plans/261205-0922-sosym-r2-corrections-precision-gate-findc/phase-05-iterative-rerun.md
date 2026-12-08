@@ -1,7 +1,7 @@
 ---
 phase: 5
 title: "Phase 5: Iterative-baseline re-run plan (P3 runs, planned only)"
-status: todo
+status: in_progress
 priority: P2
 effort: "205-335h machine time (estimate, recomputed)"
 dependencies: [2, 4]
