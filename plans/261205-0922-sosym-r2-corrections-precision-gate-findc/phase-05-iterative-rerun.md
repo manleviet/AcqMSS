@@ -29,8 +29,10 @@ Re-run both iterative modes (example_only and example_first) with faithful FindC
 - **Configuration:**
   - as R1: seed 42, `shuffle_bias`, glucose4 incremental, `verbose = false`, tracemalloc on, `--phase-log`;
   - `timeout_s = 21600`;
-  - `max_queries` 5000, except 1000 for busybox, both as in R1;
-  - KB6 and KB7 `max_queries`: **1,000, like busybox (decided in validation, 2026-12-05).**
+  - `max_queries`: **5,000 on every KB and in both modes (decided by Viet-Man, 2026-12-08).**
+    - This replaces 1,000 on KB5, KB6 and KB7 (decided in validation, 2026-12-05).
+    - Reason: the cap of 1,000 was a runtime measure from Round 1. It would cut off KB7, whose bias covers the target. KB1 to KB3 needed 6 to 9 queries per target clause, which puts KB7 (286 clauses) at about 1,800 to 2,500 queries ([report](./reports/phase-05-kb1-kb3-report.md)).
+    - The 6 h timeout per fold stays. The unit table marks every fold that ends at the cap or at the timeout.
 - **P2 gate active:** every fold records `consistent_with_root`.
 - **Scoring:** with P1, through `run_compare`.
 - **Outputs:** `data/results_sosym_r2/interactive/<variant>/<KB>_<strategy>_cv_incremental_<mode>.json` and their partials.
@@ -44,6 +46,7 @@ Re-run both iterative modes (example_only and example_first) with faithful FindC
   1. the five Round 1 KBs (KB1-KB5);
   2. then KB7 (decisional);
   3. then KB6 (ubuntu).
+- **Before KB5 (decided by Viet-Man, 2026-12-08):** one timing fold, KB7 rs_1n example_first fold 0, v2y, cap 5,000. It counts as a finished fold and is not re-run. Then a stop for the go-ahead.
 - **Measurement for the checkpoint:** the measured wall time of the first example_first folds on KB7 is recorded in `data/results_sosym_r2/interactive/kb7_first_folds_timing.json` as soon as they finish. It replaces the |B|-scaled estimate in the projection.
 - **Checkpoint on 2026-12-20:**
   - Re-project the remaining Phase 5 work and S3, from measured fold times only, against the windows left before 2026-12-31.
@@ -79,7 +82,7 @@ Re-run both iterative modes (example_only and example_first) with faithful FindC
   | REAL-FM-7 | 0.0 h | 0.0 h |
 
 - **v2y on the five KBs: 60-120 h.** Faithful FindC changes the query trail. The upper end assumes example_first doubles.
-- **KB6 and KB7, v2y, max_queries 1,000: about 140-185 h together.**
+- **KB6 and KB7, v2y, max_queries 1,000: about 140-185 h together.** (Superseded on 2026-12-08: the cap is now 5,000, also on busybox. A new projection follows the KB7 timing fold.)
   - Scaled from busybox: 1.93 h per example_first fold and 0.52 h per example_only fold.
   - |B| factor 1.6 (KB6, 10,820) or 2.1 (KB7, 13,732) against busybox's 6,635.
   - 18 folds per mode.
@@ -98,4 +101,4 @@ Re-run both iterative modes (example_only and example_first) with faithful FindC
 - 240 v2y fold results exist, plus a v2 cell (3 folds) for every cell in which a v2y fold collapsed.
 - Every fold has `quacq_variant`, `consistent_with_root` and the snapshot fields.
 - `soundness.csv` shows 0 unsound on KB1, KB2, KB3 and KB7; the counts on KB4, KB5 and KB6 are reported.
-- Per-unit table: KB, strategy, fold, mode, variant, queries, convergence reason, collapses, |KB|, accuracy, semantic P/R/F1, runtime.
+- Per-unit table: KB, strategy, fold, mode, variant, queries, convergence reason, cut off by the cap or the timeout, collapses, |KB|, number of negative examples in the test set (accuracy is not interpretable where it is 0), accuracy, semantic P/R/F1, runtime.
