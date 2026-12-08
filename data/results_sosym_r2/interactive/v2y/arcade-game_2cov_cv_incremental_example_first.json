@@ -1,0 +1,4402 @@
+{
+  "n_folds": 3,
+  "fold_accuracies": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "mean_accuracy": 1.0,
+  "std_accuracy": 0.0,
+  "total_runtime_ms": 73998.08441696223,
+  "intersected_kb": {
+    "kb_constraints": [
+      {
+        "id": "c1",
+        "description": "ArcadeGame --mandatory--> UseCases"
+      },
+      {
+        "id": "c1099",
+        "description": "Ceilingpong requires Pong"
+      },
+      {
+        "id": "c11",
+        "description": "UseCases --mandatory--> InstallGame"
+      },
+      {
+        "id": "c1159",
+        "description": "DividingLine requires Pong"
+      },
+      {
+        "id": "c13",
+        "description": "UseCases --mandatory--> UninstallGame"
+      },
+      {
+        "id": "c1369",
+        "description": "Floorpong requires Pong"
+      },
+      {
+        "id": "c145",
+        "description": "BottomPaddle requires Pong"
+      },
+      {
+        "id": "c15",
+        "description": "UseCases --mandatory--> ListGame"
+      },
+      {
+        "id": "c1531",
+        "description": "Leftpong requires Pong"
+      },
+      {
+        "id": "c1621",
+        "description": "PlayPong requires Pong"
+      },
+      {
+        "id": "c1622",
+        "description": "Pong requires PlayPong"
+      },
+      {
+        "id": "c1649",
+        "description": "PongBoard requires Pong"
+      },
+      {
+        "id": "c1652",
+        "description": "PongGameMenu requires Pong"
+      },
+      {
+        "id": "c1664",
+        "description": "Rightpont requires Pong"
+      },
+      {
+        "id": "c1667",
+        "description": "ScoreBoard requires Pong"
+      },
+      {
+        "id": "c1670",
+        "description": "TopPaddle requires Pong"
+      },
+      {
+        "id": "c173",
+        "description": "BowlingBall requires Bowling"
+      },
+      {
+        "id": "c176",
+        "description": "BowlingBoard requires Bowling"
+      },
+      {
+        "id": "c179",
+        "description": "BowlingGameMenu requires Bowling"
+      },
+      {
+        "id": "c182",
+        "description": "BowlingPin requires Bowling"
+      },
+      {
+        "id": "c19",
+        "description": "PlayGame --mandatory--> PlayGame_1"
+      },
+      {
+        "id": "c209",
+        "description": "Edge requires Bowling"
+      },
+      {
+        "id": "c212",
+        "description": "EndofAlley requires Bowling"
+      },
+      {
+        "id": "c22",
+        "description": "PlayGame_1 --or--> ['PlayBrickles', 'PlayPong', 'PlayBowling']"
+      },
+      {
+        "id": "c221",
+        "description": "Gutter requires Bowling"
+      },
+      {
+        "id": "c224",
+        "description": "Lane requires Bowling"
+      },
+      {
+        "id": "c23",
+        "description": "PlayGame --mandatory--> Initialization"
+      },
+      {
+        "id": "c232",
+        "description": "Bowling requires PlayBowling"
+      },
+      {
+        "id": "c233",
+        "description": "PlayBowling requires Bowling"
+      },
+      {
+        "id": "c25",
+        "description": "PlayGame --mandatory--> AnimationLoop"
+      },
+      {
+        "id": "c254",
+        "description": "RackofPins requires Bowling"
+      },
+      {
+        "id": "c27",
+        "description": "ArcadeGame --mandatory--> ClassDiagram"
+      },
+      {
+        "id": "c29",
+        "description": "ClassDiagram --mandatory--> GameSprite"
+      },
+      {
+        "id": "c33",
+        "description": "GameSprite --mandatory--> Rectangle"
+      },
+      {
+        "id": "c35",
+        "description": "Rectangle --mandatory--> Size"
+      },
+      {
+        "id": "c37",
+        "description": "Rectangle --mandatory--> Point"
+      },
+      {
+        "id": "c39",
+        "description": "GameSprite --mandatory--> GameSprite_3"
+      },
+      {
+        "id": "c42",
+        "description": "GameSprite_3 --or--> ['MovableSprite', 'StationarySprite']"
+      },
+      {
+        "id": "c43",
+        "description": "MovableSprite --mandatory--> Velocity"
+      },
+      {
+        "id": "c45",
+        "description": "MovableSprite --mandatory--> MovableSprite_2"
+      },
+      {
+        "id": "c48",
+        "description": "MovableSprite_2 --or--> ['Paddle', 'Puck', 'BowlingBall', 'BowlingPin']"
+      },
+      {
+        "id": "c50",
+        "description": "Paddle --or--> ['TopPaddle', 'BottomPaddle']"
+      },
+      {
+        "id": "c52",
+        "description": "StationarySprite --optional--> Wall"
+      },
+      {
+        "id": "c54",
+        "description": "Wall --or--> ['Leftpong', 'Rightpont', 'Leftbrickles', 'Rightbrickles']"
+      },
+      {
+        "id": "c55",
+        "description": "StationarySprite --mandatory--> StationarySprite_2"
+      },
+      {
+        "id": "c58",
+        "description": "StationarySprite_2 --or--> ['Brick', 'BrickPile', 'Ceilingbrickles', 'Floorbrickles', 'Lane', 'Gutter', 'Edge', 'EndofAlley', 'RackofPins', 'ScoreBoard', 'Floorpong', 'Ceilingpong', 'DividingLine']"
+      },
+      {
+        "id": "c61",
+        "description": "ClassDiagram --mandatory--> Board"
+      },
+      {
+        "id": "c625",
+        "description": "Brick requires Brickles"
+      },
+      {
+        "id": "c64",
+        "description": "Board --or--> ['PongBoard', 'BricklesBoard', 'BowlingBoard']"
+      },
+      {
+        "id": "c69",
+        "description": "ClassDiagram --mandatory--> GameMenu"
+      },
+      {
+        "id": "c7",
+        "description": "UseCases --mandatory--> SaveGame"
+      },
+      {
+        "id": "c703",
+        "description": "BrickPile requires Brickles"
+      },
+      {
+        "id": "c72",
+        "description": "GameMenu --or--> ['PongGameMenu', 'BricklesGameMenu', 'BowlingGameMenu']"
+      },
+      {
+        "id": "c782",
+        "description": "BricklesBoard requires Brickles"
+      },
+      {
+        "id": "c785",
+        "description": "BricklesGameMenu requires Brickles"
+      },
+      {
+        "id": "c788",
+        "description": "Ceilingbrickles requires Brickles"
+      },
+      {
+        "id": "c803",
+        "description": "Floorbrickles requires Brickles"
+      },
+      {
+        "id": "c815",
+        "description": "Leftbrickles requires Brickles"
+      },
+      {
+        "id": "c823",
+        "description": "Brickles requires PlayBrickles"
+      },
+      {
+        "id": "c824",
+        "description": "PlayBrickles requires Brickles"
+      },
+      {
+        "id": "c839",
+        "description": "Pucksupply requires Brickles"
+      },
+      {
+        "id": "c845",
+        "description": "Rightbrickles requires Brickles"
+      },
+      {
+        "id": "c9",
+        "description": "UseCases --mandatory--> ExitGame"
+      }
+    ],
+    "bg_clauses": [
+      [
+        1
+      ]
+    ],
+    "n_kb": 63,
+    "evaluation": {
+      "description": {
+        "metrics": {
+          "accuracy": 0.821917808219178,
+          "precision": 0.9523809523809523,
+          "recall": 0.8571428571428571,
+          "f1_score": 0.9022556390977443,
+          "specificity": 0.0,
+          "true_positives": 60,
+          "true_negatives": 0,
+          "false_positives": 3,
+          "false_negatives": 10
+        },
+        "tp": [
+          {
+            "id": "c1",
+            "description": "ArcadeGame --mandatory--> UseCases"
+          },
+          {
+            "id": "c1099",
+            "description": "Ceilingpong requires Pong"
+          },
+          {
+            "id": "c11",
+            "description": "UseCases --mandatory--> InstallGame"
+          },
+          {
+            "id": "c1159",
+            "description": "DividingLine requires Pong"
+          },
+          {
+            "id": "c13",
+            "description": "UseCases --mandatory--> UninstallGame"
+          },
+          {
+            "id": "c1369",
+            "description": "Floorpong requires Pong"
+          },
+          {
+            "id": "c145",
+            "description": "BottomPaddle requires Pong"
+          },
+          {
+            "id": "c15",
+            "description": "UseCases --mandatory--> ListGame"
+          },
+          {
+            "id": "c1531",
+            "description": "Leftpong requires Pong"
+          },
+          {
+            "id": "c1621",
+            "description": "PlayPong requires Pong"
+          },
+          {
+            "id": "c1649",
+            "description": "PongBoard requires Pong"
+          },
+          {
+            "id": "c1652",
+            "description": "PongGameMenu requires Pong"
+          },
+          {
+            "id": "c1664",
+            "description": "Rightpont requires Pong"
+          },
+          {
+            "id": "c1667",
+            "description": "ScoreBoard requires Pong"
+          },
+          {
+            "id": "c1670",
+            "description": "TopPaddle requires Pong"
+          },
+          {
+            "id": "c173",
+            "description": "BowlingBall requires Bowling"
+          },
+          {
+            "id": "c176",
+            "description": "BowlingBoard requires Bowling"
+          },
+          {
+            "id": "c179",
+            "description": "BowlingGameMenu requires Bowling"
+          },
+          {
+            "id": "c182",
+            "description": "BowlingPin requires Bowling"
+          },
+          {
+            "id": "c19",
+            "description": "PlayGame --mandatory--> PlayGame_1"
+          },
+          {
+            "id": "c209",
+            "description": "Edge requires Bowling"
+          },
+          {
+            "id": "c212",
+            "description": "EndofAlley requires Bowling"
+          },
+          {
+            "id": "c22",
+            "description": "PlayGame_1 --or--> ['PlayBrickles', 'PlayPong', 'PlayBowling']"
+          },
+          {
+            "id": "c221",
+            "description": "Gutter requires Bowling"
+          },
+          {
+            "id": "c224",
+            "description": "Lane requires Bowling"
+          },
+          {
+            "id": "c23",
+            "description": "PlayGame --mandatory--> Initialization"
+          },
+          {
+            "id": "c233",
+            "description": "PlayBowling requires Bowling"
+          },
+          {
+            "id": "c25",
+            "description": "PlayGame --mandatory--> AnimationLoop"
+          },
+          {
+            "id": "c254",
+            "description": "RackofPins requires Bowling"
+          },
+          {
+            "id": "c27",
+            "description": "ArcadeGame --mandatory--> ClassDiagram"
+          },
+          {
+            "id": "c29",
+            "description": "ClassDiagram --mandatory--> GameSprite"
+          },
+          {
+            "id": "c33",
+            "description": "GameSprite --mandatory--> Rectangle"
+          },
+          {
+            "id": "c35",
+            "description": "Rectangle --mandatory--> Size"
+          },
+          {
+            "id": "c37",
+            "description": "Rectangle --mandatory--> Point"
+          },
+          {
+            "id": "c39",
+            "description": "GameSprite --mandatory--> GameSprite_3"
+          },
+          {
+            "id": "c42",
+            "description": "GameSprite_3 --or--> ['MovableSprite', 'StationarySprite']"
+          },
+          {
+            "id": "c43",
+            "description": "MovableSprite --mandatory--> Velocity"
+          },
+          {
+            "id": "c45",
+            "description": "MovableSprite --mandatory--> MovableSprite_2"
+          },
+          {
+            "id": "c48",
+            "description": "MovableSprite_2 --or--> ['Paddle', 'Puck', 'BowlingBall', 'BowlingPin']"
+          },
+          {
+            "id": "c50",
+            "description": "Paddle --or--> ['TopPaddle', 'BottomPaddle']"
+          },
+          {
+            "id": "c52",
+            "description": "StationarySprite --optional--> Wall"
+          },
+          {
+            "id": "c54",
+            "description": "Wall --or--> ['Leftpong', 'Rightpont', 'Leftbrickles', 'Rightbrickles']"
+          },
+          {
+            "id": "c55",
+            "description": "StationarySprite --mandatory--> StationarySprite_2"
+          },
+          {
+            "id": "c58",
+            "description": "StationarySprite_2 --or--> ['Brick', 'BrickPile', 'Ceilingbrickles', 'Floorbrickles', 'Lane', 'Gutter', 'Edge', 'EndofAlley', 'RackofPins', 'ScoreBoard', 'Floorpong', 'Ceilingpong', 'DividingLine']"
+          },
+          {
+            "id": "c61",
+            "description": "ClassDiagram --mandatory--> Board"
+          },
+          {
+            "id": "c625",
+            "description": "Brick requires Brickles"
+          },
+          {
+            "id": "c64",
+            "description": "Board --or--> ['PongBoard', 'BricklesBoard', 'BowlingBoard']"
+          },
+          {
+            "id": "c69",
+            "description": "ClassDiagram --mandatory--> GameMenu"
+          },
+          {
+            "id": "c7",
+            "description": "UseCases --mandatory--> SaveGame"
+          },
+          {
+            "id": "c703",
+            "description": "BrickPile requires Brickles"
+          },
+          {
+            "id": "c72",
+            "description": "GameMenu --or--> ['PongGameMenu', 'BricklesGameMenu', 'BowlingGameMenu']"
+          },
+          {
+            "id": "c782",
+            "description": "BricklesBoard requires Brickles"
+          },
+          {
+            "id": "c785",
+            "description": "BricklesGameMenu requires Brickles"
+          },
+          {
+            "id": "c788",
+            "description": "Ceilingbrickles requires Brickles"
+          },
+          {
+            "id": "c803",
+            "description": "Floorbrickles requires Brickles"
+          },
+          {
+            "id": "c815",
+            "description": "Leftbrickles requires Brickles"
+          },
+          {
+            "id": "c824",
+            "description": "PlayBrickles requires Brickles"
+          },
+          {
+            "id": "c839",
+            "description": "Pucksupply requires Brickles"
+          },
+          {
+            "id": "c845",
+            "description": "Rightbrickles requires Brickles"
+          },
+          {
+            "id": "c9",
+            "description": "UseCases --mandatory--> ExitGame"
+          }
+        ],
+        "fp": [
+          {
+            "id": "c1622",
+            "description": "Pong requires PlayPong"
+          },
+          {
+            "id": "c232",
+            "description": "Bowling requires PlayBowling"
+          },
+          {
+            "id": "c823",
+            "description": "Brickles requires PlayBrickles"
+          }
+        ],
+        "fn": [
+          {
+            "id": null,
+            "description": "(Constraint 1) OR[PlayBrickles][NOT[Brickles][]]"
+          },
+          {
+            "id": null,
+            "description": "(Constraint 3) OR[PlayPong][NOT[Pong][]]"
+          },
+          {
+            "id": null,
+            "description": "(Constraint 5) OR[PlayBowling][NOT[Bowling][]]"
+          },
+          {
+            "id": null,
+            "description": "ClassDiagram --mandatory--> Menu"
+          },
+          {
+            "id": null,
+            "description": "ClassDiagram --optional--> Pucksupply"
+          },
+          {
+            "id": null,
+            "description": "GameSprite --optional--> SpritePair"
+          },
+          {
+            "id": null,
+            "description": "Menu --or--> ['Pong', 'Brickles', 'Bowling']"
+          },
+          {
+            "id": null,
+            "description": "UseCases --mandatory--> PlayGame"
+          },
+          {
+            "id": null,
+            "description": "UseCases --optional--> CheckPreviousBestScore"
+          },
+          {
+            "id": null,
+            "description": "UseCases --optional--> SaveScore"
+          }
+        ]
+      },
+      "clause": {
+        "metrics": {
+          "accuracy": 0.9932960893854749,
+          "precision": 1.0,
+          "recall": 0.9076923076923077,
+          "f1_score": 0.9516129032258065,
+          "specificity": 1.0,
+          "true_positives": 118,
+          "true_negatives": 1660,
+          "false_positives": 0,
+          "false_negatives": 12
+        },
+        "tp": [
+          {
+            "id": "c1",
+            "description": "ArcadeGame --mandatory--> UseCases"
+          },
+          {
+            "id": "c1099",
+            "description": "Ceilingpong requires Pong"
+          },
+          {
+            "id": "c11",
+            "description": "UseCases --mandatory--> InstallGame"
+          },
+          {
+            "id": "c1159",
+            "description": "DividingLine requires Pong"
+          },
+          {
+            "id": "c13",
+            "description": "UseCases --mandatory--> UninstallGame"
+          },
+          {
+            "id": "c1369",
+            "description": "Floorpong requires Pong"
+          },
+          {
+            "id": "c145",
+            "description": "BottomPaddle requires Pong"
+          },
+          {
+            "id": "c15",
+            "description": "UseCases --mandatory--> ListGame"
+          },
+          {
+            "id": "c1531",
+            "description": "Leftpong requires Pong"
+          },
+          {
+            "id": "c1621",
+            "description": "PlayPong requires Pong"
+          },
+          {
+            "id": "c1622",
+            "description": "Pong requires PlayPong"
+          },
+          {
+            "id": "c1649",
+            "description": "PongBoard requires Pong"
+          },
+          {
+            "id": "c1652",
+            "description": "PongGameMenu requires Pong"
+          },
+          {
+            "id": "c1664",
+            "description": "Rightpont requires Pong"
+          },
+          {
+            "id": "c1667",
+            "description": "ScoreBoard requires Pong"
+          },
+          {
+            "id": "c1670",
+            "description": "TopPaddle requires Pong"
+          },
+          {
+            "id": "c173",
+            "description": "BowlingBall requires Bowling"
+          },
+          {
+            "id": "c176",
+            "description": "BowlingBoard requires Bowling"
+          },
+          {
+            "id": "c179",
+            "description": "BowlingGameMenu requires Bowling"
+          },
+          {
+            "id": "c182",
+            "description": "BowlingPin requires Bowling"
+          },
+          {
+            "id": "c19",
+            "description": "PlayGame --mandatory--> PlayGame_1"
+          },
+          {
+            "id": "c209",
+            "description": "Edge requires Bowling"
+          },
+          {
+            "id": "c212",
+            "description": "EndofAlley requires Bowling"
+          },
+          {
+            "id": "c22",
+            "description": "PlayGame_1 --or--> ['PlayBrickles', 'PlayPong', 'PlayBowling']"
+          },
+          {
+            "id": "c221",
+            "description": "Gutter requires Bowling"
+          },
+          {
+            "id": "c224",
+            "description": "Lane requires Bowling"
+          },
+          {
+            "id": "c23",
+            "description": "PlayGame --mandatory--> Initialization"
+          },
+          {
+            "id": "c232",
+            "description": "Bowling requires PlayBowling"
+          },
+          {
+            "id": "c233",
+            "description": "PlayBowling requires Bowling"
+          },
+          {
+            "id": "c25",
+            "description": "PlayGame --mandatory--> AnimationLoop"
+          },
+          {
+            "id": "c254",
+            "description": "RackofPins requires Bowling"
+          },
+          {
+            "id": "c27",
+            "description": "ArcadeGame --mandatory--> ClassDiagram"
+          },
+          {
+            "id": "c29",
+            "description": "ClassDiagram --mandatory--> GameSprite"
+          },
+          {
+            "id": "c33",
+            "description": "GameSprite --mandatory--> Rectangle"
+          },
+          {
+            "id": "c35",
+            "description": "Rectangle --mandatory--> Size"
+          },
+          {
+            "id": "c37",
+            "description": "Rectangle --mandatory--> Point"
+          },
+          {
+            "id": "c39",
+            "description": "GameSprite --mandatory--> GameSprite_3"
+          },
+          {
+            "id": "c42",
+            "description": "GameSprite_3 --or--> ['MovableSprite', 'StationarySprite']"
+          },
+          {
+            "id": "c43",
+            "description": "MovableSprite --mandatory--> Velocity"
+          },
+          {
+            "id": "c45",
+            "description": "MovableSprite --mandatory--> MovableSprite_2"
+          },
+          {
+            "id": "c48",
+            "description": "MovableSprite_2 --or--> ['Paddle', 'Puck', 'BowlingBall', 'BowlingPin']"
+          },
+          {
+            "id": "c50",
+            "description": "Paddle --or--> ['TopPaddle', 'BottomPaddle']"
+          },
+          {
+            "id": "c52",
+            "description": "StationarySprite --optional--> Wall"
+          },
+          {
+            "id": "c54",
+            "description": "Wall --or--> ['Leftpong', 'Rightpont', 'Leftbrickles', 'Rightbrickles']"
+          },
+          {
+            "id": "c55",
+            "description": "StationarySprite --mandatory--> StationarySprite_2"
+          },
+          {
+            "id": "c58",
+            "description": "StationarySprite_2 --or--> ['Brick', 'BrickPile', 'Ceilingbrickles', 'Floorbrickles', 'Lane', 'Gutter', 'Edge', 'EndofAlley', 'RackofPins', 'ScoreBoard', 'Floorpong', 'Ceilingpong', 'DividingLine']"
+          },
+          {
+            "id": "c61",
+            "description": "ClassDiagram --mandatory--> Board"
+          },
+          {
+            "id": "c625",
+            "description": "Brick requires Brickles"
+          },
+          {
+            "id": "c64",
+            "description": "Board --or--> ['PongBoard', 'BricklesBoard', 'BowlingBoard']"
+          },
+          {
+            "id": "c69",
+            "description": "ClassDiagram --mandatory--> GameMenu"
+          },
+          {
+            "id": "c7",
+            "description": "UseCases --mandatory--> SaveGame"
+          },
+          {
+            "id": "c703",
+            "description": "BrickPile requires Brickles"
+          },
+          {
+            "id": "c72",
+            "description": "GameMenu --or--> ['PongGameMenu', 'BricklesGameMenu', 'BowlingGameMenu']"
+          },
+          {
+            "id": "c782",
+            "description": "BricklesBoard requires Brickles"
+          },
+          {
+            "id": "c785",
+            "description": "BricklesGameMenu requires Brickles"
+          },
+          {
+            "id": "c788",
+            "description": "Ceilingbrickles requires Brickles"
+          },
+          {
+            "id": "c803",
+            "description": "Floorbrickles requires Brickles"
+          },
+          {
+            "id": "c815",
+            "description": "Leftbrickles requires Brickles"
+          },
+          {
+            "id": "c823",
+            "description": "Brickles requires PlayBrickles"
+          },
+          {
+            "id": "c824",
+            "description": "PlayBrickles requires Brickles"
+          },
+          {
+            "id": "c839",
+            "description": "Pucksupply requires Brickles"
+          },
+          {
+            "id": "c845",
+            "description": "Rightbrickles requires Brickles"
+          },
+          {
+            "id": "c9",
+            "description": "UseCases --mandatory--> ExitGame"
+          }
+        ],
+        "fp": [],
+        "fn": [
+          {
+            "id": null,
+            "description": "[-61, 58]"
+          },
+          {
+            "id": null,
+            "description": "[-60, 58]"
+          },
+          {
+            "id": null,
+            "description": "[-59, 58]"
+          },
+          {
+            "id": null,
+            "description": "[-58, 17]"
+          },
+          {
+            "id": null,
+            "description": "[-58, 59, 60, 61]"
+          },
+          {
+            "id": null,
+            "description": "[-53, 17]"
+          },
+          {
+            "id": null,
+            "description": "[-19, 18]"
+          },
+          {
+            "id": null,
+            "description": "[-17, 58]"
+          },
+          {
+            "id": null,
+            "description": "[-10, 2]"
+          },
+          {
+            "id": null,
+            "description": "[-4, 2]"
+          },
+          {
+            "id": null,
+            "description": "[-3, 2]"
+          },
+          {
+            "id": null,
+            "description": "[-2, 10]"
+          }
+        ]
+      },
+      "semantic": {
+        "metrics": {
+          "accuracy": 0.9692307692307692,
+          "precision": 1.0,
+          "recall": 0.9692307692307692,
+          "f1_score": 0.9843749999999999,
+          "specificity": 0.0,
+          "true_positives": 126,
+          "true_negatives": 0,
+          "false_positives": 0,
+          "false_negatives": 4
+        },
+        "tp": [],
+        "fp": [],
+        "fn": [
+          {
+            "id": null,
+            "description": "[-17, 58]"
+          },
+          {
+            "id": null,
+            "description": "[-59, 58]"
+          },
+          {
+            "id": null,
+            "description": "[-60, 58]"
+          },
+          {
+            "id": null,
+            "description": "[-61, 58]"
+          }
+        ],
+        "standard_precision": {
+          "n_kb_checked": 117,
+          "n_kb_entailed": 117,
+          "n_ct_checked": 130,
+          "n_ct_entailed": 126,
+          "precision": 1.0,
+          "recall": 0.9692307692307692,
+          "f1": 0.9843749999999999
+        },
+        "precision_formula": "std",
+        "scorer_commit": "ba8d457a6db811147defacad3c942f064d36e3d1"
+      }
+    }
+  },
+  "folds": [
+    {
+      "fold_index": 0,
+      "accuracy": 1.0,
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "specificity": 1.0,
+        "true_positives": 1,
+        "true_negatives": 5,
+        "false_positives": 0,
+        "false_negatives": 0
+      },
+      "performance": {
+        "runtime_ms": 116037.74062497541,
+        "consistency_checks": 1077,
+        "memory_peak_mb": 14.450719833374023,
+        "quacq_runtime_ms": 116000.32399996417,
+        "query_generation_runtime_ms": 1859.1057109297253,
+        "findscope_runtime_ms": 469401.36980829993,
+        "findc_runtime_ms": 2797.7439109236,
+        "dis_gen_runtime_ms": 22.699751134496182,
+        "reduce_runtime_ms": 43.92824997194111,
+        "solver_time_ms": 26568.862999999943,
+        "is_consistent_calls": 280723,
+        "is_consistent_test_cases_calls": 0,
+        "quacq_calls": 1,
+        "query_generation_calls": 137,
+        "query_generation_consistency_checks": 1214,
+        "prune_calls": 464,
+        "prune_is_consistent_calls": 280521,
+        "findscope_calls": 1289,
+        "findc_calls": 64,
+        "findc_consistency_checks": 123,
+        "dis_gen_calls": 9,
+        "dis_gen_consistency_checks": 9,
+        "reduce_calls": 1,
+        "redundancy_consistency_checks": 64,
+        "profiler": {
+          "query_generation_consistency_checks": 1214,
+          "solver_time": {
+            "count": 281931,
+            "total": 26.568862999999943,
+            "mean": 9.42388846916442e-05,
+            "min": 3.999999998782755e-06,
+            "max": 0.00043999999999755346,
+            "median": 9.400000000425734e-05,
+            "stddev": 9.397905077842979e-06
+          },
+          "solver_time_accum": 26.568862999999943,
+          "is_consistent_calls": 280723,
+          "query_generation_runtime": {
+            "count": 137,
+            "total": 1.8591057109297253,
+            "mean": 0.013570114678319162,
+            "min": 0.0005521249840967357,
+            "max": 0.0616180410142988,
+            "median": 0.005929999984800816,
+            "stddev": 0.013996886497144772
+          },
+          "query_generation_calls": 137,
+          "paper_consistency_checks": 1077,
+          "findscope_calls": 1289,
+          "findscope_runtime": {
+            "count": 1289,
+            "total": 469.40136980829993,
+            "mean": 0.3641593249094647,
+            "min": 4.792003892362118e-06,
+            "max": 4.558173917001113,
+            "median": 0.0006510419771075249,
+            "stddev": 0.6308604342105749
+          },
+          "prune_is_consistent_calls": 280521,
+          "quacq_prune_partial_pruned": 853,
+          "prune_calls": 464,
+          "findc_consistency_checks": 123,
+          "findc_calls": 64,
+          "findc_runtime": {
+            "count": 64,
+            "total": 2.7977439109236,
+            "mean": 0.04371474860818125,
+            "min": 0.0007166250143200159,
+            "max": 0.9587667500018142,
+            "median": 0.0020718744781333953,
+            "stddev": 0.18891264544895572
+          },
+          "quacq_learned_additions": 64,
+          "dis_gen_consistency_checks": 9,
+          "dis_gen_calls": 9,
+          "dis_gen_runtime": {
+            "count": 9,
+            "total": 0.022699751134496182,
+            "mean": 0.0025221945704995757,
+            "min": 0.0010667500318959355,
+            "max": 0.0033965420443564653,
+            "median": 0.003140666987746954,
+            "stddev": 0.0010375965743948618
+          },
+          "quacq_prune_complete_pruned": 789,
+          "redundancy_consistency_checks": 64,
+          "reduce_calls": 1,
+          "reduce_runtime": {
+            "count": 1,
+            "total": 0.043928249971941113,
+            "mean": 0.043928249971941113,
+            "min": 0.043928249971941113,
+            "max": 0.043928249971941113
+          },
+          "quacq_calls": 1,
+          "quacq_runtime": {
+            "count": 1,
+            "total": 116.00032399996417,
+            "mean": 116.00032399996417,
+            "min": 116.00032399996417,
+            "max": 116.00032399996417
+          },
+          "quacq_total_time": {
+            "count": 1,
+            "total": 116.03774062497541,
+            "mean": 116.03774062497541,
+            "min": 116.03774062497541,
+            "max": 116.03774062497541
+          }
+        }
+      },
+      "kb_constraints": [
+        {
+          "id": "c27",
+          "description": "ArcadeGame --mandatory--> ClassDiagram"
+        },
+        {
+          "id": "c173",
+          "description": "BowlingBall requires Bowling"
+        },
+        {
+          "id": "c29",
+          "description": "ClassDiagram --mandatory--> GameSprite"
+        },
+        {
+          "id": "c72",
+          "description": "GameMenu --or--> ['PongGameMenu', 'BricklesGameMenu', 'BowlingGameMenu']"
+        },
+        {
+          "id": "c69",
+          "description": "ClassDiagram --mandatory--> GameMenu"
+        },
+        {
+          "id": "c68",
+          "description": "Menu --or--> ['Pong', 'Brickles', 'Bowling']"
+        },
+        {
+          "id": "c48",
+          "description": "MovableSprite_2 --or--> ['Paddle', 'Puck', 'BowlingBall', 'BowlingPin']"
+        },
+        {
+          "id": "c45",
+          "description": "MovableSprite --mandatory--> MovableSprite_2"
+        },
+        {
+          "id": "c179",
+          "description": "BowlingGameMenu requires Bowling"
+        },
+        {
+          "id": "c64",
+          "description": "Board --or--> ['PongBoard', 'BricklesBoard', 'BowlingBoard']"
+        },
+        {
+          "id": "c39",
+          "description": "GameSprite --mandatory--> GameSprite_3"
+        },
+        {
+          "id": "c50",
+          "description": "Paddle --or--> ['TopPaddle', 'BottomPaddle']"
+        },
+        {
+          "id": "c61",
+          "description": "ClassDiagram --mandatory--> Board"
+        },
+        {
+          "id": "c176",
+          "description": "BowlingBoard requires Bowling"
+        },
+        {
+          "id": "c212",
+          "description": "EndofAlley requires Bowling"
+        },
+        {
+          "id": "c232",
+          "description": "Bowling requires PlayBowling"
+        },
+        {
+          "id": "c823",
+          "description": "Brickles requires PlayBrickles"
+        },
+        {
+          "id": "c22",
+          "description": "PlayGame_1 --or--> ['PlayBrickles', 'PlayPong', 'PlayBowling']"
+        },
+        {
+          "id": "c19",
+          "description": "PlayGame --mandatory--> PlayGame_1"
+        },
+        {
+          "id": "c145",
+          "description": "BottomPaddle requires Pong"
+        },
+        {
+          "id": "c1622",
+          "description": "Pong requires PlayPong"
+        },
+        {
+          "id": "c1",
+          "description": "ArcadeGame --mandatory--> UseCases"
+        },
+        {
+          "id": "c23",
+          "description": "PlayGame --mandatory--> Initialization"
+        },
+        {
+          "id": "c9",
+          "description": "UseCases --mandatory--> ExitGame"
+        },
+        {
+          "id": "c54",
+          "description": "Wall --or--> ['Leftpong', 'Rightpont', 'Leftbrickles', 'Rightbrickles']"
+        },
+        {
+          "id": "c58",
+          "description": "StationarySprite_2 --or--> ['Brick', 'BrickPile', 'Ceilingbrickles', 'Floorbrickles', 'Lane', 'Gutter', 'Edge', 'EndofAlley', 'RackofPins', 'ScoreBoard', 'Floorpong', 'Ceilingpong', 'DividingLine']"
+        },
+        {
+          "id": "c55",
+          "description": "StationarySprite --mandatory--> StationarySprite_2"
+        },
+        {
+          "id": "c782",
+          "description": "BricklesBoard requires Brickles"
+        },
+        {
+          "id": "c785",
+          "description": "BricklesGameMenu requires Brickles"
+        },
+        {
+          "id": "c803",
+          "description": "Floorbrickles requires Brickles"
+        },
+        {
+          "id": "c845",
+          "description": "Rightbrickles requires Brickles"
+        },
+        {
+          "id": "c1159",
+          "description": "DividingLine requires Pong"
+        },
+        {
+          "id": "c824",
+          "description": "PlayBrickles requires Brickles"
+        },
+        {
+          "id": "c1621",
+          "description": "PlayPong requires Pong"
+        },
+        {
+          "id": "c815",
+          "description": "Leftbrickles requires Brickles"
+        },
+        {
+          "id": "c209",
+          "description": "Edge requires Bowling"
+        },
+        {
+          "id": "c221",
+          "description": "Gutter requires Bowling"
+        },
+        {
+          "id": "c625",
+          "description": "Brick requires Brickles"
+        },
+        {
+          "id": "c703",
+          "description": "BrickPile requires Brickles"
+        },
+        {
+          "id": "c1670",
+          "description": "TopPaddle requires Pong"
+        },
+        {
+          "id": "c1652",
+          "description": "PongGameMenu requires Pong"
+        },
+        {
+          "id": "c1369",
+          "description": "Floorpong requires Pong"
+        },
+        {
+          "id": "c1664",
+          "description": "Rightpont requires Pong"
+        },
+        {
+          "id": "c52",
+          "description": "StationarySprite --optional--> Wall"
+        },
+        {
+          "id": "c233",
+          "description": "PlayBowling requires Bowling"
+        },
+        {
+          "id": "c788",
+          "description": "Ceilingbrickles requires Brickles"
+        },
+        {
+          "id": "c1099",
+          "description": "Ceilingpong requires Pong"
+        },
+        {
+          "id": "c224",
+          "description": "Lane requires Bowling"
+        },
+        {
+          "id": "c1531",
+          "description": "Leftpong requires Pong"
+        },
+        {
+          "id": "c1649",
+          "description": "PongBoard requires Pong"
+        },
+        {
+          "id": "c254",
+          "description": "RackofPins requires Bowling"
+        },
+        {
+          "id": "c839",
+          "description": "Pucksupply requires Brickles"
+        },
+        {
+          "id": "c13",
+          "description": "UseCases --mandatory--> UninstallGame"
+        },
+        {
+          "id": "c43",
+          "description": "MovableSprite --mandatory--> Velocity"
+        },
+        {
+          "id": "c33",
+          "description": "GameSprite --mandatory--> Rectangle"
+        },
+        {
+          "id": "c37",
+          "description": "Rectangle --mandatory--> Point"
+        },
+        {
+          "id": "c1667",
+          "description": "ScoreBoard requires Pong"
+        },
+        {
+          "id": "c182",
+          "description": "BowlingPin requires Bowling"
+        },
+        {
+          "id": "c11",
+          "description": "UseCases --mandatory--> InstallGame"
+        },
+        {
+          "id": "c42",
+          "description": "GameSprite_3 --or--> ['MovableSprite', 'StationarySprite']"
+        },
+        {
+          "id": "c25",
+          "description": "PlayGame --mandatory--> AnimationLoop"
+        },
+        {
+          "id": "c15",
+          "description": "UseCases --mandatory--> ListGame"
+        },
+        {
+          "id": "c35",
+          "description": "Rectangle --mandatory--> Size"
+        },
+        {
+          "id": "c7",
+          "description": "UseCases --mandatory--> SaveGame"
+        }
+      ],
+      "ne_constraints": [],
+      "ne_clauses": [],
+      "bg_clauses": [
+        [
+          1
+        ]
+      ],
+      "redundant_constraints": [],
+      "redundant_ne_constraints": [],
+      "statistics": {
+        "n_bias": 1755,
+        "n_mss": null,
+        "n_kb": 64,
+        "n_ne": 0
+      },
+      "train_size": {
+        "positive": 0,
+        "negative": 8
+      },
+      "test_size": {
+        "positive": 1,
+        "negative": 5
+      },
+      "n_queries": 1077,
+      "convergence_reason": "no_query",
+      "consistent_with_root": true,
+      "quacq_variant": "v2y",
+      "first_collapse_kb": null,
+      "first_collapse_n_queries": null,
+      "fallback_clauses": [],
+      "quacq_diagnostics": {
+        "quacq_bandaid_drops": 0,
+        "quacq_findc_unconfirmed": 0,
+        "quacq_findc_pick_any": 0,
+        "quacq_findc_no_candidate": 0,
+        "quacq_findc_no_candidate_superset": 0,
+        "quacq_learned_additions": 64,
+        "quacq_findc_collapse": 0,
+        "quacq_findc_no_rejecting": 0,
+        "quacq_collapse_fallbacks": 0,
+        "quacq_findc_unresolved": 0,
+        "quacq_findc_inner_learned": 0,
+        "quacq_findc_inner_collapse": 0,
+        "quacq_empty_scope_appends": 0,
+        "quacq_prune_partial_pruned": 853,
+        "quacq_prune_complete_pruned": 789,
+        "quacq_findc_depth_limit": 0,
+        "quacq_findc_max_depth": 0,
+        "quacq_learned_not_entailed": 0
+      },
+      "evaluation": {
+        "description": {
+          "metrics": {
+            "accuracy": 0.8356164383561644,
+            "precision": 0.953125,
+            "recall": 0.8714285714285714,
+            "f1_score": 0.9104477611940298,
+            "specificity": 0.0,
+            "true_positives": 61,
+            "true_negatives": 0,
+            "false_positives": 3,
+            "false_negatives": 9
+          },
+          "tp": [
+            {
+              "id": "c27",
+              "description": "ArcadeGame --mandatory--> ClassDiagram"
+            },
+            {
+              "id": "c173",
+              "description": "BowlingBall requires Bowling"
+            },
+            {
+              "id": "c29",
+              "description": "ClassDiagram --mandatory--> GameSprite"
+            },
+            {
+              "id": "c72",
+              "description": "GameMenu --or--> ['PongGameMenu', 'BricklesGameMenu', 'BowlingGameMenu']"
+            },
+            {
+              "id": "c69",
+              "description": "ClassDiagram --mandatory--> GameMenu"
+            },
+            {
+              "id": "c68",
+              "description": "Menu --or--> ['Pong', 'Brickles', 'Bowling']"
+            },
+            {
+              "id": "c48",
+              "description": "MovableSprite_2 --or--> ['Paddle', 'Puck', 'BowlingBall', 'BowlingPin']"
+            },
+            {
+              "id": "c45",
+              "description": "MovableSprite --mandatory--> MovableSprite_2"
+            },
+            {
+              "id": "c179",
+              "description": "BowlingGameMenu requires Bowling"
+            },
+            {
+              "id": "c64",
+              "description": "Board --or--> ['PongBoard', 'BricklesBoard', 'BowlingBoard']"
+            },
+            {
+              "id": "c39",
+              "description": "GameSprite --mandatory--> GameSprite_3"
+            },
+            {
+              "id": "c50",
+              "description": "Paddle --or--> ['TopPaddle', 'BottomPaddle']"
+            },
+            {
+              "id": "c61",
+              "description": "ClassDiagram --mandatory--> Board"
+            },
+            {
+              "id": "c176",
+              "description": "BowlingBoard requires Bowling"
+            },
+            {
+              "id": "c212",
+              "description": "EndofAlley requires Bowling"
+            },
+            {
+              "id": "c22",
+              "description": "PlayGame_1 --or--> ['PlayBrickles', 'PlayPong', 'PlayBowling']"
+            },
+            {
+              "id": "c19",
+              "description": "PlayGame --mandatory--> PlayGame_1"
+            },
+            {
+              "id": "c145",
+              "description": "BottomPaddle requires Pong"
+            },
+            {
+              "id": "c1",
+              "description": "ArcadeGame --mandatory--> UseCases"
+            },
+            {
+              "id": "c23",
+              "description": "PlayGame --mandatory--> Initialization"
+            },
+            {
+              "id": "c9",
+              "description": "UseCases --mandatory--> ExitGame"
+            },
+            {
+              "id": "c54",
+              "description": "Wall --or--> ['Leftpong', 'Rightpont', 'Leftbrickles', 'Rightbrickles']"
+            },
+            {
+              "id": "c58",
+              "description": "StationarySprite_2 --or--> ['Brick', 'BrickPile', 'Ceilingbrickles', 'Floorbrickles', 'Lane', 'Gutter', 'Edge', 'EndofAlley', 'RackofPins', 'ScoreBoard', 'Floorpong', 'Ceilingpong', 'DividingLine']"
+            },
+            {
+              "id": "c55",
+              "description": "StationarySprite --mandatory--> StationarySprite_2"
+            },
+            {
+              "id": "c782",
+              "description": "BricklesBoard requires Brickles"
+            },
+            {
+              "id": "c785",
+              "description": "BricklesGameMenu requires Brickles"
+            },
+            {
+              "id": "c803",
+              "description": "Floorbrickles requires Brickles"
+            },
+            {
+              "id": "c845",
+              "description": "Rightbrickles requires Brickles"
+            },
+            {
+              "id": "c1159",
+              "description": "DividingLine requires Pong"
+            },
+            {
+              "id": "c824",
+              "description": "PlayBrickles requires Brickles"
+            },
+            {
+              "id": "c1621",
+              "description": "PlayPong requires Pong"
+            },
+            {
+              "id": "c815",
+              "description": "Leftbrickles requires Brickles"
+            },
+            {
+              "id": "c209",
+              "description": "Edge requires Bowling"
+            },
+            {
+              "id": "c221",
+              "description": "Gutter requires Bowling"
+            },
+            {
+              "id": "c625",
+              "description": "Brick requires Brickles"
+            },
+            {
+              "id": "c703",
+              "description": "BrickPile requires Brickles"
+            },
+            {
+              "id": "c1670",
+              "description": "TopPaddle requires Pong"
+            },
+            {
+              "id": "c1652",
+              "description": "PongGameMenu requires Pong"
+            },
+            {
+              "id": "c1369",
+              "description": "Floorpong requires Pong"
+            },
+            {
+              "id": "c1664",
+              "description": "Rightpont requires Pong"
+            },
+            {
+              "id": "c52",
+              "description": "StationarySprite --optional--> Wall"
+            },
+            {
+              "id": "c233",
+              "description": "PlayBowling requires Bowling"
+            },
+            {
+              "id": "c788",
+              "description": "Ceilingbrickles requires Brickles"
+            },
+            {
+              "id": "c1099",
+              "description": "Ceilingpong requires Pong"
+            },
+            {
+              "id": "c224",
+              "description": "Lane requires Bowling"
+            },
+            {
+              "id": "c1531",
+              "description": "Leftpong requires Pong"
+            },
+            {
+              "id": "c1649",
+              "description": "PongBoard requires Pong"
+            },
+            {
+              "id": "c254",
+              "description": "RackofPins requires Bowling"
+            },
+            {
+              "id": "c839",
+              "description": "Pucksupply requires Brickles"
+            },
+            {
+              "id": "c13",
+              "description": "UseCases --mandatory--> UninstallGame"
+            },
+            {
+              "id": "c43",
+              "description": "MovableSprite --mandatory--> Velocity"
+            },
+            {
+              "id": "c33",
+              "description": "GameSprite --mandatory--> Rectangle"
+            },
+            {
+              "id": "c37",
+              "description": "Rectangle --mandatory--> Point"
+            },
+            {
+              "id": "c1667",
+              "description": "ScoreBoard requires Pong"
+            },
+            {
+              "id": "c182",
+              "description": "BowlingPin requires Bowling"
+            },
+            {
+              "id": "c11",
+              "description": "UseCases --mandatory--> InstallGame"
+            },
+            {
+              "id": "c42",
+              "description": "GameSprite_3 --or--> ['MovableSprite', 'StationarySprite']"
+            },
+            {
+              "id": "c25",
+              "description": "PlayGame --mandatory--> AnimationLoop"
+            },
+            {
+              "id": "c15",
+              "description": "UseCases --mandatory--> ListGame"
+            },
+            {
+              "id": "c35",
+              "description": "Rectangle --mandatory--> Size"
+            },
+            {
+              "id": "c7",
+              "description": "UseCases --mandatory--> SaveGame"
+            }
+          ],
+          "fp": [
+            {
+              "id": "c232",
+              "description": "Bowling requires PlayBowling"
+            },
+            {
+              "id": "c823",
+              "description": "Brickles requires PlayBrickles"
+            },
+            {
+              "id": "c1622",
+              "description": "Pong requires PlayPong"
+            }
+          ],
+          "fn": [
+            {
+              "id": null,
+              "description": "(Constraint 1) OR[PlayBrickles][NOT[Brickles][]]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 3) OR[PlayPong][NOT[Pong][]]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 5) OR[PlayBowling][NOT[Bowling][]]"
+            },
+            {
+              "id": null,
+              "description": "ClassDiagram --mandatory--> Menu"
+            },
+            {
+              "id": null,
+              "description": "ClassDiagram --optional--> Pucksupply"
+            },
+            {
+              "id": null,
+              "description": "GameSprite --optional--> SpritePair"
+            },
+            {
+              "id": null,
+              "description": "UseCases --mandatory--> PlayGame"
+            },
+            {
+              "id": null,
+              "description": "UseCases --optional--> CheckPreviousBestScore"
+            },
+            {
+              "id": null,
+              "description": "UseCases --optional--> SaveScore"
+            }
+          ]
+        },
+        "clause": {
+          "metrics": {
+            "accuracy": 0.9955307262569832,
+            "precision": 1.0,
+            "recall": 0.9384615384615385,
+            "f1_score": 0.9682539682539683,
+            "specificity": 1.0,
+            "true_positives": 122,
+            "true_negatives": 1660,
+            "false_positives": 0,
+            "false_negatives": 8
+          },
+          "tp": [
+            {
+              "id": "c27",
+              "description": "ArcadeGame --mandatory--> ClassDiagram"
+            },
+            {
+              "id": "c173",
+              "description": "BowlingBall requires Bowling"
+            },
+            {
+              "id": "c29",
+              "description": "ClassDiagram --mandatory--> GameSprite"
+            },
+            {
+              "id": "c72",
+              "description": "GameMenu --or--> ['PongGameMenu', 'BricklesGameMenu', 'BowlingGameMenu']"
+            },
+            {
+              "id": "c69",
+              "description": "ClassDiagram --mandatory--> GameMenu"
+            },
+            {
+              "id": "c68",
+              "description": "Menu --or--> ['Pong', 'Brickles', 'Bowling']"
+            },
+            {
+              "id": "c48",
+              "description": "MovableSprite_2 --or--> ['Paddle', 'Puck', 'BowlingBall', 'BowlingPin']"
+            },
+            {
+              "id": "c45",
+              "description": "MovableSprite --mandatory--> MovableSprite_2"
+            },
+            {
+              "id": "c179",
+              "description": "BowlingGameMenu requires Bowling"
+            },
+            {
+              "id": "c64",
+              "description": "Board --or--> ['PongBoard', 'BricklesBoard', 'BowlingBoard']"
+            },
+            {
+              "id": "c39",
+              "description": "GameSprite --mandatory--> GameSprite_3"
+            },
+            {
+              "id": "c50",
+              "description": "Paddle --or--> ['TopPaddle', 'BottomPaddle']"
+            },
+            {
+              "id": "c61",
+              "description": "ClassDiagram --mandatory--> Board"
+            },
+            {
+              "id": "c176",
+              "description": "BowlingBoard requires Bowling"
+            },
+            {
+              "id": "c212",
+              "description": "EndofAlley requires Bowling"
+            },
+            {
+              "id": "c232",
+              "description": "Bowling requires PlayBowling"
+            },
+            {
+              "id": "c823",
+              "description": "Brickles requires PlayBrickles"
+            },
+            {
+              "id": "c22",
+              "description": "PlayGame_1 --or--> ['PlayBrickles', 'PlayPong', 'PlayBowling']"
+            },
+            {
+              "id": "c19",
+              "description": "PlayGame --mandatory--> PlayGame_1"
+            },
+            {
+              "id": "c145",
+              "description": "BottomPaddle requires Pong"
+            },
+            {
+              "id": "c1622",
+              "description": "Pong requires PlayPong"
+            },
+            {
+              "id": "c1",
+              "description": "ArcadeGame --mandatory--> UseCases"
+            },
+            {
+              "id": "c23",
+              "description": "PlayGame --mandatory--> Initialization"
+            },
+            {
+              "id": "c9",
+              "description": "UseCases --mandatory--> ExitGame"
+            },
+            {
+              "id": "c54",
+              "description": "Wall --or--> ['Leftpong', 'Rightpont', 'Leftbrickles', 'Rightbrickles']"
+            },
+            {
+              "id": "c58",
+              "description": "StationarySprite_2 --or--> ['Brick', 'BrickPile', 'Ceilingbrickles', 'Floorbrickles', 'Lane', 'Gutter', 'Edge', 'EndofAlley', 'RackofPins', 'ScoreBoard', 'Floorpong', 'Ceilingpong', 'DividingLine']"
+            },
+            {
+              "id": "c55",
+              "description": "StationarySprite --mandatory--> StationarySprite_2"
+            },
+            {
+              "id": "c782",
+              "description": "BricklesBoard requires Brickles"
+            },
+            {
+              "id": "c785",
+              "description": "BricklesGameMenu requires Brickles"
+            },
+            {
+              "id": "c803",
+              "description": "Floorbrickles requires Brickles"
+            },
+            {
+              "id": "c845",
+              "description": "Rightbrickles requires Brickles"
+            },
+            {
+              "id": "c1159",
+              "description": "DividingLine requires Pong"
+            },
+            {
+              "id": "c824",
+              "description": "PlayBrickles requires Brickles"
+            },
+            {
+              "id": "c1621",
+              "description": "PlayPong requires Pong"
+            },
+            {
+              "id": "c815",
+              "description": "Leftbrickles requires Brickles"
+            },
+            {
+              "id": "c209",
+              "description": "Edge requires Bowling"
+            },
+            {
+              "id": "c221",
+              "description": "Gutter requires Bowling"
+            },
+            {
+              "id": "c625",
+              "description": "Brick requires Brickles"
+            },
+            {
+              "id": "c703",
+              "description": "BrickPile requires Brickles"
+            },
+            {
+              "id": "c1670",
+              "description": "TopPaddle requires Pong"
+            },
+            {
+              "id": "c1652",
+              "description": "PongGameMenu requires Pong"
+            },
+            {
+              "id": "c1369",
+              "description": "Floorpong requires Pong"
+            },
+            {
+              "id": "c1664",
+              "description": "Rightpont requires Pong"
+            },
+            {
+              "id": "c52",
+              "description": "StationarySprite --optional--> Wall"
+            },
+            {
+              "id": "c233",
+              "description": "PlayBowling requires Bowling"
+            },
+            {
+              "id": "c788",
+              "description": "Ceilingbrickles requires Brickles"
+            },
+            {
+              "id": "c1099",
+              "description": "Ceilingpong requires Pong"
+            },
+            {
+              "id": "c224",
+              "description": "Lane requires Bowling"
+            },
+            {
+              "id": "c1531",
+              "description": "Leftpong requires Pong"
+            },
+            {
+              "id": "c1649",
+              "description": "PongBoard requires Pong"
+            },
+            {
+              "id": "c254",
+              "description": "RackofPins requires Bowling"
+            },
+            {
+              "id": "c839",
+              "description": "Pucksupply requires Brickles"
+            },
+            {
+              "id": "c13",
+              "description": "UseCases --mandatory--> UninstallGame"
+            },
+            {
+              "id": "c43",
+              "description": "MovableSprite --mandatory--> Velocity"
+            },
+            {
+              "id": "c33",
+              "description": "GameSprite --mandatory--> Rectangle"
+            },
+            {
+              "id": "c37",
+              "description": "Rectangle --mandatory--> Point"
+            },
+            {
+              "id": "c1667",
+              "description": "ScoreBoard requires Pong"
+            },
+            {
+              "id": "c182",
+              "description": "BowlingPin requires Bowling"
+            },
+            {
+              "id": "c11",
+              "description": "UseCases --mandatory--> InstallGame"
+            },
+            {
+              "id": "c42",
+              "description": "GameSprite_3 --or--> ['MovableSprite', 'StationarySprite']"
+            },
+            {
+              "id": "c25",
+              "description": "PlayGame --mandatory--> AnimationLoop"
+            },
+            {
+              "id": "c15",
+              "description": "UseCases --mandatory--> ListGame"
+            },
+            {
+              "id": "c35",
+              "description": "Rectangle --mandatory--> Size"
+            },
+            {
+              "id": "c7",
+              "description": "UseCases --mandatory--> SaveGame"
+            }
+          ],
+          "fp": [],
+          "fn": [
+            {
+              "id": null,
+              "description": "[-58, 17]"
+            },
+            {
+              "id": null,
+              "description": "[-53, 17]"
+            },
+            {
+              "id": null,
+              "description": "[-19, 18]"
+            },
+            {
+              "id": null,
+              "description": "[-17, 58]"
+            },
+            {
+              "id": null,
+              "description": "[-10, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-4, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-3, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-2, 10]"
+            }
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "specificity": 0.0,
+            "true_positives": 130,
+            "true_negatives": 0,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "tp": [],
+          "fp": [],
+          "fn": [],
+          "standard_precision": {
+            "n_kb_checked": 121,
+            "n_kb_entailed": 121,
+            "n_ct_checked": 130,
+            "n_ct_entailed": 130,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "precision_formula": "std",
+          "scorer_commit": "ba8d457a6db811147defacad3c942f064d36e3d1"
+        },
+        "exact_equiv": true
+      }
+    },
+    {
+      "fold_index": 1,
+      "accuracy": 1.0,
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "specificity": 1.0,
+        "true_positives": 0,
+        "true_negatives": 4,
+        "false_positives": 0,
+        "false_negatives": 0
+      },
+      "performance": {
+        "runtime_ms": 58587.33645902248,
+        "consistency_checks": 1117,
+        "memory_peak_mb": 10.549894332885742,
+        "quacq_runtime_ms": 58552.574041998014,
+        "query_generation_runtime_ms": 1833.1570405862294,
+        "findscope_runtime_ms": 237949.32879862608,
+        "findc_runtime_ms": 883.1468331627548,
+        "dis_gen_runtime_ms": 16.57591701950878,
+        "reduce_runtime_ms": 32.01379196252674,
+        "solver_time_ms": 15576.796999998827,
+        "is_consistent_calls": 180056,
+        "is_consistent_test_cases_calls": 0,
+        "quacq_calls": 1,
+        "query_generation_calls": 121,
+        "query_generation_consistency_checks": 1452,
+        "prune_calls": 489,
+        "prune_is_consistent_calls": 179820,
+        "findscope_calls": 1356,
+        "findc_calls": 64,
+        "findc_consistency_checks": 146,
+        "dis_gen_calls": 7,
+        "dis_gen_consistency_checks": 7,
+        "reduce_calls": 1,
+        "redundancy_consistency_checks": 64,
+        "profiler": {
+          "query_generation_consistency_checks": 1452,
+          "solver_time": {
+            "count": 181489,
+            "total": 15.576796999998827,
+            "mean": 8.582777468606266e-05,
+            "min": 3.999999997006398e-06,
+            "max": 0.0007820000000009486,
+            "median": 8.699999999350894e-05,
+            "stddev": 9.915920820868666e-06
+          },
+          "solver_time_accum": 15.576796999998827,
+          "is_consistent_calls": 180056,
+          "query_generation_runtime": {
+            "count": 121,
+            "total": 1.8331570405862294,
+            "mean": 0.015150058186663052,
+            "min": 0.0002844170085154474,
+            "max": 0.05544258299050853,
+            "median": 0.010853290965314955,
+            "stddev": 0.013038193978066426
+          },
+          "query_generation_calls": 121,
+          "paper_consistency_checks": 1117,
+          "findscope_calls": 1356,
+          "findscope_runtime": {
+            "count": 1356,
+            "total": 237.94932879862608,
+            "mean": 0.17547885604618443,
+            "min": 4.833040293306112e-06,
+            "max": 2.750193957996089,
+            "median": 0.0007437705353368074,
+            "stddev": 0.30961799544487995
+          },
+          "prune_is_consistent_calls": 179820,
+          "quacq_prune_partial_pruned": 668,
+          "prune_calls": 489,
+          "findc_consistency_checks": 146,
+          "findc_calls": 64,
+          "findc_runtime": {
+            "count": 64,
+            "total": 0.8831468331627548,
+            "mean": 0.013799169268168043,
+            "min": 0.0005254580173641443,
+            "max": 0.24120170797687024,
+            "median": 0.0015303750114981085,
+            "stddev": 0.05120575425968031
+          },
+          "quacq_learned_additions": 64,
+          "quacq_prune_complete_pruned": 977,
+          "dis_gen_consistency_checks": 7,
+          "dis_gen_calls": 7,
+          "dis_gen_runtime": {
+            "count": 7,
+            "total": 0.01657591701950878,
+            "mean": 0.0023679881456441115,
+            "min": 0.0011216250131838024,
+            "max": 0.003393624967429787,
+            "median": 0.003179708030074835,
+            "stddev": 0.0011347193270386322
+          },
+          "quacq_findc_pick_any": 1,
+          "redundancy_consistency_checks": 64,
+          "reduce_calls": 1,
+          "reduce_runtime": {
+            "count": 1,
+            "total": 0.03201379196252674,
+            "mean": 0.03201379196252674,
+            "min": 0.03201379196252674,
+            "max": 0.03201379196252674
+          },
+          "quacq_calls": 1,
+          "quacq_runtime": {
+            "count": 1,
+            "total": 58.552574041998014,
+            "mean": 58.552574041998014,
+            "min": 58.552574041998014,
+            "max": 58.552574041998014
+          },
+          "quacq_total_time": {
+            "count": 1,
+            "total": 58.58733645902248,
+            "mean": 58.58733645902248,
+            "min": 58.58733645902248,
+            "max": 58.58733645902248
+          }
+        }
+      },
+      "kb_constraints": [
+        {
+          "id": "c27",
+          "description": "ArcadeGame --mandatory--> ClassDiagram"
+        },
+        {
+          "id": "c173",
+          "description": "BowlingBall requires Bowling"
+        },
+        {
+          "id": "c625",
+          "description": "Brick requires Brickles"
+        },
+        {
+          "id": "c788",
+          "description": "Ceilingbrickles requires Brickles"
+        },
+        {
+          "id": "c232",
+          "description": "Bowling requires PlayBowling"
+        },
+        {
+          "id": "c176",
+          "description": "BowlingBoard requires Bowling"
+        },
+        {
+          "id": "c209",
+          "description": "Edge requires Bowling"
+        },
+        {
+          "id": "c72",
+          "description": "GameMenu --or--> ['PongGameMenu', 'BricklesGameMenu', 'BowlingGameMenu']"
+        },
+        {
+          "id": "c69",
+          "description": "ClassDiagram --mandatory--> GameMenu"
+        },
+        {
+          "id": "c1099",
+          "description": "Ceilingpong requires Pong"
+        },
+        {
+          "id": "c50",
+          "description": "Paddle --or--> ['TopPaddle', 'BottomPaddle']"
+        },
+        {
+          "id": "c179",
+          "description": "BowlingGameMenu requires Bowling"
+        },
+        {
+          "id": "c22",
+          "description": "PlayGame_1 --or--> ['PlayBrickles', 'PlayPong', 'PlayBowling']"
+        },
+        {
+          "id": "c54",
+          "description": "Wall --or--> ['Leftpong', 'Rightpont', 'Leftbrickles', 'Rightbrickles']"
+        },
+        {
+          "id": "c1622",
+          "description": "Pong requires PlayPong"
+        },
+        {
+          "id": "c145",
+          "description": "BottomPaddle requires Pong"
+        },
+        {
+          "id": "c221",
+          "description": "Gutter requires Bowling"
+        },
+        {
+          "id": "c1159",
+          "description": "DividingLine requires Pong"
+        },
+        {
+          "id": "c1369",
+          "description": "Floorpong requires Pong"
+        },
+        {
+          "id": "c1652",
+          "description": "PongGameMenu requires Pong"
+        },
+        {
+          "id": "c1664",
+          "description": "Rightpont requires Pong"
+        },
+        {
+          "id": "c1667",
+          "description": "ScoreBoard requires Pong"
+        },
+        {
+          "id": "c182",
+          "description": "BowlingPin requires Bowling"
+        },
+        {
+          "id": "c64",
+          "description": "Board --or--> ['PongBoard', 'BricklesBoard', 'BowlingBoard']"
+        },
+        {
+          "id": "c61",
+          "description": "ClassDiagram --mandatory--> Board"
+        },
+        {
+          "id": "c233",
+          "description": "PlayBowling requires Bowling"
+        },
+        {
+          "id": "c803",
+          "description": "Floorbrickles requires Brickles"
+        },
+        {
+          "id": "c824",
+          "description": "PlayBrickles requires Brickles"
+        },
+        {
+          "id": "c839",
+          "description": "Pucksupply requires Brickles"
+        },
+        {
+          "id": "c25",
+          "description": "PlayGame --mandatory--> AnimationLoop"
+        },
+        {
+          "id": "c45",
+          "description": "MovableSprite --mandatory--> MovableSprite_2"
+        },
+        {
+          "id": "c48",
+          "description": "MovableSprite_2 --or--> ['Paddle', 'Puck', 'BowlingBall', 'BowlingPin']"
+        },
+        {
+          "id": "c43",
+          "description": "MovableSprite --mandatory--> Velocity"
+        },
+        {
+          "id": "c785",
+          "description": "BricklesGameMenu requires Brickles"
+        },
+        {
+          "id": "c823",
+          "description": "Brickles requires PlayBrickles"
+        },
+        {
+          "id": "c1",
+          "description": "ArcadeGame --mandatory--> UseCases"
+        },
+        {
+          "id": "c19",
+          "description": "PlayGame --mandatory--> PlayGame_1"
+        },
+        {
+          "id": "c23",
+          "description": "PlayGame --mandatory--> Initialization"
+        },
+        {
+          "id": "c1531",
+          "description": "Leftpong requires Pong"
+        },
+        {
+          "id": "c1649",
+          "description": "PongBoard requires Pong"
+        },
+        {
+          "id": "c782",
+          "description": "BricklesBoard requires Brickles"
+        },
+        {
+          "id": "c224",
+          "description": "Lane requires Bowling"
+        },
+        {
+          "id": "c33",
+          "description": "GameSprite --mandatory--> Rectangle"
+        },
+        {
+          "id": "c29",
+          "description": "ClassDiagram --mandatory--> GameSprite"
+        },
+        {
+          "id": "c39",
+          "description": "GameSprite --mandatory--> GameSprite_3"
+        },
+        {
+          "id": "c37",
+          "description": "Rectangle --mandatory--> Point"
+        },
+        {
+          "id": "c58",
+          "description": "StationarySprite_2 --or--> ['Brick', 'BrickPile', 'Ceilingbrickles', 'Floorbrickles', 'Lane', 'Gutter', 'Edge', 'EndofAlley', 'RackofPins', 'ScoreBoard', 'Floorpong', 'Ceilingpong', 'DividingLine']"
+        },
+        {
+          "id": "c1621",
+          "description": "PlayPong requires Pong"
+        },
+        {
+          "id": "c7",
+          "description": "UseCases --mandatory--> SaveGame"
+        },
+        {
+          "id": "c254",
+          "description": "RackofPins requires Bowling"
+        },
+        {
+          "id": "c212",
+          "description": "EndofAlley requires Bowling"
+        },
+        {
+          "id": "c11",
+          "description": "UseCases --mandatory--> InstallGame"
+        },
+        {
+          "id": "c1670",
+          "description": "TopPaddle requires Pong"
+        },
+        {
+          "id": "c815",
+          "description": "Leftbrickles requires Brickles"
+        },
+        {
+          "id": "c42",
+          "description": "GameSprite_3 --or--> ['MovableSprite', 'StationarySprite']"
+        },
+        {
+          "id": "c35",
+          "description": "Rectangle --mandatory--> Size"
+        },
+        {
+          "id": "c703",
+          "description": "BrickPile requires Brickles"
+        },
+        {
+          "id": "c15",
+          "description": "UseCases --mandatory--> ListGame"
+        },
+        {
+          "id": "c13",
+          "description": "UseCases --mandatory--> UninstallGame"
+        },
+        {
+          "id": "c9",
+          "description": "UseCases --mandatory--> ExitGame"
+        },
+        {
+          "id": "c55",
+          "description": "StationarySprite --mandatory--> StationarySprite_2"
+        },
+        {
+          "id": "c65",
+          "description": "ClassDiagram --mandatory--> Menu"
+        },
+        {
+          "id": "c845",
+          "description": "Rightbrickles requires Brickles"
+        },
+        {
+          "id": "c52",
+          "description": "StationarySprite --optional--> Wall"
+        }
+      ],
+      "ne_constraints": [],
+      "ne_clauses": [],
+      "bg_clauses": [
+        [
+          1
+        ]
+      ],
+      "redundant_constraints": [],
+      "redundant_ne_constraints": [],
+      "statistics": {
+        "n_bias": 1755,
+        "n_mss": null,
+        "n_kb": 64,
+        "n_ne": 0
+      },
+      "train_size": {
+        "positive": 1,
+        "negative": 9
+      },
+      "test_size": {
+        "positive": 0,
+        "negative": 4
+      },
+      "n_queries": 1117,
+      "convergence_reason": "no_query",
+      "consistent_with_root": true,
+      "quacq_variant": "v2y",
+      "first_collapse_kb": null,
+      "first_collapse_n_queries": null,
+      "fallback_clauses": [],
+      "quacq_diagnostics": {
+        "quacq_bandaid_drops": 0,
+        "quacq_findc_unconfirmed": 0,
+        "quacq_findc_pick_any": 1,
+        "quacq_findc_no_candidate": 0,
+        "quacq_findc_no_candidate_superset": 0,
+        "quacq_learned_additions": 64,
+        "quacq_findc_collapse": 0,
+        "quacq_findc_no_rejecting": 0,
+        "quacq_collapse_fallbacks": 0,
+        "quacq_findc_unresolved": 0,
+        "quacq_findc_inner_learned": 0,
+        "quacq_findc_inner_collapse": 0,
+        "quacq_empty_scope_appends": 0,
+        "quacq_prune_partial_pruned": 668,
+        "quacq_prune_complete_pruned": 977,
+        "quacq_findc_depth_limit": 0,
+        "quacq_findc_max_depth": 0,
+        "quacq_learned_not_entailed": 0
+      },
+      "evaluation": {
+        "description": {
+          "metrics": {
+            "accuracy": 0.8356164383561644,
+            "precision": 0.953125,
+            "recall": 0.8714285714285714,
+            "f1_score": 0.9104477611940298,
+            "specificity": 0.0,
+            "true_positives": 61,
+            "true_negatives": 0,
+            "false_positives": 3,
+            "false_negatives": 9
+          },
+          "tp": [
+            {
+              "id": "c27",
+              "description": "ArcadeGame --mandatory--> ClassDiagram"
+            },
+            {
+              "id": "c173",
+              "description": "BowlingBall requires Bowling"
+            },
+            {
+              "id": "c625",
+              "description": "Brick requires Brickles"
+            },
+            {
+              "id": "c788",
+              "description": "Ceilingbrickles requires Brickles"
+            },
+            {
+              "id": "c176",
+              "description": "BowlingBoard requires Bowling"
+            },
+            {
+              "id": "c209",
+              "description": "Edge requires Bowling"
+            },
+            {
+              "id": "c72",
+              "description": "GameMenu --or--> ['PongGameMenu', 'BricklesGameMenu', 'BowlingGameMenu']"
+            },
+            {
+              "id": "c69",
+              "description": "ClassDiagram --mandatory--> GameMenu"
+            },
+            {
+              "id": "c1099",
+              "description": "Ceilingpong requires Pong"
+            },
+            {
+              "id": "c50",
+              "description": "Paddle --or--> ['TopPaddle', 'BottomPaddle']"
+            },
+            {
+              "id": "c179",
+              "description": "BowlingGameMenu requires Bowling"
+            },
+            {
+              "id": "c22",
+              "description": "PlayGame_1 --or--> ['PlayBrickles', 'PlayPong', 'PlayBowling']"
+            },
+            {
+              "id": "c54",
+              "description": "Wall --or--> ['Leftpong', 'Rightpont', 'Leftbrickles', 'Rightbrickles']"
+            },
+            {
+              "id": "c145",
+              "description": "BottomPaddle requires Pong"
+            },
+            {
+              "id": "c221",
+              "description": "Gutter requires Bowling"
+            },
+            {
+              "id": "c1159",
+              "description": "DividingLine requires Pong"
+            },
+            {
+              "id": "c1369",
+              "description": "Floorpong requires Pong"
+            },
+            {
+              "id": "c1652",
+              "description": "PongGameMenu requires Pong"
+            },
+            {
+              "id": "c1664",
+              "description": "Rightpont requires Pong"
+            },
+            {
+              "id": "c1667",
+              "description": "ScoreBoard requires Pong"
+            },
+            {
+              "id": "c182",
+              "description": "BowlingPin requires Bowling"
+            },
+            {
+              "id": "c64",
+              "description": "Board --or--> ['PongBoard', 'BricklesBoard', 'BowlingBoard']"
+            },
+            {
+              "id": "c61",
+              "description": "ClassDiagram --mandatory--> Board"
+            },
+            {
+              "id": "c233",
+              "description": "PlayBowling requires Bowling"
+            },
+            {
+              "id": "c803",
+              "description": "Floorbrickles requires Brickles"
+            },
+            {
+              "id": "c824",
+              "description": "PlayBrickles requires Brickles"
+            },
+            {
+              "id": "c839",
+              "description": "Pucksupply requires Brickles"
+            },
+            {
+              "id": "c25",
+              "description": "PlayGame --mandatory--> AnimationLoop"
+            },
+            {
+              "id": "c45",
+              "description": "MovableSprite --mandatory--> MovableSprite_2"
+            },
+            {
+              "id": "c48",
+              "description": "MovableSprite_2 --or--> ['Paddle', 'Puck', 'BowlingBall', 'BowlingPin']"
+            },
+            {
+              "id": "c43",
+              "description": "MovableSprite --mandatory--> Velocity"
+            },
+            {
+              "id": "c785",
+              "description": "BricklesGameMenu requires Brickles"
+            },
+            {
+              "id": "c1",
+              "description": "ArcadeGame --mandatory--> UseCases"
+            },
+            {
+              "id": "c19",
+              "description": "PlayGame --mandatory--> PlayGame_1"
+            },
+            {
+              "id": "c23",
+              "description": "PlayGame --mandatory--> Initialization"
+            },
+            {
+              "id": "c1531",
+              "description": "Leftpong requires Pong"
+            },
+            {
+              "id": "c1649",
+              "description": "PongBoard requires Pong"
+            },
+            {
+              "id": "c782",
+              "description": "BricklesBoard requires Brickles"
+            },
+            {
+              "id": "c224",
+              "description": "Lane requires Bowling"
+            },
+            {
+              "id": "c33",
+              "description": "GameSprite --mandatory--> Rectangle"
+            },
+            {
+              "id": "c29",
+              "description": "ClassDiagram --mandatory--> GameSprite"
+            },
+            {
+              "id": "c39",
+              "description": "GameSprite --mandatory--> GameSprite_3"
+            },
+            {
+              "id": "c37",
+              "description": "Rectangle --mandatory--> Point"
+            },
+            {
+              "id": "c58",
+              "description": "StationarySprite_2 --or--> ['Brick', 'BrickPile', 'Ceilingbrickles', 'Floorbrickles', 'Lane', 'Gutter', 'Edge', 'EndofAlley', 'RackofPins', 'ScoreBoard', 'Floorpong', 'Ceilingpong', 'DividingLine']"
+            },
+            {
+              "id": "c1621",
+              "description": "PlayPong requires Pong"
+            },
+            {
+              "id": "c7",
+              "description": "UseCases --mandatory--> SaveGame"
+            },
+            {
+              "id": "c254",
+              "description": "RackofPins requires Bowling"
+            },
+            {
+              "id": "c212",
+              "description": "EndofAlley requires Bowling"
+            },
+            {
+              "id": "c11",
+              "description": "UseCases --mandatory--> InstallGame"
+            },
+            {
+              "id": "c1670",
+              "description": "TopPaddle requires Pong"
+            },
+            {
+              "id": "c815",
+              "description": "Leftbrickles requires Brickles"
+            },
+            {
+              "id": "c42",
+              "description": "GameSprite_3 --or--> ['MovableSprite', 'StationarySprite']"
+            },
+            {
+              "id": "c35",
+              "description": "Rectangle --mandatory--> Size"
+            },
+            {
+              "id": "c703",
+              "description": "BrickPile requires Brickles"
+            },
+            {
+              "id": "c15",
+              "description": "UseCases --mandatory--> ListGame"
+            },
+            {
+              "id": "c13",
+              "description": "UseCases --mandatory--> UninstallGame"
+            },
+            {
+              "id": "c9",
+              "description": "UseCases --mandatory--> ExitGame"
+            },
+            {
+              "id": "c55",
+              "description": "StationarySprite --mandatory--> StationarySprite_2"
+            },
+            {
+              "id": "c65",
+              "description": "ClassDiagram --mandatory--> Menu"
+            },
+            {
+              "id": "c845",
+              "description": "Rightbrickles requires Brickles"
+            },
+            {
+              "id": "c52",
+              "description": "StationarySprite --optional--> Wall"
+            }
+          ],
+          "fp": [
+            {
+              "id": "c232",
+              "description": "Bowling requires PlayBowling"
+            },
+            {
+              "id": "c1622",
+              "description": "Pong requires PlayPong"
+            },
+            {
+              "id": "c823",
+              "description": "Brickles requires PlayBrickles"
+            }
+          ],
+          "fn": [
+            {
+              "id": null,
+              "description": "(Constraint 1) OR[PlayBrickles][NOT[Brickles][]]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 3) OR[PlayPong][NOT[Pong][]]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 5) OR[PlayBowling][NOT[Bowling][]]"
+            },
+            {
+              "id": null,
+              "description": "ClassDiagram --optional--> Pucksupply"
+            },
+            {
+              "id": null,
+              "description": "GameSprite --optional--> SpritePair"
+            },
+            {
+              "id": null,
+              "description": "Menu --or--> ['Pong', 'Brickles', 'Bowling']"
+            },
+            {
+              "id": null,
+              "description": "UseCases --mandatory--> PlayGame"
+            },
+            {
+              "id": null,
+              "description": "UseCases --optional--> CheckPreviousBestScore"
+            },
+            {
+              "id": null,
+              "description": "UseCases --optional--> SaveScore"
+            }
+          ]
+        },
+        "clause": {
+          "metrics": {
+            "accuracy": 0.994413407821229,
+            "precision": 1.0,
+            "recall": 0.9230769230769231,
+            "f1_score": 0.9600000000000001,
+            "specificity": 1.0,
+            "true_positives": 120,
+            "true_negatives": 1660,
+            "false_positives": 0,
+            "false_negatives": 10
+          },
+          "tp": [
+            {
+              "id": "c27",
+              "description": "ArcadeGame --mandatory--> ClassDiagram"
+            },
+            {
+              "id": "c173",
+              "description": "BowlingBall requires Bowling"
+            },
+            {
+              "id": "c625",
+              "description": "Brick requires Brickles"
+            },
+            {
+              "id": "c788",
+              "description": "Ceilingbrickles requires Brickles"
+            },
+            {
+              "id": "c232",
+              "description": "Bowling requires PlayBowling"
+            },
+            {
+              "id": "c176",
+              "description": "BowlingBoard requires Bowling"
+            },
+            {
+              "id": "c209",
+              "description": "Edge requires Bowling"
+            },
+            {
+              "id": "c72",
+              "description": "GameMenu --or--> ['PongGameMenu', 'BricklesGameMenu', 'BowlingGameMenu']"
+            },
+            {
+              "id": "c69",
+              "description": "ClassDiagram --mandatory--> GameMenu"
+            },
+            {
+              "id": "c1099",
+              "description": "Ceilingpong requires Pong"
+            },
+            {
+              "id": "c50",
+              "description": "Paddle --or--> ['TopPaddle', 'BottomPaddle']"
+            },
+            {
+              "id": "c179",
+              "description": "BowlingGameMenu requires Bowling"
+            },
+            {
+              "id": "c22",
+              "description": "PlayGame_1 --or--> ['PlayBrickles', 'PlayPong', 'PlayBowling']"
+            },
+            {
+              "id": "c54",
+              "description": "Wall --or--> ['Leftpong', 'Rightpont', 'Leftbrickles', 'Rightbrickles']"
+            },
+            {
+              "id": "c1622",
+              "description": "Pong requires PlayPong"
+            },
+            {
+              "id": "c145",
+              "description": "BottomPaddle requires Pong"
+            },
+            {
+              "id": "c221",
+              "description": "Gutter requires Bowling"
+            },
+            {
+              "id": "c1159",
+              "description": "DividingLine requires Pong"
+            },
+            {
+              "id": "c1369",
+              "description": "Floorpong requires Pong"
+            },
+            {
+              "id": "c1652",
+              "description": "PongGameMenu requires Pong"
+            },
+            {
+              "id": "c1664",
+              "description": "Rightpont requires Pong"
+            },
+            {
+              "id": "c1667",
+              "description": "ScoreBoard requires Pong"
+            },
+            {
+              "id": "c182",
+              "description": "BowlingPin requires Bowling"
+            },
+            {
+              "id": "c64",
+              "description": "Board --or--> ['PongBoard', 'BricklesBoard', 'BowlingBoard']"
+            },
+            {
+              "id": "c61",
+              "description": "ClassDiagram --mandatory--> Board"
+            },
+            {
+              "id": "c233",
+              "description": "PlayBowling requires Bowling"
+            },
+            {
+              "id": "c803",
+              "description": "Floorbrickles requires Brickles"
+            },
+            {
+              "id": "c824",
+              "description": "PlayBrickles requires Brickles"
+            },
+            {
+              "id": "c839",
+              "description": "Pucksupply requires Brickles"
+            },
+            {
+              "id": "c25",
+              "description": "PlayGame --mandatory--> AnimationLoop"
+            },
+            {
+              "id": "c45",
+              "description": "MovableSprite --mandatory--> MovableSprite_2"
+            },
+            {
+              "id": "c48",
+              "description": "MovableSprite_2 --or--> ['Paddle', 'Puck', 'BowlingBall', 'BowlingPin']"
+            },
+            {
+              "id": "c43",
+              "description": "MovableSprite --mandatory--> Velocity"
+            },
+            {
+              "id": "c785",
+              "description": "BricklesGameMenu requires Brickles"
+            },
+            {
+              "id": "c823",
+              "description": "Brickles requires PlayBrickles"
+            },
+            {
+              "id": "c1",
+              "description": "ArcadeGame --mandatory--> UseCases"
+            },
+            {
+              "id": "c19",
+              "description": "PlayGame --mandatory--> PlayGame_1"
+            },
+            {
+              "id": "c23",
+              "description": "PlayGame --mandatory--> Initialization"
+            },
+            {
+              "id": "c1531",
+              "description": "Leftpong requires Pong"
+            },
+            {
+              "id": "c1649",
+              "description": "PongBoard requires Pong"
+            },
+            {
+              "id": "c782",
+              "description": "BricklesBoard requires Brickles"
+            },
+            {
+              "id": "c224",
+              "description": "Lane requires Bowling"
+            },
+            {
+              "id": "c33",
+              "description": "GameSprite --mandatory--> Rectangle"
+            },
+            {
+              "id": "c29",
+              "description": "ClassDiagram --mandatory--> GameSprite"
+            },
+            {
+              "id": "c39",
+              "description": "GameSprite --mandatory--> GameSprite_3"
+            },
+            {
+              "id": "c37",
+              "description": "Rectangle --mandatory--> Point"
+            },
+            {
+              "id": "c58",
+              "description": "StationarySprite_2 --or--> ['Brick', 'BrickPile', 'Ceilingbrickles', 'Floorbrickles', 'Lane', 'Gutter', 'Edge', 'EndofAlley', 'RackofPins', 'ScoreBoard', 'Floorpong', 'Ceilingpong', 'DividingLine']"
+            },
+            {
+              "id": "c1621",
+              "description": "PlayPong requires Pong"
+            },
+            {
+              "id": "c7",
+              "description": "UseCases --mandatory--> SaveGame"
+            },
+            {
+              "id": "c254",
+              "description": "RackofPins requires Bowling"
+            },
+            {
+              "id": "c212",
+              "description": "EndofAlley requires Bowling"
+            },
+            {
+              "id": "c11",
+              "description": "UseCases --mandatory--> InstallGame"
+            },
+            {
+              "id": "c1670",
+              "description": "TopPaddle requires Pong"
+            },
+            {
+              "id": "c815",
+              "description": "Leftbrickles requires Brickles"
+            },
+            {
+              "id": "c42",
+              "description": "GameSprite_3 --or--> ['MovableSprite', 'StationarySprite']"
+            },
+            {
+              "id": "c35",
+              "description": "Rectangle --mandatory--> Size"
+            },
+            {
+              "id": "c703",
+              "description": "BrickPile requires Brickles"
+            },
+            {
+              "id": "c15",
+              "description": "UseCases --mandatory--> ListGame"
+            },
+            {
+              "id": "c13",
+              "description": "UseCases --mandatory--> UninstallGame"
+            },
+            {
+              "id": "c9",
+              "description": "UseCases --mandatory--> ExitGame"
+            },
+            {
+              "id": "c55",
+              "description": "StationarySprite --mandatory--> StationarySprite_2"
+            },
+            {
+              "id": "c65",
+              "description": "ClassDiagram --mandatory--> Menu"
+            },
+            {
+              "id": "c845",
+              "description": "Rightbrickles requires Brickles"
+            },
+            {
+              "id": "c52",
+              "description": "StationarySprite --optional--> Wall"
+            }
+          ],
+          "fp": [],
+          "fn": [
+            {
+              "id": null,
+              "description": "[-61, 58]"
+            },
+            {
+              "id": null,
+              "description": "[-60, 58]"
+            },
+            {
+              "id": null,
+              "description": "[-59, 58]"
+            },
+            {
+              "id": null,
+              "description": "[-58, 59, 60, 61]"
+            },
+            {
+              "id": null,
+              "description": "[-53, 17]"
+            },
+            {
+              "id": null,
+              "description": "[-19, 18]"
+            },
+            {
+              "id": null,
+              "description": "[-10, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-4, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-3, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-2, 10]"
+            }
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "specificity": 0.0,
+            "true_positives": 130,
+            "true_negatives": 0,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "tp": [],
+          "fp": [],
+          "fn": [],
+          "standard_precision": {
+            "n_kb_checked": 119,
+            "n_kb_entailed": 119,
+            "n_ct_checked": 130,
+            "n_ct_entailed": 130,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "precision_formula": "std",
+          "scorer_commit": "ba8d457a6db811147defacad3c942f064d36e3d1"
+        },
+        "exact_equiv": true
+      }
+    },
+    {
+      "fold_index": 2,
+      "accuracy": 1.0,
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "specificity": 1.0,
+        "true_positives": 0,
+        "true_negatives": 4,
+        "false_positives": 0,
+        "false_negatives": 0
+      },
+      "performance": {
+        "runtime_ms": 73829.33491602307,
+        "consistency_checks": 1091,
+        "memory_peak_mb": 11.663579940795898,
+        "quacq_runtime_ms": 73794.06654101331,
+        "query_generation_runtime_ms": 1711.4689626614563,
+        "findscope_runtime_ms": 306379.4965263223,
+        "findc_runtime_ms": 1093.5894160647877,
+        "dis_gen_runtime_ms": 7.297332980670035,
+        "reduce_runtime_ms": 35.36304202862084,
+        "solver_time_ms": 18435.730000000247,
+        "is_consistent_calls": 210843,
+        "is_consistent_test_cases_calls": 0,
+        "quacq_calls": 1,
+        "query_generation_calls": 116,
+        "query_generation_consistency_checks": 1255,
+        "prune_calls": 465,
+        "prune_is_consistent_calls": 210635,
+        "findscope_calls": 1334,
+        "findc_calls": 64,
+        "findc_consistency_checks": 124,
+        "dis_gen_calls": 3,
+        "dis_gen_consistency_checks": 3,
+        "reduce_calls": 1,
+        "redundancy_consistency_checks": 64,
+        "profiler": {
+          "query_generation_consistency_checks": 1255,
+          "solver_time": {
+            "count": 212081,
+            "total": 18.435730000000248,
+            "mean": 8.692777759441085e-05,
+            "min": 3.000000000419334e-06,
+            "max": 0.0004259999999991493,
+            "median": 8.700000000061436e-05,
+            "stddev": 8.646448143109613e-06
+          },
+          "solver_time_accum": 18.435730000000248,
+          "is_consistent_calls": 210843,
+          "query_generation_runtime": {
+            "count": 116,
+            "total": 1.7114689626614563,
+            "mean": 0.014754042781564279,
+            "min": 0.0004117499920539558,
+            "max": 0.059397249948233366,
+            "median": 0.008901124470867217,
+            "stddev": 0.014764252246856565
+          },
+          "query_generation_calls": 116,
+          "paper_consistency_checks": 1091,
+          "findscope_calls": 1334,
+          "findscope_runtime": {
+            "count": 1334,
+            "total": 306.3794965263223,
+            "mean": 0.22966978750099126,
+            "min": 4.708999767899513e-06,
+            "max": 3.816309208981693,
+            "median": 0.0006709790031891316,
+            "stddev": 0.3968210061983538
+          },
+          "prune_is_consistent_calls": 210635,
+          "quacq_prune_partial_pruned": 732,
+          "prune_calls": 465,
+          "findc_consistency_checks": 124,
+          "findc_calls": 64,
+          "findc_runtime": {
+            "count": 64,
+            "total": 1.0935894160647877,
+            "mean": 0.017087334626012307,
+            "min": 0.0005986249889247119,
+            "max": 0.5322821249719709,
+            "median": 0.0016921875067055225,
+            "stddev": 0.0868308528084322
+          },
+          "quacq_learned_additions": 64,
+          "quacq_prune_complete_pruned": 913,
+          "dis_gen_consistency_checks": 3,
+          "dis_gen_calls": 3,
+          "dis_gen_runtime": {
+            "count": 3,
+            "total": 0.007297332980670035,
+            "mean": 0.0024324443268900118,
+            "min": 0.0010045419912785292,
+            "max": 0.003220333019271493,
+            "median": 0.0030724579701200128,
+            "stddev": 0.0012388081237923543
+          },
+          "redundancy_consistency_checks": 64,
+          "reduce_calls": 1,
+          "reduce_runtime": {
+            "count": 1,
+            "total": 0.03536304202862084,
+            "mean": 0.03536304202862084,
+            "min": 0.03536304202862084,
+            "max": 0.03536304202862084
+          },
+          "quacq_calls": 1,
+          "quacq_runtime": {
+            "count": 1,
+            "total": 73.79406654101331,
+            "mean": 73.79406654101331,
+            "min": 73.79406654101331,
+            "max": 73.79406654101331
+          },
+          "quacq_total_time": {
+            "count": 1,
+            "total": 73.82933491602307,
+            "mean": 73.82933491602307,
+            "min": 73.82933491602307,
+            "max": 73.82933491602307
+          }
+        }
+      },
+      "kb_constraints": [
+        {
+          "id": "c29",
+          "description": "ClassDiagram --mandatory--> GameSprite"
+        },
+        {
+          "id": "c625",
+          "description": "Brick requires Brickles"
+        },
+        {
+          "id": "c173",
+          "description": "BowlingBall requires Bowling"
+        },
+        {
+          "id": "c221",
+          "description": "Gutter requires Bowling"
+        },
+        {
+          "id": "c232",
+          "description": "Bowling requires PlayBowling"
+        },
+        {
+          "id": "c69",
+          "description": "ClassDiagram --mandatory--> GameMenu"
+        },
+        {
+          "id": "c22",
+          "description": "PlayGame_1 --or--> ['PlayBrickles', 'PlayPong', 'PlayBowling']"
+        },
+        {
+          "id": "c19",
+          "description": "PlayGame --mandatory--> PlayGame_1"
+        },
+        {
+          "id": "c61",
+          "description": "ClassDiagram --mandatory--> Board"
+        },
+        {
+          "id": "c64",
+          "description": "Board --or--> ['PongBoard', 'BricklesBoard', 'BowlingBoard']"
+        },
+        {
+          "id": "c788",
+          "description": "Ceilingbrickles requires Brickles"
+        },
+        {
+          "id": "c27",
+          "description": "ArcadeGame --mandatory--> ClassDiagram"
+        },
+        {
+          "id": "c39",
+          "description": "GameSprite --mandatory--> GameSprite_3"
+        },
+        {
+          "id": "c1531",
+          "description": "Leftpong requires Pong"
+        },
+        {
+          "id": "c72",
+          "description": "GameMenu --or--> ['PongGameMenu', 'BricklesGameMenu', 'BowlingGameMenu']"
+        },
+        {
+          "id": "c179",
+          "description": "BowlingGameMenu requires Bowling"
+        },
+        {
+          "id": "c45",
+          "description": "MovableSprite --mandatory--> MovableSprite_2"
+        },
+        {
+          "id": "c782",
+          "description": "BricklesBoard requires Brickles"
+        },
+        {
+          "id": "c68",
+          "description": "Menu --or--> ['Pong', 'Brickles', 'Bowling']"
+        },
+        {
+          "id": "c823",
+          "description": "Brickles requires PlayBrickles"
+        },
+        {
+          "id": "c176",
+          "description": "BowlingBoard requires Bowling"
+        },
+        {
+          "id": "c48",
+          "description": "MovableSprite_2 --or--> ['Paddle', 'Puck', 'BowlingBall', 'BowlingPin']"
+        },
+        {
+          "id": "c224",
+          "description": "Lane requires Bowling"
+        },
+        {
+          "id": "c1159",
+          "description": "DividingLine requires Pong"
+        },
+        {
+          "id": "c1369",
+          "description": "Floorpong requires Pong"
+        },
+        {
+          "id": "c1664",
+          "description": "Rightpont requires Pong"
+        },
+        {
+          "id": "c1652",
+          "description": "PongGameMenu requires Pong"
+        },
+        {
+          "id": "c50",
+          "description": "Paddle --or--> ['TopPaddle', 'BottomPaddle']"
+        },
+        {
+          "id": "c1622",
+          "description": "Pong requires PlayPong"
+        },
+        {
+          "id": "c1",
+          "description": "ArcadeGame --mandatory--> UseCases"
+        },
+        {
+          "id": "c785",
+          "description": "BricklesGameMenu requires Brickles"
+        },
+        {
+          "id": "c209",
+          "description": "Edge requires Bowling"
+        },
+        {
+          "id": "c43",
+          "description": "MovableSprite --mandatory--> Velocity"
+        },
+        {
+          "id": "c1099",
+          "description": "Ceilingpong requires Pong"
+        },
+        {
+          "id": "c145",
+          "description": "BottomPaddle requires Pong"
+        },
+        {
+          "id": "c254",
+          "description": "RackofPins requires Bowling"
+        },
+        {
+          "id": "c803",
+          "description": "Floorbrickles requires Brickles"
+        },
+        {
+          "id": "c824",
+          "description": "PlayBrickles requires Brickles"
+        },
+        {
+          "id": "c839",
+          "description": "Pucksupply requires Brickles"
+        },
+        {
+          "id": "c845",
+          "description": "Rightbrickles requires Brickles"
+        },
+        {
+          "id": "c1667",
+          "description": "ScoreBoard requires Pong"
+        },
+        {
+          "id": "c1670",
+          "description": "TopPaddle requires Pong"
+        },
+        {
+          "id": "c58",
+          "description": "StationarySprite_2 --or--> ['Brick', 'BrickPile', 'Ceilingbrickles', 'Floorbrickles', 'Lane', 'Gutter', 'Edge', 'EndofAlley', 'RackofPins', 'ScoreBoard', 'Floorpong', 'Ceilingpong', 'DividingLine']"
+        },
+        {
+          "id": "c55",
+          "description": "StationarySprite --mandatory--> StationarySprite_2"
+        },
+        {
+          "id": "c703",
+          "description": "BrickPile requires Brickles"
+        },
+        {
+          "id": "c54",
+          "description": "Wall --or--> ['Leftpong', 'Rightpont', 'Leftbrickles', 'Rightbrickles']"
+        },
+        {
+          "id": "c815",
+          "description": "Leftbrickles requires Brickles"
+        },
+        {
+          "id": "c42",
+          "description": "GameSprite_3 --or--> ['MovableSprite', 'StationarySprite']"
+        },
+        {
+          "id": "c9",
+          "description": "UseCases --mandatory--> ExitGame"
+        },
+        {
+          "id": "c182",
+          "description": "BowlingPin requires Bowling"
+        },
+        {
+          "id": "c212",
+          "description": "EndofAlley requires Bowling"
+        },
+        {
+          "id": "c233",
+          "description": "PlayBowling requires Bowling"
+        },
+        {
+          "id": "c1621",
+          "description": "PlayPong requires Pong"
+        },
+        {
+          "id": "c1649",
+          "description": "PongBoard requires Pong"
+        },
+        {
+          "id": "c7",
+          "description": "UseCases --mandatory--> SaveGame"
+        },
+        {
+          "id": "c25",
+          "description": "PlayGame --mandatory--> AnimationLoop"
+        },
+        {
+          "id": "c13",
+          "description": "UseCases --mandatory--> UninstallGame"
+        },
+        {
+          "id": "c35",
+          "description": "Rectangle --mandatory--> Size"
+        },
+        {
+          "id": "c33",
+          "description": "GameSprite --mandatory--> Rectangle"
+        },
+        {
+          "id": "c37",
+          "description": "Rectangle --mandatory--> Point"
+        },
+        {
+          "id": "c52",
+          "description": "StationarySprite --optional--> Wall"
+        },
+        {
+          "id": "c11",
+          "description": "UseCases --mandatory--> InstallGame"
+        },
+        {
+          "id": "c23",
+          "description": "PlayGame --mandatory--> Initialization"
+        },
+        {
+          "id": "c15",
+          "description": "UseCases --mandatory--> ListGame"
+        }
+      ],
+      "ne_constraints": [],
+      "ne_clauses": [],
+      "bg_clauses": [
+        [
+          1
+        ]
+      ],
+      "redundant_constraints": [],
+      "redundant_ne_constraints": [],
+      "statistics": {
+        "n_bias": 1755,
+        "n_mss": null,
+        "n_kb": 64,
+        "n_ne": 0
+      },
+      "train_size": {
+        "positive": 1,
+        "negative": 9
+      },
+      "test_size": {
+        "positive": 0,
+        "negative": 4
+      },
+      "n_queries": 1091,
+      "convergence_reason": "no_query",
+      "consistent_with_root": true,
+      "quacq_variant": "v2y",
+      "first_collapse_kb": null,
+      "first_collapse_n_queries": null,
+      "fallback_clauses": [],
+      "quacq_diagnostics": {
+        "quacq_bandaid_drops": 0,
+        "quacq_findc_unconfirmed": 0,
+        "quacq_findc_pick_any": 0,
+        "quacq_findc_no_candidate": 0,
+        "quacq_findc_no_candidate_superset": 0,
+        "quacq_learned_additions": 64,
+        "quacq_findc_collapse": 0,
+        "quacq_findc_no_rejecting": 0,
+        "quacq_collapse_fallbacks": 0,
+        "quacq_findc_unresolved": 0,
+        "quacq_findc_inner_learned": 0,
+        "quacq_findc_inner_collapse": 0,
+        "quacq_empty_scope_appends": 0,
+        "quacq_prune_partial_pruned": 732,
+        "quacq_prune_complete_pruned": 913,
+        "quacq_findc_depth_limit": 0,
+        "quacq_findc_max_depth": 0,
+        "quacq_learned_not_entailed": 0
+      },
+      "evaluation": {
+        "description": {
+          "metrics": {
+            "accuracy": 0.8356164383561644,
+            "precision": 0.953125,
+            "recall": 0.8714285714285714,
+            "f1_score": 0.9104477611940298,
+            "specificity": 0.0,
+            "true_positives": 61,
+            "true_negatives": 0,
+            "false_positives": 3,
+            "false_negatives": 9
+          },
+          "tp": [
+            {
+              "id": "c29",
+              "description": "ClassDiagram --mandatory--> GameSprite"
+            },
+            {
+              "id": "c625",
+              "description": "Brick requires Brickles"
+            },
+            {
+              "id": "c173",
+              "description": "BowlingBall requires Bowling"
+            },
+            {
+              "id": "c221",
+              "description": "Gutter requires Bowling"
+            },
+            {
+              "id": "c69",
+              "description": "ClassDiagram --mandatory--> GameMenu"
+            },
+            {
+              "id": "c22",
+              "description": "PlayGame_1 --or--> ['PlayBrickles', 'PlayPong', 'PlayBowling']"
+            },
+            {
+              "id": "c19",
+              "description": "PlayGame --mandatory--> PlayGame_1"
+            },
+            {
+              "id": "c61",
+              "description": "ClassDiagram --mandatory--> Board"
+            },
+            {
+              "id": "c64",
+              "description": "Board --or--> ['PongBoard', 'BricklesBoard', 'BowlingBoard']"
+            },
+            {
+              "id": "c788",
+              "description": "Ceilingbrickles requires Brickles"
+            },
+            {
+              "id": "c27",
+              "description": "ArcadeGame --mandatory--> ClassDiagram"
+            },
+            {
+              "id": "c39",
+              "description": "GameSprite --mandatory--> GameSprite_3"
+            },
+            {
+              "id": "c1531",
+              "description": "Leftpong requires Pong"
+            },
+            {
+              "id": "c72",
+              "description": "GameMenu --or--> ['PongGameMenu', 'BricklesGameMenu', 'BowlingGameMenu']"
+            },
+            {
+              "id": "c179",
+              "description": "BowlingGameMenu requires Bowling"
+            },
+            {
+              "id": "c45",
+              "description": "MovableSprite --mandatory--> MovableSprite_2"
+            },
+            {
+              "id": "c782",
+              "description": "BricklesBoard requires Brickles"
+            },
+            {
+              "id": "c68",
+              "description": "Menu --or--> ['Pong', 'Brickles', 'Bowling']"
+            },
+            {
+              "id": "c176",
+              "description": "BowlingBoard requires Bowling"
+            },
+            {
+              "id": "c48",
+              "description": "MovableSprite_2 --or--> ['Paddle', 'Puck', 'BowlingBall', 'BowlingPin']"
+            },
+            {
+              "id": "c224",
+              "description": "Lane requires Bowling"
+            },
+            {
+              "id": "c1159",
+              "description": "DividingLine requires Pong"
+            },
+            {
+              "id": "c1369",
+              "description": "Floorpong requires Pong"
+            },
+            {
+              "id": "c1664",
+              "description": "Rightpont requires Pong"
+            },
+            {
+              "id": "c1652",
+              "description": "PongGameMenu requires Pong"
+            },
+            {
+              "id": "c50",
+              "description": "Paddle --or--> ['TopPaddle', 'BottomPaddle']"
+            },
+            {
+              "id": "c1",
+              "description": "ArcadeGame --mandatory--> UseCases"
+            },
+            {
+              "id": "c785",
+              "description": "BricklesGameMenu requires Brickles"
+            },
+            {
+              "id": "c209",
+              "description": "Edge requires Bowling"
+            },
+            {
+              "id": "c43",
+              "description": "MovableSprite --mandatory--> Velocity"
+            },
+            {
+              "id": "c1099",
+              "description": "Ceilingpong requires Pong"
+            },
+            {
+              "id": "c145",
+              "description": "BottomPaddle requires Pong"
+            },
+            {
+              "id": "c254",
+              "description": "RackofPins requires Bowling"
+            },
+            {
+              "id": "c803",
+              "description": "Floorbrickles requires Brickles"
+            },
+            {
+              "id": "c824",
+              "description": "PlayBrickles requires Brickles"
+            },
+            {
+              "id": "c839",
+              "description": "Pucksupply requires Brickles"
+            },
+            {
+              "id": "c845",
+              "description": "Rightbrickles requires Brickles"
+            },
+            {
+              "id": "c1667",
+              "description": "ScoreBoard requires Pong"
+            },
+            {
+              "id": "c1670",
+              "description": "TopPaddle requires Pong"
+            },
+            {
+              "id": "c58",
+              "description": "StationarySprite_2 --or--> ['Brick', 'BrickPile', 'Ceilingbrickles', 'Floorbrickles', 'Lane', 'Gutter', 'Edge', 'EndofAlley', 'RackofPins', 'ScoreBoard', 'Floorpong', 'Ceilingpong', 'DividingLine']"
+            },
+            {
+              "id": "c55",
+              "description": "StationarySprite --mandatory--> StationarySprite_2"
+            },
+            {
+              "id": "c703",
+              "description": "BrickPile requires Brickles"
+            },
+            {
+              "id": "c54",
+              "description": "Wall --or--> ['Leftpong', 'Rightpont', 'Leftbrickles', 'Rightbrickles']"
+            },
+            {
+              "id": "c815",
+              "description": "Leftbrickles requires Brickles"
+            },
+            {
+              "id": "c42",
+              "description": "GameSprite_3 --or--> ['MovableSprite', 'StationarySprite']"
+            },
+            {
+              "id": "c9",
+              "description": "UseCases --mandatory--> ExitGame"
+            },
+            {
+              "id": "c182",
+              "description": "BowlingPin requires Bowling"
+            },
+            {
+              "id": "c212",
+              "description": "EndofAlley requires Bowling"
+            },
+            {
+              "id": "c233",
+              "description": "PlayBowling requires Bowling"
+            },
+            {
+              "id": "c1621",
+              "description": "PlayPong requires Pong"
+            },
+            {
+              "id": "c1649",
+              "description": "PongBoard requires Pong"
+            },
+            {
+              "id": "c7",
+              "description": "UseCases --mandatory--> SaveGame"
+            },
+            {
+              "id": "c25",
+              "description": "PlayGame --mandatory--> AnimationLoop"
+            },
+            {
+              "id": "c13",
+              "description": "UseCases --mandatory--> UninstallGame"
+            },
+            {
+              "id": "c35",
+              "description": "Rectangle --mandatory--> Size"
+            },
+            {
+              "id": "c33",
+              "description": "GameSprite --mandatory--> Rectangle"
+            },
+            {
+              "id": "c37",
+              "description": "Rectangle --mandatory--> Point"
+            },
+            {
+              "id": "c52",
+              "description": "StationarySprite --optional--> Wall"
+            },
+            {
+              "id": "c11",
+              "description": "UseCases --mandatory--> InstallGame"
+            },
+            {
+              "id": "c23",
+              "description": "PlayGame --mandatory--> Initialization"
+            },
+            {
+              "id": "c15",
+              "description": "UseCases --mandatory--> ListGame"
+            }
+          ],
+          "fp": [
+            {
+              "id": "c232",
+              "description": "Bowling requires PlayBowling"
+            },
+            {
+              "id": "c823",
+              "description": "Brickles requires PlayBrickles"
+            },
+            {
+              "id": "c1622",
+              "description": "Pong requires PlayPong"
+            }
+          ],
+          "fn": [
+            {
+              "id": null,
+              "description": "(Constraint 1) OR[PlayBrickles][NOT[Brickles][]]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 3) OR[PlayPong][NOT[Pong][]]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 5) OR[PlayBowling][NOT[Bowling][]]"
+            },
+            {
+              "id": null,
+              "description": "ClassDiagram --mandatory--> Menu"
+            },
+            {
+              "id": null,
+              "description": "ClassDiagram --optional--> Pucksupply"
+            },
+            {
+              "id": null,
+              "description": "GameSprite --optional--> SpritePair"
+            },
+            {
+              "id": null,
+              "description": "UseCases --mandatory--> PlayGame"
+            },
+            {
+              "id": null,
+              "description": "UseCases --optional--> CheckPreviousBestScore"
+            },
+            {
+              "id": null,
+              "description": "UseCases --optional--> SaveScore"
+            }
+          ]
+        },
+        "clause": {
+          "metrics": {
+            "accuracy": 0.9955307262569832,
+            "precision": 1.0,
+            "recall": 0.9384615384615385,
+            "f1_score": 0.9682539682539683,
+            "specificity": 1.0,
+            "true_positives": 122,
+            "true_negatives": 1660,
+            "false_positives": 0,
+            "false_negatives": 8
+          },
+          "tp": [
+            {
+              "id": "c29",
+              "description": "ClassDiagram --mandatory--> GameSprite"
+            },
+            {
+              "id": "c625",
+              "description": "Brick requires Brickles"
+            },
+            {
+              "id": "c173",
+              "description": "BowlingBall requires Bowling"
+            },
+            {
+              "id": "c221",
+              "description": "Gutter requires Bowling"
+            },
+            {
+              "id": "c232",
+              "description": "Bowling requires PlayBowling"
+            },
+            {
+              "id": "c69",
+              "description": "ClassDiagram --mandatory--> GameMenu"
+            },
+            {
+              "id": "c22",
+              "description": "PlayGame_1 --or--> ['PlayBrickles', 'PlayPong', 'PlayBowling']"
+            },
+            {
+              "id": "c19",
+              "description": "PlayGame --mandatory--> PlayGame_1"
+            },
+            {
+              "id": "c61",
+              "description": "ClassDiagram --mandatory--> Board"
+            },
+            {
+              "id": "c64",
+              "description": "Board --or--> ['PongBoard', 'BricklesBoard', 'BowlingBoard']"
+            },
+            {
+              "id": "c788",
+              "description": "Ceilingbrickles requires Brickles"
+            },
+            {
+              "id": "c27",
+              "description": "ArcadeGame --mandatory--> ClassDiagram"
+            },
+            {
+              "id": "c39",
+              "description": "GameSprite --mandatory--> GameSprite_3"
+            },
+            {
+              "id": "c1531",
+              "description": "Leftpong requires Pong"
+            },
+            {
+              "id": "c72",
+              "description": "GameMenu --or--> ['PongGameMenu', 'BricklesGameMenu', 'BowlingGameMenu']"
+            },
+            {
+              "id": "c179",
+              "description": "BowlingGameMenu requires Bowling"
+            },
+            {
+              "id": "c45",
+              "description": "MovableSprite --mandatory--> MovableSprite_2"
+            },
+            {
+              "id": "c782",
+              "description": "BricklesBoard requires Brickles"
+            },
+            {
+              "id": "c68",
+              "description": "Menu --or--> ['Pong', 'Brickles', 'Bowling']"
+            },
+            {
+              "id": "c823",
+              "description": "Brickles requires PlayBrickles"
+            },
+            {
+              "id": "c176",
+              "description": "BowlingBoard requires Bowling"
+            },
+            {
+              "id": "c48",
+              "description": "MovableSprite_2 --or--> ['Paddle', 'Puck', 'BowlingBall', 'BowlingPin']"
+            },
+            {
+              "id": "c224",
+              "description": "Lane requires Bowling"
+            },
+            {
+              "id": "c1159",
+              "description": "DividingLine requires Pong"
+            },
+            {
+              "id": "c1369",
+              "description": "Floorpong requires Pong"
+            },
+            {
+              "id": "c1664",
+              "description": "Rightpont requires Pong"
+            },
+            {
+              "id": "c1652",
+              "description": "PongGameMenu requires Pong"
+            },
+            {
+              "id": "c50",
+              "description": "Paddle --or--> ['TopPaddle', 'BottomPaddle']"
+            },
+            {
+              "id": "c1622",
+              "description": "Pong requires PlayPong"
+            },
+            {
+              "id": "c1",
+              "description": "ArcadeGame --mandatory--> UseCases"
+            },
+            {
+              "id": "c785",
+              "description": "BricklesGameMenu requires Brickles"
+            },
+            {
+              "id": "c209",
+              "description": "Edge requires Bowling"
+            },
+            {
+              "id": "c43",
+              "description": "MovableSprite --mandatory--> Velocity"
+            },
+            {
+              "id": "c1099",
+              "description": "Ceilingpong requires Pong"
+            },
+            {
+              "id": "c145",
+              "description": "BottomPaddle requires Pong"
+            },
+            {
+              "id": "c254",
+              "description": "RackofPins requires Bowling"
+            },
+            {
+              "id": "c803",
+              "description": "Floorbrickles requires Brickles"
+            },
+            {
+              "id": "c824",
+              "description": "PlayBrickles requires Brickles"
+            },
+            {
+              "id": "c839",
+              "description": "Pucksupply requires Brickles"
+            },
+            {
+              "id": "c845",
+              "description": "Rightbrickles requires Brickles"
+            },
+            {
+              "id": "c1667",
+              "description": "ScoreBoard requires Pong"
+            },
+            {
+              "id": "c1670",
+              "description": "TopPaddle requires Pong"
+            },
+            {
+              "id": "c58",
+              "description": "StationarySprite_2 --or--> ['Brick', 'BrickPile', 'Ceilingbrickles', 'Floorbrickles', 'Lane', 'Gutter', 'Edge', 'EndofAlley', 'RackofPins', 'ScoreBoard', 'Floorpong', 'Ceilingpong', 'DividingLine']"
+            },
+            {
+              "id": "c55",
+              "description": "StationarySprite --mandatory--> StationarySprite_2"
+            },
+            {
+              "id": "c703",
+              "description": "BrickPile requires Brickles"
+            },
+            {
+              "id": "c54",
+              "description": "Wall --or--> ['Leftpong', 'Rightpont', 'Leftbrickles', 'Rightbrickles']"
+            },
+            {
+              "id": "c815",
+              "description": "Leftbrickles requires Brickles"
+            },
+            {
+              "id": "c42",
+              "description": "GameSprite_3 --or--> ['MovableSprite', 'StationarySprite']"
+            },
+            {
+              "id": "c9",
+              "description": "UseCases --mandatory--> ExitGame"
+            },
+            {
+              "id": "c182",
+              "description": "BowlingPin requires Bowling"
+            },
+            {
+              "id": "c212",
+              "description": "EndofAlley requires Bowling"
+            },
+            {
+              "id": "c233",
+              "description": "PlayBowling requires Bowling"
+            },
+            {
+              "id": "c1621",
+              "description": "PlayPong requires Pong"
+            },
+            {
+              "id": "c1649",
+              "description": "PongBoard requires Pong"
+            },
+            {
+              "id": "c7",
+              "description": "UseCases --mandatory--> SaveGame"
+            },
+            {
+              "id": "c25",
+              "description": "PlayGame --mandatory--> AnimationLoop"
+            },
+            {
+              "id": "c13",
+              "description": "UseCases --mandatory--> UninstallGame"
+            },
+            {
+              "id": "c35",
+              "description": "Rectangle --mandatory--> Size"
+            },
+            {
+              "id": "c33",
+              "description": "GameSprite --mandatory--> Rectangle"
+            },
+            {
+              "id": "c37",
+              "description": "Rectangle --mandatory--> Point"
+            },
+            {
+              "id": "c52",
+              "description": "StationarySprite --optional--> Wall"
+            },
+            {
+              "id": "c11",
+              "description": "UseCases --mandatory--> InstallGame"
+            },
+            {
+              "id": "c23",
+              "description": "PlayGame --mandatory--> Initialization"
+            },
+            {
+              "id": "c15",
+              "description": "UseCases --mandatory--> ListGame"
+            }
+          ],
+          "fp": [],
+          "fn": [
+            {
+              "id": null,
+              "description": "[-58, 17]"
+            },
+            {
+              "id": null,
+              "description": "[-53, 17]"
+            },
+            {
+              "id": null,
+              "description": "[-19, 18]"
+            },
+            {
+              "id": null,
+              "description": "[-17, 58]"
+            },
+            {
+              "id": null,
+              "description": "[-10, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-4, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-3, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-2, 10]"
+            }
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "specificity": 0.0,
+            "true_positives": 130,
+            "true_negatives": 0,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "tp": [],
+          "fp": [],
+          "fn": [],
+          "standard_precision": {
+            "n_kb_checked": 121,
+            "n_kb_entailed": 121,
+            "n_ct_checked": 130,
+            "n_ct_entailed": 130,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "precision_formula": "std",
+          "scorer_commit": "ba8d457a6db811147defacad3c942f064d36e3d1"
+        },
+        "exact_equiv": true
+      }
+    }
+  ],
+  "performance": {
+    "n_runs": 3,
+    "runtime": {
+      "mean_ms": 82818.13733334032,
+      "std_ms": 29761.319886406447,
+      "min_ms": 58587.33645902248,
+      "max_ms": 116037.74062497541
+    },
+    "consistency_checks": {
+      "mean": 1095,
+      "std": 20.29778313018444,
+      "min": 1077,
+      "max": 1117
+    },
+    "memory": {
+      "mean_mb": 12.22139803568522,
+      "max_mb": 14.450719833374023
+    },
+    "quacq_runtime": {
+      "mean_ms": 82782.3215276585,
+      "std_ms": 29759.914979498248,
+      "min_ms": 58552.574041998014,
+      "max_ms": 116000.32399996417
+    },
+    "query_gen_runtime": {
+      "mean_ms": 1801.2439047258038,
+      "std_ms": 78.82251290171831,
+      "min_ms": 1711.4689626614563,
+      "max_ms": 1859.1057109297253
+    },
+    "findscope_runtime": {
+      "mean_ms": 337910.0650444161,
+      "std_ms": 118903.92922520093,
+      "min_ms": 237949.32879862608,
+      "max_ms": 469401.36980829993
+    },
+    "findc_runtime": {
+      "mean_ms": 1591.4933867170475,
+      "std_ms": 1049.9294097871805,
+      "min_ms": 883.1468331627548,
+      "max_ms": 2797.7439109236
+    },
+    "dis_gen_runtime": {
+      "mean_ms": 15.524333711558333,
+      "std_ms": 7.754868911625671,
+      "min_ms": 7.297332980670035,
+      "max_ms": 22.699751134496182
+    },
+    "reduce_runtime": {
+      "mean_ms": 37.101694654362895,
+      "std_ms": 6.144571761260047,
+      "min_ms": 32.01379196252674,
+      "max_ms": 43.92824997194111
+    },
+    "solver_time": {
+      "mean_ms": 20193.796666666338,
+      "std_ms": 5703.023543737739,
+      "min_ms": 15576.796999998827,
+      "max_ms": 26568.862999999943
+    },
+    "is_consistent_calls": {
+      "mean": 223874,
+      "std": 51583.10230104428,
+      "min": 180056,
+      "max": 280723
+    },
+    "is_consistent_test_cases_calls": {
+      "mean": 0,
+      "std": 0.0,
+      "min": 0,
+      "max": 0
+    },
+    "quacq_calls": {
+      "mean": 1,
+      "std": 0.0,
+      "min": 1,
+      "max": 1
+    },
+    "query_gen_calls": {
+      "mean": 124.66666666666667,
+      "std": 10.96965511460289,
+      "min": 116,
+      "max": 137
+    },
+    "query_gen_checks": {
+      "mean": 1307,
+      "std": 127.23600119463045,
+      "min": 1214,
+      "max": 1452
+    },
+    "prune_calls": {
+      "mean": 472.6666666666667,
+      "std": 14.153915830374764,
+      "min": 464,
+      "max": 489
+    },
+    "prune_ic_calls": {
+      "mean": 223658.66666666666,
+      "std": 51598.302010176005,
+      "min": 179820,
+      "max": 280521
+    },
+    "findscope_calls": {
+      "mean": 1326.3333333333333,
+      "std": 34.15162270424838,
+      "min": 1289,
+      "max": 1356
+    },
+    "findc_calls": {
+      "mean": 64,
+      "std": 0.0,
+      "min": 64,
+      "max": 64
+    },
+    "findc_checks": {
+      "mean": 131,
+      "std": 13.0,
+      "min": 123,
+      "max": 146
+    },
+    "dis_gen_calls": {
+      "mean": 6.333333333333333,
+      "std": 3.0550504633038935,
+      "min": 3,
+      "max": 9
+    },
+    "dis_gen_checks": {
+      "mean": 6.333333333333333,
+      "std": 3.0550504633038935,
+      "min": 3,
+      "max": 9
+    },
+    "reduce_calls": {
+      "mean": 1,
+      "std": 0.0,
+      "min": 1,
+      "max": 1
+    },
+    "redundancy_consistency_checks": {
+      "mean": 64,
+      "std": 0.0,
+      "min": 64,
+      "max": 64
+    }
+  },
+  "summary": {
+    "description": {
+      "precision": {
+        "mean": 0.953125,
+        "std": 0.0
+      },
+      "recall": {
+        "mean": 0.871429,
+        "std": 0.0
+      },
+      "f1_score": {
+        "mean": 0.910448,
+        "std": 0.0
+      },
+      "n_precision_defined": 3
+    },
+    "clause": {
+      "precision": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "recall": {
+        "mean": 0.933333,
+        "std": 0.007252
+      },
+      "f1_score": {
+        "mean": 0.965503,
+        "std": 0.003891
+      },
+      "n_precision_defined": 3
+    },
+    "semantic": {
+      "precision": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "f1_score": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "n_precision_defined": 3
+    },
+    "exact_equiv": {
+      "attained": 3,
+      "scored": 3
+    },
+    "n_unusable": 0
+  }
+}

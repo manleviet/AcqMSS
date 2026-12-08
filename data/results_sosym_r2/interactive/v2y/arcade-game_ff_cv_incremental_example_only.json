@@ -1,0 +1,2303 @@
+{
+  "n_folds": 3,
+  "fold_accuracies": [
+    0.9090909090909091,
+    1.0,
+    0.8888888888888888
+  ],
+  "mean_accuracy": 0.9326599326599326,
+  "std_accuracy": 0.05918651795032644,
+  "total_runtime_ms": 6018.046625016723,
+  "intersected_kb": {
+    "kb_constraints": [],
+    "bg_clauses": [
+      [
+        1
+      ]
+    ],
+    "n_kb": 0,
+    "evaluation": null
+  },
+  "folds": [
+    {
+      "fold_index": 0,
+      "accuracy": 0.9090909090909091,
+      "metrics": {
+        "accuracy": 0.9090909090909091,
+        "precision": 0.9,
+        "recall": 1.0,
+        "f1_score": 0.9473684210526316,
+        "specificity": 0.5,
+        "true_positives": 9,
+        "true_negatives": 1,
+        "false_positives": 1,
+        "false_negatives": 0
+      },
+      "performance": {
+        "runtime_ms": 4230.920125031844,
+        "consistency_checks": 28,
+        "memory_peak_mb": 2.752256393432617,
+        "quacq_runtime_ms": 4200.452667020727,
+        "query_generation_runtime_ms": 328.5386669449508,
+        "findscope_runtime_ms": 3742.456330859568,
+        "findc_runtime_ms": 6.988250010181218,
+        "dis_gen_runtime_ms": 4.16062498698011,
+        "reduce_runtime_ms": 0.2716250019147992,
+        "solver_time_ms": 1858.0939999999653,
+        "is_consistent_calls": 23083,
+        "is_consistent_test_cases_calls": 0,
+        "quacq_calls": 1,
+        "query_generation_calls": 17,
+        "query_generation_consistency_checks": 1815,
+        "prune_calls": 19,
+        "prune_is_consistent_calls": 21263,
+        "findscope_calls": 17,
+        "findc_calls": 1,
+        "findc_consistency_checks": 4,
+        "dis_gen_calls": 2,
+        "dis_gen_consistency_checks": 2,
+        "reduce_calls": 1,
+        "redundancy_consistency_checks": 1,
+        "profiler": {
+          "query_generation_consistency_checks": 1815,
+          "solver_time": {
+            "count": 23085,
+            "total": 1.8580939999999653,
+            "mean": 8.048923543426317e-05,
+            "min": 3.9999999996709334e-06,
+            "max": 0.0002069999999998462,
+            "median": 8.300000000005525e-05,
+            "stddev": 1.3366769715239893e-05
+          },
+          "solver_time_accum": 1.8580939999999653,
+          "is_consistent_calls": 23083,
+          "query_generation_runtime": {
+            "count": 17,
+            "total": 0.3285386669449508,
+            "mean": 0.019325803937938285,
+            "min": 5.749985575675964e-06,
+            "max": 0.23840387497330084,
+            "median": 0.003127874981146306,
+            "stddev": 0.05738970289105851
+          },
+          "query_generation_calls": 17,
+          "paper_consistency_checks": 28,
+          "prune_is_consistent_calls": 21263,
+          "quacq_prune_complete_pruned": 947,
+          "prune_calls": 19,
+          "findscope_calls": 17,
+          "findscope_runtime": {
+            "count": 17,
+            "total": 3.742456330859568,
+            "mean": 0.22014449005056283,
+            "min": 4.790956154465675e-06,
+            "max": 0.6793867499800399,
+            "median": 0.000305499997921288,
+            "stddev": 0.28616411938531355
+          },
+          "quacq_prune_partial_pruned": 2,
+          "findc_consistency_checks": 4,
+          "dis_gen_consistency_checks": 2,
+          "dis_gen_calls": 2,
+          "dis_gen_runtime": {
+            "count": 2,
+            "total": 0.00416062498698011,
+            "mean": 0.002080312493490055,
+            "min": 0.0011043749982491136,
+            "max": 0.003056249988730997,
+            "median": 0.002080312493490055,
+            "stddev": 0.0013801840417981676
+          },
+          "findc_calls": 1,
+          "findc_runtime": {
+            "count": 1,
+            "total": 0.006988250010181218,
+            "mean": 0.006988250010181218,
+            "min": 0.006988250010181218,
+            "max": 0.006988250010181218
+          },
+          "quacq_learned_additions": 1,
+          "redundancy_consistency_checks": 1,
+          "reduce_calls": 1,
+          "reduce_runtime": {
+            "count": 1,
+            "total": 0.0002716250019147992,
+            "mean": 0.0002716250019147992,
+            "min": 0.0002716250019147992,
+            "max": 0.0002716250019147992
+          },
+          "quacq_calls": 1,
+          "quacq_runtime": {
+            "count": 1,
+            "total": 4.200452667020727,
+            "mean": 4.200452667020727,
+            "min": 4.200452667020727,
+            "max": 4.200452667020727
+          },
+          "quacq_total_time": {
+            "count": 1,
+            "total": 4.230920125031844,
+            "mean": 4.230920125031844,
+            "min": 4.230920125031844,
+            "max": 4.230920125031844
+          }
+        }
+      },
+      "kb_constraints": [
+        {
+          "id": "c64",
+          "description": "Board --or--> ['PongBoard', 'BricklesBoard', 'BowlingBoard']"
+        }
+      ],
+      "ne_constraints": [],
+      "ne_clauses": [],
+      "bg_clauses": [
+        [
+          1
+        ]
+      ],
+      "redundant_constraints": [],
+      "redundant_ne_constraints": [],
+      "statistics": {
+        "n_bias": 1755,
+        "n_mss": null,
+        "n_kb": 1,
+        "n_ne": 0
+      },
+      "train_size": {
+        "positive": 16,
+        "negative": 3
+      },
+      "test_size": {
+        "positive": 9,
+        "negative": 2
+      },
+      "n_queries": 28,
+      "convergence_reason": "pool_exhausted",
+      "consistent_with_root": true,
+      "quacq_variant": "v2y",
+      "first_collapse_kb": null,
+      "first_collapse_n_queries": null,
+      "fallback_clauses": [],
+      "quacq_diagnostics": {
+        "quacq_bandaid_drops": 0,
+        "quacq_findc_unconfirmed": 0,
+        "quacq_findc_pick_any": 0,
+        "quacq_findc_no_candidate": 0,
+        "quacq_findc_no_candidate_superset": 0,
+        "quacq_learned_additions": 1,
+        "quacq_findc_collapse": 0,
+        "quacq_findc_no_rejecting": 0,
+        "quacq_collapse_fallbacks": 0,
+        "quacq_findc_unresolved": 0,
+        "quacq_findc_inner_learned": 0,
+        "quacq_findc_inner_collapse": 0,
+        "quacq_empty_scope_appends": 0,
+        "quacq_prune_partial_pruned": 2,
+        "quacq_prune_complete_pruned": 947,
+        "quacq_findc_depth_limit": 0,
+        "quacq_findc_max_depth": 0,
+        "quacq_learned_not_entailed": 0
+      },
+      "evaluation": {
+        "description": {
+          "metrics": {
+            "accuracy": 0.014285714285714285,
+            "precision": 1.0,
+            "recall": 0.014285714285714285,
+            "f1_score": 0.028169014084507043,
+            "specificity": 0.0,
+            "true_positives": 1,
+            "true_negatives": 0,
+            "false_positives": 0,
+            "false_negatives": 69
+          },
+          "tp": [
+            {
+              "id": "c64",
+              "description": "Board --or--> ['PongBoard', 'BricklesBoard', 'BowlingBoard']"
+            }
+          ],
+          "fp": [],
+          "fn": [
+            {
+              "id": null,
+              "description": "(Constraint 1) OR[PlayBrickles][NOT[Brickles][]]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 3) OR[PlayPong][NOT[Pong][]]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 5) OR[PlayBowling][NOT[Bowling][]]"
+            },
+            {
+              "id": null,
+              "description": "ArcadeGame --mandatory--> ClassDiagram"
+            },
+            {
+              "id": null,
+              "description": "ArcadeGame --mandatory--> UseCases"
+            },
+            {
+              "id": null,
+              "description": "BottomPaddle requires Pong"
+            },
+            {
+              "id": null,
+              "description": "BowlingBall requires Bowling"
+            },
+            {
+              "id": null,
+              "description": "BowlingBoard requires Bowling"
+            },
+            {
+              "id": null,
+              "description": "BowlingGameMenu requires Bowling"
+            },
+            {
+              "id": null,
+              "description": "BowlingPin requires Bowling"
+            },
+            {
+              "id": null,
+              "description": "Brick requires Brickles"
+            },
+            {
+              "id": null,
+              "description": "BrickPile requires Brickles"
+            },
+            {
+              "id": null,
+              "description": "BricklesBoard requires Brickles"
+            },
+            {
+              "id": null,
+              "description": "BricklesGameMenu requires Brickles"
+            },
+            {
+              "id": null,
+              "description": "Ceilingbrickles requires Brickles"
+            },
+            {
+              "id": null,
+              "description": "Ceilingpong requires Pong"
+            },
+            {
+              "id": null,
+              "description": "ClassDiagram --mandatory--> Board"
+            },
+            {
+              "id": null,
+              "description": "ClassDiagram --mandatory--> GameMenu"
+            },
+            {
+              "id": null,
+              "description": "ClassDiagram --mandatory--> GameSprite"
+            },
+            {
+              "id": null,
+              "description": "ClassDiagram --mandatory--> Menu"
+            },
+            {
+              "id": null,
+              "description": "ClassDiagram --optional--> Pucksupply"
+            },
+            {
+              "id": null,
+              "description": "DividingLine requires Pong"
+            },
+            {
+              "id": null,
+              "description": "Edge requires Bowling"
+            },
+            {
+              "id": null,
+              "description": "EndofAlley requires Bowling"
+            },
+            {
+              "id": null,
+              "description": "Floorbrickles requires Brickles"
+            },
+            {
+              "id": null,
+              "description": "Floorpong requires Pong"
+            },
+            {
+              "id": null,
+              "description": "GameMenu --or--> ['PongGameMenu', 'BricklesGameMenu', 'BowlingGameMenu']"
+            },
+            {
+              "id": null,
+              "description": "GameSprite --mandatory--> GameSprite_3"
+            },
+            {
+              "id": null,
+              "description": "GameSprite --mandatory--> Rectangle"
+            },
+            {
+              "id": null,
+              "description": "GameSprite --optional--> SpritePair"
+            },
+            {
+              "id": null,
+              "description": "GameSprite_3 --or--> ['MovableSprite', 'StationarySprite']"
+            },
+            {
+              "id": null,
+              "description": "Gutter requires Bowling"
+            },
+            {
+              "id": null,
+              "description": "Lane requires Bowling"
+            },
+            {
+              "id": null,
+              "description": "Leftbrickles requires Brickles"
+            },
+            {
+              "id": null,
+              "description": "Leftpong requires Pong"
+            },
+            {
+              "id": null,
+              "description": "Menu --or--> ['Pong', 'Brickles', 'Bowling']"
+            },
+            {
+              "id": null,
+              "description": "MovableSprite --mandatory--> MovableSprite_2"
+            },
+            {
+              "id": null,
+              "description": "MovableSprite --mandatory--> Velocity"
+            },
+            {
+              "id": null,
+              "description": "MovableSprite_2 --or--> ['Paddle', 'Puck', 'BowlingBall', 'BowlingPin']"
+            },
+            {
+              "id": null,
+              "description": "Paddle --or--> ['TopPaddle', 'BottomPaddle']"
+            },
+            {
+              "id": null,
+              "description": "PlayBowling requires Bowling"
+            },
+            {
+              "id": null,
+              "description": "PlayBrickles requires Brickles"
+            },
+            {
+              "id": null,
+              "description": "PlayGame --mandatory--> AnimationLoop"
+            },
+            {
+              "id": null,
+              "description": "PlayGame --mandatory--> Initialization"
+            },
+            {
+              "id": null,
+              "description": "PlayGame --mandatory--> PlayGame_1"
+            },
+            {
+              "id": null,
+              "description": "PlayGame_1 --or--> ['PlayBrickles', 'PlayPong', 'PlayBowling']"
+            },
+            {
+              "id": null,
+              "description": "PlayPong requires Pong"
+            },
+            {
+              "id": null,
+              "description": "PongBoard requires Pong"
+            },
+            {
+              "id": null,
+              "description": "PongGameMenu requires Pong"
+            },
+            {
+              "id": null,
+              "description": "Pucksupply requires Brickles"
+            },
+            {
+              "id": null,
+              "description": "RackofPins requires Bowling"
+            },
+            {
+              "id": null,
+              "description": "Rectangle --mandatory--> Point"
+            },
+            {
+              "id": null,
+              "description": "Rectangle --mandatory--> Size"
+            },
+            {
+              "id": null,
+              "description": "Rightbrickles requires Brickles"
+            },
+            {
+              "id": null,
+              "description": "Rightpont requires Pong"
+            },
+            {
+              "id": null,
+              "description": "ScoreBoard requires Pong"
+            },
+            {
+              "id": null,
+              "description": "StationarySprite --mandatory--> StationarySprite_2"
+            },
+            {
+              "id": null,
+              "description": "StationarySprite --optional--> Wall"
+            },
+            {
+              "id": null,
+              "description": "StationarySprite_2 --or--> ['Brick', 'BrickPile', 'Ceilingbrickles', 'Floorbrickles', 'Lane', 'Gutter', 'Edge', 'EndofAlley', 'RackofPins', 'ScoreBoard', 'Floorpong', 'Ceilingpong', 'DividingLine']"
+            },
+            {
+              "id": null,
+              "description": "TopPaddle requires Pong"
+            },
+            {
+              "id": null,
+              "description": "UseCases --mandatory--> ExitGame"
+            },
+            {
+              "id": null,
+              "description": "UseCases --mandatory--> InstallGame"
+            },
+            {
+              "id": null,
+              "description": "UseCases --mandatory--> ListGame"
+            },
+            {
+              "id": null,
+              "description": "UseCases --mandatory--> PlayGame"
+            },
+            {
+              "id": null,
+              "description": "UseCases --mandatory--> SaveGame"
+            },
+            {
+              "id": null,
+              "description": "UseCases --mandatory--> UninstallGame"
+            },
+            {
+              "id": null,
+              "description": "UseCases --optional--> CheckPreviousBestScore"
+            },
+            {
+              "id": null,
+              "description": "UseCases --optional--> SaveScore"
+            },
+            {
+              "id": null,
+              "description": "Wall --or--> ['Leftpong', 'Rightpont', 'Leftbrickles', 'Rightbrickles']"
+            }
+          ]
+        },
+        "clause": {
+          "metrics": {
+            "accuracy": 0.9301675977653632,
+            "precision": 1.0,
+            "recall": 0.038461538461538464,
+            "f1_score": 0.07407407407407407,
+            "specificity": 1.0,
+            "true_positives": 5,
+            "true_negatives": 1660,
+            "false_positives": 0,
+            "false_negatives": 125
+          },
+          "tp": [
+            {
+              "id": "c64",
+              "description": "Board --or--> ['PongBoard', 'BricklesBoard', 'BowlingBoard']"
+            }
+          ],
+          "fp": [],
+          "fn": [
+            {
+              "id": null,
+              "description": "[-65, 61]"
+            },
+            {
+              "id": null,
+              "description": "[-65, 62]"
+            },
+            {
+              "id": null,
+              "description": "[-64, 60]"
+            },
+            {
+              "id": null,
+              "description": "[-64, 62]"
+            },
+            {
+              "id": null,
+              "description": "[-63, 59]"
+            },
+            {
+              "id": null,
+              "description": "[-63, 62]"
+            },
+            {
+              "id": null,
+              "description": "[-62, 17]"
+            },
+            {
+              "id": null,
+              "description": "[-62, 63, 64, 65]"
+            },
+            {
+              "id": null,
+              "description": "[-61, 14]"
+            },
+            {
+              "id": null,
+              "description": "[-61, 58]"
+            },
+            {
+              "id": null,
+              "description": "[-60, 12]"
+            },
+            {
+              "id": null,
+              "description": "[-60, 58]"
+            },
+            {
+              "id": null,
+              "description": "[-59, 13]"
+            },
+            {
+              "id": null,
+              "description": "[-59, 58]"
+            },
+            {
+              "id": null,
+              "description": "[-58, 17]"
+            },
+            {
+              "id": null,
+              "description": "[-58, 59, 60, 61]"
+            },
+            {
+              "id": null,
+              "description": "[-57, 61]"
+            },
+            {
+              "id": null,
+              "description": "[-56, 60]"
+            },
+            {
+              "id": null,
+              "description": "[-55, 59]"
+            },
+            {
+              "id": null,
+              "description": "[-54, 17]"
+            }
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "accuracy": 0.05384615384615385,
+            "precision": 1.0,
+            "recall": 0.05384615384615385,
+            "f1_score": 0.10218978102189781,
+            "specificity": 0.0,
+            "true_positives": 7,
+            "true_negatives": 0,
+            "false_positives": 0,
+            "false_negatives": 123
+          },
+          "tp": [],
+          "fp": [],
+          "fn": [
+            {
+              "id": null,
+              "description": "[-1, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-3, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-4, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-2, 5]"
+            },
+            {
+              "id": null,
+              "description": "[-5, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-2, 6]"
+            },
+            {
+              "id": null,
+              "description": "[-6, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-2, 7]"
+            },
+            {
+              "id": null,
+              "description": "[-7, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-2, 8]"
+            },
+            {
+              "id": null,
+              "description": "[-8, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-2, 9]"
+            },
+            {
+              "id": null,
+              "description": "[-9, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-2, 10]"
+            },
+            {
+              "id": null,
+              "description": "[-10, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-10, 11]"
+            },
+            {
+              "id": null,
+              "description": "[-11, 10]"
+            },
+            {
+              "id": null,
+              "description": "[-11, 12, 13, 14]"
+            },
+            {
+              "id": null,
+              "description": "[-12, 11]"
+            },
+            {
+              "id": null,
+              "description": "[-13, 11]"
+            }
+          ],
+          "standard_precision": {
+            "n_kb_checked": 4,
+            "n_kb_entailed": 4,
+            "n_ct_checked": 130,
+            "n_ct_entailed": 7,
+            "precision": 1.0,
+            "recall": 0.05384615384615385,
+            "f1": 0.10218978102189781
+          },
+          "precision_formula": "std",
+          "scorer_commit": "ba8d457a6db811147defacad3c942f064d36e3d1"
+        },
+        "exact_equiv": false
+      }
+    },
+    {
+      "fold_index": 1,
+      "accuracy": 1.0,
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "specificity": 1.0,
+        "true_positives": 8,
+        "true_negatives": 2,
+        "false_positives": 0,
+        "false_negatives": 0
+      },
+      "performance": {
+        "runtime_ms": 6686.932499986142,
+        "consistency_checks": 40,
+        "memory_peak_mb": 3.079244613647461,
+        "quacq_runtime_ms": 6656.037624983583,
+        "query_generation_runtime_ms": 818.7373299151659,
+        "findscope_runtime_ms": 13513.658584211953,
+        "findc_runtime_ms": 10.699833976104856,
+        "dis_gen_runtime_ms": 3.3142910106107593,
+        "reduce_runtime_ms": 0.5550830392166972,
+        "solver_time_ms": 2875.6810000000464,
+        "is_consistent_calls": 33998,
+        "is_consistent_test_cases_calls": 0,
+        "quacq_calls": 1,
+        "query_generation_calls": 17,
+        "query_generation_consistency_checks": 3988,
+        "prune_calls": 23,
+        "prune_is_consistent_calls": 30001,
+        "findscope_calls": 34,
+        "findc_calls": 2,
+        "findc_consistency_checks": 7,
+        "dis_gen_calls": 1,
+        "dis_gen_consistency_checks": 1,
+        "reduce_calls": 1,
+        "redundancy_consistency_checks": 2,
+        "profiler": {
+          "query_generation_consistency_checks": 3988,
+          "solver_time": {
+            "count": 33999,
+            "total": 2.8756810000000463,
+            "mean": 8.458134062766688e-05,
+            "min": 2.9999999995311555e-06,
+            "max": 0.00019900000000028228,
+            "median": 8.500000000033481e-05,
+            "stddev": 1.2120302129245073e-05
+          },
+          "solver_time_accum": 2.8756810000000463,
+          "is_consistent_calls": 33998,
+          "query_generation_runtime": {
+            "count": 17,
+            "total": 0.8187373299151659,
+            "mean": 0.04816101940677447,
+            "min": 0.0002008749870583415,
+            "max": 0.4319324580137618,
+            "median": 0.0019985829712823033,
+            "stddev": 0.11612939922949704
+          },
+          "query_generation_calls": 17,
+          "paper_consistency_checks": 40,
+          "findscope_calls": 34,
+          "findscope_runtime": {
+            "count": 34,
+            "total": 13.513658584211953,
+            "mean": 0.3974605465944692,
+            "min": 4.791014362126589e-06,
+            "max": 1.5523466669837944,
+            "median": 0.00048122898442670703,
+            "stddev": 0.542278567240394
+          },
+          "prune_is_consistent_calls": 30001,
+          "quacq_prune_partial_pruned": 36,
+          "prune_calls": 23,
+          "findc_consistency_checks": 7,
+          "findc_calls": 2,
+          "findc_runtime": {
+            "count": 2,
+            "total": 0.010699833976104856,
+            "mean": 0.005349916988052428,
+            "min": 0.0039409169694408774,
+            "max": 0.006758917006663978,
+            "median": 0.005349916988052428,
+            "stddev": 0.001992626935704398
+          },
+          "quacq_learned_additions": 2,
+          "quacq_prune_complete_pruned": 891,
+          "dis_gen_consistency_checks": 1,
+          "dis_gen_calls": 1,
+          "dis_gen_runtime": {
+            "count": 1,
+            "total": 0.0033142910106107593,
+            "mean": 0.0033142910106107593,
+            "min": 0.0033142910106107593,
+            "max": 0.0033142910106107593
+          },
+          "redundancy_consistency_checks": 2,
+          "reduce_calls": 1,
+          "reduce_runtime": {
+            "count": 1,
+            "total": 0.0005550830392166972,
+            "mean": 0.0005550830392166972,
+            "min": 0.0005550830392166972,
+            "max": 0.0005550830392166972
+          },
+          "quacq_calls": 1,
+          "quacq_runtime": {
+            "count": 1,
+            "total": 6.656037624983583,
+            "mean": 6.656037624983583,
+            "min": 6.656037624983583,
+            "max": 6.656037624983583
+          },
+          "quacq_total_time": {
+            "count": 1,
+            "total": 6.686932499986142,
+            "mean": 6.686932499986142,
+            "min": 6.686932499986142,
+            "max": 6.686932499986142
+          }
+        }
+      },
+      "kb_constraints": [
+        {
+          "id": "c782",
+          "description": "BricklesBoard requires Brickles"
+        },
+        {
+          "id": "c64",
+          "description": "Board --or--> ['PongBoard', 'BricklesBoard', 'BowlingBoard']"
+        }
+      ],
+      "ne_constraints": [],
+      "ne_clauses": [],
+      "bg_clauses": [
+        [
+          1
+        ]
+      ],
+      "redundant_constraints": [],
+      "redundant_ne_constraints": [],
+      "statistics": {
+        "n_bias": 1755,
+        "n_mss": null,
+        "n_kb": 2,
+        "n_ne": 0
+      },
+      "train_size": {
+        "positive": 17,
+        "negative": 3
+      },
+      "test_size": {
+        "positive": 8,
+        "negative": 2
+      },
+      "n_queries": 40,
+      "convergence_reason": "pool_exhausted",
+      "consistent_with_root": true,
+      "quacq_variant": "v2y",
+      "first_collapse_kb": null,
+      "first_collapse_n_queries": null,
+      "fallback_clauses": [],
+      "quacq_diagnostics": {
+        "quacq_bandaid_drops": 0,
+        "quacq_findc_unconfirmed": 0,
+        "quacq_findc_pick_any": 0,
+        "quacq_findc_no_candidate": 0,
+        "quacq_findc_no_candidate_superset": 0,
+        "quacq_learned_additions": 2,
+        "quacq_findc_collapse": 0,
+        "quacq_findc_no_rejecting": 0,
+        "quacq_collapse_fallbacks": 0,
+        "quacq_findc_unresolved": 0,
+        "quacq_findc_inner_learned": 0,
+        "quacq_findc_inner_collapse": 0,
+        "quacq_empty_scope_appends": 0,
+        "quacq_prune_partial_pruned": 36,
+        "quacq_prune_complete_pruned": 891,
+        "quacq_findc_depth_limit": 0,
+        "quacq_findc_max_depth": 0,
+        "quacq_learned_not_entailed": 0
+      },
+      "evaluation": {
+        "description": {
+          "metrics": {
+            "accuracy": 0.02857142857142857,
+            "precision": 1.0,
+            "recall": 0.02857142857142857,
+            "f1_score": 0.05555555555555556,
+            "specificity": 0.0,
+            "true_positives": 2,
+            "true_negatives": 0,
+            "false_positives": 0,
+            "false_negatives": 68
+          },
+          "tp": [
+            {
+              "id": "c782",
+              "description": "BricklesBoard requires Brickles"
+            },
+            {
+              "id": "c64",
+              "description": "Board --or--> ['PongBoard', 'BricklesBoard', 'BowlingBoard']"
+            }
+          ],
+          "fp": [],
+          "fn": [
+            {
+              "id": null,
+              "description": "(Constraint 1) OR[PlayBrickles][NOT[Brickles][]]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 3) OR[PlayPong][NOT[Pong][]]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 5) OR[PlayBowling][NOT[Bowling][]]"
+            },
+            {
+              "id": null,
+              "description": "ArcadeGame --mandatory--> ClassDiagram"
+            },
+            {
+              "id": null,
+              "description": "ArcadeGame --mandatory--> UseCases"
+            },
+            {
+              "id": null,
+              "description": "BottomPaddle requires Pong"
+            },
+            {
+              "id": null,
+              "description": "BowlingBall requires Bowling"
+            },
+            {
+              "id": null,
+              "description": "BowlingBoard requires Bowling"
+            },
+            {
+              "id": null,
+              "description": "BowlingGameMenu requires Bowling"
+            },
+            {
+              "id": null,
+              "description": "BowlingPin requires Bowling"
+            },
+            {
+              "id": null,
+              "description": "Brick requires Brickles"
+            },
+            {
+              "id": null,
+              "description": "BrickPile requires Brickles"
+            },
+            {
+              "id": null,
+              "description": "BricklesGameMenu requires Brickles"
+            },
+            {
+              "id": null,
+              "description": "Ceilingbrickles requires Brickles"
+            },
+            {
+              "id": null,
+              "description": "Ceilingpong requires Pong"
+            },
+            {
+              "id": null,
+              "description": "ClassDiagram --mandatory--> Board"
+            },
+            {
+              "id": null,
+              "description": "ClassDiagram --mandatory--> GameMenu"
+            },
+            {
+              "id": null,
+              "description": "ClassDiagram --mandatory--> GameSprite"
+            },
+            {
+              "id": null,
+              "description": "ClassDiagram --mandatory--> Menu"
+            },
+            {
+              "id": null,
+              "description": "ClassDiagram --optional--> Pucksupply"
+            },
+            {
+              "id": null,
+              "description": "DividingLine requires Pong"
+            },
+            {
+              "id": null,
+              "description": "Edge requires Bowling"
+            },
+            {
+              "id": null,
+              "description": "EndofAlley requires Bowling"
+            },
+            {
+              "id": null,
+              "description": "Floorbrickles requires Brickles"
+            },
+            {
+              "id": null,
+              "description": "Floorpong requires Pong"
+            },
+            {
+              "id": null,
+              "description": "GameMenu --or--> ['PongGameMenu', 'BricklesGameMenu', 'BowlingGameMenu']"
+            },
+            {
+              "id": null,
+              "description": "GameSprite --mandatory--> GameSprite_3"
+            },
+            {
+              "id": null,
+              "description": "GameSprite --mandatory--> Rectangle"
+            },
+            {
+              "id": null,
+              "description": "GameSprite --optional--> SpritePair"
+            },
+            {
+              "id": null,
+              "description": "GameSprite_3 --or--> ['MovableSprite', 'StationarySprite']"
+            },
+            {
+              "id": null,
+              "description": "Gutter requires Bowling"
+            },
+            {
+              "id": null,
+              "description": "Lane requires Bowling"
+            },
+            {
+              "id": null,
+              "description": "Leftbrickles requires Brickles"
+            },
+            {
+              "id": null,
+              "description": "Leftpong requires Pong"
+            },
+            {
+              "id": null,
+              "description": "Menu --or--> ['Pong', 'Brickles', 'Bowling']"
+            },
+            {
+              "id": null,
+              "description": "MovableSprite --mandatory--> MovableSprite_2"
+            },
+            {
+              "id": null,
+              "description": "MovableSprite --mandatory--> Velocity"
+            },
+            {
+              "id": null,
+              "description": "MovableSprite_2 --or--> ['Paddle', 'Puck', 'BowlingBall', 'BowlingPin']"
+            },
+            {
+              "id": null,
+              "description": "Paddle --or--> ['TopPaddle', 'BottomPaddle']"
+            },
+            {
+              "id": null,
+              "description": "PlayBowling requires Bowling"
+            },
+            {
+              "id": null,
+              "description": "PlayBrickles requires Brickles"
+            },
+            {
+              "id": null,
+              "description": "PlayGame --mandatory--> AnimationLoop"
+            },
+            {
+              "id": null,
+              "description": "PlayGame --mandatory--> Initialization"
+            },
+            {
+              "id": null,
+              "description": "PlayGame --mandatory--> PlayGame_1"
+            },
+            {
+              "id": null,
+              "description": "PlayGame_1 --or--> ['PlayBrickles', 'PlayPong', 'PlayBowling']"
+            },
+            {
+              "id": null,
+              "description": "PlayPong requires Pong"
+            },
+            {
+              "id": null,
+              "description": "PongBoard requires Pong"
+            },
+            {
+              "id": null,
+              "description": "PongGameMenu requires Pong"
+            },
+            {
+              "id": null,
+              "description": "Pucksupply requires Brickles"
+            },
+            {
+              "id": null,
+              "description": "RackofPins requires Bowling"
+            },
+            {
+              "id": null,
+              "description": "Rectangle --mandatory--> Point"
+            },
+            {
+              "id": null,
+              "description": "Rectangle --mandatory--> Size"
+            },
+            {
+              "id": null,
+              "description": "Rightbrickles requires Brickles"
+            },
+            {
+              "id": null,
+              "description": "Rightpont requires Pong"
+            },
+            {
+              "id": null,
+              "description": "ScoreBoard requires Pong"
+            },
+            {
+              "id": null,
+              "description": "StationarySprite --mandatory--> StationarySprite_2"
+            },
+            {
+              "id": null,
+              "description": "StationarySprite --optional--> Wall"
+            },
+            {
+              "id": null,
+              "description": "StationarySprite_2 --or--> ['Brick', 'BrickPile', 'Ceilingbrickles', 'Floorbrickles', 'Lane', 'Gutter', 'Edge', 'EndofAlley', 'RackofPins', 'ScoreBoard', 'Floorpong', 'Ceilingpong', 'DividingLine']"
+            },
+            {
+              "id": null,
+              "description": "TopPaddle requires Pong"
+            },
+            {
+              "id": null,
+              "description": "UseCases --mandatory--> ExitGame"
+            },
+            {
+              "id": null,
+              "description": "UseCases --mandatory--> InstallGame"
+            },
+            {
+              "id": null,
+              "description": "UseCases --mandatory--> ListGame"
+            },
+            {
+              "id": null,
+              "description": "UseCases --mandatory--> PlayGame"
+            },
+            {
+              "id": null,
+              "description": "UseCases --mandatory--> SaveGame"
+            },
+            {
+              "id": null,
+              "description": "UseCases --mandatory--> UninstallGame"
+            },
+            {
+              "id": null,
+              "description": "UseCases --optional--> CheckPreviousBestScore"
+            },
+            {
+              "id": null,
+              "description": "UseCases --optional--> SaveScore"
+            },
+            {
+              "id": null,
+              "description": "Wall --or--> ['Leftpong', 'Rightpont', 'Leftbrickles', 'Rightbrickles']"
+            }
+          ]
+        },
+        "clause": {
+          "metrics": {
+            "accuracy": 0.9307262569832402,
+            "precision": 1.0,
+            "recall": 0.046153846153846156,
+            "f1_score": 0.08823529411764706,
+            "specificity": 1.0,
+            "true_positives": 6,
+            "true_negatives": 1660,
+            "false_positives": 0,
+            "false_negatives": 124
+          },
+          "tp": [
+            {
+              "id": "c782",
+              "description": "BricklesBoard requires Brickles"
+            },
+            {
+              "id": "c64",
+              "description": "Board --or--> ['PongBoard', 'BricklesBoard', 'BowlingBoard']"
+            }
+          ],
+          "fp": [],
+          "fn": [
+            {
+              "id": null,
+              "description": "[-65, 61]"
+            },
+            {
+              "id": null,
+              "description": "[-65, 62]"
+            },
+            {
+              "id": null,
+              "description": "[-64, 60]"
+            },
+            {
+              "id": null,
+              "description": "[-64, 62]"
+            },
+            {
+              "id": null,
+              "description": "[-63, 59]"
+            },
+            {
+              "id": null,
+              "description": "[-63, 62]"
+            },
+            {
+              "id": null,
+              "description": "[-62, 17]"
+            },
+            {
+              "id": null,
+              "description": "[-62, 63, 64, 65]"
+            },
+            {
+              "id": null,
+              "description": "[-61, 14]"
+            },
+            {
+              "id": null,
+              "description": "[-61, 58]"
+            },
+            {
+              "id": null,
+              "description": "[-60, 12]"
+            },
+            {
+              "id": null,
+              "description": "[-60, 58]"
+            },
+            {
+              "id": null,
+              "description": "[-59, 13]"
+            },
+            {
+              "id": null,
+              "description": "[-59, 58]"
+            },
+            {
+              "id": null,
+              "description": "[-58, 17]"
+            },
+            {
+              "id": null,
+              "description": "[-58, 59, 60, 61]"
+            },
+            {
+              "id": null,
+              "description": "[-57, 61]"
+            },
+            {
+              "id": null,
+              "description": "[-55, 59]"
+            },
+            {
+              "id": null,
+              "description": "[-54, 17]"
+            },
+            {
+              "id": null,
+              "description": "[-53, 17]"
+            }
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "accuracy": 0.06153846153846154,
+            "precision": 1.0,
+            "recall": 0.06153846153846154,
+            "f1_score": 0.11594202898550725,
+            "specificity": 0.0,
+            "true_positives": 8,
+            "true_negatives": 0,
+            "false_positives": 0,
+            "false_negatives": 122
+          },
+          "tp": [],
+          "fp": [],
+          "fn": [
+            {
+              "id": null,
+              "description": "[-1, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-3, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-4, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-2, 5]"
+            },
+            {
+              "id": null,
+              "description": "[-5, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-2, 6]"
+            },
+            {
+              "id": null,
+              "description": "[-6, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-2, 7]"
+            },
+            {
+              "id": null,
+              "description": "[-7, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-2, 8]"
+            },
+            {
+              "id": null,
+              "description": "[-8, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-2, 9]"
+            },
+            {
+              "id": null,
+              "description": "[-9, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-2, 10]"
+            },
+            {
+              "id": null,
+              "description": "[-10, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-10, 11]"
+            },
+            {
+              "id": null,
+              "description": "[-11, 10]"
+            },
+            {
+              "id": null,
+              "description": "[-11, 12, 13, 14]"
+            },
+            {
+              "id": null,
+              "description": "[-12, 11]"
+            },
+            {
+              "id": null,
+              "description": "[-13, 11]"
+            }
+          ],
+          "standard_precision": {
+            "n_kb_checked": 5,
+            "n_kb_entailed": 5,
+            "n_ct_checked": 130,
+            "n_ct_entailed": 8,
+            "precision": 1.0,
+            "recall": 0.06153846153846154,
+            "f1": 0.11594202898550725
+          },
+          "precision_formula": "std",
+          "scorer_commit": "ba8d457a6db811147defacad3c942f064d36e3d1"
+        },
+        "exact_equiv": false
+      }
+    },
+    {
+      "fold_index": 2,
+      "accuracy": 0.8888888888888888,
+      "metrics": {
+        "accuracy": 0.8888888888888888,
+        "precision": 0.8888888888888888,
+        "recall": 1.0,
+        "f1_score": 0.9411764705882353,
+        "specificity": 0.0,
+        "true_positives": 8,
+        "true_negatives": 0,
+        "false_positives": 1,
+        "false_negatives": 0
+      },
+      "performance": {
+        "runtime_ms": 5919.753041991498,
+        "consistency_checks": 34,
+        "memory_peak_mb": 2.950735092163086,
+        "quacq_runtime_ms": 5888.27274995856,
+        "query_generation_runtime_ms": 1167.058709950652,
+        "findscope_runtime_ms": 11250.782585004345,
+        "findc_runtime_ms": 5.833208037074655,
+        "dis_gen_runtime_ms": 0,
+        "reduce_runtime_ms": 0.5305419908836484,
+        "solver_time_ms": 2575.319000000018,
+        "is_consistent_calls": 30755,
+        "is_consistent_test_cases_calls": 0,
+        "quacq_calls": 1,
+        "query_generation_calls": 15,
+        "query_generation_consistency_checks": 5881,
+        "prune_calls": 20,
+        "prune_is_consistent_calls": 24868,
+        "findscope_calls": 30,
+        "findc_calls": 2,
+        "findc_consistency_checks": 4,
+        "dis_gen_calls": 0,
+        "dis_gen_consistency_checks": 0,
+        "reduce_calls": 1,
+        "redundancy_consistency_checks": 2,
+        "profiler": {
+          "query_generation_consistency_checks": 5881,
+          "solver_time": {
+            "count": 30755,
+            "total": 2.575319000000018,
+            "mean": 8.37365956755005e-05,
+            "min": 4.999999999810711e-06,
+            "max": 0.00022900000000003473,
+            "median": 8.60000000000305e-05,
+            "stddev": 1.1920324632739635e-05
+          },
+          "solver_time_accum": 2.575319000000018,
+          "is_consistent_calls": 30755,
+          "query_generation_runtime": {
+            "count": 15,
+            "total": 1.167058709950652,
+            "mean": 0.07780391399671013,
+            "min": 0.0001699170097708702,
+            "max": 0.5936117499950342,
+            "median": 0.004891041957307607,
+            "stddev": 0.16799907661530403
+          },
+          "query_generation_calls": 15,
+          "paper_consistency_checks": 34,
+          "prune_is_consistent_calls": 24868,
+          "quacq_prune_complete_pruned": 843,
+          "prune_calls": 20,
+          "findscope_calls": 30,
+          "findscope_runtime": {
+            "count": 30,
+            "total": 11.250782585004345,
+            "mean": 0.3750260861668115,
+            "min": 4.792003892362118e-06,
+            "max": 1.2029667500173673,
+            "median": 0.24256070851697586,
+            "stddev": 0.43986668523604877
+          },
+          "quacq_prune_partial_pruned": 19,
+          "findc_consistency_checks": 4,
+          "findc_calls": 2,
+          "findc_runtime": {
+            "count": 2,
+            "total": 0.005833208037074655,
+            "mean": 0.0029166040185373276,
+            "min": 0.0027710830327123404,
+            "max": 0.003062125004362315,
+            "median": 0.0029166040185373276,
+            "stddev": 0.00020579775176359993
+          },
+          "quacq_learned_additions": 2,
+          "redundancy_consistency_checks": 2,
+          "reduce_calls": 1,
+          "reduce_runtime": {
+            "count": 1,
+            "total": 0.0005305419908836484,
+            "mean": 0.0005305419908836484,
+            "min": 0.0005305419908836484,
+            "max": 0.0005305419908836484
+          },
+          "quacq_calls": 1,
+          "quacq_runtime": {
+            "count": 1,
+            "total": 5.88827274995856,
+            "mean": 5.88827274995856,
+            "min": 5.88827274995856,
+            "max": 5.88827274995856
+          },
+          "quacq_total_time": {
+            "count": 1,
+            "total": 5.919753041991498,
+            "mean": 5.919753041991498,
+            "min": 5.919753041991498,
+            "max": 5.919753041991498
+          }
+        }
+      },
+      "kb_constraints": [
+        {
+          "id": "c173",
+          "description": "BowlingBall requires Bowling"
+        },
+        {
+          "id": "c782",
+          "description": "BricklesBoard requires Brickles"
+        }
+      ],
+      "ne_constraints": [],
+      "ne_clauses": [],
+      "bg_clauses": [
+        [
+          1
+        ]
+      ],
+      "redundant_constraints": [],
+      "redundant_ne_constraints": [],
+      "statistics": {
+        "n_bias": 1755,
+        "n_mss": null,
+        "n_kb": 2,
+        "n_ne": 0
+      },
+      "train_size": {
+        "positive": 17,
+        "negative": 4
+      },
+      "test_size": {
+        "positive": 8,
+        "negative": 1
+      },
+      "n_queries": 34,
+      "convergence_reason": "pool_exhausted",
+      "consistent_with_root": true,
+      "quacq_variant": "v2y",
+      "first_collapse_kb": null,
+      "first_collapse_n_queries": null,
+      "fallback_clauses": [],
+      "quacq_diagnostics": {
+        "quacq_bandaid_drops": 0,
+        "quacq_findc_unconfirmed": 0,
+        "quacq_findc_pick_any": 0,
+        "quacq_findc_no_candidate": 0,
+        "quacq_findc_no_candidate_superset": 0,
+        "quacq_learned_additions": 2,
+        "quacq_findc_collapse": 0,
+        "quacq_findc_no_rejecting": 0,
+        "quacq_collapse_fallbacks": 0,
+        "quacq_findc_unresolved": 0,
+        "quacq_findc_inner_learned": 0,
+        "quacq_findc_inner_collapse": 0,
+        "quacq_empty_scope_appends": 0,
+        "quacq_prune_partial_pruned": 19,
+        "quacq_prune_complete_pruned": 843,
+        "quacq_findc_depth_limit": 0,
+        "quacq_findc_max_depth": 0,
+        "quacq_learned_not_entailed": 0
+      },
+      "evaluation": {
+        "description": {
+          "metrics": {
+            "accuracy": 0.02857142857142857,
+            "precision": 1.0,
+            "recall": 0.02857142857142857,
+            "f1_score": 0.05555555555555556,
+            "specificity": 0.0,
+            "true_positives": 2,
+            "true_negatives": 0,
+            "false_positives": 0,
+            "false_negatives": 68
+          },
+          "tp": [
+            {
+              "id": "c173",
+              "description": "BowlingBall requires Bowling"
+            },
+            {
+              "id": "c782",
+              "description": "BricklesBoard requires Brickles"
+            }
+          ],
+          "fp": [],
+          "fn": [
+            {
+              "id": null,
+              "description": "(Constraint 1) OR[PlayBrickles][NOT[Brickles][]]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 3) OR[PlayPong][NOT[Pong][]]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 5) OR[PlayBowling][NOT[Bowling][]]"
+            },
+            {
+              "id": null,
+              "description": "ArcadeGame --mandatory--> ClassDiagram"
+            },
+            {
+              "id": null,
+              "description": "ArcadeGame --mandatory--> UseCases"
+            },
+            {
+              "id": null,
+              "description": "Board --or--> ['PongBoard', 'BricklesBoard', 'BowlingBoard']"
+            },
+            {
+              "id": null,
+              "description": "BottomPaddle requires Pong"
+            },
+            {
+              "id": null,
+              "description": "BowlingBoard requires Bowling"
+            },
+            {
+              "id": null,
+              "description": "BowlingGameMenu requires Bowling"
+            },
+            {
+              "id": null,
+              "description": "BowlingPin requires Bowling"
+            },
+            {
+              "id": null,
+              "description": "Brick requires Brickles"
+            },
+            {
+              "id": null,
+              "description": "BrickPile requires Brickles"
+            },
+            {
+              "id": null,
+              "description": "BricklesGameMenu requires Brickles"
+            },
+            {
+              "id": null,
+              "description": "Ceilingbrickles requires Brickles"
+            },
+            {
+              "id": null,
+              "description": "Ceilingpong requires Pong"
+            },
+            {
+              "id": null,
+              "description": "ClassDiagram --mandatory--> Board"
+            },
+            {
+              "id": null,
+              "description": "ClassDiagram --mandatory--> GameMenu"
+            },
+            {
+              "id": null,
+              "description": "ClassDiagram --mandatory--> GameSprite"
+            },
+            {
+              "id": null,
+              "description": "ClassDiagram --mandatory--> Menu"
+            },
+            {
+              "id": null,
+              "description": "ClassDiagram --optional--> Pucksupply"
+            },
+            {
+              "id": null,
+              "description": "DividingLine requires Pong"
+            },
+            {
+              "id": null,
+              "description": "Edge requires Bowling"
+            },
+            {
+              "id": null,
+              "description": "EndofAlley requires Bowling"
+            },
+            {
+              "id": null,
+              "description": "Floorbrickles requires Brickles"
+            },
+            {
+              "id": null,
+              "description": "Floorpong requires Pong"
+            },
+            {
+              "id": null,
+              "description": "GameMenu --or--> ['PongGameMenu', 'BricklesGameMenu', 'BowlingGameMenu']"
+            },
+            {
+              "id": null,
+              "description": "GameSprite --mandatory--> GameSprite_3"
+            },
+            {
+              "id": null,
+              "description": "GameSprite --mandatory--> Rectangle"
+            },
+            {
+              "id": null,
+              "description": "GameSprite --optional--> SpritePair"
+            },
+            {
+              "id": null,
+              "description": "GameSprite_3 --or--> ['MovableSprite', 'StationarySprite']"
+            },
+            {
+              "id": null,
+              "description": "Gutter requires Bowling"
+            },
+            {
+              "id": null,
+              "description": "Lane requires Bowling"
+            },
+            {
+              "id": null,
+              "description": "Leftbrickles requires Brickles"
+            },
+            {
+              "id": null,
+              "description": "Leftpong requires Pong"
+            },
+            {
+              "id": null,
+              "description": "Menu --or--> ['Pong', 'Brickles', 'Bowling']"
+            },
+            {
+              "id": null,
+              "description": "MovableSprite --mandatory--> MovableSprite_2"
+            },
+            {
+              "id": null,
+              "description": "MovableSprite --mandatory--> Velocity"
+            },
+            {
+              "id": null,
+              "description": "MovableSprite_2 --or--> ['Paddle', 'Puck', 'BowlingBall', 'BowlingPin']"
+            },
+            {
+              "id": null,
+              "description": "Paddle --or--> ['TopPaddle', 'BottomPaddle']"
+            },
+            {
+              "id": null,
+              "description": "PlayBowling requires Bowling"
+            },
+            {
+              "id": null,
+              "description": "PlayBrickles requires Brickles"
+            },
+            {
+              "id": null,
+              "description": "PlayGame --mandatory--> AnimationLoop"
+            },
+            {
+              "id": null,
+              "description": "PlayGame --mandatory--> Initialization"
+            },
+            {
+              "id": null,
+              "description": "PlayGame --mandatory--> PlayGame_1"
+            },
+            {
+              "id": null,
+              "description": "PlayGame_1 --or--> ['PlayBrickles', 'PlayPong', 'PlayBowling']"
+            },
+            {
+              "id": null,
+              "description": "PlayPong requires Pong"
+            },
+            {
+              "id": null,
+              "description": "PongBoard requires Pong"
+            },
+            {
+              "id": null,
+              "description": "PongGameMenu requires Pong"
+            },
+            {
+              "id": null,
+              "description": "Pucksupply requires Brickles"
+            },
+            {
+              "id": null,
+              "description": "RackofPins requires Bowling"
+            },
+            {
+              "id": null,
+              "description": "Rectangle --mandatory--> Point"
+            },
+            {
+              "id": null,
+              "description": "Rectangle --mandatory--> Size"
+            },
+            {
+              "id": null,
+              "description": "Rightbrickles requires Brickles"
+            },
+            {
+              "id": null,
+              "description": "Rightpont requires Pong"
+            },
+            {
+              "id": null,
+              "description": "ScoreBoard requires Pong"
+            },
+            {
+              "id": null,
+              "description": "StationarySprite --mandatory--> StationarySprite_2"
+            },
+            {
+              "id": null,
+              "description": "StationarySprite --optional--> Wall"
+            },
+            {
+              "id": null,
+              "description": "StationarySprite_2 --or--> ['Brick', 'BrickPile', 'Ceilingbrickles', 'Floorbrickles', 'Lane', 'Gutter', 'Edge', 'EndofAlley', 'RackofPins', 'ScoreBoard', 'Floorpong', 'Ceilingpong', 'DividingLine']"
+            },
+            {
+              "id": null,
+              "description": "TopPaddle requires Pong"
+            },
+            {
+              "id": null,
+              "description": "UseCases --mandatory--> ExitGame"
+            },
+            {
+              "id": null,
+              "description": "UseCases --mandatory--> InstallGame"
+            },
+            {
+              "id": null,
+              "description": "UseCases --mandatory--> ListGame"
+            },
+            {
+              "id": null,
+              "description": "UseCases --mandatory--> PlayGame"
+            },
+            {
+              "id": null,
+              "description": "UseCases --mandatory--> SaveGame"
+            },
+            {
+              "id": null,
+              "description": "UseCases --mandatory--> UninstallGame"
+            },
+            {
+              "id": null,
+              "description": "UseCases --optional--> CheckPreviousBestScore"
+            },
+            {
+              "id": null,
+              "description": "UseCases --optional--> SaveScore"
+            },
+            {
+              "id": null,
+              "description": "Wall --or--> ['Leftpong', 'Rightpont', 'Leftbrickles', 'Rightbrickles']"
+            }
+          ]
+        },
+        "clause": {
+          "metrics": {
+            "accuracy": 0.9290502793296089,
+            "precision": 1.0,
+            "recall": 0.023076923076923078,
+            "f1_score": 0.04511278195488722,
+            "specificity": 1.0,
+            "true_positives": 3,
+            "true_negatives": 1660,
+            "false_positives": 0,
+            "false_negatives": 127
+          },
+          "tp": [
+            {
+              "id": "c173",
+              "description": "BowlingBall requires Bowling"
+            },
+            {
+              "id": "c782",
+              "description": "BricklesBoard requires Brickles"
+            }
+          ],
+          "fp": [],
+          "fn": [
+            {
+              "id": null,
+              "description": "[-65, 61]"
+            },
+            {
+              "id": null,
+              "description": "[-65, 62]"
+            },
+            {
+              "id": null,
+              "description": "[-64, 60]"
+            },
+            {
+              "id": null,
+              "description": "[-64, 62]"
+            },
+            {
+              "id": null,
+              "description": "[-63, 59]"
+            },
+            {
+              "id": null,
+              "description": "[-63, 62]"
+            },
+            {
+              "id": null,
+              "description": "[-62, 17]"
+            },
+            {
+              "id": null,
+              "description": "[-62, 63, 64, 65]"
+            },
+            {
+              "id": null,
+              "description": "[-61, 14]"
+            },
+            {
+              "id": null,
+              "description": "[-61, 58]"
+            },
+            {
+              "id": null,
+              "description": "[-60, 12]"
+            },
+            {
+              "id": null,
+              "description": "[-60, 58]"
+            },
+            {
+              "id": null,
+              "description": "[-59, 13]"
+            },
+            {
+              "id": null,
+              "description": "[-59, 58]"
+            },
+            {
+              "id": null,
+              "description": "[-58, 17]"
+            },
+            {
+              "id": null,
+              "description": "[-58, 59, 60, 61]"
+            },
+            {
+              "id": null,
+              "description": "[-57, 54]"
+            },
+            {
+              "id": null,
+              "description": "[-57, 61]"
+            },
+            {
+              "id": null,
+              "description": "[-56, 54]"
+            },
+            {
+              "id": null,
+              "description": "[-55, 54]"
+            }
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "accuracy": 0.038461538461538464,
+            "precision": 1.0,
+            "recall": 0.038461538461538464,
+            "f1_score": 0.07407407407407407,
+            "specificity": 0.0,
+            "true_positives": 5,
+            "true_negatives": 0,
+            "false_positives": 0,
+            "false_negatives": 125
+          },
+          "tp": [],
+          "fp": [],
+          "fn": [
+            {
+              "id": null,
+              "description": "[-1, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-3, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-4, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-2, 5]"
+            },
+            {
+              "id": null,
+              "description": "[-5, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-2, 6]"
+            },
+            {
+              "id": null,
+              "description": "[-6, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-2, 7]"
+            },
+            {
+              "id": null,
+              "description": "[-7, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-2, 8]"
+            },
+            {
+              "id": null,
+              "description": "[-8, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-2, 9]"
+            },
+            {
+              "id": null,
+              "description": "[-9, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-2, 10]"
+            },
+            {
+              "id": null,
+              "description": "[-10, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-10, 11]"
+            },
+            {
+              "id": null,
+              "description": "[-11, 10]"
+            },
+            {
+              "id": null,
+              "description": "[-11, 12, 13, 14]"
+            },
+            {
+              "id": null,
+              "description": "[-12, 11]"
+            },
+            {
+              "id": null,
+              "description": "[-13, 11]"
+            }
+          ],
+          "standard_precision": {
+            "n_kb_checked": 2,
+            "n_kb_entailed": 2,
+            "n_ct_checked": 130,
+            "n_ct_entailed": 5,
+            "precision": 1.0,
+            "recall": 0.038461538461538464,
+            "f1": 0.07407407407407407
+          },
+          "precision_formula": "std",
+          "scorer_commit": "ba8d457a6db811147defacad3c942f064d36e3d1"
+        },
+        "exact_equiv": false
+      }
+    }
+  ],
+  "performance": {
+    "n_runs": 3,
+    "runtime": {
+      "mean_ms": 5612.535222336494,
+      "std_ms": 1256.4976275414704,
+      "min_ms": 4230.920125031844,
+      "max_ms": 6686.932499986142
+    },
+    "consistency_checks": {
+      "mean": 34,
+      "std": 6.0,
+      "min": 28,
+      "max": 40
+    },
+    "memory": {
+      "mean_mb": 2.9274120330810547,
+      "max_mb": 3.079244613647461
+    },
+    "quacq_runtime": {
+      "mean_ms": 5581.58768065429,
+      "std_ms": 1256.1911360314496,
+      "min_ms": 4200.452667020727,
+      "max_ms": 6656.037624983583
+    },
+    "query_gen_runtime": {
+      "mean_ms": 771.4449022702562,
+      "std_ms": 421.2557369520117,
+      "min_ms": 328.5386669449508,
+      "max_ms": 1167.058709950652
+    },
+    "findscope_runtime": {
+      "mean_ms": 9502.299166691955,
+      "std_ms": 5114.879672784563,
+      "min_ms": 3742.456330859568,
+      "max_ms": 13513.658584211953
+    },
+    "findc_runtime": {
+      "mean_ms": 7.840430674453576,
+      "std_ms": 2.5427683577215903,
+      "min_ms": 5.833208037074655,
+      "max_ms": 10.699833976104856
+    },
+    "dis_gen_runtime": {
+      "mean_ms": 2.4916386658636234,
+      "std_ms": 2.198924221252129,
+      "min_ms": 0,
+      "max_ms": 4.16062498698011
+    },
+    "reduce_runtime": {
+      "mean_ms": 0.4524166773383816,
+      "std_ms": 0.15705027281151324,
+      "min_ms": 0.2716250019147992,
+      "max_ms": 0.5550830392166972
+    },
+    "solver_time": {
+      "mean_ms": 2436.3646666666764,
+      "std_ms": 522.8308098289315,
+      "min_ms": 1858.0939999999653,
+      "max_ms": 2875.6810000000464
+    },
+    "is_consistent_calls": {
+      "mean": 29278.666666666668,
+      "std": 5605.263270653158,
+      "min": 23083,
+      "max": 33998
+    },
+    "is_consistent_test_cases_calls": {
+      "mean": 0,
+      "std": 0.0,
+      "min": 0,
+      "max": 0
+    },
+    "quacq_calls": {
+      "mean": 1,
+      "std": 0.0,
+      "min": 1,
+      "max": 1
+    },
+    "query_gen_calls": {
+      "mean": 16.333333333333332,
+      "std": 1.1547005383792515,
+      "min": 15,
+      "max": 17
+    },
+    "query_gen_checks": {
+      "mean": 3894.6666666666665,
+      "std": 2034.6061863007626,
+      "min": 1815,
+      "max": 5881
+    },
+    "prune_calls": {
+      "mean": 20.666666666666668,
+      "std": 2.0816659994661326,
+      "min": 19,
+      "max": 23
+    },
+    "prune_ic_calls": {
+      "mean": 25377.333333333332,
+      "std": 4391.2101217470035,
+      "min": 21263,
+      "max": 30001
+    },
+    "findscope_calls": {
+      "mean": 27,
+      "std": 8.888194417315589,
+      "min": 17,
+      "max": 34
+    },
+    "findc_calls": {
+      "mean": 1.6666666666666667,
+      "std": 0.5773502691896257,
+      "min": 1,
+      "max": 2
+    },
+    "findc_checks": {
+      "mean": 5,
+      "std": 1.7320508075688772,
+      "min": 4,
+      "max": 7
+    },
+    "dis_gen_calls": {
+      "mean": 1,
+      "std": 1.0,
+      "min": 0,
+      "max": 2
+    },
+    "dis_gen_checks": {
+      "mean": 1,
+      "std": 1.0,
+      "min": 0,
+      "max": 2
+    },
+    "reduce_calls": {
+      "mean": 1,
+      "std": 0.0,
+      "min": 1,
+      "max": 1
+    },
+    "redundancy_consistency_checks": {
+      "mean": 1.6666666666666667,
+      "std": 0.5773502691896257,
+      "min": 1,
+      "max": 2
+    }
+  },
+  "summary": {
+    "description": {
+      "precision": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "recall": {
+        "mean": 0.02381,
+        "std": 0.006734
+      },
+      "f1_score": {
+        "mean": 0.046427,
+        "std": 0.01291
+      },
+      "n_precision_defined": 3
+    },
+    "clause": {
+      "precision": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "recall": {
+        "mean": 0.035897,
+        "std": 0.009594
+      },
+      "f1_score": {
+        "mean": 0.069141,
+        "std": 0.017947
+      },
+      "n_precision_defined": 3
+    },
+    "semantic": {
+      "precision": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "recall": {
+        "mean": 0.051282,
+        "std": 0.009594
+      },
+      "f1_score": {
+        "mean": 0.097402,
+        "std": 0.017425
+      },
+      "n_precision_defined": 3
+    },
+    "exact_equiv": {
+      "attained": 0,
+      "scored": 3
+    },
+    "n_unusable": 0
+  }
+}
