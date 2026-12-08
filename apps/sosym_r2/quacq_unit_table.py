@@ -4,6 +4,9 @@ A fold that collapsed has a second row for its first-collapse snapshot, the theo
 stood before the first fallback clause, scored here like run_compare scores the delivered
 theory. Quality columns are empty until run_compare has scored the fold's CV file.
 
+``cut_off`` marks a fold that the query cap or the timeout ended. ``test_neg`` is the number of
+negative examples in the fold's test set: where it is 0, accuracy is not interpretable.
+
     PYTHONPATH=. python -m apps.sosym_r2.quacq_unit_table [--markdown]   # also print it
 """
 from __future__ import annotations
@@ -25,9 +28,11 @@ from conacq.eval.kb_comparator import ComparationStrategy, KBComparator
 from conacq.examples import ExampleIO
 from conacq.oracle.ground_truth import GroundTruthData
 
-COLUMNS = ('KB', 'strategy', 'fold', 'mode', 'variant', 'theory', 'queries', 'stop', 'collapses',
-           'depth_limit_hits', 'max_depth', 'learned_not_entailed', 'n_kb', 'n_fallback_clauses',
-           'usable', 'accuracy', 'sem_P', 'sem_R', 'sem_F1', 'exact_equiv', 'runtime_s')
+COLUMNS = ('KB', 'strategy', 'fold', 'mode', 'variant', 'theory', 'queries', 'stop', 'cut_off',
+           'collapses', 'depth_limit_hits', 'max_depth', 'learned_not_entailed', 'n_kb', 'n_fallback_clauses',
+           'usable', 'test_neg', 'accuracy', 'sem_P', 'sem_R', 'sem_F1', 'exact_equiv', 'runtime_s')
+
+CUT_OFF = {'max_queries': 'cap', 'timeout': 'timeout'}
 
 
 @lru_cache(maxsize=1)
@@ -47,11 +52,13 @@ def delivered_row(cell: Cell, fold: dict) -> Dict[str, Any]:
         'KB': cell.kb.label, 'strategy': cell.strategy, 'fold': fold['fold_index'],
         'mode': cell.mode, 'variant': fold['quacq_variant'], 'theory': DELIVERED,
         'queries': fold['n_queries'], 'stop': fold['convergence_reason'],
+        'cut_off': CUT_OFF.get(fold['convergence_reason']),
         'collapses': d['quacq_collapse_fallbacks'],
         'depth_limit_hits': d['quacq_findc_depth_limit'], 'max_depth': d['quacq_findc_max_depth'],
         'learned_not_entailed': d['quacq_learned_not_entailed'],
         'n_kb': fold['statistics']['n_kb'], 'n_fallback_clauses': len(fold['fallback_clauses']),
-        'usable': fold['consistent_with_root'], 'accuracy': fold['accuracy'],
+        'usable': fold['consistent_with_root'], 'test_neg': fold['test_size']['negative'],
+        'accuracy': fold['accuracy'],
         **_semantic(fold.get('evaluation')),
         'exact_equiv': (fold.get('evaluation') or {}).get('exact_equiv'),
         'runtime_s': fold['performance']['runtime_ms'] / 1000,
@@ -79,7 +86,7 @@ def snapshot_row(cell: Cell, fold: dict) -> Optional[Dict[str, Any]]:
         'KB': cell.kb.label, 'strategy': cell.strategy, 'fold': fold['fold_index'],
         'mode': cell.mode, 'variant': fold['quacq_variant'], 'theory': SNAPSHOT,
         'queries': fold['first_collapse_n_queries'], 'n_kb': len(ids), 'n_fallback_clauses': 0,
-        'usable': usable, 'accuracy': accuracy,
+        'usable': usable, 'test_neg': len(test_neg), 'accuracy': accuracy,
         **_semantic(compare_entry(entry, comparator, bias, [ComparationStrategy.SEMANTIC])
                     if usable else None),
     }

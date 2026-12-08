@@ -6,6 +6,9 @@ For each KB: v2y on every cell, then v2 on every cell in which a v2y fold collap
 run_compare, the soundness check and the unit table. A finished fold is never re-run: a cell
 with a CV file is skipped, and so is a fold with a partial.
 
+``--timing-fold KB7 rs_1n example_first 0`` then runs that one v2y fold, which counts as a
+finished fold, and writes its time and stop reason to ``kb7_first_folds_timing.json``.
+
 It stops
 * (exit 3) after a fold of a KB whose bias covers its target, if that fold has a collapse, a
   depth-limit hit or a constraint that the target does not entail;
@@ -31,7 +34,7 @@ from typing import Dict, List, Optional, Sequence, Tuple
 
 from apps.run_cv import current_commit
 from apps.sosym_r2.interactive_units import (
-    BY_LABEL, KB, N_FOLDS, ROOT, TIMEOUT_S, VARIANTS, Cell, cells)
+    BY_LABEL, KB, MAX_QUERIES, N_FOLDS, ROOT, TIMEOUT_S, VARIANTS, Cell, cells)
 from apps.sosym_r2.quacq_soundness import check_fold, target_of
 
 EXIT_FAILED, EXIT_FLAG, EXIT_WINDOW = 1, 3, 4
@@ -129,12 +132,35 @@ class Sweep:
                           + ''.join(f'\n[[models]]\nname = "{f.parent.name}/{f.stem}"\n'
                                     f'oracle = "{kb.fm}"\nbias = "{kb.bias}"\nkb_dir = "{f}"\n'
                                     for f in files))
-        for args in (('apps.run_compare', config),
-                     ('apps.sosym_r2.quacq_soundness', '--root', self.root),
-                     ('apps.sosym_r2.quacq_unit_table', '--root', self.root)):
-            status = self._call(kb, *args)
-            if status:
-                raise Stop(EXIT_FAILED, f'{args[0]}: exit {status}')
+        self._call_or_stop(kb, 'apps.run_compare', config)
+        self.tabulate(kb)
+
+    def tabulate(self, kb: KB) -> None:
+        self._call_or_stop(kb, 'apps.sosym_r2.quacq_soundness', '--root', self.root)
+        self._call_or_stop(kb, 'apps.sosym_r2.quacq_unit_table', '--root', self.root)
+
+    def _call_or_stop(self, kb: KB, *args: object) -> None:
+        status = self._call(kb, *args)
+        if status:
+            raise Stop(EXIT_FAILED, f'{args[0]}: exit {status}')
+
+    def timing_fold(self, cell: Cell, fold: int) -> None:
+        cell.config_path(self.root).write_text(cell.config_text())
+        try:
+            if cell.fold(fold, self.root) is None:
+                self.run_fold(cell, fold)
+        finally:                    # a flag stops the sweep, but the fold has been timed
+            if (result := cell.fold(fold, self.root)) is not None:
+                runs = [json.loads(line) for line in (self.root / 'runs.jsonl').open()]
+                run = [r for r in runs if (r['cell'], r['fold']) == (cell.id, fold)][-1]
+                (self.root / f'{cell.kb.label.lower()}_first_folds_timing.json').write_text(
+                    json.dumps([{**run, 'max_queries': MAX_QUERIES, 'timeout_s': TIMEOUT_S,
+                                 'n_queries': result['n_queries'],
+                                 'convergence_reason': result['convergence_reason'],
+                                 'n_kb': result['statistics']['n_kb'],
+                                 'runtime_s': result['performance']['runtime_ms'] / 1000}],
+                               indent=1) + '\n')
+        self.tabulate(cell.kb)
 
     def run_kb(self, kb: KB) -> None:
         self.event(f'KB {kb.label} {kb.name}')
@@ -154,6 +180,8 @@ def parse(argv: Optional[List[str]] = None) -> Tuple[List[KB], argparse.Namespac
                     help='local time at which the machine is no longer free')
     ap.add_argument('--root', type=Path, default=ROOT)
     ap.add_argument('--strategies', nargs='+', help='only these sampling strategies (dry run)')
+    ap.add_argument('--timing-fold', nargs=4, metavar=('KB', 'STRATEGY', 'MODE', 'FOLD'),
+                    help='one v2y fold to time after the KBs')
     args = ap.parse_args(argv)
     return [BY_LABEL[k] for k in args.kbs], args
 
@@ -175,6 +203,9 @@ def main() -> int:
         try:
             for kb in kbs:
                 sweep.run_kb(kb)
+            if args.timing_fold:
+                label, strategy, mode, fold = args.timing_fold
+                sweep.timing_fold(Cell(BY_LABEL[label], strategy, mode, 'v2y'), int(fold))
         except Stop as stop:
             sweep.event(f'SWEEP stopped ({stop.status}): {stop}')
             return stop.status

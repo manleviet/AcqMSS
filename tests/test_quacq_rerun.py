@@ -93,11 +93,10 @@ def test_the_configs_are_round_1s_plus_the_variant():
                                 / f'interactive_{cell.mode}_{cell.model}.toml').read_text())
             ours = tomllib.loads(cell.config_text())
             assert ours['evaluation']['interactive'].pop('quacq_variant') == 'v2y'
-            if (kb.label, cell.mode) == ('KB5', 'example_only'):
-                # The plan caps busybox at 1,000 in both modes; Round 1 capped only
-                # example_first, and example_only ran out of examples long before 5,000.
-                assert r1['evaluation']['interactive'].pop('max_queries') == 5000
-                assert ours['evaluation']['interactive'].pop('max_queries') == 1000
+            if (kb.label, cell.mode) == ('KB5', 'example_first'):
+                # Round 1 capped busybox at 1,000 to save time; the re-run caps no KB below 5,000.
+                assert r1['evaluation']['interactive'].pop('max_queries') == 1000
+                assert ours['evaluation']['interactive'].pop('max_queries') == 5000
             assert ours == r1
             n += 1
     assert n == 56
@@ -207,6 +206,22 @@ def test_no_fold_starts_that_may_outlive_the_window(tmp_path, fold):
     assert sweep.calls == []
 
 
+def test_the_timing_fold_is_a_finished_fold_and_its_time_is_recorded(tmp_path, fold, monkeypatch):
+    sweep = FakeSweep(tmp_path, {**fold, 'convergence_reason': 'timeout'})
+    monkeypatch.setattr(sweep, 'tabulate', lambda kb: None)
+    monkeypatch.setattr(quacq_sweep, 'flags', lambda kb, f: {'quacq_findc_collapse': 1})
+    kb7 = Cell(BY_LABEL['KB7'], 'rs_1n', 'example_first', 'v2y')
+    with pytest.raises(Stop):           # KB7 is covered: a flag stops the sweep, after the timing
+        sweep.timing_fold(kb7, 0)
+    (timing,) = json.loads((tmp_path / 'kb7_first_folds_timing.json').read_text())
+    assert (timing['cell'], timing['fold']) == (kb7.id, 0)
+    assert (timing['n_queries'], timing['convergence_reason']) == (130, 'timeout')
+    assert (timing['max_queries'], timing['timeout_s']) == (5000, 21600)
+    monkeypatch.setattr(quacq_sweep, 'flags', lambda kb, f: {})
+    sweep.run_cell(kb7)
+    assert [c[2] for c in sweep.calls] == [0, 1, 2]
+
+
 def test_a_failed_run_stops_the_sweep(tmp_path, fold):
     sweep = FakeSweep(tmp_path, fold, status=1)
     with pytest.raises(Stop) as stop:
@@ -221,7 +236,16 @@ def test_a_row_reports_the_fold(fold):
     assert (row['KB'], row['queries'], row['stop'], row['max_depth']) == ('KB1', 130, 'no_query', 2)
     assert row['n_kb'] == fold['statistics']['n_kb']
     assert row['sem_F1'] == fold['evaluation']['semantic']['metrics']['f1_score']
+    assert row['cut_off'] is None
+    assert row['test_neg'] == fold['test_size']['negative'] > 0
     assert snapshot_row(CELL, fold) is None
+
+
+@pytest.mark.parametrize('stop, mark', [('max_queries', 'cap'), ('timeout', 'timeout'),
+                                        ('pool_exhausted', None)])
+def test_a_fold_that_was_cut_off_is_marked(fold, stop, mark):
+    fold['convergence_reason'] = stop
+    assert delivered_row(CELL, fold)['cut_off'] == mark
 
 
 def test_the_snapshot_row_scores_the_snapshot(fold):

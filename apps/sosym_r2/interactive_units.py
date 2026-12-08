@@ -1,8 +1,9 @@
 """The units of the iterative-baseline re-run: KBs, cells, run configs and result files.
 
 A cell is one (KB, sampling strategy, query mode, QuAcq variant) and has three folds. Its
-config is Round 1's for the same cell plus ``quacq_variant`` (a test holds it to that); KB6
-and KB7 were not in Round 1 and use the same settings with busybox's query cap.
+config is Round 1's for the same cell plus ``quacq_variant`` (a test holds it to that), except
+that busybox's example_first cap of 1,000 queries is now 5,000, as everywhere. KB6 and KB7 were
+not in Round 1 and use the same settings.
 
 Files, under ``ROOT``:
 ``<variant>/<KB>_<strategy>_cv_incremental_<mode>.json`` once a cell's folds are all done,
@@ -22,6 +23,7 @@ MODES = ('example_only', 'example_first')
 VARIANTS = ('v2y', 'v2')
 N_FOLDS = 3
 TIMEOUT_S = 21600
+MAX_QUERIES = 5000
 
 
 @dataclass(frozen=True)
@@ -29,7 +31,6 @@ class KB:
     label: str
     name: str
     covered: bool                # the bias covers the target (apps.sosym_r2.bias_coverage)
-    max_queries: int
     strategies: Tuple[str, ...] = STRATEGIES
     inputs: Path = Path('data')
 
@@ -44,13 +45,13 @@ class KB:
 
 # In run order.
 KBS: Tuple[KB, ...] = (
-    KB('KB1', 'REAL-FM-7', True, 5000),
-    KB('KB2', 'fqa', True, 5000),
-    KB('KB3', 'arcade-game', True, 5000),
-    KB('KB4', 'REAL-FM-4', False, 5000),
-    KB('KB5', 'busybox-1.18.0', False, 1000, ('rs_1n', 'rs_m', '2cov', 'ff')),
-    KB('KB7', 'decisional', True, 1000, inputs=R2_INPUTS),
-    KB('KB6', 'ubuntu-12.04', False, 1000, inputs=R2_INPUTS),
+    KB('KB1', 'REAL-FM-7', True),
+    KB('KB2', 'fqa', True),
+    KB('KB3', 'arcade-game', True),
+    KB('KB4', 'REAL-FM-4', False),
+    KB('KB5', 'busybox-1.18.0', False, ('rs_1n', 'rs_m', '2cov', 'ff')),
+    KB('KB7', 'decisional', True, inputs=R2_INPUTS),
+    KB('KB6', 'ubuntu-12.04', False, inputs=R2_INPUTS),
 )
 BY_LABEL: Dict[str, KB] = {kb.label: kb for kb in KBS}
 
@@ -118,7 +119,7 @@ solver_mode = "incremental"
 shuffle_bias = true
 
 [evaluation.interactive]
-max_queries = {self.kb.max_queries}
+max_queries = {MAX_QUERIES}
 timeout_s = {TIMEOUT_S}
 query_mode = "{self.mode}"
 quacq_variant = "{self.variant}"
