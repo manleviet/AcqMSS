@@ -1,0 +1,1721 @@
+{
+  "n_folds": 3,
+  "fold_accuracies": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "mean_accuracy": 1.0,
+  "std_accuracy": 0.0,
+  "total_runtime_ms": 364.0095840091817,
+  "intersected_kb": {
+    "kb_constraints": [
+      {
+        "id": "c103",
+        "description": "gui_builder excludes sdi"
+      },
+      {
+        "id": "c16",
+        "description": "compiler --or--> ['javac', 'mvc']"
+      },
+      {
+        "id": "c165",
+        "description": "qt requires gui_builder"
+      },
+      {
+        "id": "c242",
+        "description": "model_code_synch requires diagram_builder"
+      }
+    ],
+    "bg_clauses": [
+      [
+        1
+      ]
+    ],
+    "n_kb": 4,
+    "evaluation": {
+      "description": {
+        "metrics": {
+          "accuracy": 0.21428571428571427,
+          "precision": 0.75,
+          "recall": 0.23076923076923078,
+          "f1_score": 0.3529411764705882,
+          "specificity": 0.0,
+          "true_positives": 3,
+          "true_negatives": 0,
+          "false_positives": 1,
+          "false_negatives": 10
+        },
+        "tp": [
+          {
+            "id": "c103",
+            "description": "gui_builder excludes sdi"
+          },
+          {
+            "id": "c16",
+            "description": "compiler --or--> ['javac', 'mvc']"
+          },
+          {
+            "id": "c242",
+            "description": "model_code_synch requires diagram_builder"
+          }
+        ],
+        "fp": [
+          {
+            "id": "c165",
+            "description": "qt requires gui_builder"
+          }
+        ],
+        "fn": [
+          {
+            "id": null,
+            "description": "diagram_builder --mandatory--> uml"
+          },
+          {
+            "id": null,
+            "description": "diagram_builder --optional--> petri_net"
+          },
+          {
+            "id": null,
+            "description": "gui_builder --mandatory--> java"
+          },
+          {
+            "id": null,
+            "description": "gui_builder --optional--> qt"
+          },
+          {
+            "id": null,
+            "description": "interface --alternative--> ['sdi', 'mdi']"
+          },
+          {
+            "id": null,
+            "description": "jplug --mandatory--> interface"
+          },
+          {
+            "id": null,
+            "description": "jplug --optional--> compiler"
+          },
+          {
+            "id": null,
+            "description": "jplug --optional--> diagram_builder"
+          },
+          {
+            "id": null,
+            "description": "jplug --optional--> gui_builder"
+          },
+          {
+            "id": null,
+            "description": "jplug --optional--> model_code_synch"
+          }
+        ]
+      },
+      "clause": {
+        "metrics": {
+          "accuracy": 0.9456521739130435,
+          "precision": 1.0,
+          "recall": 0.3181818181818182,
+          "f1_score": 0.4827586206896552,
+          "specificity": 1.0,
+          "true_positives": 7,
+          "true_negatives": 254,
+          "false_positives": 0,
+          "false_negatives": 15
+        },
+        "tp": [
+          {
+            "id": "c103",
+            "description": "gui_builder excludes sdi"
+          },
+          {
+            "id": "c16",
+            "description": "compiler --or--> ['javac', 'mvc']"
+          },
+          {
+            "id": "c165",
+            "description": "qt requires gui_builder"
+          },
+          {
+            "id": "c242",
+            "description": "model_code_synch requires diagram_builder"
+          }
+        ],
+        "fp": [],
+        "fn": [
+          {
+            "id": null,
+            "description": "[-14, 12]"
+          },
+          {
+            "id": null,
+            "description": "[-13, 12]"
+          },
+          {
+            "id": null,
+            "description": "[-12, 1]"
+          },
+          {
+            "id": null,
+            "description": "[-12, 13]"
+          },
+          {
+            "id": null,
+            "description": "[-9, 1]"
+          },
+          {
+            "id": null,
+            "description": "[-8, 1]"
+          },
+          {
+            "id": null,
+            "description": "[-6, 5]"
+          },
+          {
+            "id": null,
+            "description": "[-5, 1]"
+          },
+          {
+            "id": null,
+            "description": "[-5, 6]"
+          },
+          {
+            "id": null,
+            "description": "[-4, -3]"
+          },
+          {
+            "id": null,
+            "description": "[-4, 2]"
+          },
+          {
+            "id": null,
+            "description": "[-3, 2]"
+          },
+          {
+            "id": null,
+            "description": "[-2, 1]"
+          },
+          {
+            "id": null,
+            "description": "[-2, 3, 4]"
+          },
+          {
+            "id": null,
+            "description": "[-1, 2]"
+          }
+        ]
+      },
+      "semantic": {
+        "metrics": {
+          "accuracy": 0.5454545454545454,
+          "precision": 1.0,
+          "recall": 0.5454545454545454,
+          "f1_score": 0.7058823529411764,
+          "specificity": 0.0,
+          "true_positives": 12,
+          "true_negatives": 0,
+          "false_positives": 0,
+          "false_negatives": 10
+        },
+        "tp": [],
+        "fp": [],
+        "fn": [
+          {
+            "id": null,
+            "description": "[-1, 2]"
+          },
+          {
+            "id": null,
+            "description": "[-2, 3, 4]"
+          },
+          {
+            "id": null,
+            "description": "[-4, -3]"
+          },
+          {
+            "id": null,
+            "description": "[-3, 2]"
+          },
+          {
+            "id": null,
+            "description": "[-4, 2]"
+          },
+          {
+            "id": null,
+            "description": "[-5, 6]"
+          },
+          {
+            "id": null,
+            "description": "[-6, 5]"
+          },
+          {
+            "id": null,
+            "description": "[-12, 13]"
+          },
+          {
+            "id": null,
+            "description": "[-13, 12]"
+          },
+          {
+            "id": null,
+            "description": "[-14, 12]"
+          }
+        ],
+        "standard_precision": {
+          "n_kb_checked": 6,
+          "n_kb_entailed": 6,
+          "n_ct_checked": 22,
+          "n_ct_entailed": 12,
+          "precision": 1.0,
+          "recall": 0.5454545454545454,
+          "f1": 0.7058823529411764
+        },
+        "precision_formula": "std",
+        "scorer_commit": "e2a781348c6312c758ab83f2451dfd50fdb295ed"
+      }
+    }
+  },
+  "folds": [
+    {
+      "fold_index": 0,
+      "accuracy": 1.0,
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "specificity": 1.0,
+        "true_positives": 13,
+        "true_negatives": 2,
+        "false_positives": 0,
+        "false_negatives": 0
+      },
+      "performance": {
+        "runtime_ms": 331.7218340234831,
+        "consistency_checks": 132,
+        "memory_peak_mb": 0.5994052886962891,
+        "quacq_runtime_ms": 325.8346249931492,
+        "query_generation_runtime_ms": 66.85229297727346,
+        "findscope_runtime_ms": 544.8442487977445,
+        "findc_runtime_ms": 51.19416496017948,
+        "dis_gen_runtime_ms": 6.062330969143659,
+        "reduce_runtime_ms": 0.6329170428216457,
+        "solver_time_ms": 97.15299999999866,
+        "is_consistent_calls": 5784,
+        "is_consistent_test_cases_calls": 0,
+        "quacq_calls": 1,
+        "query_generation_calls": 25,
+        "query_generation_consistency_checks": 1073,
+        "prune_calls": 69,
+        "prune_is_consistent_calls": 4709,
+        "findscope_calls": 143,
+        "findc_calls": 12,
+        "findc_consistency_checks": 101,
+        "dis_gen_calls": 24,
+        "dis_gen_consistency_checks": 24,
+        "reduce_calls": 1,
+        "redundancy_consistency_checks": 9,
+        "profiler": {
+          "query_generation_consistency_checks": 1073,
+          "solver_time": {
+            "count": 5916,
+            "total": 0.09715299999999866,
+            "mean": 1.6422075726842233e-05,
+            "min": 2.9999999999752447e-06,
+            "max": 9.799999999998699e-05,
+            "median": 1.6000000000016e-05,
+            "stddev": 3.6007671980031295e-06
+          },
+          "solver_time_accum": 0.09715299999999866,
+          "is_consistent_calls": 5784,
+          "query_generation_runtime": {
+            "count": 25,
+            "total": 0.06685229297727346,
+            "mean": 0.0026740917190909387,
+            "min": 0.0001023329677991569,
+            "max": 0.026465124974492937,
+            "median": 0.0008331249700859189,
+            "stddev": 0.005500407523565117
+          },
+          "query_generation_calls": 25,
+          "paper_consistency_checks": 132,
+          "prune_is_consistent_calls": 4709,
+          "quacq_prune_complete_pruned": 223,
+          "prune_calls": 69,
+          "quacq_prune_partial_pruned": 19,
+          "findscope_calls": 143,
+          "findscope_runtime": {
+            "count": 143,
+            "total": 0.5448442487977445,
+            "mean": 0.0038100996419422693,
+            "min": 3.958004526793957e-06,
+            "max": 0.020093875005841255,
+            "median": 0.0027762079844251275,
+            "stddev": 0.004724937760729452
+          },
+          "findc_consistency_checks": 101,
+          "dis_gen_consistency_checks": 24,
+          "dis_gen_calls": 24,
+          "dis_gen_runtime": {
+            "count": 24,
+            "total": 0.006062330969143659,
+            "mean": 0.00025259712371431914,
+            "min": 0.0001782919862307608,
+            "max": 0.0005535419913940132,
+            "median": 0.0002003124973271042,
+            "stddev": 0.00012905591929215205
+          },
+          "quacq_findc_pick_any": 6,
+          "findc_calls": 12,
+          "findc_runtime": {
+            "count": 12,
+            "total": 0.05119416496017948,
+            "mean": 0.00426618041334829,
+            "min": 0.00041579100070521235,
+            "max": 0.013649542001076043,
+            "median": 0.00093420798657462,
+            "stddev": 0.005146973805792591
+          },
+          "quacq_learned_additions": 9,
+          "quacq_findc_max_depth": 1,
+          "redundancy_consistency_checks": 9,
+          "reduce_calls": 1,
+          "reduce_runtime": {
+            "count": 1,
+            "total": 0.0006329170428216457,
+            "mean": 0.0006329170428216457,
+            "min": 0.0006329170428216457,
+            "max": 0.0006329170428216457
+          },
+          "quacq_calls": 1,
+          "quacq_runtime": {
+            "count": 1,
+            "total": 0.3258346249931492,
+            "mean": 0.3258346249931492,
+            "min": 0.3258346249931492,
+            "max": 0.3258346249931492
+          },
+          "quacq_total_time": {
+            "count": 1,
+            "total": 0.3317218340234831,
+            "mean": 0.3317218340234831,
+            "min": 0.3317218340234831,
+            "max": 0.3317218340234831
+          }
+        }
+      },
+      "kb_constraints": [
+        {
+          "id": "c22",
+          "description": "diagram_builder --optional--> petri_net"
+        },
+        {
+          "id": "c19",
+          "description": "diagram_builder --mandatory--> uml"
+        },
+        {
+          "id": "c242",
+          "description": "model_code_synch requires diagram_builder"
+        },
+        {
+          "id": "c7",
+          "description": "gui_builder --mandatory--> java"
+        },
+        {
+          "id": "c23",
+          "description": "jplug requires interface"
+        },
+        {
+          "id": "c16",
+          "description": "compiler --or--> ['javac', 'mvc']"
+        },
+        {
+          "id": "c3",
+          "description": "interface --alternative--> ['sdi', 'mdi']"
+        },
+        {
+          "id": "c103",
+          "description": "gui_builder excludes sdi"
+        },
+        {
+          "id": "c165",
+          "description": "qt requires gui_builder"
+        }
+      ],
+      "ne_constraints": [],
+      "ne_clauses": [],
+      "bg_clauses": [
+        [
+          1
+        ]
+      ],
+      "redundant_constraints": [],
+      "redundant_ne_constraints": [],
+      "statistics": {
+        "n_bias": 295,
+        "n_mss": null,
+        "n_kb": 9,
+        "n_ne": 0
+      },
+      "train_size": {
+        "positive": 25,
+        "negative": 2
+      },
+      "test_size": {
+        "positive": 13,
+        "negative": 2
+      },
+      "n_queries": 132,
+      "convergence_reason": "no_query",
+      "consistent_with_root": true,
+      "quacq_variant": "v2y",
+      "first_collapse_kb": null,
+      "first_collapse_n_queries": null,
+      "fallback_clauses": [],
+      "quacq_diagnostics": {
+        "quacq_bandaid_drops": 0,
+        "quacq_findc_unconfirmed": 0,
+        "quacq_findc_pick_any": 6,
+        "quacq_findc_no_candidate": 0,
+        "quacq_findc_no_candidate_superset": 0,
+        "quacq_learned_additions": 9,
+        "quacq_findc_collapse": 0,
+        "quacq_findc_no_rejecting": 0,
+        "quacq_collapse_fallbacks": 0,
+        "quacq_findc_unresolved": 0,
+        "quacq_findc_inner_learned": 0,
+        "quacq_findc_inner_collapse": 0,
+        "quacq_empty_scope_appends": 0,
+        "quacq_prune_partial_pruned": 19,
+        "quacq_prune_complete_pruned": 223,
+        "quacq_findc_depth_limit": 0,
+        "quacq_findc_max_depth": 1,
+        "quacq_learned_not_entailed": 0
+      },
+      "evaluation": {
+        "description": {
+          "metrics": {
+            "accuracy": 0.4666666666666667,
+            "precision": 0.7777777777777778,
+            "recall": 0.5384615384615384,
+            "f1_score": 0.6363636363636364,
+            "specificity": 0.0,
+            "true_positives": 7,
+            "true_negatives": 0,
+            "false_positives": 2,
+            "false_negatives": 6
+          },
+          "tp": [
+            {
+              "id": "c22",
+              "description": "diagram_builder --optional--> petri_net"
+            },
+            {
+              "id": "c19",
+              "description": "diagram_builder --mandatory--> uml"
+            },
+            {
+              "id": "c242",
+              "description": "model_code_synch requires diagram_builder"
+            },
+            {
+              "id": "c7",
+              "description": "gui_builder --mandatory--> java"
+            },
+            {
+              "id": "c16",
+              "description": "compiler --or--> ['javac', 'mvc']"
+            },
+            {
+              "id": "c3",
+              "description": "interface --alternative--> ['sdi', 'mdi']"
+            },
+            {
+              "id": "c103",
+              "description": "gui_builder excludes sdi"
+            }
+          ],
+          "fp": [
+            {
+              "id": "c23",
+              "description": "jplug requires interface"
+            },
+            {
+              "id": "c165",
+              "description": "qt requires gui_builder"
+            }
+          ],
+          "fn": [
+            {
+              "id": null,
+              "description": "gui_builder --optional--> qt"
+            },
+            {
+              "id": null,
+              "description": "jplug --mandatory--> interface"
+            },
+            {
+              "id": null,
+              "description": "jplug --optional--> compiler"
+            },
+            {
+              "id": null,
+              "description": "jplug --optional--> diagram_builder"
+            },
+            {
+              "id": null,
+              "description": "jplug --optional--> gui_builder"
+            },
+            {
+              "id": null,
+              "description": "jplug --optional--> model_code_synch"
+            }
+          ]
+        },
+        "clause": {
+          "metrics": {
+            "accuracy": 0.9818840579710145,
+            "precision": 1.0,
+            "recall": 0.7727272727272727,
+            "f1_score": 0.8717948717948718,
+            "specificity": 1.0,
+            "true_positives": 17,
+            "true_negatives": 254,
+            "false_positives": 0,
+            "false_negatives": 5
+          },
+          "tp": [
+            {
+              "id": "c22",
+              "description": "diagram_builder --optional--> petri_net"
+            },
+            {
+              "id": "c19",
+              "description": "diagram_builder --mandatory--> uml"
+            },
+            {
+              "id": "c242",
+              "description": "model_code_synch requires diagram_builder"
+            },
+            {
+              "id": "c7",
+              "description": "gui_builder --mandatory--> java"
+            },
+            {
+              "id": "c23",
+              "description": "jplug requires interface"
+            },
+            {
+              "id": "c16",
+              "description": "compiler --or--> ['javac', 'mvc']"
+            },
+            {
+              "id": "c3",
+              "description": "interface --alternative--> ['sdi', 'mdi']"
+            },
+            {
+              "id": "c103",
+              "description": "gui_builder excludes sdi"
+            },
+            {
+              "id": "c165",
+              "description": "qt requires gui_builder"
+            }
+          ],
+          "fp": [],
+          "fn": [
+            {
+              "id": null,
+              "description": "[-12, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-9, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-8, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-5, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-2, 1]"
+            }
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "specificity": 0.0,
+            "true_positives": 22,
+            "true_negatives": 0,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "tp": [],
+          "fp": [],
+          "fn": [],
+          "standard_precision": {
+            "n_kb_checked": 16,
+            "n_kb_entailed": 16,
+            "n_ct_checked": 22,
+            "n_ct_entailed": 22,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "precision_formula": "std",
+          "scorer_commit": "e2a781348c6312c758ab83f2451dfd50fdb295ed"
+        },
+        "exact_equiv": true
+      }
+    },
+    {
+      "fold_index": 1,
+      "accuracy": 1.0,
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "specificity": 1.0,
+        "true_positives": 13,
+        "true_negatives": 1,
+        "false_positives": 0,
+        "false_negatives": 0
+      },
+      "performance": {
+        "runtime_ms": 391.62645902251825,
+        "consistency_checks": 143,
+        "memory_peak_mb": 0.6372623443603516,
+        "quacq_runtime_ms": 385.28350001433864,
+        "query_generation_runtime_ms": 66.79528794484213,
+        "findscope_runtime_ms": 645.4407559940591,
+        "findc_runtime_ms": 79.35608312254772,
+        "dis_gen_runtime_ms": 7.354709145147353,
+        "reduce_runtime_ms": 0.7085839752107859,
+        "solver_time_ms": 114.69899999999969,
+        "is_consistent_calls": 6616,
+        "is_consistent_test_cases_calls": 0,
+        "quacq_calls": 1,
+        "query_generation_calls": 30,
+        "query_generation_consistency_checks": 970,
+        "prune_calls": 77,
+        "prune_is_consistent_calls": 5657,
+        "findscope_calls": 150,
+        "findc_calls": 13,
+        "findc_consistency_checks": 107,
+        "dis_gen_calls": 28,
+        "dis_gen_consistency_checks": 28,
+        "reduce_calls": 1,
+        "redundancy_consistency_checks": 10,
+        "profiler": {
+          "query_generation_consistency_checks": 970,
+          "solver_time": {
+            "count": 6772,
+            "total": 0.11469899999999969,
+            "mean": 1.6937241582988732e-05,
+            "min": 2.9999999999752447e-06,
+            "max": 0.0001140000000000585,
+            "median": 1.6999999999989246e-05,
+            "stddev": 3.9127677594415546e-06
+          },
+          "solver_time_accum": 0.11469899999999969,
+          "is_consistent_calls": 6616,
+          "query_generation_runtime": {
+            "count": 30,
+            "total": 0.06679528794484213,
+            "mean": 0.0022265095981614043,
+            "min": 0.00015195802552625537,
+            "max": 0.011791791999712586,
+            "median": 0.0008583540038671345,
+            "stddev": 0.0028583672751024657
+          },
+          "query_generation_calls": 30,
+          "paper_consistency_checks": 143,
+          "prune_is_consistent_calls": 5657,
+          "quacq_prune_complete_pruned": 233,
+          "prune_calls": 77,
+          "findscope_calls": 150,
+          "findscope_runtime": {
+            "count": 150,
+            "total": 0.6454407559940591,
+            "mean": 0.004302938373293728,
+            "min": 4.083034582436085e-06,
+            "max": 0.0318887920002453,
+            "median": 0.0029047710122540593,
+            "stddev": 0.005775538927540472
+          },
+          "quacq_prune_partial_pruned": 8,
+          "findc_consistency_checks": 107,
+          "dis_gen_consistency_checks": 28,
+          "dis_gen_calls": 28,
+          "dis_gen_runtime": {
+            "count": 28,
+            "total": 0.007354709145147353,
+            "mean": 0.0002626681837552626,
+            "min": 0.00017683400074020028,
+            "max": 0.0006157919997349381,
+            "median": 0.00020081247203052044,
+            "stddev": 0.0001372288126446221
+          },
+          "quacq_findc_max_depth": 1,
+          "quacq_findc_pick_any": 7,
+          "findc_calls": 13,
+          "findc_runtime": {
+            "count": 13,
+            "total": 0.07935608312254772,
+            "mean": 0.006104314086349824,
+            "min": 0.0003370409831404686,
+            "max": 0.02009204198839143,
+            "median": 0.001730250020045787,
+            "stddev": 0.0072405178200736645
+          },
+          "quacq_learned_additions": 9,
+          "quacq_findc_inner_learned": 1,
+          "redundancy_consistency_checks": 10,
+          "reduce_calls": 1,
+          "reduce_runtime": {
+            "count": 1,
+            "total": 0.0007085839752107859,
+            "mean": 0.0007085839752107859,
+            "min": 0.0007085839752107859,
+            "max": 0.0007085839752107859
+          },
+          "quacq_calls": 1,
+          "quacq_runtime": {
+            "count": 1,
+            "total": 0.38528350001433864,
+            "mean": 0.38528350001433864,
+            "min": 0.38528350001433864,
+            "max": 0.38528350001433864
+          },
+          "quacq_total_time": {
+            "count": 1,
+            "total": 0.39162645902251825,
+            "mean": 0.39162645902251825,
+            "min": 0.39162645902251825,
+            "max": 0.39162645902251825
+          }
+        }
+      },
+      "kb_constraints": [
+        {
+          "id": "c7",
+          "description": "gui_builder --mandatory--> java"
+        },
+        {
+          "id": "c291",
+          "description": "petri_net requires diagram_builder"
+        },
+        {
+          "id": "c288",
+          "description": "uml requires diagram_builder"
+        },
+        {
+          "id": "c287",
+          "description": "diagram_builder requires uml"
+        },
+        {
+          "id": "c242",
+          "description": "model_code_synch requires diagram_builder"
+        },
+        {
+          "id": "c165",
+          "description": "qt requires gui_builder"
+        },
+        {
+          "id": "c23",
+          "description": "jplug requires interface"
+        },
+        {
+          "id": "c3",
+          "description": "interface --alternative--> ['sdi', 'mdi']"
+        },
+        {
+          "id": "c103",
+          "description": "gui_builder excludes sdi"
+        },
+        {
+          "id": "c16",
+          "description": "compiler --or--> ['javac', 'mvc']"
+        }
+      ],
+      "ne_constraints": [],
+      "ne_clauses": [],
+      "bg_clauses": [
+        [
+          1
+        ]
+      ],
+      "redundant_constraints": [],
+      "redundant_ne_constraints": [],
+      "statistics": {
+        "n_bias": 295,
+        "n_mss": null,
+        "n_kb": 10,
+        "n_ne": 0
+      },
+      "train_size": {
+        "positive": 25,
+        "negative": 3
+      },
+      "test_size": {
+        "positive": 13,
+        "negative": 1
+      },
+      "n_queries": 143,
+      "convergence_reason": "no_query",
+      "consistent_with_root": true,
+      "quacq_variant": "v2y",
+      "first_collapse_kb": null,
+      "first_collapse_n_queries": null,
+      "fallback_clauses": [],
+      "quacq_diagnostics": {
+        "quacq_bandaid_drops": 0,
+        "quacq_findc_unconfirmed": 0,
+        "quacq_findc_pick_any": 7,
+        "quacq_findc_no_candidate": 0,
+        "quacq_findc_no_candidate_superset": 0,
+        "quacq_learned_additions": 9,
+        "quacq_findc_collapse": 0,
+        "quacq_findc_no_rejecting": 0,
+        "quacq_collapse_fallbacks": 0,
+        "quacq_findc_unresolved": 0,
+        "quacq_findc_inner_learned": 1,
+        "quacq_findc_inner_collapse": 0,
+        "quacq_empty_scope_appends": 0,
+        "quacq_prune_partial_pruned": 8,
+        "quacq_prune_complete_pruned": 233,
+        "quacq_findc_depth_limit": 0,
+        "quacq_findc_max_depth": 1,
+        "quacq_learned_not_entailed": 0
+      },
+      "evaluation": {
+        "description": {
+          "metrics": {
+            "accuracy": 0.2777777777777778,
+            "precision": 0.5,
+            "recall": 0.38461538461538464,
+            "f1_score": 0.4347826086956522,
+            "specificity": 0.0,
+            "true_positives": 5,
+            "true_negatives": 0,
+            "false_positives": 5,
+            "false_negatives": 8
+          },
+          "tp": [
+            {
+              "id": "c7",
+              "description": "gui_builder --mandatory--> java"
+            },
+            {
+              "id": "c242",
+              "description": "model_code_synch requires diagram_builder"
+            },
+            {
+              "id": "c3",
+              "description": "interface --alternative--> ['sdi', 'mdi']"
+            },
+            {
+              "id": "c103",
+              "description": "gui_builder excludes sdi"
+            },
+            {
+              "id": "c16",
+              "description": "compiler --or--> ['javac', 'mvc']"
+            }
+          ],
+          "fp": [
+            {
+              "id": "c291",
+              "description": "petri_net requires diagram_builder"
+            },
+            {
+              "id": "c288",
+              "description": "uml requires diagram_builder"
+            },
+            {
+              "id": "c287",
+              "description": "diagram_builder requires uml"
+            },
+            {
+              "id": "c165",
+              "description": "qt requires gui_builder"
+            },
+            {
+              "id": "c23",
+              "description": "jplug requires interface"
+            }
+          ],
+          "fn": [
+            {
+              "id": null,
+              "description": "diagram_builder --mandatory--> uml"
+            },
+            {
+              "id": null,
+              "description": "diagram_builder --optional--> petri_net"
+            },
+            {
+              "id": null,
+              "description": "gui_builder --optional--> qt"
+            },
+            {
+              "id": null,
+              "description": "jplug --mandatory--> interface"
+            },
+            {
+              "id": null,
+              "description": "jplug --optional--> compiler"
+            },
+            {
+              "id": null,
+              "description": "jplug --optional--> diagram_builder"
+            },
+            {
+              "id": null,
+              "description": "jplug --optional--> gui_builder"
+            },
+            {
+              "id": null,
+              "description": "jplug --optional--> model_code_synch"
+            }
+          ]
+        },
+        "clause": {
+          "metrics": {
+            "accuracy": 0.9818840579710145,
+            "precision": 1.0,
+            "recall": 0.7727272727272727,
+            "f1_score": 0.8717948717948718,
+            "specificity": 1.0,
+            "true_positives": 17,
+            "true_negatives": 254,
+            "false_positives": 0,
+            "false_negatives": 5
+          },
+          "tp": [
+            {
+              "id": "c7",
+              "description": "gui_builder --mandatory--> java"
+            },
+            {
+              "id": "c291",
+              "description": "petri_net requires diagram_builder"
+            },
+            {
+              "id": "c288",
+              "description": "uml requires diagram_builder"
+            },
+            {
+              "id": "c287",
+              "description": "diagram_builder requires uml"
+            },
+            {
+              "id": "c242",
+              "description": "model_code_synch requires diagram_builder"
+            },
+            {
+              "id": "c165",
+              "description": "qt requires gui_builder"
+            },
+            {
+              "id": "c23",
+              "description": "jplug requires interface"
+            },
+            {
+              "id": "c3",
+              "description": "interface --alternative--> ['sdi', 'mdi']"
+            },
+            {
+              "id": "c103",
+              "description": "gui_builder excludes sdi"
+            },
+            {
+              "id": "c16",
+              "description": "compiler --or--> ['javac', 'mvc']"
+            }
+          ],
+          "fp": [],
+          "fn": [
+            {
+              "id": null,
+              "description": "[-12, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-9, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-8, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-5, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-2, 1]"
+            }
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "specificity": 0.0,
+            "true_positives": 22,
+            "true_negatives": 0,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "tp": [],
+          "fp": [],
+          "fn": [],
+          "standard_precision": {
+            "n_kb_checked": 16,
+            "n_kb_entailed": 16,
+            "n_ct_checked": 22,
+            "n_ct_entailed": 22,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "precision_formula": "std",
+          "scorer_commit": "e2a781348c6312c758ab83f2451dfd50fdb295ed"
+        },
+        "exact_equiv": true
+      }
+    },
+    {
+      "fold_index": 2,
+      "accuracy": 1.0,
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "specificity": 1.0,
+        "true_positives": 12,
+        "true_negatives": 1,
+        "false_positives": 0,
+        "false_negatives": 0
+      },
+      "performance": {
+        "runtime_ms": 345.8460409892723,
+        "consistency_checks": 140,
+        "memory_peak_mb": 0.6104755401611328,
+        "quacq_runtime_ms": 339.945167012047,
+        "query_generation_runtime_ms": 66.10949989408255,
+        "findscope_runtime_ms": 542.2352493624203,
+        "findc_runtime_ms": 72.32199813006446,
+        "dis_gen_runtime_ms": 7.101083116140217,
+        "reduce_runtime_ms": 0.8129160269163549,
+        "solver_time_ms": 101.94100000000189,
+        "is_consistent_calls": 6032,
+        "is_consistent_test_cases_calls": 0,
+        "quacq_calls": 1,
+        "query_generation_calls": 27,
+        "query_generation_consistency_checks": 1095,
+        "prune_calls": 74,
+        "prune_is_consistent_calls": 4914,
+        "findscope_calls": 150,
+        "findc_calls": 13,
+        "findc_consistency_checks": 108,
+        "dis_gen_calls": 28,
+        "dis_gen_consistency_checks": 28,
+        "reduce_calls": 1,
+        "redundancy_consistency_checks": 11,
+        "profiler": {
+          "query_generation_consistency_checks": 1095,
+          "solver_time": {
+            "count": 6156,
+            "total": 0.10194100000000189,
+            "mean": 1.6559616634178345e-05,
+            "min": 2.9999999999752447e-06,
+            "max": 4.699999999996374e-05,
+            "median": 1.6000000000016e-05,
+            "stddev": 3.4648313328278947e-06
+          },
+          "solver_time_accum": 0.10194100000000189,
+          "is_consistent_calls": 6032,
+          "query_generation_runtime": {
+            "count": 27,
+            "total": 0.06610949989408255,
+            "mean": 0.002448499996077131,
+            "min": 0.00014583399752154946,
+            "max": 0.007327792001888156,
+            "median": 0.001683457987383008,
+            "stddev": 0.0021094059096249907
+          },
+          "query_generation_calls": 27,
+          "paper_consistency_checks": 140,
+          "prune_is_consistent_calls": 4914,
+          "quacq_prune_complete_pruned": 235,
+          "prune_calls": 74,
+          "findscope_calls": 150,
+          "findscope_runtime": {
+            "count": 150,
+            "total": 0.5422352493624203,
+            "mean": 0.003614901662416135,
+            "min": 4.04199818149209e-06,
+            "max": 0.018031249986961484,
+            "median": 0.0028595415060408413,
+            "stddev": 0.004475757738169442
+          },
+          "quacq_prune_partial_pruned": 6,
+          "findc_consistency_checks": 108,
+          "dis_gen_consistency_checks": 28,
+          "dis_gen_calls": 28,
+          "dis_gen_runtime": {
+            "count": 28,
+            "total": 0.007101083116140217,
+            "mean": 0.000253610111290722,
+            "min": 0.00017566699534654617,
+            "max": 0.0005419160006567836,
+            "median": 0.00019729151972569525,
+            "stddev": 0.00012485198235082478
+          },
+          "quacq_findc_max_depth": 1,
+          "quacq_findc_pick_any": 8,
+          "findc_calls": 13,
+          "findc_runtime": {
+            "count": 13,
+            "total": 0.07232199813006446,
+            "mean": 0.005563230625389574,
+            "min": 0.00036116602132096887,
+            "max": 0.0213092080084607,
+            "median": 0.0011093749781139195,
+            "stddev": 0.006831300760767242
+          },
+          "quacq_findc_inner_learned": 2,
+          "quacq_learned_additions": 9,
+          "redundancy_consistency_checks": 11,
+          "reduce_calls": 1,
+          "reduce_runtime": {
+            "count": 1,
+            "total": 0.0008129160269163549,
+            "mean": 0.0008129160269163549,
+            "min": 0.0008129160269163549,
+            "max": 0.0008129160269163549
+          },
+          "quacq_calls": 1,
+          "quacq_runtime": {
+            "count": 1,
+            "total": 0.339945167012047,
+            "mean": 0.339945167012047,
+            "min": 0.339945167012047,
+            "max": 0.339945167012047
+          },
+          "quacq_total_time": {
+            "count": 1,
+            "total": 0.3458460409892723,
+            "mean": 0.3458460409892723,
+            "min": 0.3458460409892723,
+            "max": 0.3458460409892723
+          }
+        }
+      },
+      "kb_constraints": [
+        {
+          "id": "c162",
+          "description": "java requires gui_builder"
+        },
+        {
+          "id": "c161",
+          "description": "gui_builder requires java"
+        },
+        {
+          "id": "c19",
+          "description": "diagram_builder --mandatory--> uml"
+        },
+        {
+          "id": "c1",
+          "description": "jplug --mandatory--> interface"
+        },
+        {
+          "id": "c16",
+          "description": "compiler --or--> ['javac', 'mvc']"
+        },
+        {
+          "id": "c165",
+          "description": "qt requires gui_builder"
+        },
+        {
+          "id": "c103",
+          "description": "gui_builder excludes sdi"
+        },
+        {
+          "id": "c100",
+          "description": "mdi excludes sdi"
+        },
+        {
+          "id": "c4",
+          "description": "interface --or--> ['sdi', 'mdi']"
+        },
+        {
+          "id": "c242",
+          "description": "model_code_synch requires diagram_builder"
+        },
+        {
+          "id": "c22",
+          "description": "diagram_builder --optional--> petri_net"
+        }
+      ],
+      "ne_constraints": [],
+      "ne_clauses": [],
+      "bg_clauses": [
+        [
+          1
+        ]
+      ],
+      "redundant_constraints": [],
+      "redundant_ne_constraints": [],
+      "statistics": {
+        "n_bias": 295,
+        "n_mss": null,
+        "n_kb": 11,
+        "n_ne": 0
+      },
+      "train_size": {
+        "positive": 26,
+        "negative": 3
+      },
+      "test_size": {
+        "positive": 12,
+        "negative": 1
+      },
+      "n_queries": 140,
+      "convergence_reason": "no_query",
+      "consistent_with_root": true,
+      "quacq_variant": "v2y",
+      "first_collapse_kb": null,
+      "first_collapse_n_queries": null,
+      "fallback_clauses": [],
+      "quacq_diagnostics": {
+        "quacq_bandaid_drops": 0,
+        "quacq_findc_unconfirmed": 0,
+        "quacq_findc_pick_any": 8,
+        "quacq_findc_no_candidate": 0,
+        "quacq_findc_no_candidate_superset": 0,
+        "quacq_learned_additions": 9,
+        "quacq_findc_collapse": 0,
+        "quacq_findc_no_rejecting": 0,
+        "quacq_collapse_fallbacks": 0,
+        "quacq_findc_unresolved": 0,
+        "quacq_findc_inner_learned": 2,
+        "quacq_findc_inner_collapse": 0,
+        "quacq_empty_scope_appends": 0,
+        "quacq_prune_partial_pruned": 6,
+        "quacq_prune_complete_pruned": 235,
+        "quacq_findc_depth_limit": 0,
+        "quacq_findc_max_depth": 1,
+        "quacq_learned_not_entailed": 0
+      },
+      "evaluation": {
+        "description": {
+          "metrics": {
+            "accuracy": 0.3333333333333333,
+            "precision": 0.5454545454545454,
+            "recall": 0.46153846153846156,
+            "f1_score": 0.4999999999999999,
+            "specificity": 0.0,
+            "true_positives": 6,
+            "true_negatives": 0,
+            "false_positives": 5,
+            "false_negatives": 7
+          },
+          "tp": [
+            {
+              "id": "c19",
+              "description": "diagram_builder --mandatory--> uml"
+            },
+            {
+              "id": "c1",
+              "description": "jplug --mandatory--> interface"
+            },
+            {
+              "id": "c16",
+              "description": "compiler --or--> ['javac', 'mvc']"
+            },
+            {
+              "id": "c103",
+              "description": "gui_builder excludes sdi"
+            },
+            {
+              "id": "c242",
+              "description": "model_code_synch requires diagram_builder"
+            },
+            {
+              "id": "c22",
+              "description": "diagram_builder --optional--> petri_net"
+            }
+          ],
+          "fp": [
+            {
+              "id": "c162",
+              "description": "java requires gui_builder"
+            },
+            {
+              "id": "c161",
+              "description": "gui_builder requires java"
+            },
+            {
+              "id": "c165",
+              "description": "qt requires gui_builder"
+            },
+            {
+              "id": "c100",
+              "description": "mdi excludes sdi"
+            },
+            {
+              "id": "c4",
+              "description": "interface --or--> ['sdi', 'mdi']"
+            }
+          ],
+          "fn": [
+            {
+              "id": null,
+              "description": "gui_builder --mandatory--> java"
+            },
+            {
+              "id": null,
+              "description": "gui_builder --optional--> qt"
+            },
+            {
+              "id": null,
+              "description": "interface --alternative--> ['sdi', 'mdi']"
+            },
+            {
+              "id": null,
+              "description": "jplug --optional--> compiler"
+            },
+            {
+              "id": null,
+              "description": "jplug --optional--> diagram_builder"
+            },
+            {
+              "id": null,
+              "description": "jplug --optional--> gui_builder"
+            },
+            {
+              "id": null,
+              "description": "jplug --optional--> model_code_synch"
+            }
+          ]
+        },
+        "clause": {
+          "metrics": {
+            "accuracy": 0.9855072463768116,
+            "precision": 1.0,
+            "recall": 0.8181818181818182,
+            "f1_score": 0.9,
+            "specificity": 1.0,
+            "true_positives": 18,
+            "true_negatives": 254,
+            "false_positives": 0,
+            "false_negatives": 4
+          },
+          "tp": [
+            {
+              "id": "c162",
+              "description": "java requires gui_builder"
+            },
+            {
+              "id": "c161",
+              "description": "gui_builder requires java"
+            },
+            {
+              "id": "c19",
+              "description": "diagram_builder --mandatory--> uml"
+            },
+            {
+              "id": "c1",
+              "description": "jplug --mandatory--> interface"
+            },
+            {
+              "id": "c16",
+              "description": "compiler --or--> ['javac', 'mvc']"
+            },
+            {
+              "id": "c165",
+              "description": "qt requires gui_builder"
+            },
+            {
+              "id": "c103",
+              "description": "gui_builder excludes sdi"
+            },
+            {
+              "id": "c100",
+              "description": "mdi excludes sdi"
+            },
+            {
+              "id": "c4",
+              "description": "interface --or--> ['sdi', 'mdi']"
+            },
+            {
+              "id": "c242",
+              "description": "model_code_synch requires diagram_builder"
+            },
+            {
+              "id": "c22",
+              "description": "diagram_builder --optional--> petri_net"
+            }
+          ],
+          "fp": [],
+          "fn": [
+            {
+              "id": null,
+              "description": "[-12, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-9, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-8, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-5, 1]"
+            }
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "specificity": 0.0,
+            "true_positives": 22,
+            "true_negatives": 0,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "tp": [],
+          "fp": [],
+          "fn": [],
+          "standard_precision": {
+            "n_kb_checked": 17,
+            "n_kb_entailed": 17,
+            "n_ct_checked": 22,
+            "n_ct_entailed": 22,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "precision_formula": "std",
+          "scorer_commit": "e2a781348c6312c758ab83f2451dfd50fdb295ed"
+        },
+        "exact_equiv": true
+      }
+    }
+  ],
+  "performance": {
+    "n_runs": 3,
+    "runtime": {
+      "mean_ms": 356.3981113450912,
+      "std_ms": 31.315342336694503,
+      "min_ms": 331.7218340234831,
+      "max_ms": 391.62645902251825
+    },
+    "consistency_checks": {
+      "mean": 138.33333333333334,
+      "std": 5.686240703077327,
+      "min": 132,
+      "max": 143
+    },
+    "memory": {
+      "mean_mb": 0.6157143910725912,
+      "max_mb": 0.6372623443603516
+    },
+    "quacq_runtime": {
+      "mean_ms": 350.3544306731783,
+      "std_ms": 31.06133871545883,
+      "min_ms": 325.8346249931492,
+      "max_ms": 385.28350001433864
+    },
+    "query_gen_runtime": {
+      "mean_ms": 66.58569360539938,
+      "std_ms": 0.41337964566957025,
+      "min_ms": 66.10949989408255,
+      "max_ms": 66.85229297727346
+    },
+    "findscope_runtime": {
+      "mean_ms": 577.5067513847413,
+      "std_ms": 58.84703438753301,
+      "min_ms": 542.2352493624203,
+      "max_ms": 645.4407559940591
+    },
+    "findc_runtime": {
+      "mean_ms": 67.62408207093056,
+      "std_ms": 14.656951255973484,
+      "min_ms": 51.19416496017948,
+      "max_ms": 79.35608312254772
+    },
+    "dis_gen_runtime": {
+      "mean_ms": 6.839374410143743,
+      "std_ms": 0.6847838509693556,
+      "min_ms": 6.062330969143659,
+      "max_ms": 7.354709145147353
+    },
+    "reduce_runtime": {
+      "mean_ms": 0.7181390149829289,
+      "std_ms": 0.09037910520450657,
+      "min_ms": 0.6329170428216457,
+      "max_ms": 0.8129160269163549
+    },
+    "solver_time": {
+      "mean_ms": 104.59766666666674,
+      "std_ms": 9.069671291360848,
+      "min_ms": 97.15299999999866,
+      "max_ms": 114.69899999999969
+    },
+    "is_consistent_calls": {
+      "mean": 6144,
+      "std": 427.1580503747998,
+      "min": 5784,
+      "max": 6616
+    },
+    "is_consistent_test_cases_calls": {
+      "mean": 0,
+      "std": 0.0,
+      "min": 0,
+      "max": 0
+    },
+    "quacq_calls": {
+      "mean": 1,
+      "std": 0.0,
+      "min": 1,
+      "max": 1
+    },
+    "query_gen_calls": {
+      "mean": 27.333333333333332,
+      "std": 2.516611478423583,
+      "min": 25,
+      "max": 30
+    },
+    "query_gen_checks": {
+      "mean": 1046,
+      "std": 66.73080248281148,
+      "min": 970,
+      "max": 1095
+    },
+    "prune_calls": {
+      "mean": 73.33333333333333,
+      "std": 4.041451884327381,
+      "min": 69,
+      "max": 77
+    },
+    "prune_ic_calls": {
+      "mean": 5093.333333333333,
+      "std": 498.7948810215812,
+      "min": 4709,
+      "max": 5657
+    },
+    "findscope_calls": {
+      "mean": 147.66666666666666,
+      "std": 4.041451884327381,
+      "min": 143,
+      "max": 150
+    },
+    "findc_calls": {
+      "mean": 12.666666666666666,
+      "std": 0.5773502691896257,
+      "min": 12,
+      "max": 13
+    },
+    "findc_checks": {
+      "mean": 105.33333333333333,
+      "std": 3.7859388972001824,
+      "min": 101,
+      "max": 108
+    },
+    "dis_gen_calls": {
+      "mean": 26.666666666666668,
+      "std": 2.309401076758503,
+      "min": 24,
+      "max": 28
+    },
+    "dis_gen_checks": {
+      "mean": 26.666666666666668,
+      "std": 2.309401076758503,
+      "min": 24,
+      "max": 28
+    },
+    "reduce_calls": {
+      "mean": 1,
+      "std": 0.0,
+      "min": 1,
+      "max": 1
+    },
+    "redundancy_consistency_checks": {
+      "mean": 10,
+      "std": 1.0,
+      "min": 9,
+      "max": 11
+    }
+  },
+  "summary": {
+    "description": {
+      "precision": {
+        "mean": 0.607744,
+        "std": 0.121656
+      },
+      "recall": {
+        "mean": 0.461538,
+        "std": 0.062807
+      },
+      "f1_score": {
+        "mean": 0.523715,
+        "std": 0.083986
+      },
+      "n_precision_defined": 3
+    },
+    "clause": {
+      "precision": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "recall": {
+        "mean": 0.787879,
+        "std": 0.021427
+      },
+      "f1_score": {
+        "mean": 0.881197,
+        "std": 0.013296
+      },
+      "n_precision_defined": 3
+    },
+    "semantic": {
+      "precision": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "f1_score": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "n_precision_defined": 3
+    },
+    "exact_equiv": {
+      "attained": 3,
+      "scored": 3
+    },
+    "n_unusable": 0
+  }
+}

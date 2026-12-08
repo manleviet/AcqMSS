@@ -1,0 +1,2 @@
+{"event": "start", "phase": "reduce", "wall": 1796688099.2, "elapsed_s": 0.0, "counters": {"shared_preprocessing_quickxplain_checks": 0, "paper_consistency_checks": 21, "redundancy_consistency_checks": 0, "is_consistent_test_cases_calls": 0, "is_consistent_calls": 3082, "acqmss_calls": 0}}
+{"event": "end", "phase": "reduce", "wall": 1796688099.2, "elapsed_s": 0.001, "counters": {"shared_preprocessing_quickxplain_checks": 0, "paper_consistency_checks": 21, "redundancy_consistency_checks": 1, "is_consistent_test_cases_calls": 0, "is_consistent_calls": 3083, "acqmss_calls": 0}}

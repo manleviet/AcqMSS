@@ -1,0 +1,1527 @@
+{
+  "n_folds": 3,
+  "fold_accuracies": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "mean_accuracy": 1.0,
+  "std_accuracy": 0.0,
+  "total_runtime_ms": 182.35587497474626,
+  "intersected_kb": {
+    "kb_constraints": [],
+    "bg_clauses": [
+      [
+        1
+      ]
+    ],
+    "n_kb": 0,
+    "evaluation": null
+  },
+  "folds": [
+    {
+      "fold_index": 0,
+      "accuracy": 1.0,
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "specificity": 1.0,
+        "true_positives": 9,
+        "true_negatives": 1,
+        "false_positives": 0,
+        "false_negatives": 0
+      },
+      "performance": {
+        "runtime_ms": 127.08474998362362,
+        "consistency_checks": 22,
+        "memory_peak_mb": 0.4036426544189453,
+        "quacq_runtime_ms": 121.4509999845177,
+        "query_generation_runtime_ms": 25.56191582698375,
+        "findscope_runtime_ms": 58.41491685714573,
+        "findc_runtime_ms": 0.7530000293627381,
+        "dis_gen_runtime_ms": 0.3778330283239484,
+        "reduce_runtime_ms": 0.08658296428620815,
+        "solver_time_ms": 41.2190000000009,
+        "is_consistent_calls": 2724,
+        "is_consistent_test_cases_calls": 0,
+        "quacq_calls": 1,
+        "query_generation_calls": 15,
+        "query_generation_consistency_checks": 568,
+        "prune_calls": 17,
+        "prune_is_consistent_calls": 2151,
+        "findscope_calls": 11,
+        "findc_calls": 1,
+        "findc_consistency_checks": 4,
+        "dis_gen_calls": 2,
+        "dis_gen_consistency_checks": 2,
+        "reduce_calls": 1,
+        "redundancy_consistency_checks": 1,
+        "profiler": {
+          "query_generation_consistency_checks": 568,
+          "solver_time": {
+            "count": 2726,
+            "total": 0.041219000000000894,
+            "mean": 1.5120689655172742e-05,
+            "min": 3.999999999948489e-06,
+            "max": 5.099999999999549e-05,
+            "median": 1.6000000000016e-05,
+            "stddev": 3.082432799683932e-06
+          },
+          "solver_time_accum": 0.041219000000000894,
+          "is_consistent_calls": 2724,
+          "query_generation_runtime": {
+            "count": 15,
+            "total": 0.02556191582698375,
+            "mean": 0.0017041277217989166,
+            "min": 2.541986759752035e-06,
+            "max": 0.007896291965153068,
+            "median": 0.0006560829933732748,
+            "stddev": 0.0024368787049044572
+          },
+          "query_generation_calls": 15,
+          "paper_consistency_checks": 22,
+          "prune_is_consistent_calls": 2151,
+          "quacq_prune_complete_pruned": 222,
+          "prune_calls": 17,
+          "findscope_calls": 11,
+          "findscope_runtime": {
+            "count": 11,
+            "total": 0.05841491685714573,
+            "mean": 0.005310446987013248,
+            "min": 3.958004526793957e-06,
+            "max": 0.014682832988910377,
+            "median": 0.0035843339865095913,
+            "stddev": 0.006398088035446673
+          },
+          "quacq_prune_partial_pruned": 2,
+          "findc_consistency_checks": 4,
+          "dis_gen_consistency_checks": 2,
+          "dis_gen_calls": 2,
+          "dis_gen_runtime": {
+            "count": 2,
+            "total": 0.0003778330283239484,
+            "mean": 0.0001889165141619742,
+            "min": 0.0001793749979697168,
+            "max": 0.0001984580303542316,
+            "median": 0.0001889165141619742,
+            "stddev": 1.3493741604692913e-05
+          },
+          "quacq_findc_pick_any": 1,
+          "findc_calls": 1,
+          "findc_runtime": {
+            "count": 1,
+            "total": 0.0007530000293627381,
+            "mean": 0.0007530000293627381,
+            "min": 0.0007530000293627381,
+            "max": 0.0007530000293627381
+          },
+          "quacq_learned_additions": 1,
+          "redundancy_consistency_checks": 1,
+          "reduce_calls": 1,
+          "reduce_runtime": {
+            "count": 1,
+            "total": 8.658296428620815e-05,
+            "mean": 8.658296428620815e-05,
+            "min": 8.658296428620815e-05,
+            "max": 8.658296428620815e-05
+          },
+          "quacq_calls": 1,
+          "quacq_runtime": {
+            "count": 1,
+            "total": 0.1214509999845177,
+            "mean": 0.1214509999845177,
+            "min": 0.1214509999845177,
+            "max": 0.1214509999845177
+          },
+          "quacq_total_time": {
+            "count": 1,
+            "total": 0.12708474998362362,
+            "mean": 0.12708474998362362,
+            "min": 0.12708474998362362,
+            "max": 0.12708474998362362
+          }
+        }
+      },
+      "kb_constraints": [
+        {
+          "id": "c1",
+          "description": "jplug --mandatory--> interface"
+        }
+      ],
+      "ne_constraints": [],
+      "ne_clauses": [],
+      "bg_clauses": [
+        [
+          1
+        ]
+      ],
+      "redundant_constraints": [],
+      "redundant_ne_constraints": [],
+      "statistics": {
+        "n_bias": 295,
+        "n_mss": null,
+        "n_kb": 1,
+        "n_ne": 0
+      },
+      "train_size": {
+        "positive": 17,
+        "negative": 1
+      },
+      "test_size": {
+        "positive": 9,
+        "negative": 1
+      },
+      "n_queries": 22,
+      "convergence_reason": "pool_exhausted",
+      "consistent_with_root": true,
+      "quacq_variant": "v2y",
+      "first_collapse_kb": null,
+      "first_collapse_n_queries": null,
+      "fallback_clauses": [],
+      "quacq_diagnostics": {
+        "quacq_bandaid_drops": 0,
+        "quacq_findc_unconfirmed": 0,
+        "quacq_findc_pick_any": 1,
+        "quacq_findc_no_candidate": 0,
+        "quacq_findc_no_candidate_superset": 0,
+        "quacq_learned_additions": 1,
+        "quacq_findc_collapse": 0,
+        "quacq_findc_no_rejecting": 0,
+        "quacq_collapse_fallbacks": 0,
+        "quacq_findc_unresolved": 0,
+        "quacq_findc_inner_learned": 0,
+        "quacq_findc_inner_collapse": 0,
+        "quacq_empty_scope_appends": 0,
+        "quacq_prune_partial_pruned": 2,
+        "quacq_prune_complete_pruned": 222,
+        "quacq_findc_depth_limit": 0,
+        "quacq_findc_max_depth": 0,
+        "quacq_learned_not_entailed": 0
+      },
+      "evaluation": {
+        "description": {
+          "metrics": {
+            "accuracy": 0.07692307692307693,
+            "precision": 1.0,
+            "recall": 0.07692307692307693,
+            "f1_score": 0.14285714285714288,
+            "specificity": 0.0,
+            "true_positives": 1,
+            "true_negatives": 0,
+            "false_positives": 0,
+            "false_negatives": 12
+          },
+          "tp": [
+            {
+              "id": "c1",
+              "description": "jplug --mandatory--> interface"
+            }
+          ],
+          "fp": [],
+          "fn": [
+            {
+              "id": null,
+              "description": "compiler --or--> ['javac', 'mvc']"
+            },
+            {
+              "id": null,
+              "description": "diagram_builder --mandatory--> uml"
+            },
+            {
+              "id": null,
+              "description": "diagram_builder --optional--> petri_net"
+            },
+            {
+              "id": null,
+              "description": "gui_builder --mandatory--> java"
+            },
+            {
+              "id": null,
+              "description": "gui_builder --optional--> qt"
+            },
+            {
+              "id": null,
+              "description": "gui_builder excludes sdi"
+            },
+            {
+              "id": null,
+              "description": "interface --alternative--> ['sdi', 'mdi']"
+            },
+            {
+              "id": null,
+              "description": "jplug --optional--> compiler"
+            },
+            {
+              "id": null,
+              "description": "jplug --optional--> diagram_builder"
+            },
+            {
+              "id": null,
+              "description": "jplug --optional--> gui_builder"
+            },
+            {
+              "id": null,
+              "description": "jplug --optional--> model_code_synch"
+            },
+            {
+              "id": null,
+              "description": "model_code_synch requires diagram_builder"
+            }
+          ]
+        },
+        "clause": {
+          "metrics": {
+            "accuracy": 0.9311594202898551,
+            "precision": 1.0,
+            "recall": 0.13636363636363635,
+            "f1_score": 0.24000000000000002,
+            "specificity": 1.0,
+            "true_positives": 3,
+            "true_negatives": 254,
+            "false_positives": 0,
+            "false_negatives": 19
+          },
+          "tp": [
+            {
+              "id": "c1",
+              "description": "jplug --mandatory--> interface"
+            }
+          ],
+          "fp": [],
+          "fn": [
+            {
+              "id": null,
+              "description": "[-14, 12]"
+            },
+            {
+              "id": null,
+              "description": "[-13, 12]"
+            },
+            {
+              "id": null,
+              "description": "[-12, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-12, 13]"
+            },
+            {
+              "id": null,
+              "description": "[-11, 9]"
+            },
+            {
+              "id": null,
+              "description": "[-10, 9]"
+            },
+            {
+              "id": null,
+              "description": "[-9, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-9, 10, 11]"
+            },
+            {
+              "id": null,
+              "description": "[-8, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-8, 12]"
+            },
+            {
+              "id": null,
+              "description": "[-7, 5]"
+            },
+            {
+              "id": null,
+              "description": "[-6, 5]"
+            },
+            {
+              "id": null,
+              "description": "[-5, -3]"
+            },
+            {
+              "id": null,
+              "description": "[-5, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-5, 6]"
+            },
+            {
+              "id": null,
+              "description": "[-4, -3]"
+            },
+            {
+              "id": null,
+              "description": "[-4, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-3, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-2, 3, 4]"
+            }
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "accuracy": 0.4090909090909091,
+            "precision": 1.0,
+            "recall": 0.4090909090909091,
+            "f1_score": 0.5806451612903226,
+            "specificity": 0.0,
+            "true_positives": 9,
+            "true_negatives": 0,
+            "false_positives": 0,
+            "false_negatives": 13
+          },
+          "tp": [],
+          "fp": [],
+          "fn": [
+            {
+              "id": null,
+              "description": "[-2, 3, 4]"
+            },
+            {
+              "id": null,
+              "description": "[-4, -3]"
+            },
+            {
+              "id": null,
+              "description": "[-5, 6]"
+            },
+            {
+              "id": null,
+              "description": "[-6, 5]"
+            },
+            {
+              "id": null,
+              "description": "[-7, 5]"
+            },
+            {
+              "id": null,
+              "description": "[-9, 10, 11]"
+            },
+            {
+              "id": null,
+              "description": "[-10, 9]"
+            },
+            {
+              "id": null,
+              "description": "[-11, 9]"
+            },
+            {
+              "id": null,
+              "description": "[-12, 13]"
+            },
+            {
+              "id": null,
+              "description": "[-13, 12]"
+            },
+            {
+              "id": null,
+              "description": "[-14, 12]"
+            },
+            {
+              "id": null,
+              "description": "[-5, -3]"
+            },
+            {
+              "id": null,
+              "description": "[-8, 12]"
+            }
+          ],
+          "standard_precision": {
+            "n_kb_checked": 2,
+            "n_kb_entailed": 2,
+            "n_ct_checked": 22,
+            "n_ct_entailed": 9,
+            "precision": 1.0,
+            "recall": 0.4090909090909091,
+            "f1": 0.5806451612903226
+          },
+          "precision_formula": "std",
+          "scorer_commit": "e2a781348c6312c758ab83f2451dfd50fdb295ed"
+        },
+        "exact_equiv": false
+      }
+    },
+    {
+      "fold_index": 1,
+      "accuracy": 1.0,
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "specificity": 1.0,
+        "true_positives": 9,
+        "true_negatives": 1,
+        "false_positives": 0,
+        "false_negatives": 0
+      },
+      "performance": {
+        "runtime_ms": 120.09608402149752,
+        "consistency_checks": 23,
+        "memory_peak_mb": 0.3853282928466797,
+        "quacq_runtime_ms": 114.29566697916016,
+        "query_generation_runtime_ms": 22.663792071398348,
+        "findscope_runtime_ms": 66.9278759160079,
+        "findc_runtime_ms": 0.7712920196354389,
+        "dis_gen_runtime_ms": 0.37579197669401765,
+        "reduce_runtime_ms": 0.0867500202730298,
+        "solver_time_ms": 38.55300000000014,
+        "is_consistent_calls": 2550,
+        "is_consistent_test_cases_calls": 0,
+        "quacq_calls": 1,
+        "query_generation_calls": 16,
+        "query_generation_consistency_checks": 497,
+        "prune_calls": 18,
+        "prune_is_consistent_calls": 2048,
+        "findscope_calls": 11,
+        "findc_calls": 1,
+        "findc_consistency_checks": 4,
+        "dis_gen_calls": 2,
+        "dis_gen_consistency_checks": 2,
+        "reduce_calls": 1,
+        "redundancy_consistency_checks": 1,
+        "profiler": {
+          "query_generation_consistency_checks": 497,
+          "solver_time": {
+            "count": 2552,
+            "total": 0.03855300000000014,
+            "mean": 1.510697492163015e-05,
+            "min": 2.9999999999752447e-06,
+            "max": 6.0000000000004494e-05,
+            "median": 1.6000000000016e-05,
+            "stddev": 3.395629575526046e-06
+          },
+          "solver_time_accum": 0.03855300000000014,
+          "is_consistent_calls": 2550,
+          "query_generation_runtime": {
+            "count": 16,
+            "total": 0.022663792071398348,
+            "mean": 0.0014164870044623967,
+            "min": 2.9579969123005867e-06,
+            "max": 0.0077118329936638474,
+            "median": 0.0005897290247958153,
+            "stddev": 0.00204409945017099
+          },
+          "query_generation_calls": 16,
+          "paper_consistency_checks": 23,
+          "prune_is_consistent_calls": 2048,
+          "quacq_prune_complete_pruned": 226,
+          "prune_calls": 18,
+          "findscope_calls": 11,
+          "findscope_runtime": {
+            "count": 11,
+            "total": 0.0669278759160079,
+            "mean": 0.006084352356000719,
+            "min": 4.208006430417299e-06,
+            "max": 0.016826874983962625,
+            "median": 0.0039822079706937075,
+            "stddev": 0.007344289096617685
+          },
+          "quacq_prune_partial_pruned": 6,
+          "findc_consistency_checks": 4,
+          "dis_gen_consistency_checks": 2,
+          "dis_gen_calls": 2,
+          "dis_gen_runtime": {
+            "count": 2,
+            "total": 0.00037579197669401765,
+            "mean": 0.00018789598834700882,
+            "min": 0.0001764170010574162,
+            "max": 0.00019937497563660145,
+            "median": 0.00018789598834700882,
+            "stddev": 1.6233739507250265e-05
+          },
+          "quacq_findc_pick_any": 1,
+          "findc_calls": 1,
+          "findc_runtime": {
+            "count": 1,
+            "total": 0.0007712920196354389,
+            "mean": 0.0007712920196354389,
+            "min": 0.0007712920196354389,
+            "max": 0.0007712920196354389
+          },
+          "quacq_learned_additions": 1,
+          "redundancy_consistency_checks": 1,
+          "reduce_calls": 1,
+          "reduce_runtime": {
+            "count": 1,
+            "total": 8.67500202730298e-05,
+            "mean": 8.67500202730298e-05,
+            "min": 8.67500202730298e-05,
+            "max": 8.67500202730298e-05
+          },
+          "quacq_calls": 1,
+          "quacq_runtime": {
+            "count": 1,
+            "total": 0.11429566697916016,
+            "mean": 0.11429566697916016,
+            "min": 0.11429566697916016,
+            "max": 0.11429566697916016
+          },
+          "quacq_total_time": {
+            "count": 1,
+            "total": 0.12009608402149752,
+            "mean": 0.12009608402149752,
+            "min": 0.12009608402149752,
+            "max": 0.12009608402149752
+          }
+        }
+      },
+      "kb_constraints": [
+        {
+          "id": "c1",
+          "description": "jplug --mandatory--> interface"
+        }
+      ],
+      "ne_constraints": [],
+      "ne_clauses": [],
+      "bg_clauses": [
+        [
+          1
+        ]
+      ],
+      "redundant_constraints": [],
+      "redundant_ne_constraints": [],
+      "statistics": {
+        "n_bias": 295,
+        "n_mss": null,
+        "n_kb": 1,
+        "n_ne": 0
+      },
+      "train_size": {
+        "positive": 17,
+        "negative": 1
+      },
+      "test_size": {
+        "positive": 9,
+        "negative": 1
+      },
+      "n_queries": 23,
+      "convergence_reason": "pool_exhausted",
+      "consistent_with_root": true,
+      "quacq_variant": "v2y",
+      "first_collapse_kb": null,
+      "first_collapse_n_queries": null,
+      "fallback_clauses": [],
+      "quacq_diagnostics": {
+        "quacq_bandaid_drops": 0,
+        "quacq_findc_unconfirmed": 0,
+        "quacq_findc_pick_any": 1,
+        "quacq_findc_no_candidate": 0,
+        "quacq_findc_no_candidate_superset": 0,
+        "quacq_learned_additions": 1,
+        "quacq_findc_collapse": 0,
+        "quacq_findc_no_rejecting": 0,
+        "quacq_collapse_fallbacks": 0,
+        "quacq_findc_unresolved": 0,
+        "quacq_findc_inner_learned": 0,
+        "quacq_findc_inner_collapse": 0,
+        "quacq_empty_scope_appends": 0,
+        "quacq_prune_partial_pruned": 6,
+        "quacq_prune_complete_pruned": 226,
+        "quacq_findc_depth_limit": 0,
+        "quacq_findc_max_depth": 0,
+        "quacq_learned_not_entailed": 0
+      },
+      "evaluation": {
+        "description": {
+          "metrics": {
+            "accuracy": 0.07692307692307693,
+            "precision": 1.0,
+            "recall": 0.07692307692307693,
+            "f1_score": 0.14285714285714288,
+            "specificity": 0.0,
+            "true_positives": 1,
+            "true_negatives": 0,
+            "false_positives": 0,
+            "false_negatives": 12
+          },
+          "tp": [
+            {
+              "id": "c1",
+              "description": "jplug --mandatory--> interface"
+            }
+          ],
+          "fp": [],
+          "fn": [
+            {
+              "id": null,
+              "description": "compiler --or--> ['javac', 'mvc']"
+            },
+            {
+              "id": null,
+              "description": "diagram_builder --mandatory--> uml"
+            },
+            {
+              "id": null,
+              "description": "diagram_builder --optional--> petri_net"
+            },
+            {
+              "id": null,
+              "description": "gui_builder --mandatory--> java"
+            },
+            {
+              "id": null,
+              "description": "gui_builder --optional--> qt"
+            },
+            {
+              "id": null,
+              "description": "gui_builder excludes sdi"
+            },
+            {
+              "id": null,
+              "description": "interface --alternative--> ['sdi', 'mdi']"
+            },
+            {
+              "id": null,
+              "description": "jplug --optional--> compiler"
+            },
+            {
+              "id": null,
+              "description": "jplug --optional--> diagram_builder"
+            },
+            {
+              "id": null,
+              "description": "jplug --optional--> gui_builder"
+            },
+            {
+              "id": null,
+              "description": "jplug --optional--> model_code_synch"
+            },
+            {
+              "id": null,
+              "description": "model_code_synch requires diagram_builder"
+            }
+          ]
+        },
+        "clause": {
+          "metrics": {
+            "accuracy": 0.9311594202898551,
+            "precision": 1.0,
+            "recall": 0.13636363636363635,
+            "f1_score": 0.24000000000000002,
+            "specificity": 1.0,
+            "true_positives": 3,
+            "true_negatives": 254,
+            "false_positives": 0,
+            "false_negatives": 19
+          },
+          "tp": [
+            {
+              "id": "c1",
+              "description": "jplug --mandatory--> interface"
+            }
+          ],
+          "fp": [],
+          "fn": [
+            {
+              "id": null,
+              "description": "[-14, 12]"
+            },
+            {
+              "id": null,
+              "description": "[-13, 12]"
+            },
+            {
+              "id": null,
+              "description": "[-12, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-12, 13]"
+            },
+            {
+              "id": null,
+              "description": "[-11, 9]"
+            },
+            {
+              "id": null,
+              "description": "[-10, 9]"
+            },
+            {
+              "id": null,
+              "description": "[-9, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-9, 10, 11]"
+            },
+            {
+              "id": null,
+              "description": "[-8, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-8, 12]"
+            },
+            {
+              "id": null,
+              "description": "[-7, 5]"
+            },
+            {
+              "id": null,
+              "description": "[-6, 5]"
+            },
+            {
+              "id": null,
+              "description": "[-5, -3]"
+            },
+            {
+              "id": null,
+              "description": "[-5, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-5, 6]"
+            },
+            {
+              "id": null,
+              "description": "[-4, -3]"
+            },
+            {
+              "id": null,
+              "description": "[-4, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-3, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-2, 3, 4]"
+            }
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "accuracy": 0.4090909090909091,
+            "precision": 1.0,
+            "recall": 0.4090909090909091,
+            "f1_score": 0.5806451612903226,
+            "specificity": 0.0,
+            "true_positives": 9,
+            "true_negatives": 0,
+            "false_positives": 0,
+            "false_negatives": 13
+          },
+          "tp": [],
+          "fp": [],
+          "fn": [
+            {
+              "id": null,
+              "description": "[-2, 3, 4]"
+            },
+            {
+              "id": null,
+              "description": "[-4, -3]"
+            },
+            {
+              "id": null,
+              "description": "[-5, 6]"
+            },
+            {
+              "id": null,
+              "description": "[-6, 5]"
+            },
+            {
+              "id": null,
+              "description": "[-7, 5]"
+            },
+            {
+              "id": null,
+              "description": "[-9, 10, 11]"
+            },
+            {
+              "id": null,
+              "description": "[-10, 9]"
+            },
+            {
+              "id": null,
+              "description": "[-11, 9]"
+            },
+            {
+              "id": null,
+              "description": "[-12, 13]"
+            },
+            {
+              "id": null,
+              "description": "[-13, 12]"
+            },
+            {
+              "id": null,
+              "description": "[-14, 12]"
+            },
+            {
+              "id": null,
+              "description": "[-5, -3]"
+            },
+            {
+              "id": null,
+              "description": "[-8, 12]"
+            }
+          ],
+          "standard_precision": {
+            "n_kb_checked": 2,
+            "n_kb_entailed": 2,
+            "n_ct_checked": 22,
+            "n_ct_entailed": 9,
+            "precision": 1.0,
+            "recall": 0.4090909090909091,
+            "f1": 0.5806451612903226
+          },
+          "precision_formula": "std",
+          "scorer_commit": "e2a781348c6312c758ab83f2451dfd50fdb295ed"
+        },
+        "exact_equiv": false
+      }
+    },
+    {
+      "fold_index": 2,
+      "accuracy": 1.0,
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "specificity": 0.0,
+        "true_positives": 8,
+        "true_negatives": 0,
+        "false_positives": 0,
+        "false_negatives": 0
+      },
+      "performance": {
+        "runtime_ms": 165.69075000006706,
+        "consistency_checks": 23,
+        "memory_peak_mb": 0.41858482360839844,
+        "quacq_runtime_ms": 160.09883396327496,
+        "query_generation_runtime_ms": 25.986956956330687,
+        "findscope_runtime_ms": 218.2348330388777,
+        "findc_runtime_ms": 1.2509169755503535,
+        "dis_gen_runtime_ms": 0.4228759789839387,
+        "reduce_runtime_ms": 0.10058400221168995,
+        "solver_time_ms": 55.8290000000011,
+        "is_consistent_calls": 3421,
+        "is_consistent_test_cases_calls": 0,
+        "quacq_calls": 1,
+        "query_generation_calls": 16,
+        "query_generation_consistency_checks": 547,
+        "prune_calls": 18,
+        "prune_is_consistent_calls": 2868,
+        "findscope_calls": 11,
+        "findc_calls": 1,
+        "findc_consistency_checks": 5,
+        "dis_gen_calls": 2,
+        "dis_gen_consistency_checks": 2,
+        "reduce_calls": 1,
+        "redundancy_consistency_checks": 1,
+        "profiler": {
+          "query_generation_consistency_checks": 547,
+          "solver_time": {
+            "count": 3423,
+            "total": 0.0558290000000011,
+            "mean": 1.6309962021618785e-05,
+            "min": 2.9999999999752447e-06,
+            "max": 5.1999999999996493e-05,
+            "median": 1.6999999999989246e-05,
+            "stddev": 3.275849424068739e-06
+          },
+          "solver_time_accum": 0.0558290000000011,
+          "is_consistent_calls": 3421,
+          "query_generation_runtime": {
+            "count": 16,
+            "total": 0.025986956956330687,
+            "mean": 0.001624184809770668,
+            "min": 9.816698729991913e-05,
+            "max": 0.006772291962988675,
+            "median": 0.0004665415035560727,
+            "stddev": 0.0019922293224838056
+          },
+          "query_generation_calls": 16,
+          "paper_consistency_checks": 23,
+          "findscope_calls": 11,
+          "findscope_runtime": {
+            "count": 11,
+            "total": 0.2182348330388777,
+            "mean": 0.01983953027626161,
+            "min": 4.250032361596823e-06,
+            "max": 0.054511249996721745,
+            "median": 0.013628792017698288,
+            "stddev": 0.023843792594020998
+          },
+          "prune_is_consistent_calls": 2868,
+          "quacq_prune_partial_pruned": 13,
+          "prune_calls": 18,
+          "findc_consistency_checks": 5,
+          "dis_gen_consistency_checks": 2,
+          "dis_gen_calls": 2,
+          "dis_gen_runtime": {
+            "count": 2,
+            "total": 0.0004228759789839387,
+            "mean": 0.00021143798949196935,
+            "min": 0.00021095899865031242,
+            "max": 0.00021191698033362627,
+            "median": 0.00021143798949196935,
+            "stddev": 6.773953445237246e-07
+          },
+          "quacq_findc_pick_any": 1,
+          "findc_calls": 1,
+          "findc_runtime": {
+            "count": 1,
+            "total": 0.0012509169755503535,
+            "mean": 0.0012509169755503535,
+            "min": 0.0012509169755503535,
+            "max": 0.0012509169755503535
+          },
+          "quacq_learned_additions": 1,
+          "quacq_prune_complete_pruned": 217,
+          "redundancy_consistency_checks": 1,
+          "reduce_calls": 1,
+          "reduce_runtime": {
+            "count": 1,
+            "total": 0.00010058400221168995,
+            "mean": 0.00010058400221168995,
+            "min": 0.00010058400221168995,
+            "max": 0.00010058400221168995
+          },
+          "quacq_calls": 1,
+          "quacq_runtime": {
+            "count": 1,
+            "total": 0.16009883396327496,
+            "mean": 0.16009883396327496,
+            "min": 0.16009883396327496,
+            "max": 0.16009883396327496
+          },
+          "quacq_total_time": {
+            "count": 1,
+            "total": 0.16569075000006706,
+            "mean": 0.16569075000006706,
+            "min": 0.16569075000006706,
+            "max": 0.16569075000006706
+          }
+        }
+      },
+      "kb_constraints": [
+        {
+          "id": "c23",
+          "description": "jplug requires interface"
+        }
+      ],
+      "ne_constraints": [],
+      "ne_clauses": [],
+      "bg_clauses": [
+        [
+          1
+        ]
+      ],
+      "redundant_constraints": [],
+      "redundant_ne_constraints": [],
+      "statistics": {
+        "n_bias": 295,
+        "n_mss": null,
+        "n_kb": 1,
+        "n_ne": 0
+      },
+      "train_size": {
+        "positive": 18,
+        "negative": 2
+      },
+      "test_size": {
+        "positive": 8,
+        "negative": 0
+      },
+      "n_queries": 23,
+      "convergence_reason": "pool_exhausted",
+      "consistent_with_root": true,
+      "quacq_variant": "v2y",
+      "first_collapse_kb": null,
+      "first_collapse_n_queries": null,
+      "fallback_clauses": [],
+      "quacq_diagnostics": {
+        "quacq_bandaid_drops": 0,
+        "quacq_findc_unconfirmed": 0,
+        "quacq_findc_pick_any": 1,
+        "quacq_findc_no_candidate": 0,
+        "quacq_findc_no_candidate_superset": 0,
+        "quacq_learned_additions": 1,
+        "quacq_findc_collapse": 0,
+        "quacq_findc_no_rejecting": 0,
+        "quacq_collapse_fallbacks": 0,
+        "quacq_findc_unresolved": 0,
+        "quacq_findc_inner_learned": 0,
+        "quacq_findc_inner_collapse": 0,
+        "quacq_empty_scope_appends": 0,
+        "quacq_prune_partial_pruned": 13,
+        "quacq_prune_complete_pruned": 217,
+        "quacq_findc_depth_limit": 0,
+        "quacq_findc_max_depth": 0,
+        "quacq_learned_not_entailed": 0
+      },
+      "evaluation": {
+        "description": {
+          "metrics": {
+            "accuracy": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "specificity": 0.0,
+            "true_positives": 0,
+            "true_negatives": 0,
+            "false_positives": 1,
+            "false_negatives": 13
+          },
+          "tp": [],
+          "fp": [
+            {
+              "id": "c23",
+              "description": "jplug requires interface"
+            }
+          ],
+          "fn": [
+            {
+              "id": null,
+              "description": "compiler --or--> ['javac', 'mvc']"
+            },
+            {
+              "id": null,
+              "description": "diagram_builder --mandatory--> uml"
+            },
+            {
+              "id": null,
+              "description": "diagram_builder --optional--> petri_net"
+            },
+            {
+              "id": null,
+              "description": "gui_builder --mandatory--> java"
+            },
+            {
+              "id": null,
+              "description": "gui_builder --optional--> qt"
+            },
+            {
+              "id": null,
+              "description": "gui_builder excludes sdi"
+            },
+            {
+              "id": null,
+              "description": "interface --alternative--> ['sdi', 'mdi']"
+            },
+            {
+              "id": null,
+              "description": "jplug --mandatory--> interface"
+            },
+            {
+              "id": null,
+              "description": "jplug --optional--> compiler"
+            },
+            {
+              "id": null,
+              "description": "jplug --optional--> diagram_builder"
+            },
+            {
+              "id": null,
+              "description": "jplug --optional--> gui_builder"
+            },
+            {
+              "id": null,
+              "description": "jplug --optional--> model_code_synch"
+            },
+            {
+              "id": null,
+              "description": "model_code_synch requires diagram_builder"
+            }
+          ]
+        },
+        "clause": {
+          "metrics": {
+            "accuracy": 0.927536231884058,
+            "precision": 1.0,
+            "recall": 0.09090909090909091,
+            "f1_score": 0.16666666666666669,
+            "specificity": 1.0,
+            "true_positives": 2,
+            "true_negatives": 254,
+            "false_positives": 0,
+            "false_negatives": 20
+          },
+          "tp": [
+            {
+              "id": "c23",
+              "description": "jplug requires interface"
+            }
+          ],
+          "fp": [],
+          "fn": [
+            {
+              "id": null,
+              "description": "[-14, 12]"
+            },
+            {
+              "id": null,
+              "description": "[-13, 12]"
+            },
+            {
+              "id": null,
+              "description": "[-12, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-12, 13]"
+            },
+            {
+              "id": null,
+              "description": "[-11, 9]"
+            },
+            {
+              "id": null,
+              "description": "[-10, 9]"
+            },
+            {
+              "id": null,
+              "description": "[-9, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-9, 10, 11]"
+            },
+            {
+              "id": null,
+              "description": "[-8, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-8, 12]"
+            },
+            {
+              "id": null,
+              "description": "[-7, 5]"
+            },
+            {
+              "id": null,
+              "description": "[-6, 5]"
+            },
+            {
+              "id": null,
+              "description": "[-5, -3]"
+            },
+            {
+              "id": null,
+              "description": "[-5, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-5, 6]"
+            },
+            {
+              "id": null,
+              "description": "[-4, -3]"
+            },
+            {
+              "id": null,
+              "description": "[-4, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-3, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-2, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-2, 3, 4]"
+            }
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "accuracy": 0.4090909090909091,
+            "precision": 1.0,
+            "recall": 0.4090909090909091,
+            "f1_score": 0.5806451612903226,
+            "specificity": 0.0,
+            "true_positives": 9,
+            "true_negatives": 0,
+            "false_positives": 0,
+            "false_negatives": 13
+          },
+          "tp": [],
+          "fp": [],
+          "fn": [
+            {
+              "id": null,
+              "description": "[-2, 3, 4]"
+            },
+            {
+              "id": null,
+              "description": "[-4, -3]"
+            },
+            {
+              "id": null,
+              "description": "[-5, 6]"
+            },
+            {
+              "id": null,
+              "description": "[-6, 5]"
+            },
+            {
+              "id": null,
+              "description": "[-7, 5]"
+            },
+            {
+              "id": null,
+              "description": "[-9, 10, 11]"
+            },
+            {
+              "id": null,
+              "description": "[-10, 9]"
+            },
+            {
+              "id": null,
+              "description": "[-11, 9]"
+            },
+            {
+              "id": null,
+              "description": "[-12, 13]"
+            },
+            {
+              "id": null,
+              "description": "[-13, 12]"
+            },
+            {
+              "id": null,
+              "description": "[-14, 12]"
+            },
+            {
+              "id": null,
+              "description": "[-5, -3]"
+            },
+            {
+              "id": null,
+              "description": "[-8, 12]"
+            }
+          ],
+          "standard_precision": {
+            "n_kb_checked": 1,
+            "n_kb_entailed": 1,
+            "n_ct_checked": 22,
+            "n_ct_entailed": 9,
+            "precision": 1.0,
+            "recall": 0.4090909090909091,
+            "f1": 0.5806451612903226
+          },
+          "precision_formula": "std",
+          "scorer_commit": "e2a781348c6312c758ab83f2451dfd50fdb295ed"
+        },
+        "exact_equiv": false
+      }
+    }
+  ],
+  "performance": {
+    "n_runs": 3,
+    "runtime": {
+      "mean_ms": 137.62386133506274,
+      "std_ms": 24.55652749235641,
+      "min_ms": 120.09608402149752,
+      "max_ms": 165.69075000006706
+    },
+    "consistency_checks": {
+      "mean": 22.666666666666668,
+      "std": 0.5773502691896257,
+      "min": 22,
+      "max": 23
+    },
+    "memory": {
+      "mean_mb": 0.4025185902913411,
+      "max_mb": 0.41858482360839844
+    },
+    "quacq_runtime": {
+      "mean_ms": 131.94850030898428,
+      "std_ms": 24.640021534899432,
+      "min_ms": 114.29566697916016,
+      "max_ms": 160.09883396327496
+    },
+    "query_gen_runtime": {
+      "mean_ms": 24.737554951570928,
+      "std_ms": 1.8084618748526018,
+      "min_ms": 22.663792071398348,
+      "max_ms": 25.986956956330687
+    },
+    "findscope_runtime": {
+      "mean_ms": 114.5258752706771,
+      "std_ms": 89.91539667381375,
+      "min_ms": 58.41491685714573,
+      "max_ms": 218.2348330388777
+    },
+    "findc_runtime": {
+      "mean_ms": 0.9250696748495102,
+      "std_ms": 0.2823402145595868,
+      "min_ms": 0.7530000293627381,
+      "max_ms": 1.2509169755503535
+    },
+    "dis_gen_runtime": {
+      "mean_ms": 0.3921669946673016,
+      "std_ms": 0.026614333755677767,
+      "min_ms": 0.37579197669401765,
+      "max_ms": 0.4228759789839387
+    },
+    "reduce_runtime": {
+      "mean_ms": 0.09130566225697596,
+      "std_ms": 0.008035712237388458,
+      "min_ms": 0.08658296428620815,
+      "max_ms": 0.10058400221168995
+    },
+    "solver_time": {
+      "mean_ms": 45.200333333334044,
+      "std_ms": 9.300715312992896,
+      "min_ms": 38.55300000000014,
+      "max_ms": 55.8290000000011
+    },
+    "is_consistent_calls": {
+      "mean": 2898.3333333333335,
+      "std": 460.9276877486677,
+      "min": 2550,
+      "max": 3421
+    },
+    "is_consistent_test_cases_calls": {
+      "mean": 0,
+      "std": 0.0,
+      "min": 0,
+      "max": 0
+    },
+    "quacq_calls": {
+      "mean": 1,
+      "std": 0.0,
+      "min": 1,
+      "max": 1
+    },
+    "query_gen_calls": {
+      "mean": 15.666666666666666,
+      "std": 0.5773502691896257,
+      "min": 15,
+      "max": 16
+    },
+    "query_gen_checks": {
+      "mean": 537.3333333333334,
+      "std": 36.473734842120756,
+      "min": 497,
+      "max": 568
+    },
+    "prune_calls": {
+      "mean": 17.666666666666668,
+      "std": 0.5773502691896257,
+      "min": 17,
+      "max": 18
+    },
+    "prune_ic_calls": {
+      "mean": 2355.6666666666665,
+      "std": 446.67251239955806,
+      "min": 2048,
+      "max": 2868
+    },
+    "findscope_calls": {
+      "mean": 11,
+      "std": 0.0,
+      "min": 11,
+      "max": 11
+    },
+    "findc_calls": {
+      "mean": 1,
+      "std": 0.0,
+      "min": 1,
+      "max": 1
+    },
+    "findc_checks": {
+      "mean": 4.333333333333333,
+      "std": 0.5773502691896257,
+      "min": 4,
+      "max": 5
+    },
+    "dis_gen_calls": {
+      "mean": 2,
+      "std": 0.0,
+      "min": 2,
+      "max": 2
+    },
+    "dis_gen_checks": {
+      "mean": 2,
+      "std": 0.0,
+      "min": 2,
+      "max": 2
+    },
+    "reduce_calls": {
+      "mean": 1,
+      "std": 0.0,
+      "min": 1,
+      "max": 1
+    },
+    "redundancy_consistency_checks": {
+      "mean": 1,
+      "std": 0.0,
+      "min": 1,
+      "max": 1
+    }
+  },
+  "summary": {
+    "description": {
+      "precision": {
+        "mean": 0.666667,
+        "std": 0.471405
+      },
+      "recall": {
+        "mean": 0.051282,
+        "std": 0.036262
+      },
+      "f1_score": {
+        "mean": 0.095238,
+        "std": 0.067344
+      },
+      "n_precision_defined": 3
+    },
+    "clause": {
+      "precision": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "recall": {
+        "mean": 0.121212,
+        "std": 0.021427
+      },
+      "f1_score": {
+        "mean": 0.215556,
+        "std": 0.03457
+      },
+      "n_precision_defined": 3
+    },
+    "semantic": {
+      "precision": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "recall": {
+        "mean": 0.409091,
+        "std": 0.0
+      },
+      "f1_score": {
+        "mean": 0.580645,
+        "std": 0.0
+      },
+      "n_precision_defined": 3
+    },
+    "exact_equiv": {
+      "attained": 0,
+      "scored": 3
+    },
+    "n_unusable": 0
+  }
+}
