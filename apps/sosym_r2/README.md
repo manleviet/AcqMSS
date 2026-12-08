@@ -12,6 +12,10 @@
 | `quacq_reproduction_gate.py` | Re-runs 8 Round 1 QuAcq folds (KB1-KB4 x example_only/example_first, each with FindC calls) under the `submitted` variant and compares them exactly with `data/results_sosym_r1/interactive` -> `data/results_sosym_r2/findc_port/gate.json` (`--pass baseline` before the FindC port, `--pass post_port` after) |
 | `bias_coverage.py` | Whether a bias covers its target in the sense of QuAcq2's assumption (every target clause except the root is in a bias construct made only of target clauses); the table of the seven KBs |
 | `findc_pattern_check.py` | Where a "no" to a FindC query can come from a target clause outside FindC's candidates and leave only wrong ones; the table and the clause pairs of the seven KBs |
+| `interactive_units.py` | The cells of the iterative-baseline re-run (KB x strategy x mode x QuAcq variant), their run configs and result files |
+| `quacq_sweep.py` | Runs those cells, one fold per process, then scores each KB -> `data/results_sosym_r2/interactive`. Resumes per fold; stops on a flag, on a failure, or when a fold could outlive the machine window |
+| `quacq_soundness.py` | Checks that the target entails every learned constraint and fallback clause of every fold -> `soundness.csv` |
+| `quacq_unit_table.py` | One row per fold -> `units.csv` |
 | `r1_rescore_check.py` | Checks the Round 1 re-score (`data/results_sosym_r2/r1_rescore`) against the feat/conmin-r1 diagnostics copied to its `expected/` -> `rescore_check.{csv,md}` |
 
 ## Columns of `candidates.csv`

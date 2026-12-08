@@ -111,6 +111,9 @@ Example:
         """
     )
     parser.add_argument('-o', '--output-dir', help='Output directory (overrides config)')
+    parser.add_argument(
+        '--no-algorithm-subdir', action='store_true',
+        help="Write into the output directory itself, not its <algorithm>/ subdirectory.")
     parser.add_argument('--debug', action='store_true', help='Enable debug logging')
     parser.add_argument(
         '--folds',
@@ -145,7 +148,7 @@ Example:
     algorithm = eval_config.get('algorithm', 'congen')
     base_dir = Path(args.output_dir or general.get('output_dir', 'data/results'))
     guard_committed_output(base_dir)
-    output_dir = base_dir / algorithm
+    output_dir = base_dir if args.no_algorithm_subdir else base_dir / algorithm
     n_folds = eval_config.get('n_folds', 5)
     solver_name = eval_config.get('solver_name', 'glucose4')
     solver_modes = get_solver_modes(eval_config.get('solver_mode', 'all'))
