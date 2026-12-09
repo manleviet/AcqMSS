@@ -1,0 +1,705 @@
+{
+  "kb1-kb5": {
+    "cabsc_condition": {
+      "folds": 84,
+      "usable_folds": 76,
+      "kb_equivalent_to_bprime_given_bg_and_ne": {
+        "usable": 76,
+        "all": 84
+      },
+      "kb_equivalent_to_bprime_bg_on_the_left_only": {
+        "usable": 76,
+        "all": 84
+      },
+      "folds_with_a_training_positive": 73,
+      "a_equals_bprime_on_those": 73,
+      "bprime_over_kb": {
+        "min": 1.3584070796460177,
+        "max": 18.23076923076923
+      },
+      "semantic_f1_abs_difference": {
+        "median": 0.08446274351601818,
+        "max": 0.5763352324082875
+      }
+    },
+    "order_sensitivity": {
+      "folds": 76,
+      "permutations_per_fold": 20,
+      "folds_whose_score_moved": 69,
+      "max_description_spread": 0.5182,
+      "max_semantic_spread": 0.3842,
+      "desc_over_sem_ratio_median": 2.6941,
+      "desc_over_sem_ratio_n_finite": 68,
+      "folds_with_zero_semantic_spread": 8,
+      "f1_threshold": 0.1,
+      "f1_spread": {
+        "description": {
+          "median": 0.04523452489268677,
+          "max": 0.46356033452807655,
+          "above_threshold": [
+            {
+              "model": "REAL-FM-7_ff",
+              "fold": 0,
+              "spread": 0.3571428571428571
+            },
+            {
+              "model": "REAL-FM-7_ff",
+              "fold": 1,
+              "spread": 0.35129310344827586
+            },
+            {
+              "model": "REAL-FM-7_ff",
+              "fold": 2,
+              "spread": 0.28879310344827586
+            },
+            {
+              "model": "REAL-FM-7_rs_1n",
+              "fold": 0,
+              "spread": 0.4018433179723503
+            },
+            {
+              "model": "REAL-FM-7_rs_1n",
+              "fold": 1,
+              "spread": 0.3849462365591398
+            },
+            {
+              "model": "REAL-FM-7_rs_1n",
+              "fold": 2,
+              "spread": 0.3306451612903226
+            },
+            {
+              "model": "REAL-FM-7_rs_2n",
+              "fold": 0,
+              "spread": 0.35686274509803917
+            },
+            {
+              "model": "REAL-FM-7_rs_2n",
+              "fold": 1,
+              "spread": 0.4331896551724138
+            },
+            {
+              "model": "REAL-FM-7_rs_2n",
+              "fold": 2,
+              "spread": 0.33431085043988273
+            },
+            {
+              "model": "REAL-FM-7_rs_3n",
+              "fold": 0,
+              "spread": 0.46356033452807655
+            },
+            {
+              "model": "REAL-FM-7_rs_3n",
+              "fold": 1,
+              "spread": 0.41714285714285704
+            },
+            {
+              "model": "REAL-FM-7_rs_3n",
+              "fold": 2,
+              "spread": 0.4420289855072463
+            },
+            {
+              "model": "REAL-FM-7_rs_m",
+              "fold": 0,
+              "spread": 0.3654188948306595
+            },
+            {
+              "model": "REAL-FM-7_rs_m",
+              "fold": 1,
+              "spread": 0.335483870967742
+            },
+            {
+              "model": "REAL-FM-7_rs_m",
+              "fold": 2,
+              "spread": 0.41379310344827586
+            },
+            {
+              "model": "arcade-game_2cov",
+              "fold": 2,
+              "spread": 0.10294117647058826
+            },
+            {
+              "model": "arcade-game_ff",
+              "fold": 2,
+              "spread": 0.11438923395445133
+            },
+            {
+              "model": "fqa_2cov",
+              "fold": 0,
+              "spread": 0.15276018948454578
+            },
+            {
+              "model": "fqa_2cov",
+              "fold": 1,
+              "spread": 0.1625627315791942
+            },
+            {
+              "model": "fqa_2cov",
+              "fold": 2,
+              "spread": 0.15533980582524265
+            }
+          ],
+          "others_median": 0.026826315839329817,
+          "others_max": 0.09589451603236443
+        },
+        "clause": {
+          "median": 0.019950959457693873,
+          "max": 0.4140786749482402,
+          "above_threshold": [
+            {
+              "model": "REAL-FM-7_ff",
+              "fold": 0,
+              "spread": 0.13043478260869568
+            },
+            {
+              "model": "REAL-FM-7_ff",
+              "fold": 1,
+              "spread": 0.2885375494071146
+            },
+            {
+              "model": "REAL-FM-7_rs_1n",
+              "fold": 0,
+              "spread": 0.14775510204081643
+            },
+            {
+              "model": "REAL-FM-7_rs_1n",
+              "fold": 1,
+              "spread": 0.3443877551020409
+            },
+            {
+              "model": "REAL-FM-7_rs_1n",
+              "fold": 2,
+              "spread": 0.280141843971631
+            },
+            {
+              "model": "REAL-FM-7_rs_2n",
+              "fold": 0,
+              "spread": 0.19132653061224503
+            },
+            {
+              "model": "REAL-FM-7_rs_2n",
+              "fold": 1,
+              "spread": 0.19227053140096617
+            },
+            {
+              "model": "REAL-FM-7_rs_2n",
+              "fold": 2,
+              "spread": 0.17942176870748305
+            },
+            {
+              "model": "REAL-FM-7_rs_3n",
+              "fold": 0,
+              "spread": 0.19696969696969702
+            },
+            {
+              "model": "REAL-FM-7_rs_3n",
+              "fold": 1,
+              "spread": 0.18604651162790709
+            },
+            {
+              "model": "REAL-FM-7_rs_3n",
+              "fold": 2,
+              "spread": 0.20512820512820507
+            },
+            {
+              "model": "REAL-FM-7_rs_m",
+              "fold": 0,
+              "spread": 0.19020408163265312
+            },
+            {
+              "model": "REAL-FM-7_rs_m",
+              "fold": 1,
+              "spread": 0.31721470019342357
+            },
+            {
+              "model": "REAL-FM-7_rs_m",
+              "fold": 2,
+              "spread": 0.4140786749482402
+            },
+            {
+              "model": "arcade-game_2cov",
+              "fold": 1,
+              "spread": 0.11524228459712338
+            },
+            {
+              "model": "arcade-game_2cov",
+              "fold": 2,
+              "spread": 0.10547639484978533
+            },
+            {
+              "model": "arcade-game_ff",
+              "fold": 2,
+              "spread": 0.1810870670249075
+            },
+            {
+              "model": "arcade-game_rs_m",
+              "fold": 0,
+              "spread": 0.19436553273098345
+            },
+            {
+              "model": "arcade-game_rs_m",
+              "fold": 1,
+              "spread": 0.2002847036493831
+            },
+            {
+              "model": "arcade-game_rs_m",
+              "fold": 2,
+              "spread": 0.19188049322301282
+            }
+          ],
+          "others_median": 0.010587254790125122,
+          "others_max": 0.08784383318544808
+        },
+        "semantic": {
+          "median": 0.008916897098895982,
+          "max": 0.3749697392069839,
+          "above_threshold": [
+            {
+              "model": "REAL-FM-7_ff",
+              "fold": 0,
+              "spread": 0.10492845786963445
+            },
+            {
+              "model": "REAL-FM-7_ff",
+              "fold": 1,
+              "spread": 0.27559894978667554
+            },
+            {
+              "model": "REAL-FM-7_ff",
+              "fold": 2,
+              "spread": 0.10256410256410253
+            },
+            {
+              "model": "REAL-FM-7_rs_m",
+              "fold": 0,
+              "spread": 0.16666666666666663
+            },
+            {
+              "model": "REAL-FM-7_rs_m",
+              "fold": 1,
+              "spread": 0.14855927712667483
+            },
+            {
+              "model": "REAL-FM-7_rs_m",
+              "fold": 2,
+              "spread": 0.3749697392069839
+            },
+            {
+              "model": "arcade-game_2cov",
+              "fold": 1,
+              "spread": 0.16803669160101564
+            },
+            {
+              "model": "arcade-game_2cov",
+              "fold": 2,
+              "spread": 0.11712460063897767
+            },
+            {
+              "model": "arcade-game_ff",
+              "fold": 2,
+              "spread": 0.18859041933913323
+            },
+            {
+              "model": "arcade-game_rs_m",
+              "fold": 0,
+              "spread": 0.21707779886148004
+            },
+            {
+              "model": "arcade-game_rs_m",
+              "fold": 1,
+              "spread": 0.2593494057242347
+            },
+            {
+              "model": "arcade-game_rs_m",
+              "fold": 2,
+              "spread": 0.24049608319271232
+            }
+          ],
+          "others_median": 0.0064109975107287664,
+          "others_max": 0.05167958656330762
+        }
+      },
+      "folds_in_file": 84
+    }
+  },
+  "kb6-kb7": {
+    "cabsc_condition": {
+      "folds": 36,
+      "usable_folds": 30,
+      "kb_equivalent_to_bprime_given_bg_and_ne": {
+        "usable": 30,
+        "all": 36
+      },
+      "kb_equivalent_to_bprime_bg_on_the_left_only": {
+        "usable": 30,
+        "all": 36
+      },
+      "folds_with_a_training_positive": 30,
+      "a_equals_bprime_on_those": 30,
+      "bprime_over_kb": {
+        "min": 1.0554202192448234,
+        "max": 58.20454545454545
+      },
+      "semantic_f1_abs_difference": {
+        "median": 0.105193717615855,
+        "max": 0.6939347390960294
+      }
+    },
+    "order_sensitivity": {
+      "folds": 30,
+      "permutations_per_fold": 20,
+      "folds_whose_score_moved": 30,
+      "max_description_spread": 0.0965,
+      "max_semantic_spread": 0.0333,
+      "desc_over_sem_ratio_median": 3.4131,
+      "desc_over_sem_ratio_n_finite": 30,
+      "folds_with_zero_semantic_spread": 0,
+      "f1_threshold": 0.1,
+      "f1_spread": {
+        "description": {
+          "median": 0.028267539954847765,
+          "max": 0.05496908965117053,
+          "above_threshold": [],
+          "others_median": 0.028267539954847765,
+          "others_max": 0.05496908965117053
+        },
+        "clause": {
+          "median": 0.013372827710344204,
+          "max": 0.0477494952019335,
+          "above_threshold": [],
+          "others_median": 0.013372827710344204,
+          "others_max": 0.0477494952019335
+        },
+        "semantic": {
+          "median": 0.004510283091709033,
+          "max": 0.022312348296309903,
+          "above_threshold": [],
+          "others_median": 0.004510283091709033,
+          "others_max": 0.022312348296309903
+        }
+      },
+      "folds_in_file": 36
+    }
+  },
+  "seven_kbs": {
+    "cabsc_condition": {
+      "folds": 120,
+      "usable_folds": 106,
+      "kb_equivalent_to_bprime_given_bg_and_ne": {
+        "usable": 106,
+        "all": 120
+      },
+      "kb_equivalent_to_bprime_bg_on_the_left_only": {
+        "usable": 106,
+        "all": 120
+      },
+      "folds_with_a_training_positive": 103,
+      "a_equals_bprime_on_those": 103,
+      "bprime_over_kb": {
+        "min": 1.0554202192448234,
+        "max": 58.20454545454545
+      },
+      "semantic_f1_abs_difference": {
+        "median": 0.08595812642057815,
+        "max": 0.6939347390960294
+      }
+    },
+    "order_sensitivity": {
+      "folds": 106,
+      "permutations_per_fold": 20,
+      "folds_whose_score_moved": 99,
+      "max_description_spread": 0.5182,
+      "max_semantic_spread": 0.3842,
+      "desc_over_sem_ratio_median": 2.7604,
+      "desc_over_sem_ratio_n_finite": 98,
+      "folds_with_zero_semantic_spread": 8,
+      "f1_threshold": 0.1,
+      "f1_spread": {
+        "description": {
+          "median": 0.033788895165000915,
+          "max": 0.46356033452807655,
+          "above_threshold": [
+            {
+              "model": "REAL-FM-7_ff",
+              "fold": 0,
+              "spread": 0.3571428571428571
+            },
+            {
+              "model": "REAL-FM-7_ff",
+              "fold": 1,
+              "spread": 0.35129310344827586
+            },
+            {
+              "model": "REAL-FM-7_ff",
+              "fold": 2,
+              "spread": 0.28879310344827586
+            },
+            {
+              "model": "REAL-FM-7_rs_1n",
+              "fold": 0,
+              "spread": 0.4018433179723503
+            },
+            {
+              "model": "REAL-FM-7_rs_1n",
+              "fold": 1,
+              "spread": 0.3849462365591398
+            },
+            {
+              "model": "REAL-FM-7_rs_1n",
+              "fold": 2,
+              "spread": 0.3306451612903226
+            },
+            {
+              "model": "REAL-FM-7_rs_2n",
+              "fold": 0,
+              "spread": 0.35686274509803917
+            },
+            {
+              "model": "REAL-FM-7_rs_2n",
+              "fold": 1,
+              "spread": 0.4331896551724138
+            },
+            {
+              "model": "REAL-FM-7_rs_2n",
+              "fold": 2,
+              "spread": 0.33431085043988273
+            },
+            {
+              "model": "REAL-FM-7_rs_3n",
+              "fold": 0,
+              "spread": 0.46356033452807655
+            },
+            {
+              "model": "REAL-FM-7_rs_3n",
+              "fold": 1,
+              "spread": 0.41714285714285704
+            },
+            {
+              "model": "REAL-FM-7_rs_3n",
+              "fold": 2,
+              "spread": 0.4420289855072463
+            },
+            {
+              "model": "REAL-FM-7_rs_m",
+              "fold": 0,
+              "spread": 0.3654188948306595
+            },
+            {
+              "model": "REAL-FM-7_rs_m",
+              "fold": 1,
+              "spread": 0.335483870967742
+            },
+            {
+              "model": "REAL-FM-7_rs_m",
+              "fold": 2,
+              "spread": 0.41379310344827586
+            },
+            {
+              "model": "arcade-game_2cov",
+              "fold": 2,
+              "spread": 0.10294117647058826
+            },
+            {
+              "model": "arcade-game_ff",
+              "fold": 2,
+              "spread": 0.11438923395445133
+            },
+            {
+              "model": "fqa_2cov",
+              "fold": 0,
+              "spread": 0.15276018948454578
+            },
+            {
+              "model": "fqa_2cov",
+              "fold": 1,
+              "spread": 0.1625627315791942
+            },
+            {
+              "model": "fqa_2cov",
+              "fold": 2,
+              "spread": 0.15533980582524265
+            }
+          ],
+          "others_median": 0.027825316838330783,
+          "others_max": 0.09589451603236443
+        },
+        "clause": {
+          "median": 0.015638461340596987,
+          "max": 0.4140786749482402,
+          "above_threshold": [
+            {
+              "model": "REAL-FM-7_ff",
+              "fold": 0,
+              "spread": 0.13043478260869568
+            },
+            {
+              "model": "REAL-FM-7_ff",
+              "fold": 1,
+              "spread": 0.2885375494071146
+            },
+            {
+              "model": "REAL-FM-7_rs_1n",
+              "fold": 0,
+              "spread": 0.14775510204081643
+            },
+            {
+              "model": "REAL-FM-7_rs_1n",
+              "fold": 1,
+              "spread": 0.3443877551020409
+            },
+            {
+              "model": "REAL-FM-7_rs_1n",
+              "fold": 2,
+              "spread": 0.280141843971631
+            },
+            {
+              "model": "REAL-FM-7_rs_2n",
+              "fold": 0,
+              "spread": 0.19132653061224503
+            },
+            {
+              "model": "REAL-FM-7_rs_2n",
+              "fold": 1,
+              "spread": 0.19227053140096617
+            },
+            {
+              "model": "REAL-FM-7_rs_2n",
+              "fold": 2,
+              "spread": 0.17942176870748305
+            },
+            {
+              "model": "REAL-FM-7_rs_3n",
+              "fold": 0,
+              "spread": 0.19696969696969702
+            },
+            {
+              "model": "REAL-FM-7_rs_3n",
+              "fold": 1,
+              "spread": 0.18604651162790709
+            },
+            {
+              "model": "REAL-FM-7_rs_3n",
+              "fold": 2,
+              "spread": 0.20512820512820507
+            },
+            {
+              "model": "REAL-FM-7_rs_m",
+              "fold": 0,
+              "spread": 0.19020408163265312
+            },
+            {
+              "model": "REAL-FM-7_rs_m",
+              "fold": 1,
+              "spread": 0.31721470019342357
+            },
+            {
+              "model": "REAL-FM-7_rs_m",
+              "fold": 2,
+              "spread": 0.4140786749482402
+            },
+            {
+              "model": "arcade-game_2cov",
+              "fold": 1,
+              "spread": 0.11524228459712338
+            },
+            {
+              "model": "arcade-game_2cov",
+              "fold": 2,
+              "spread": 0.10547639484978533
+            },
+            {
+              "model": "arcade-game_ff",
+              "fold": 2,
+              "spread": 0.1810870670249075
+            },
+            {
+              "model": "arcade-game_rs_m",
+              "fold": 0,
+              "spread": 0.19436553273098345
+            },
+            {
+              "model": "arcade-game_rs_m",
+              "fold": 1,
+              "spread": 0.2002847036493831
+            },
+            {
+              "model": "arcade-game_rs_m",
+              "fold": 2,
+              "spread": 0.19188049322301282
+            }
+          ],
+          "others_median": 0.01234261147482868,
+          "others_max": 0.08784383318544808
+        },
+        "semantic": {
+          "median": 0.006849637657795171,
+          "max": 0.3749697392069839,
+          "above_threshold": [
+            {
+              "model": "REAL-FM-7_ff",
+              "fold": 0,
+              "spread": 0.10492845786963445
+            },
+            {
+              "model": "REAL-FM-7_ff",
+              "fold": 1,
+              "spread": 0.27559894978667554
+            },
+            {
+              "model": "REAL-FM-7_ff",
+              "fold": 2,
+              "spread": 0.10256410256410253
+            },
+            {
+              "model": "REAL-FM-7_rs_m",
+              "fold": 0,
+              "spread": 0.16666666666666663
+            },
+            {
+              "model": "REAL-FM-7_rs_m",
+              "fold": 1,
+              "spread": 0.14855927712667483
+            },
+            {
+              "model": "REAL-FM-7_rs_m",
+              "fold": 2,
+              "spread": 0.3749697392069839
+            },
+            {
+              "model": "arcade-game_2cov",
+              "fold": 1,
+              "spread": 0.16803669160101564
+            },
+            {
+              "model": "arcade-game_2cov",
+              "fold": 2,
+              "spread": 0.11712460063897767
+            },
+            {
+              "model": "arcade-game_ff",
+              "fold": 2,
+              "spread": 0.18859041933913323
+            },
+            {
+              "model": "arcade-game_rs_m",
+              "fold": 0,
+              "spread": 0.21707779886148004
+            },
+            {
+              "model": "arcade-game_rs_m",
+              "fold": 1,
+              "spread": 0.2593494057242347
+            },
+            {
+              "model": "arcade-game_rs_m",
+              "fold": 2,
+              "spread": 0.24049608319271232
+            }
+          ],
+          "others_median": 0.005958014271945311,
+          "others_max": 0.05167958656330762
+        }
+      },
+      "folds_in_file": 120
+    }
+  }
+}
