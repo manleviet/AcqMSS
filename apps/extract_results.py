@@ -20,6 +20,8 @@ import sys
 import tomllib
 from pathlib import Path
 
+import numpy as np
+
 from conacq.atomic_io import write_text_atomic
 from apps._harness import build_parser, load_config, setup_logging
 from dataclasses import dataclass, field
@@ -250,6 +252,27 @@ def parse_filename(filename: str) -> Optional[Tuple[str, str, str, str]]:
     return None
 
 
+def fold_aggregates(folds: list) -> tuple:
+    """(mean accuracy, sample SD of accuracy, mean |MSS|, mean |KB|) over ``folds``.
+
+    The run stores these four aggregates over every fold. load_cv_result recomputes
+    them over the usable folds only where a fold is unusable; on folds that are all
+    usable this returns the stored values exactly (tests/test_semantic_precision_readers.py).
+    """
+    # sum/len and numpy's sample SD, as the run computes them: statistics.mean and
+    # statistics.stdev differ from the stored values in the last bit on a third of
+    # the Round 1 cells, which would make a recomputed cell disagree with itself.
+    accs = [f['accuracy'] for f in folds if f.get('accuracy') is not None]
+    mean_accuracy = sum(accs) / len(accs) if accs else None
+    std_accuracy = (float(np.std(accs, ddof=1)) if len(accs) > 1 else 0.0) if accs else None
+
+    def _stat_mean(key: str) -> Optional[float]:
+        vals = [(f.get('statistics') or {}).get(key) for f in folds]
+        vals = [v for v in vals if v is not None]
+        return statistics.mean(vals) if vals else None
+    return mean_accuracy, std_accuracy, _stat_mean('n_mss'), _stat_mean('n_kb')
+
+
 def load_cv_result(filepath: Path) -> Optional[CVResult]:
     """Load CV result from JSON file."""
     parsed = parse_filename(filepath.name)
@@ -381,15 +404,7 @@ def load_cv_result(filepath: Path) -> Optional[CVResult]:
     n_mss_mean = kb_size.get('n_mss_mean') or 0
     n_kb_mean = kb_size.get('n_kb_mean', 0)
     if n_unusable:
-        accs = [f['accuracy'] for f in quality_folds if f.get('accuracy') is not None]
-        mean_accuracy = statistics.mean(accs) if accs else None
-        std_accuracy = (statistics.stdev(accs) if len(accs) > 1 else 0.0) if accs else None
-
-        def _stat_mean(key: str) -> Optional[float]:
-            vals = [(f.get('statistics') or {}).get(key) for f in quality_folds]
-            vals = [v for v in vals if v is not None]
-            return statistics.mean(vals) if vals else None
-        n_mss_mean, n_kb_mean = _stat_mean('n_mss'), _stat_mean('n_kb')
+        mean_accuracy, std_accuracy, n_mss_mean, n_kb_mean = fold_aggregates(quality_folds)
 
     def _count(value: Optional[float]) -> Optional[int]:
         return None if value is None else round(value)

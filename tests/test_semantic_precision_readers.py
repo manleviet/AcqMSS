@@ -320,3 +320,78 @@ def test_cabsc_condition_reads_an_undefined_precision_as_f1_zero(tmp_path):
     seen = _cabsc(tmp_path, rows, [usable_fold(0, 0.5)])
     want = cabsc.half_up(_f1(0.25, 1.0), 3)
     assert seen['semantic F1 difference at its largest, as printed'] == want
+
+
+# ------------------------------------------- recompute only where a fold is unusable
+def _committed_cells():
+    """Every committed CV result whose folds are all usable and scored."""
+    out = []
+    for p in sorted({*REPO.glob('data/results_sosym_r1/**/*_cv_incremental*.json'),
+                     *REPO.glob('data/results_sosym_r2/**/*_cv_incremental*.json')}):
+        try:
+            d = json.loads(p.read_text())
+        except ValueError:
+            continue
+        fs = d.get('folds') or []
+        if fs and all(f.get('evaluation') is not None and er.usable(f) for f in fs):
+            out.append((p.relative_to(REPO), d))
+    return out
+
+
+def test_recomputing_a_cell_without_unusable_folds_gives_the_stored_values():
+    """extract_results recomputes accuracy, its SD and |MSS| only where a cell has an
+    unusable fold. The rule is sound only if the recompute is the run's own formula:
+    on cells with no unusable fold it must give the stored values bit for bit, so a
+    recomputed cell and a stored one are never on different bases."""
+    cells = _committed_cells()
+    assert len(cells) > 200
+    off = []
+    for path, d in cells:
+        acc, sd, mss, _kb = er.fold_aggregates(d['folds'])
+        stored = ((d.get('performance') or {}).get('kb_size') or {})
+        for name, got, want in (('mean_accuracy', acc, d.get('mean_accuracy')),
+                                ('std_accuracy', sd, d.get('std_accuracy')),
+                                ('n_mss_mean', mss, stored.get('n_mss_mean'))):
+            if want is not None and got != want:
+                off.append(f'{path} {name}: {got!r} != {want!r}')
+    assert off == []
+
+
+@pytest.mark.xfail(strict=True, reason=(
+    "the stored performance.kb_size.n_kb_mean is not the mean of the folds' n_kb on 38 "
+    "committed ConGen cells (19 Round 1 + 19 Round 2; +1 on most, +2/3 on some), while "
+    "the paper's |KB| is the fold mean of len(kb_constraints). Which value "
+    "extract_results should print is open; strict, so this goes red once they agree."))
+def test_recomputed_kb_size_equals_the_stored_aggregate():
+    off = []
+    for path, d in _committed_cells():
+        want = ((d.get('performance') or {}).get('kb_size') or {}).get('n_kb_mean')
+        got = er.fold_aggregates(d['folds'])[3]
+        if want is not None and got != want:
+            off.append(str(path))
+    assert off == []
+
+
+# ------------------------------------------------ check_paper_numbers, section 4
+def test_check_paper_numbers_leaves_unusable_folds_out_of_the_accuracy_comparison(tmp_path):
+    """Section 4 compares each cell's mean accuracy with the accept-everything share.
+    An unusable fold is left out of both means and counted. Here the usable fold is
+    above the baseline (0.9 vs 0.5) and the unusable one far below (0.0 vs 0.9), so
+    reading it would put the cell below the baseline."""
+    import subprocess
+
+    def fold(i, acc, pos, neg, unusable):
+        return {'fold_index': i, 'accuracy': acc,
+                'test_size': {'positive': pos, 'negative': neg},
+                'evaluation': dict(UNUSABLE_EVALUATION) if unusable else {}}
+    write(tmp_path / 'congen' / 'X_rs_1n_cv_incremental.json',
+          {'folds': [fold(0, 0.9, 5, 5, False), fold(1, 0.0, 9, 1, True)]})
+    out = subprocess.run(
+        [sys.executable, str(REPO / 'apps' / 'sosym_r1' / 'check_paper_numbers.py'),
+         '--tree', str(tmp_path)],
+        cwd=REPO, capture_output=True, text=True,
+        env={**__import__('os').environ, 'PYTHONPATH': str(REPO)}).stdout
+    line = next(ln for ln in out.splitlines()
+                if 'below the accept-everything baseline' in ln)
+    assert 'got 0,' in line
+    assert '1 unusable fold(s) left out of the accuracy comparison' in out

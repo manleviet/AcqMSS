@@ -67,6 +67,11 @@ def check(name: str, got, want, tol: float | None = None) -> None:
         failures.append(name)
 
 
+def _usable(fold: dict) -> bool:
+    """False for a fold the root-consistency gate flagged (``evaluation.usable``)."""
+    return (fold.get('evaluation') or {}).get('usable') is not False
+
+
 def semantic(fold: dict) -> dict:
     """The semantic metrics block.
 
@@ -280,10 +285,17 @@ check('   ... folds checked', acc_folds > 80, True)
 # predicted consequence of maximality -- a maximal satisfiable subset keeps every
 # constraint the examples do not rule out, so it rejects configurations a permissive
 # model would accept -- and softening it would be hiding the thing the design implies.
+#
+# Accuracy is a quality mean, so a fold the root-consistency gate flagged is left out
+# and counted, as for the three tiers; the accept-everything share is taken over the
+# same folds, so each cell compares like with like. Round 1 trees carry no flag.
 below_trivial = 0
+below_trivial_unusable = 0
 for f in sorted(glob.glob(str(R1 / '*_cv_incremental.json'))):
     d = json.load(open(f))
     fs = d.get('folds') or []
+    below_trivial_unusable += sum(1 for x in fs if not _usable(x))
+    fs = [x for x in fs if _usable(x)]
     accs = [x['accuracy'] for x in fs if x.get('accuracy') is not None]
     shares = [x['test_size']['positive'] / (x['test_size']['positive'] + x['test_size']['negative'])
               for x in fs if x.get('test_size')
@@ -291,6 +303,9 @@ for f in sorted(glob.glob(str(R1 / '*_cv_incremental.json'))):
     if accs and shares and statistics.mean(accs) < statistics.mean(shares):
         below_trivial += 1
 check('cells where ConGen is below the accept-everything baseline', below_trivial, 20)
+if below_trivial_unusable:
+    print(f'  note: {below_trivial_unusable} unusable fold(s) left out of the accuracy '
+          f'comparison above')
 
 # ---------------------------------------------------------------------------
 # 5. Fold agreement, reported as a STABILITY statistic and never as a score.

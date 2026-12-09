@@ -72,6 +72,11 @@ def _genne(fold: dict) -> int:
 
 
 def _recall(folds: list[dict]) -> float:
+    # Every fold, unusable ones included, on purpose. This module describes the
+    # preprocessing (what negative-example minimization does to the examples a run
+    # starts from), not the theory a run delivered, so the root-consistency gate that
+    # leaves a delivered theory out of quality means does not apply here. It reads
+    # only the Round 1 trees, which carry no usable flag.
     return statistics.mean(f['evaluation']['semantic']['metrics']['recall'] for f in folds)
 
 
