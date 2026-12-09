@@ -2,6 +2,21 @@
 
 Plan: [phase 7](../phase-07-daytime-tables-gates-artifact.md). Items are reported in the order they were done (1, 3, 2, 5, 4, 6).
 
+**Outcome.** All six items are done and committed, finishing at 14:05, ahead of the 16:10 stop. No timed fold, `conacq/` change or frozen module was involved. The full suite gives 682 passed and 1 skipped (the known t9 skip), with no red test: the baseline was 643 and 1, and the 39 added tests are all new.
+
+Two results need a decision on wording, not on code:
+- **Claim 1b reverses under v2y.** Iterative QuAcq with the oracle beats ConGen on 23 of 23 cells (item 5).
+- **Claim 2 cannot exceed n = 3.** The four 2-COV ConGen cells are wholly unusable.
+
+| Item | Commits |
+|---|---|
+| 1 C9 sampler | `150f939` |
+| 3 precision readers | `f5f30ef` |
+| 2 model summary | `8d164e2`, `3864cad` |
+| 5 significance | `d8d5ebd`, `c78f2c4` |
+| 4 layout A | `188ff5d`, `a81da96` |
+| 6 keep-list | `2a4772b` |
+
 ## 1. Rd2-R3-C9: features fixed by the sampler
 
 ### The rule in the code
@@ -58,3 +73,148 @@ KB5 FF was not replayed (10n = 8,540 example budget, too long for this window).
 - **Negative examples:** no feature is fixed; they are random complete assignments rejected by the model.
 
 How the article phrases this is Viet-Man's decision. The current sentence ("fixing a random subset of the features to random values and letting the oracle complete the assignment") is true of the code path, but not of most RS positives.
+
+## 3. Semantic-precision readers
+Commit `f5f30ef`. Five readers were unsafe and three were already safe.
+
+| Script | Before | Now |
+|---|---|---|
+| `apps/extract_results.py` | an unusable fold entered accuracy and the tier means; None precision crashed a format string | quality means over usable folds only, None left out, both counted, `--` where nothing is left; a table of excluded folds prints only when a count is nonzero |
+| `revision_headline_claims.py` | `KeyError: 'semantic'`; `TypeError` in `statistics.mean` | usable folds only, None left out and counted |
+| `revision_minimal_review.py` | `KeyError: 'description'`; `TypeError` | cost reads keep every fold, quality reads use usable folds |
+| `revision_order_and_working_example.py` | `f1(None, r)` raised `TypeError` | `f1` returns 0.0 (the empty-KB rule); unusable rows and folds left out |
+| `revision_cabsc_condition.py` | the \|B'\| and \|KB\| means included an unusable fold; `f1` `TypeError` | same fixes; equivalence still counts every fold |
+| `check_paper_tables.py`, `check_paper_numbers.py`, `revision_ne_minimization.py` | already safe for precision | unchanged |
+
+- **Tests:** `tests/test_semantic_precision_readers.py`, 13 tests, each failing on the old code with the error above.
+- **Round 1 unchanged, byte for byte:** extract_results on `data/results_sosym_r1` and on `data/results/congen` (the t9 tree), `check_paper_numbers.py` (491 numbers), `check_paper_tables.py`, and the 371-assertion revision mutation gate (62 min a run).
+- **`run_compare.py` (read, not changed):** no unsafe reader. Its three precision reads go through `_fmt_rate`, which prints `—` for None (`:63`, used at `:109`, `:420` and in the summary log), and `compute_summary` (`:190-203`) skips unusable folds, leaves None precision out and records `n_precision_defined`. So the planned post-sweep fix is not needed. One nit: `m.get('recall', 0.0)` at `:197` defaults a missing key, never a None.
+- **Left as they are (not precision readers):**
+  - `revision_ne_minimization._recall` raises on an unusable fold instead of leaving it out; it reads only Round 1 trees, which carry no flag.
+  - `check_paper_numbers.py` section 4 would count unusable folds in accuracy if `--tree` pointed at an R2 tree.
+
+## 2. Model summary table
+Commits `8d164e2` (code and tests) and `3864cad` (table).
+
+- **Generator:** `apps/sosym_r2/paper_tables/model_summary.py`, run as `python -m apps.sosym_r2.paper_tables.model_summary`. It writes `data/results_sosym_r2/tables/paper/tab_fm_summary.{tex,md}`.
+- **Source of each value:** the committed `data/results_sosym_r2/candidates/candidates.csv`. One row per KB:
+  - KB1 to KB5: role `evaluated`, `source_path` `data/fms/<stem>.uvl`;
+  - KB6 and KB7: role `candidate`, identified by their SoftVarE benchmark path.
+- **Cross-checks:** #features and |B| are checked against the bias statistics the runs used (`data/bias`, `data/results_sosym_r2/inputs/bias`), and |C_tau| against the count from the UVL. A mismatch raises `Mismatch` and no cell is written; a test tampers with a copy of `fqa-bias-stats.txt` to prove it.
+- **Columns:** #features, |C_tau|, |B|, constraints outside the bias, domain (kept, decision 3), and source. For KB6 and KB7 the domain is the benchmark's own domain folder ("systems software", "finance"). The sources are UVLHub for KB1 to KB5 and S.P.L.O.T. (SoftVarE) for KB6 and KB7, as `data/fms/SOURCES.md` states.
+
+| KB | #features | \|C_tau\| | \|B\| | outside the bias | domain | source |
+|---|---:|---:|---:|---:|---|---|
+| KB1 (REAL-FM-7) | 14 | 13 | 295 | 0 | IDE plugins | UVLHub |
+| KB2 (FQA) | 179 | 102 | 459 | 0 | quality attributes | UVLHub |
+| KB3 (Arcade) | 65 | 70 | 1,755 | 0 | arcade game SPL | UVLHub |
+| KB4 (REAL-FM-4) | 291 | 219 | 2,079 | 1 | e-shop | UVLHub |
+| KB5 (BusyBox) | 854 | 905 | 6,635 | 9 | embedded Unix tool suite | UVLHub |
+| KB6 (Ubuntu) | 267 | 265 | 10,820 | 19 | systems software | S.P.L.O.T. (SoftVarE) |
+| KB7 (Decisional) | 142 | 114 | 13,732 | 0 | finance | S.P.L.O.T. (SoftVarE) |
+
+KB1 to KB5 equal Round 1's `tab_fm_summary.tex`; KB6 and KB7 match decision D8.
+
+## 5. Significance tests on seven KBs (dry run)
+Commits `d8d5ebd` (code, tests and `tree.py`, the resolver it reads) and `c78f2c4` (dry run).
+
+- **Script:** `apps/sosym_r1/significance_tests.py` gains a cell resolver.
+  - With none, it reads one tree as before. Round 1's output is byte-identical to `data/results_sosym_r1/tables/significance.md`, and the same holds on `r1_rescore`.
+  - `check_paper_numbers.py` (491 numbers) and `check_paper_tables.py` still pass.
+- **Seven-KB resolver (`--seven-kb`):**
+  - It reads the same files as the tables (`SevenKBTree`, v2y).
+  - A cell counts only when its unit is done and scored. Pending and not-run cells are excluded and named per claim.
+  - Unusable folds are left out explicitly and counted.
+- **Tests:** `tests/test_significance_seven_kbs.py`, 6 tests, all red before the change.
+- **Dry run:** `data/results_sosym_r2/tables/significance_dry_run.txt`, headed DRY RUN.
+
+| Claim | n | median Δ | wins | p (floor) | Holm | Note |
+|---|---:|---:|---:|---|---|---|
+| 1a ConGen > iterative, no oracle | 23 | +0.748 | 23/23 | 2.4e-7 (floor) | reject | |
+| **1b ConGen > iterative, with oracle** | 23 | **−0.162** | **0/23** | 2.4e-7 (floor) | reject | **opposite direction** |
+| 3 semantic tier > description tier | 36 | +0.311 | 36/36 | 2.9e-11 (floor) | reject | |
+| 5 oracle helps the baseline | 24 | +0.906 | 24/24 | 1.2e-7 | reject | one tie: exact test flagged invalid |
+| 2 2-COV > random sampling | 3 | +0.043 | 2/3 | 0.75 (floor 0.25) | not tested | untestable at n = 3 |
+
+**Two findings for Viet-Man:**
+- **Claim 1b reverses under v2y.**
+  - With the faithful FindC, example-first QuAcq beats ConGen on every one of the 23 KB1 to KB4 cells; on KB4, for example, it reaches semantic F1 0.999 with about 4,600 queries.
+  - In Round 1 (the submitted QuAcq), ConGen won 27 of 28.
+  - The files are read before the one-pass re-score, and the scoring decision (delivered theory with its fallback clauses) applies to them.
+  - This changes the article's comparison claim; the wording is Viet-Man's decision.
+- **Claim 2 stays at n = 3 after the sweep.** The 2-COV ConGen cells of KB1, KB5, KB6 and KB7 have all three folds unusable. Only the ConGen cells, not the sweep, could raise this n.
+
+## 4. Layout A generator
+Commits `188ff5d` (code and tests) and `a81da96` (provisional fragments and `PROVENANCE.json`).
+
+- **Package:** `apps/sosym_r2/paper_tables/`, run as `python -m apps.sosym_r2.paper_tables [--variant v2y]`. Its modules:
+  - `vocabulary.py`: the seven KBs, their sources, and the main variant (v2y);
+  - `tree.py`: `SevenKBTree`, one resolver per kind of result;
+  - `model_summary.py`;
+  - `fragments.py`: the layout A builders;
+  - `__main__.py`: writes the fragments and `PROVENANCE.json`.
+- **Unit status:**
+  - A unit is `done` only when its file has three folds and every fold is scored.
+  - A finished but unscored unit (BusyBox RS(n) example-only today, flagged by the significance work) is `pending`.
+- **Fragments**, written to `data/results_sosym_r2/tables/paper/`:
+  - Main text:
+    - simple tables: `fm_summary`, `accuracy_all` and `runtime_comparison`, with seven KB columns;
+    - transposed tables, with KBs as rows: `example_sizes`, `kb_size`, `iterative_accuracy`, `iterative_semantic`;
+    - the new `strategy_summary`.
+  - Appendix: `AcqMssruntime`, `comparison_strategies` and `rule_learners`. In `rule_learners`, KB7 RS(n) is printed as "RS($n$) (1 of 3 folds)".
+  - Sensitivity: `iterative_sensitivity`, with v2y and v2, each with its delivered theory and its first-collapse snapshot, on KB4, KB5 and KB6. No significance claim reads it.
+- **Strategy summary (decision 1):**
+  - Columns: ConGen acc., semantic P, R and F1, example-only F1, example-first F1, example-first q, usable folds (summed over the KBs) and the number of contributing KBs.
+  - Each value is the mean over KBs of the per-KB fold mean, over usable folds.
+  - A pending KB makes the cell `pending`. Today every iterative column is pending, because KB5 to KB7 are not finished.
+- **Three absences:** `n/a` (not run), `--` (undefined) and `pending`. None is ever printed as 0.
+- **Provenance:** `PROVENANCE.json` gives `status: provisional`, the 32 pending units, every source, and the note "iterative cells are read before the one-pass re-score".
+- **Tests:** `tests/test_paper_tables_r2.py`, 10 tests (the 4 model-summary tests live in `tests/test_model_summary_r2.py`, so item 2 commits on its own).
+  - KB1 to KB5 of `example_sizes` and `kb_size`, and the ConGen rows of the two iterative tables, equal the re-scored Round 1 fragments, read across the transposition.
+  - A pending unit renders `pending` and makes its summary column pending.
+  - BusyBox RS(2n) and RS(3n) render `n/a`.
+  - A summary value is the mean of the per-KB means, and unusable folds are counted.
+  - A finished but unscored unit is pending.
+- **Mutation check:** the layout A tests were written after the code. Five mutations were each made by hand and each caught by a failing test:
+  - pending rendered as 0.000;
+  - the summary taking a partial mean;
+  - `kb_size` printing the wrong statistic;
+  - unusable folds counted as usable;
+  - unscored units counted as done.
+- **Cross-check:** the v2y cells of the main tables equal the v2y delivered rows of `units.csv` (KB4: 0.999 and 0.050).
+
+## 6. R2 keep-list
+Commit `2a4772b`.
+
+- **`release/check_keep_list.py <target|path>`** runs in `carve.sh` step 1, after the existing directory-prefix check. It fails on:
+  - an entry that matches no tracked file;
+  - a kept `.py` file that imports a repository module the list does not keep. Imports are read with `ast`; an import that one of the target's own patches removes is not counted, because carve applies the patches.
+- **At HEAD, `sosym-r1` now fails,** as planned. Its six dead entries are the four files deleted in `3163d3f`, plus `conacq/config/` and `conacq/fm/`. It also has four missing imports that Round 1 never had: `conacq/eval/theory_consistency.py` (from `run_compare` and `cross_validation`), `apps/phase_log.py` (from `run_cv`), and `apps/sosym_r2/` (from `significance_tests`). `sosym-r1` is re-carved from `101b73b`, where neither problem exists.
+- **`release/sosym-r2/keep-list`** is derived from Round 1's, and its header states every difference:
+  - the six dead entries are dropped;
+  - added: `conacq/eval/theory_consistency.py`, `apps/phase_log.py`, `apps/sosym_r2/` file by file, the `apps/sosym_r2/paper_tables/` package (a justified prefix), `data/results_sosym_r2/` (a justified prefix) and 23 Round 2 test files;
+  - not added, with the reason written in the list: `tests/test_quacq_faithful_findc.py`, which imports the ConMin evaluator, and `tests/test_release_keep_list.py`, because `release/` never ships.
+- **`release/sosym-r2/patches/`** is a copy of Round 1's 40 patches. The check reads them only for the imports they remove.
+  - Five of them no longer apply at the current tree: `drop-conmin-cross-validation`, `drop-conmin-cv-dispatch`, `prose-adr-0017`, `prose-check-paper-numbers` and `repoint-t9-pins-and-drop-unshipped-adr-citation`.
+  - They are refreshed when this target is carved (A8). Until then a carve stops at step 3.
+- **Not done, as instructed:** no carve and no tag. `carve.sh`'s example/fold filter still reads only `data/results_sosym_r1`, and it must learn `data/results_sosym_r2/inputs` at A8.
+- **Tests:** `tests/test_release_keep_list.py`, 6 tests, red before the change.
+
+## Verification
+- **Full suite:** `PYTHONPATH=. uv run --no-sync pytest tests/` gives 682 passed and 1 skipped in 6 min 3 s, on `2a4772b`. The environment is the same as the baseline's (643 passed and 1 skipped on `150f939`), and the red set is empty before and after.
+- **New tests:** each was red before its change. Items 2 and 4 were tested after the code was written; for them a mutation check stood in for red-first (item 4 above).
+- **Round 1 outputs:** byte-identical for `significance.md`, extract_results (two trees), `check_paper_numbers` (491), `check_paper_tables`, and the 371-assertion mutation gate.
+- **IDE lint (PyCharm `lint_files`) on every changed file:**
+  - It found no error that the change introduced.
+  - I fixed the two unused imports it found in new code.
+  - Still flagged:
+    - unresolved-import errors in tests that put `apps/sosym_r1` or `release/` on `sys.path`, the same pattern the existing Round 1 tests use;
+    - type-inference warnings;
+    - `import argparse` and `import tomllib` unused in `extract_results.py`, both there before this phase.
+
+## Unresolved questions
+1. How should the article word claim 1b, now that v2y reverses it? And does Round 1's "ConGen beats the iterative baseline with oracle access" survive in any form?
+2. Should claim 2 be dropped, or reported descriptively at n = 3? The sweep cannot raise its n.
+3. Should `revision_ne_minimization._recall` and the accuracy reads of `check_paper_numbers` section 4 also leave out and count unusable folds? Neither reads precision, so both were left as they are.
+4. `extract_results` replaces the stored accuracy and |KB| aggregates only when a cell has an unusable fold, which keeps Round 1 byte-identical. Is that acceptable, or should it always recompute?
+5. `tests/test_quacq_faithful_findc.py` is out of the R2 artifact because it needs the ConMin evaluator. Should it be moved onto the shipped runner at A8, or stay out?

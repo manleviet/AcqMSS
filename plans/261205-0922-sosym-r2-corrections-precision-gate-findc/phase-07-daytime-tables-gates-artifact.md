@@ -1,7 +1,7 @@
 ---
 phase: 7
 title: "Phase 7: Daytime untimed work: C9, model table, precision readers, layout A, significance, R2 keep-list"
-status: in-progress
+status: completed
 priority: P1
 effort: "about 6 h of code; no machine time that reports a runtime"
 dependencies: [1, 2, 3, 6]

@@ -28,7 +28,7 @@ R1 is re-scored from its saved theories, with no re-learning (Phase 3). The P3 r
 | 4 | [FindC port + reproduction gate](./phase-04-findc-port.md) | P3 code | Done ([report](./reports/phase-04-findc-port-report.md), [FindC soundness](./reports/findc-soundness-report.md)) |
 | 5 | [Iterative re-run](./phase-05-iterative-rerun.md) | P3 runs | In progress: KB1-KB4 done ([KB1-KB3](./reports/phase-05-kb1-kb3-report.md), [KB4](./reports/phase-05-kb4-report.md)), KB5 running |
 | 6 | [Side experiments on KB6 and KB7](./phase-06-side-experiments.md) | Rule learners, CABSC condition, Reduce order | Done ([report](./reports/phase-06-side-experiments-report.md)) |
-| 7 | [Daytime untimed work](./phase-07-daytime-tables-gates-artifact.md) | C9, model table, precision readers, layout A, significance, R2 keep-list | Planned, awaiting check |
+| 7 | [Daytime untimed work](./phase-07-daytime-tables-gates-artifact.md) | C9, model table, precision readers, layout A, significance, R2 keep-list | Done 2026-12-09 (`150f939`..`2a4772b`); tables provisional until the sweep |
 
 **Order:**
 - Phases 1, 2 and 4 are independent code changes. They are done one at a time and each is committed separately.
