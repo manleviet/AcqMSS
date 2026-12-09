@@ -278,6 +278,17 @@ Decisions: Q1 and Q2 (claims 1b and 2) are writing decisions for Viet-Man and th
   - The gap is already in the pre-re-score originals (`data/results_sosym/congen`, `52af7c3`). Neither re-score touched `kb_constraints`, `ne_constraints`, `statistics` or `performance`.
 - **Paper impact:** none, since every paper reader counts `len(kb_constraints)`. Only the `performance` block (aggregate and per fold) and `extract_results` carry the +1.
 - No data was rewritten. The cause goes into the artifact notes when the stored aggregate is fixed at the one-pass re-score.
-- **Side finding, not verified:** in 29 of the 69 surviving NE facts, the NE's blocking clause equals the root unit clause (for example `NOT(eShop = false)` → `[[1]]`). If the background knowledge given to Reduce held the root axiom, these would be discarded as entailed. So that background knowledge may lack the root clause. This touches `conacq/`, so it was not followed up during the sweep window.
+- **Side finding, closed.** In 29 of the 69 surviving NE facts, the NE's blocking clause equals the root unit clause. Viet-Man confirmed this is the designed consequence of the Round 1 fix to Reduce's background knowledge, `012ce31` (C7, shared ConGen prep, after ConMin's `a8a884f`), and `test_ne_split_out_of_kb_names` states it. Nothing to investigate.
 
 **3. Round 1 significance and the scipy tie issue: not affected.** No Round 1 claim (1a, 1b, 3, 5, 2) has a zero or tied |difference|, in either `data/results_sosym_r1` or `r1_rescore`. So every p-value printed in Round 1 is the exact test's own.
+
+## |KB| from Round 2 on (Viet-Man, 2026-12-09 15:29)
+- **`--kb-size`.** `apps/extract_results.py` takes `--kb-size {fold-mean,stored}`.
+  - The default, `fold-mean`, prints |KB| as the fold mean of `statistics.n_kb` over usable folds, as the article does.
+  - `reproduce_tables_sosym.sh` passes `--kb-size stored`, so Round 1's `results_tables.{md,tex}` regenerate byte-identical. A test checks this.
+- **Tests.** They replace the strict xfail and failed on the previous code.
+  - One pins Round 1 to the stored aggregate: on all 28 cells it equals the fold mean of kb + retained NE, and 19 of those cells differ from the article's |KB|.
+  - One checks that on every Round 2 cell |KB| is the per-fold mean over usable folds. It covers both the cells with retained NE and those with unusable folds.
+- **Artifact note.** `data/results_sosym_r2/ARTIFACT-NOTES.md`, which ships under the `data/results_sosym_r2/` keep-list prefix, carries the line on Round 1's |KB| column.
+- **Fingerprint.** `reproduce_tables_sosym.sh` is one of the hashed generator files, so its fingerprint changes. Round 1's `PROVENANCE.md` fingerprint stopped matching HEAD at `f5f30ef`, when `extract_results.py` changed, and Round 1 is carved from `101b73b`.
+- Commits: `a529869` (code and tests), `9f272e1` (note). Full suite on `9f272e1`: 696 passed, 1 skipped (t9), no xfail, no red test.
