@@ -26,12 +26,14 @@ R1 is re-scored from its saved theories, with no re-learning (Phase 3). The P3 r
 | 2 | [Consistency gate](./phase-02-consistency-gate.md) | P2 code | Done ([report](./reports/phase-02-consistency-gate-report.md)) |
 | 3 | [Re-score R1](./phase-03-r1-rescore.md) | P1 + P2 data | Done ([report](./reports/phase-03-r1-rescore-report.md)) |
 | 4 | [FindC port + reproduction gate](./phase-04-findc-port.md) | P3 code | Done ([report](./reports/phase-04-findc-port-report.md), [FindC soundness](./reports/findc-soundness-report.md)) |
-| 5 | [Iterative re-run plan](./phase-05-iterative-rerun.md) | P3 runs (planned only) | Pending |
+| 5 | [Iterative re-run](./phase-05-iterative-rerun.md) | P3 runs | In progress: KB1-KB4 done ([KB1-KB3](./reports/phase-05-kb1-kb3-report.md), [KB4](./reports/phase-05-kb4-report.md)), KB5 running |
+| 6 | [Side experiments on KB6 and KB7](./phase-06-side-experiments.md) | Rule learners, CABSC condition, Reduce order | Planned, waits for Viet-Man's check |
 
 **Order:**
 - Phases 1, 2 and 4 are independent code changes. They are done one at a time and each is committed separately.
 - Phase 3 needs 1 and 2.
 - Phase 5 needs 2 and 4.
+- Phase 6 needs 1 and 2, and the S3 ConGen results (done). Its runs report no runtime, but never run beside a timed fold.
 - No phase runs at the same time as an S3 ConGen sweep or another timing run.
 
 ## Per item
@@ -104,6 +106,24 @@ One reviewer concern was rejected: that the red set of 12 hsdag failures conflic
 - `compare_kb` remains only in the line that explains why it is not used.
 - Every fold field the plan adds (`consistent_with_root`, `quacq_variant`, the snapshot fields and the counters) is listed together with its serialisation path.
 - The run-time figures agree between plan.md and Phase 5.
+
+### Session: 2026-12-09 (Phase 6 only)
+Two reviewers (Assumption Destroyer, Failure Mode Analyst) gave 14 findings, 12 after de-duplicating: 0 Critical, 5 High, 7 Medium. All 12 are accepted and applied in the Phase 6 file. Viet-Man has not reviewed them yet.
+
+| # | Finding | Severity | Applied as |
+|---|---------|----------|-------------|
+| 1 | "B and C cannot be converted to the corrected precision" was false; the conversion matches on 76 of 76 usable folds | High | Decision 1 (re-checked) |
+| 2 | Decision 1 missed that the usability gate alone moves printed figures, and listed letter-only figures as the article's | High | Decision 1 (re-checked) |
+| 3 | C's acceptance checks never looked at Reduce's output | High | Replay of the stored reduction; negative-example constraints compared by name |
+| 4 | The rule behind C's article figures was not fixed before the run | High | C, "Figures" |
+| 5 | Running in the idle gap had no lock and no deadline | High | Launcher |
+| 6 | Importing `interactive_units.py` would break the released scripts and touch a module the sweep imports | Medium | `--inputs` option instead |
+| 7 | C's output shape and summary were unspecified and unchecked | Medium | C, change 4, and a test |
+| 8 | Two planned tests were weak; a cell with only unusable folds crashes the summary | Medium | Tests |
+| 9 | The gate could not "simply continue to KB5" in one process; its input tree was not named | Medium | Reproduction gate |
+| 10 | B's equivalence is trivial on unusable folds in one of its two forms only | Medium | B, acceptance |
+| 11 | The gate's time was underestimated | Medium | Machine time |
+| 12 | A had no check against Round 1 | Medium | A, acceptance |
 
 ## Validation Log
 
