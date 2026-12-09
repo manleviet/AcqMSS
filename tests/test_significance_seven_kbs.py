@@ -138,3 +138,93 @@ class TestUnusableFolds:
             assert got[claim]["median"] == pytest.approx(base[claim]["median"]), claim
             assert got[claim]["unusable"] == {"decisional_ff congen": 1}, claim
         assert got["5"]["unusable"] == {}
+
+
+# ------------------------------------------------- zero and tied differences
+def _resolver(values: dict[str, dict[str, float]]):
+    """A resolver over synthetic cells: cell -> {'cg','cg_desc','eo','ef'} -> value."""
+    cells = {c: {k: sig.Cell(v, sig.DONE, 0, k) for k, v in sides.items()}
+             for c, sides in values.items()}
+    return lambda: cells
+
+
+def _cells_with_zero(claim_sides: tuple[str, str], zero_cell: int, n: int = 10):
+    """n cells where every claim's first side wins by a distinct margin, except that
+    claim_sides tie exactly in cell ``zero_cell``."""
+    out = {}
+    for i in range(n):
+        cg, ef, eo = 0.90 - 0.01 * i, 0.80 - 0.013 * i, 0.30 - 0.007 * i
+        out[f"c{i}_rs_1n"] = {"cg": cg, "cg_desc": cg - 0.40 - 0.003 * i, "ef": ef, "eo": eo}
+    a, b = claim_sides
+    out[f"c{zero_cell}_rs_1n"][a] = out[f"c{zero_cell}_rs_1n"][b]
+    return out
+
+
+class TestZeroDifferences:
+    def test_a_zero_difference_is_named_dropped_and_the_rest_tested_exactly(self):
+        from scipy.stats import wilcoxon
+        values = _cells_with_zero(("ef", "eo"), zero_cell=3)
+        got = _by_claim(sig.compute(resolver=_resolver(values)))["5"]
+        assert got["zeros"] == ["c3_rs_1n"]
+        assert (got["n"], got["n_test"]) == (10, 9)
+        nz = [v["ef"] - v["eo"] for c, v in values.items() if c != "c3_rs_1n"]
+        assert got["p"] == wilcoxon(nz, method="exact").pvalue
+        assert "INVALID" not in sig._note(got)
+        assert "1 zero difference(s) dropped, tested on n=9" in sig._note(got)
+
+    @pytest.mark.parametrize("claim, sides", [
+        ("1a", ("cg", "eo")), ("1b", ("cg", "ef")), ("3", ("cg", "cg_desc")), ("5", ("ef", "eo")),
+    ])
+    def test_every_claim_follows_the_same_rule(self, claim, sides):
+        got = _by_claim(sig.compute(resolver=_resolver(_cells_with_zero(sides, 7))))[claim]
+        assert got["zeros"] == ["c7_rs_1n"]
+        assert got["n_test"] == got["n"] - 1
+        assert got["p"] == sig.floor_p(9)          # the other nine all go one way
+
+    def test_the_seven_kb_report_states_the_method_and_names_the_zero_cell(self):
+        results = sig.compute(resolver=_resolver(_cells_with_zero(("ef", "eo"), 3)))
+        text = sig.seven_kb_report(results, None, "v2y", {})
+        assert "zero_method='wilcox'" in text and "mid-ranks" in text
+        assert "zero difference (dropped from the test): c3_rs_1n" in text
+        assert "INVALID" not in text
+
+
+class TestExactSignedRank:
+    @staticmethod
+    def _enumerated(diff: list[float]) -> float:
+        """Two-sided p by listing all 2^n sign assignments: the definition, no shortcut."""
+        from itertools import product
+        nz = [d for d in diff if d != 0]
+        ranks = sig._midranks([abs(d) for d in nz])
+        t = sum(r for r, d in zip(ranks, nz) if d > 0)
+        sums = [sum(r for r, s in zip(ranks, signs) if s) for signs in product((0, 1),
+                                                                               repeat=len(nz))]
+        lo = sum(1 for x in sums if x <= t + 1e-9)
+        hi = sum(1 for x in sums if x >= t - 1e-9)
+        return min(1.0, 2 * min(lo, hi) / len(sums))
+
+    def test_without_ties_it_is_scipys_exact_test_bit_for_bit(self):
+        import random
+        from scipy.stats import wilcoxon
+        rng = random.Random(82)
+        for _ in range(200):
+            n = rng.randint(1, 25)
+            # distinct magnitudes, random signs: no tied |difference|
+            diff = [m * rng.choice((-1, 1)) for m in rng.sample(range(1, 500), n)]
+            diff = [d / 997 for d in diff]
+            assert sig.signed_rank_test(diff)[1] == wilcoxon(diff, method="exact").pvalue
+
+    def test_with_ties_and_zeros_it_is_the_enumerated_distribution(self):
+        diff = [0.1, 0.1, -0.2, 0.3, 0.3, 0.3, 0.5, -0.1, 0.0, 0.4, 0.4, -0.5]
+        _w, p, n = sig.signed_rank_test(diff)
+        assert n == 11
+        assert p == pytest.approx(self._enumerated(diff), rel=1e-12)
+
+    def test_tied_cells_are_named_in_the_report(self):
+        values = _cells_with_zero(("ef", "eo"), 3)
+        values["c5_rs_1n"]["eo"] = values["c5_rs_1n"]["ef"] - (values["c6_rs_1n"]["ef"]
+                                                              - values["c6_rs_1n"]["eo"])
+        got = _by_claim(sig.compute(resolver=_resolver(values)))["5"]
+        assert got["tied_cells"] == ["c5_rs_1n", "c6_rs_1n"]
+        text = sig.seven_kb_report([got], None, "v2y", {})
+        assert "tied |difference| (mid-rank): c5_rs_1n, c6_rs_1n" in text

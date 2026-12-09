@@ -43,11 +43,6 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
 
-try:
-    from scipy.stats import wilcoxon
-except ImportError:
-    sys.exit("scipy required: pip install scipy")
-
 REPO = Path(__file__).resolve().parents[2]
 T = REPO / 'data' / 'results_sosym_r1'
 ALPHA = 0.05
@@ -58,6 +53,14 @@ ALPHA = 0.05
 # the p-value by 508x, and the paper's "smallest attainable at this sample size"
 # would quietly become false. Pin the method and count the ties separately.
 METHOD = 'exact'
+# Zero differences: dropped, as Wilcoxon proposed (scipy's zero_method='wilcox'). The
+# test then runs on the non-zero pairs, and n_test says how many there were.
+ZERO_METHOD = 'wilcox'
+TEST_DESCRIPTION = ('exact signed-rank test on the non-zero differences (zero_method='
+                    "'wilcox': a zero difference is dropped and named, n is the number "
+                    'left); tied |differences| take mid-ranks and p comes from the exact '
+                    'conditional distribution of the rank sum, so no claim falls back to '
+                    'an approximation or to an exact table that ignores ties')
 
 # Unit statuses, the strings SevenKBTree returns. A one-tree read has no status: every
 # cell it finds is 'done', and a missing value is simply absent, as in Round 1.
@@ -204,6 +207,52 @@ def count_ties(diff) -> int:
     return (len(diff) - len(nz)) + (len(nz) - len(set(nz)))
 
 
+def _midranks(xs: list[float]) -> list[float]:
+    """Ranks of ``xs`` (1-based), ties sharing the mean of the ranks they span."""
+    order = sorted(range(len(xs)), key=lambda i: xs[i])
+    ranks = [0.0] * len(xs)
+    i = 0
+    while i < len(order):
+        j = i
+        while j + 1 < len(order) and xs[order[j + 1]] == xs[order[i]]:
+            j += 1
+        for k in range(i, j + 1):
+            ranks[order[k]] = (i + j) / 2 + 1
+        i = j + 1
+    return ranks
+
+
+def signed_rank_test(diff: list[float]) -> tuple[float | None, float | None, int]:
+    """(W, two-sided p, n tested) for paired differences, exact under ties and zeros.
+
+    Zeros follow Wilcoxon (scipy's ``zero_method='wilcox'``): a zero difference carries
+    no sign, so it is dropped and n is the number of differences left. Tied |differences|
+    take mid-ranks, and p is computed from the EXACT conditional distribution of the
+    positive-rank sum given those mid-ranks: all 2^n sign assignments, counted by dynamic
+    programming over doubled ranks (always integers). Without ties this is the ordinary
+    exact signed-rank test and equals scipy's ``method='exact'`` bit for bit; with ties it
+    stays exact, where scipy's exact path silently ignores them (see ``count_ties``).
+    W is min(R+, R-), as scipy reports it for a two-sided test.
+    """
+    nz = [d for d in diff if d != 0]
+    n = len(nz)
+    if n == 0:
+        return None, None, 0
+    doubled = [round(2 * r) for r in _midranks([abs(d) for d in nz])]
+    counts = {0: 1}
+    for r in doubled:
+        nxt = dict(counts)
+        for total, c in counts.items():
+            nxt[total + r] = nxt.get(total + r, 0) + c
+        counts = nxt
+    t = sum(r for r, d in zip(doubled, nz) if d > 0)
+    below = sum(c for total, c in counts.items() if total <= t)
+    above = sum(c for total, c in counts.items() if total >= t)
+    p = min(1.0, 2 * min(below, above) / 2 ** n)
+    r_plus = t / 2
+    return min(r_plus, sum(doubled) / 2 - r_plus), p, n
+
+
 def floor_p(n: int) -> float:
     """Smallest two-sided p the exact signed-rank test can produce at this n."""
     return 2.0 / (2 ** n) if n else 1.0
@@ -230,17 +279,19 @@ def compute(tree: Path = T, resolver: Resolver | None = None) -> list:
     def record(name: str, rows: list, excluded: list, unusable: dict) -> None:
         """rows: (label, a, b) for the observations that form a pair."""
         diff = [a - b for _, a, b in rows]
-        stat = p = None
-        if rows:
-            try:
-                stat, p = wilcoxon([a for _, a, _ in rows], [b for _, _, b in rows],
-                                   method=METHOD)
-            except ValueError:      # every difference zero: no test to run
-                pass
-        results.append({'name': name, 'n': len(rows),
+        # One rule for every claim: zero differences dropped and named, the exact test
+        # on the rest, ties at mid-ranks with the exact conditional distribution.
+        stat, p, n_test = signed_rank_test(diff)
+        nz = [abs(d) for d in diff if d != 0]
+        results.append({'name': name, 'n': len(rows), 'n_test': n_test,
                         'median': statistics.median(diff) if diff else None,
                         'wins': sum(1 for d in diff if d > 0), 'p': p, 'W': stat,
-                        'method': METHOD, 'ties': count_ties(diff),
+                        'method': METHOD, 'zero_method': ZERO_METHOD,
+                        'ties': count_ties(diff),
+                        'zeros': [lab for (lab, _, _), d in zip(rows, diff) if d == 0],
+                        'tied': len(nz) - len(set(nz)),
+                        'tied_cells': [lab for (lab, _, _), d in zip(rows, diff)
+                                       if d != 0 and nz.count(abs(d)) > 1],
                         # The combinations that do NOT go the claimed way. A "27 of
                         # 28" whose missing one is unnamed cannot be checked, and the
                         # paper names it -- so the test reports it rather than
@@ -301,7 +352,8 @@ def compute(tree: Path = T, resolver: Resolver | None = None) -> list:
 def holm(results: list) -> list:
     """Holm-adjusted p for the testable members, step-down, monotonic."""
     # A claim whose differences are all zero has no p (no test ran); it cannot join.
-    family = sorted([r for r in results if floor_p(r['n']) <= ALPHA and r['p'] is not None],
+    family = sorted([r for r in results
+                     if floor_p(r.get('n_test', r['n'])) <= ALPHA and r['p'] is not None],
                     key=lambda r: r['p'])
     out, running = [], 0.0
     for i, r in enumerate(family):
@@ -311,15 +363,18 @@ def holm(results: list) -> list:
 
 
 def _note(r: dict) -> str:
-    fl = floor_p(r['n'])
+    n = r.get('n_test', r['n'])
+    fl = floor_p(n)
+    parts = []
+    if r.get('zeros'):
+        parts.append(f"{len(r['zeros'])} zero difference(s) dropped, tested on n={n}")
+    if r.get('tied'):
+        parts.append(f"{r['tied']} tied |difference|(s) at mid-rank, exact conditional p")
     if fl > ALPHA:
-        return f'UNTESTABLE: floor p={fl:.4f} > {ALPHA}'
-    if r['ties']:
-        return (f'INVALID: {r["ties"]} tied/zero difference(s) -- the exact test '
-                f'does not apply and scipy will not say so')
-    if r['p'] is not None and abs(r['p'] - fl) < 1e-15:
-        return f'at the exact-test floor (2/2^{r["n"]}) — report as p < 1e-7'
-    return ''
+        parts.append(f'UNTESTABLE: floor p={fl:.4f} > {ALPHA}')
+    elif r['p'] is not None and abs(r['p'] - fl) < 1e-15:
+        parts.append(f'at the exact-test floor (2/2^{n}) — report as p < 1e-7')
+    return '; '.join(parts)
 
 
 def round_one_report(results: list) -> str:
@@ -377,8 +432,9 @@ def seven_kb_report(results: list, header: str | None, variant: str,
     """Per claim: n, median, wins, p, floor p, Holm, then the cells left out by name."""
     family = {r['name']: r for r in holm(results)}
     lines = [header] if header else []
-    lines += [f'Seven KBs, QuAcq variant {variant}. Wilcoxon signed-rank, '
-              f'{METHOD}, two-sided; Holm over the claims whose floor p <= {ALPHA}.',
+    lines += [f'Seven KBs, QuAcq variant {variant}. Two-sided {TEST_DESCRIPTION}. '
+              f'Holm over the claims whose floor p <= {ALPHA}. n is the pairs formed; '
+              f'the note gives the n tested when a zero difference was dropped.',
               *(f'  {k}: {v}' for k, v in sources.items()), '',
               f"{'claim':40}{'n':>4}{'median D':>11}{'wins':>8}{'p':>12}{'floor p':>12}"
               f"  {'Holm':<24}note"]
@@ -393,7 +449,7 @@ def seven_kb_report(results: list, header: str | None, variant: str,
         against = ('OPPOSITE DIRECTION: median <= 0. '
                    if r['median'] is not None and r['median'] <= 0 else '')
         lines.append(f"{r['name']:40}{r['n']:>4}{med:>11}{r['wins']:>4}/{r['n']:<3}"
-                     f"{p:>12}{floor_p(r['n']):>12.3e}  {holm_text:<24}{against}{_note(r)}")
+                     f"{p:>12}{floor_p(r['n_test']):>12.3e}  {holm_text:<24}{against}{_note(r)}")
     for r in results:
         lines += ['', r['name'],
                   f"  excluded ({len(r['excluded'])}):"
@@ -401,6 +457,10 @@ def seven_kb_report(results: list, header: str | None, variant: str,
                   *(f'    {e}' for e in r['excluded']),
                   '  unusable folds left out of a used cell: '
                   + (', '.join(f'{c} {k}' for c, k in r['unusable'].items()) or 'none'),
+                  '  zero difference (dropped from the test): '
+                  + (', '.join(r['zeros']) or 'none'),
+                  '  tied |difference| (mid-rank): '
+                  + (', '.join(r['tied_cells']) or 'none'),
                   '  against the claim: ' + (', '.join(r['losses']) or 'none')]
     return '\n'.join(lines) + '\n'
 
