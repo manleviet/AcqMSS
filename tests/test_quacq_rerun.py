@@ -179,7 +179,8 @@ def test_a_flag_on_an_uncovered_kb_does_not_stop_it(tmp_path, fold, monkeypatch)
     assert sweep.log.getvalue().count('FLAG') == 3
 
 
-def test_v2_runs_exactly_the_cells_in_which_v2y_collapsed(tmp_path, fold, monkeypatch):
+@pytest.mark.parametrize('variants', [('v2y', 'v2'), ('v2y',)])
+def test_v2_runs_exactly_the_cells_in_which_v2y_collapsed(tmp_path, fold, monkeypatch, variants):
     kb4 = BY_LABEL['KB4']
     sweep = FakeSweep(tmp_path, fold)
     monkeypatch.setattr(quacq_sweep, 'flags', lambda kb, f: {})
@@ -192,10 +193,27 @@ def test_v2_runs_exactly_the_cells_in_which_v2y_collapsed(tmp_path, fold, monkey
         return run_cv(cell, *extra)
 
     monkeypatch.setattr(sweep, '_run_cv', collapses_in_one_fold)
+    sweep.variants = variants
     sweep.run_kb(kb4)
+    if 'v2' not in variants:            # v2 left for later: that sweep runs it and no v2y fold
+        assert len(sweep.calls) == 36
+        sweep.variants = ('v2',)
+        sweep.run_kb(kb4)
     assert sweep.calls[-3:] == [(f'v2_example_first_{kb4.name}_rs_m', '--folds', i)
                                 for i in range(3)]
     assert len(sweep.calls) == 36 + 3
+
+
+def test_a_v2_sweep_does_not_rescore_the_v2y_files(tmp_path, fold, monkeypatch):
+    sweep = FakeSweep(tmp_path, fold)
+    monkeypatch.setattr(sweep, '_call_or_stop', lambda kb, *args: None)
+    for variant in ('v2y', 'v2'):
+        sweep.run_cell(Cell(KB1, 'rs_1n', 'example_only', variant))
+    sweep.variants = ('v2',)
+    sweep.score(KB1)
+    assert [m['name'] for m in tomllib.loads(
+        (tmp_path / 'configs' / 'score_KB1_v2.toml').read_text())['models']] == [
+        'v2/REAL-FM-7_rs_1n_cv_incremental_example_only']
 
 
 def test_no_fold_starts_that_may_outlive_the_window(tmp_path, fold):
