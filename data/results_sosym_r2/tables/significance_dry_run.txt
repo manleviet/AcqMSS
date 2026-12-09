@@ -1,5 +1,5 @@
 DRY RUN: KB5 to KB7 iterative cells pending; v2y before the one-pass re-score
-Seven KBs, QuAcq variant v2y. Wilcoxon signed-rank, exact, two-sided; Holm over the claims whose floor p <= 0.05.
+Seven KBs, QuAcq variant v2y. Two-sided exact signed-rank test on the non-zero differences (zero_method='wilcox': a zero difference is dropped and named, n is the number left); tied |differences| take mid-ranks and p comes from the exact conditional distribution of the rank sum, so no claim falls back to an approximation or to an exact table that ignores ties. Holm over the claims whose floor p <= 0.05. n is the pairs formed; the note gives the n tested when a zero difference was dropped.
   congen_kb1_kb5: data/results_sosym_r2/r1_rescore/congen
   congen_kb6_kb7: data/results_sosym_r2/congen/<kb>/congen
   iterative: data/results_sosym_r2/interactive/v2y
@@ -9,7 +9,7 @@ claim                                      n   median D    wins           p     
 1a ConGen vs iterative, no oracle         23    +0.7477  23/23    2.384e-07   2.384e-07  4.768e-07 REJECT H0     at the exact-test floor (2/2^23) — report as p < 1e-7
 1b ConGen vs iterative, with oracle       23    -0.1616   0/23    2.384e-07   2.384e-07  4.768e-07 REJECT H0     OPPOSITE DIRECTION: median <= 0. at the exact-test floor (2/2^23) — report as p < 1e-7
 3  semantic tier vs description tier      36    +0.3110  36/36    2.910e-11   2.910e-11  1.164e-10 REJECT H0     at the exact-test floor (2/2^36) — report as p < 1e-7
-5  oracle access helps the baseline       24    +0.9059  24/24    1.192e-07   1.192e-07  3.576e-07 REJECT H0     INVALID: 1 tied/zero difference(s) -- the exact test does not apply and scipy will not say so
+5  oracle access helps the baseline       24    +0.9059  24/24    1.192e-07   1.192e-07  3.576e-07 REJECT H0     1 tied |difference|(s) at mid-rank, exact conditional p; at the exact-test floor (2/2^24) — report as p < 1e-7
 2  2-COV vs random sampling                3    +0.0430   2/3     7.500e-01   2.500e-01  not tested              UNTESTABLE: floor p=0.2500 > 0.05
 
 1a ConGen vs iterative, no oracle
@@ -34,6 +34,8 @@ claim                                      n   median D    wins           p     
     decisional_2cov (congen no value, 3 unusable fold(s) left out; example_only pending)
     decisional_ff (example_only pending)
   unusable folds left out of a used cell: arcade-game_2cov congen 1, REAL-FM-4_2cov congen 1
+  zero difference (dropped from the test): none
+  tied |difference| (mid-rank): none
   against the claim: none
 
 1b ConGen vs iterative, with oracle
@@ -58,6 +60,8 @@ claim                                      n   median D    wins           p     
     decisional_2cov (congen no value, 3 unusable fold(s) left out; example_first pending)
     decisional_ff (example_first pending)
   unusable folds left out of a used cell: arcade-game_2cov congen 1, REAL-FM-4_2cov congen 1
+  zero difference (dropped from the test): none
+  tied |difference| (mid-rank): none
   against the claim: REAL-FM-7_rs_1n, REAL-FM-7_rs_2n, REAL-FM-7_rs_3n, REAL-FM-7_rs_m, REAL-FM-7_ff, fqa_rs_1n, fqa_rs_2n, fqa_rs_3n, fqa_rs_m, fqa_2cov, fqa_ff, arcade-game_rs_1n, arcade-game_rs_2n, arcade-game_rs_3n, arcade-game_rs_m, arcade-game_2cov, arcade-game_ff, REAL-FM-4_rs_1n, REAL-FM-4_rs_2n, REAL-FM-4_rs_3n, REAL-FM-4_rs_m, REAL-FM-4_2cov, REAL-FM-4_ff
 
 3  semantic tier vs description tier
@@ -69,6 +73,8 @@ claim                                      n   median D    wins           p     
     ubuntu-12.04_2cov (congen no value, 3 unusable fold(s) left out)
     decisional_2cov (congen no value, 3 unusable fold(s) left out)
   unusable folds left out of a used cell: arcade-game_2cov congen 1, REAL-FM-4_2cov congen 1
+  zero difference (dropped from the test): none
+  tied |difference| (mid-rank): none
   against the claim: none
 
 5  oracle access helps the baseline
@@ -92,6 +98,8 @@ claim                                      n   median D    wins           p     
     decisional_2cov (example_first pending; example_only pending)
     decisional_ff (example_first pending; example_only pending)
   unusable folds left out of a used cell: none
+  zero difference (dropped from the test): none
+  tied |difference| (mid-rank): fqa_rs_2n, fqa_rs_3n
   against the claim: none
 
 2  2-COV vs random sampling
@@ -101,4 +109,6 @@ claim                                      n   median D    wins           p     
     ubuntu-12.04 (2cov congen no value, 3 unusable fold(s) left out)
     decisional (2cov congen no value, 3 unusable fold(s) left out)
   unusable folds left out of a used cell: arcade-game_2cov congen 1, REAL-FM-4_2cov congen 1
+  zero difference (dropped from the test): none
+  tied |difference| (mid-rank): none
   against the claim: fqa
