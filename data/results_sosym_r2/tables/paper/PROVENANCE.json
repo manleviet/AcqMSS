@@ -1,0 +1,67 @@
+{
+  "generator": "python -m apps.sosym_r2.paper_tables",
+  "head": "188ff5d4c3cfd256b6e1d5c80bdfa6902a59c0e3",
+  "variant": "v2y",
+  "status": "provisional",
+  "note": "iterative cells are read before the one-pass re-score",
+  "sources": {
+    "congen_kb1_kb5": "data/results_sosym_r2/r1_rescore/congen",
+    "congen_kb6_kb7": "data/results_sosym_r2/congen/<kb>/congen",
+    "iterative": "data/results_sosym_r2/interactive/v2y",
+    "rule_learners": "data/results_sosym_r2/r1_rescore/baselines/baselines.json, data/results_sosym_r2/baselines/baselines.json",
+    "model_summary": "data/results_sosym_r2/candidates/candidates.csv, checked against data/bias, data/results_sosym_r2/inputs/bias and data/fms",
+    "sensitivity": "data/results_sosym_r2/interactive/units.csv"
+  },
+  "main": [
+    "tab_fm_summary",
+    "tab_accuracy_all",
+    "tab_runtime_comparison",
+    "tab_example_sizes",
+    "tab_kb_size",
+    "tab_iterative_accuracy",
+    "tab_iterative_semantic",
+    "tab_strategy_summary"
+  ],
+  "appendix": [
+    "tab_AcqMssruntime",
+    "tab_comparison_strategies",
+    "tab_rule_learners"
+  ],
+  "sensitivity": [
+    "tab_iterative_sensitivity"
+  ],
+  "pending_units": [
+    "v2y busybox-1.18.0 rs_1n example_only",
+    "v2y busybox-1.18.0 rs_1n example_first",
+    "v2y busybox-1.18.0 rs_m example_only",
+    "v2y busybox-1.18.0 rs_m example_first",
+    "v2y busybox-1.18.0 2cov example_only",
+    "v2y busybox-1.18.0 2cov example_first",
+    "v2y busybox-1.18.0 ff example_only",
+    "v2y busybox-1.18.0 ff example_first",
+    "v2y ubuntu-12.04 rs_1n example_only",
+    "v2y ubuntu-12.04 rs_1n example_first",
+    "v2y ubuntu-12.04 rs_2n example_only",
+    "v2y ubuntu-12.04 rs_2n example_first",
+    "v2y ubuntu-12.04 rs_3n example_only",
+    "v2y ubuntu-12.04 rs_3n example_first",
+    "v2y ubuntu-12.04 rs_m example_only",
+    "v2y ubuntu-12.04 rs_m example_first",
+    "v2y ubuntu-12.04 2cov example_only",
+    "v2y ubuntu-12.04 2cov example_first",
+    "v2y ubuntu-12.04 ff example_only",
+    "v2y ubuntu-12.04 ff example_first",
+    "v2y decisional rs_1n example_only",
+    "v2y decisional rs_1n example_first",
+    "v2y decisional rs_2n example_only",
+    "v2y decisional rs_2n example_first",
+    "v2y decisional rs_3n example_only",
+    "v2y decisional rs_3n example_first",
+    "v2y decisional rs_m example_only",
+    "v2y decisional rs_m example_first",
+    "v2y decisional 2cov example_only",
+    "v2y decisional 2cov example_first",
+    "v2y decisional ff example_only",
+    "v2y decisional ff example_first"
+  ]
+}

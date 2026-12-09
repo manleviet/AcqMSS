@@ -1,0 +1,35 @@
+\begin{tabular}{llrrrrrrrrrrrr}
+\toprule
+ &  & \multicolumn{2}{c}{RS($n$)} & \multicolumn{2}{c}{RS($2n$)} & \multicolumn{2}{c}{RS($3n$)} & \multicolumn{2}{c}{RS($m$)} & \multicolumn{2}{c}{2-COV} & \multicolumn{2}{c}{FF} \\
+\cmidrule(lr){3-4} \cmidrule(lr){5-6} \cmidrule(lr){7-8} \cmidrule(lr){9-10} \cmidrule(lr){11-12} \cmidrule(lr){13-14}
+KB & Method & F1 & q & F1 & q & F1 & q & F1 & q & F1 & q & F1 & q \\
+\midrule
+\multirow{3}{*}{$KB_1$} & \textsc{ConGen} & 0.851 &  & 0.888 &  & 0.949 &  & 0.677 &  & -- (3 UNSAT) &  & 0.777 &  \\
+ & example-only & 0.322 & 17 & 0.581 & 23 & 0.532 & 32 & 0.387 & 11 & 0.624 & 25 & 0.563 & 24 \\
+ & example-first & \textbf{1.000} & 134 & \textbf{1.000} & 139 & \textbf{1.000} & 138 & \textbf{1.000} & 136 & \textbf{1.000} & 139 & \textbf{1.000} & 133 \\
+\midrule
+\multirow{3}{*}{$KB_2$} & \textsc{ConGen} & 0.945 &  & 0.938 &  & 0.951 &  & 0.937 &  & 0.838 &  & 0.917 &  \\
+ & example-only & 0.128 & 87 & 0.064 & 81 & 0.064 & 88 & 0.000 & 9 & 0.091 & 37 & 0.049 & 45 \\
+ & example-first & \textbf{1.000} & 2{,}349 & \textbf{1.000} & 2{,}420 & \textbf{1.000} & 2{,}391 & \textbf{1.000} & 2{,}392 & \textbf{1.000} & 2{,}452 & \textbf{1.000} & 2{,}431 \\
+\midrule
+\multirow{3}{*}{$KB_3$} & \textsc{ConGen} & 0.624 &  & 0.552 &  & 0.574 &  & 0.759 &  & 0.818 (1 UNSAT) &  & 0.679 &  \\
+ & example-only & 0.102 & 53 & 0.125 & 84 & 0.164 & 118 & 0.040 & 14 & 0.151 & 36 & 0.097 & 34 \\
+ & example-first & \textbf{1.000} & 1{,}133 & \textbf{1.000} & 1{,}148 & \textbf{1.000} & 1{,}148 & \textbf{1.000} & 1{,}104 & \textbf{1.000} & 1{,}095 & \textbf{1.000} & 1{,}124 \\
+\midrule
+\multirow{3}{*}{$KB_4$} & \textsc{ConGen} & 0.804 &  & 0.862 &  & 0.885 &  & 0.786 &  & 0.877 (1 UNSAT) &  & 0.791 &  \\
+ & example-only & 0.050 & 130 & 0.049 & 151 & 0.065 & 188 & 0.012 & 17 & 0.036 & 19 & 0.028 & 57 \\
+ & example-first & \textbf{0.999} & 4{,}612 & \textbf{0.999} & 4{,}574 & \textbf{0.999} & 4{,}589 & \textbf{0.999} & 4{,}567 & \textbf{0.999} & 4{,}682 & \textbf{0.999} & 4{,}623 \\
+\midrule
+\multirow{3}{*}{$KB_5$} & \textsc{ConGen} & \textbf{0.821} &  & \multicolumn{2}{c}{n/a} & \multicolumn{2}{c}{n/a} & \textbf{0.831} &  & -- (3 UNSAT) &  & \textbf{0.814} &  \\
+ & example-only & \multicolumn{2}{c}{pending} & \multicolumn{2}{c}{n/a} & \multicolumn{2}{c}{n/a} & \multicolumn{2}{c}{pending} & \multicolumn{2}{c}{pending} & \multicolumn{2}{c}{pending} \\
+ & example-first & \multicolumn{2}{c}{pending} & \multicolumn{2}{c}{n/a} & \multicolumn{2}{c}{n/a} & \multicolumn{2}{c}{pending} & \multicolumn{2}{c}{pending} & \multicolumn{2}{c}{pending} \\
+\midrule
+\multirow{3}{*}{$KB_6$} & \textsc{ConGen} & \textbf{0.785} &  & \textbf{0.809} &  & \textbf{0.842} &  & \textbf{0.908} &  & -- (3 UNSAT) &  & \textbf{0.850} &  \\
+ & example-only & \multicolumn{2}{c}{pending} & \multicolumn{2}{c}{pending} & \multicolumn{2}{c}{pending} & \multicolumn{2}{c}{pending} & \multicolumn{2}{c}{pending} & \multicolumn{2}{c}{pending} \\
+ & example-first & \multicolumn{2}{c}{pending} & \multicolumn{2}{c}{pending} & \multicolumn{2}{c}{pending} & \multicolumn{2}{c}{pending} & \multicolumn{2}{c}{pending} & \multicolumn{2}{c}{pending} \\
+\midrule
+\multirow{3}{*}{$KB_7$} & \textsc{ConGen} & \textbf{0.281} &  & \textbf{0.237} &  & \textbf{0.263} &  & \textbf{0.746} &  & -- (3 UNSAT) &  & \textbf{0.597} &  \\
+ & example-only & \multicolumn{2}{c}{pending} & \multicolumn{2}{c}{pending} & \multicolumn{2}{c}{pending} & \multicolumn{2}{c}{pending} & \multicolumn{2}{c}{pending} & \multicolumn{2}{c}{pending} \\
+ & example-first & \multicolumn{2}{c}{pending} & \multicolumn{2}{c}{pending} & \multicolumn{2}{c}{pending} & \multicolumn{2}{c}{pending} & \multicolumn{2}{c}{pending} & \multicolumn{2}{c}{pending} \\
+\bottomrule
+\end{tabular}
