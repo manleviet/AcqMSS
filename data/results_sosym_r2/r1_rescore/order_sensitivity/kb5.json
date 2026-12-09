@@ -1,0 +1,5256 @@
+{
+  "provenance": {
+    "script": "apps/sosym_r1/measure_reduce_order_sensitivity.py",
+    "commit": "c3ae5c0",
+    "measured": "2026-12-09T09:45:42Z",
+    "command": "measure_reduce_order_sensitivity.py --cv-dirs data/results_sosym_r2/r1_rescore/congen --cells busybox-1.18.0_rs_1n busybox-1.18.0_rs_m busybox-1.18.0_2cov busybox-1.18.0_ff --perms 20 --out /private/tmp/claude-501/s/160311582090/scratchpad/side/runs/c_kb5.json",
+    "sources": [
+      "data/results_sosym_r2/r1_rescore/congen"
+    ],
+    "inputs": "data",
+    "cells": [
+      "busybox-1.18.0_2cov",
+      "busybox-1.18.0_ff",
+      "busybox-1.18.0_rs_1n",
+      "busybox-1.18.0_rs_m"
+    ],
+    "determinism": "Each fold's example shuffle uses that fold's committed shuffle_seeds; order p of fold i uses Random(1000*i + p).",
+    "method": "B' = kb_constraints u redundant_constraints, gated against n_mss. Only B' is permuted; the memorized negative-example constraints stay first, as the shipped code assembles them.",
+    "environment": {
+      "python": "3.11.14",
+      "platform": "macOS-27.0.1-arm64-arm-64bit"
+    }
+  },
+  "summary": {
+    "folds": 9,
+    "permutations_per_fold": 20,
+    "folds_whose_score_moved": 9,
+    "max_description_spread": 0.0189,
+    "max_semantic_spread": 0.0135,
+    "desc_over_sem_ratio_median": 2.7352,
+    "desc_over_sem_ratio_n_finite": 9,
+    "folds_with_zero_semantic_spread": 0,
+    "f1_threshold": 0.1,
+    "f1_spread": {
+      "description": {
+        "median": 0.00847223128564134,
+        "max": 0.0128682244831681,
+        "above_threshold": [],
+        "others_median": 0.00847223128564134,
+        "others_max": 0.0128682244831681
+      },
+      "clause": {
+        "median": 0.00457808020448347,
+        "max": 0.009114446190691461,
+        "above_threshold": [],
+        "others_median": 0.00457808020448347,
+        "others_max": 0.009114446190691461
+      },
+      "semantic": {
+        "median": 0.0026809286628016737,
+        "max": 0.009221172415665113,
+        "above_threshold": [],
+        "others_median": 0.0026809286628016737,
+        "others_max": 0.009221172415665113
+      }
+    }
+  },
+  "folds": [
+    {
+      "model": "busybox-1.18.0_2cov",
+      "fold": 0,
+      "usable": false,
+      "n_perms": 20,
+      "perms": [
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.15384615384615385,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.16666666666666666,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.3333333333333333,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.4,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.3333333333333333,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.2,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.2,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.2222222222222222,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.2857142857142857,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.25,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.42857142857142855,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.16666666666666666,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.45454545454545453,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.3333333333333333,
+            0.003033367037411527
+          ],
+          "semantic": [
+            0.375,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.2222222222222222,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.375,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.18181818181818182,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.1,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.18181818181818182,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.2,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.2222222222222222,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.375,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.2222222222222222,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.5,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.15384615384615385,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.16666666666666666,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.3333333333333333,
+            0.003033367037411527
+          ],
+          "semantic": [
+            0.25,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.15384615384615385,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.25,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.18181818181818182,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.2,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.1111111111111111,
+            0.0011049723756906078
+          ],
+          "clause": [
+            0.2727272727272727,
+            0.003033367037411527
+          ],
+          "semantic": [
+            0.6,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.2857142857142857,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.16666666666666666,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.2,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.1111111111111111,
+            1.0
+          ]
+        }
+      ],
+      "perm_semantic_counts": [
+        {
+          "n_kb_checked": 12,
+          "n_kb_entailed": 2,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 5,
+          "n_kb_entailed": 2,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 5,
+          "n_kb_entailed": 1,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 9,
+          "n_kb_entailed": 2,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 6,
+          "n_kb_entailed": 2,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 7,
+          "n_kb_entailed": 3,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 11,
+          "n_kb_entailed": 5,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 8,
+          "n_kb_entailed": 3,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 8,
+          "n_kb_entailed": 3,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 10,
+          "n_kb_entailed": 1,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 10,
+          "n_kb_entailed": 2,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 8,
+          "n_kb_entailed": 3,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 8,
+          "n_kb_entailed": 4,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 12,
+          "n_kb_entailed": 2,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 8,
+          "n_kb_entailed": 2,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 12,
+          "n_kb_entailed": 3,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 10,
+          "n_kb_entailed": 2,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 10,
+          "n_kb_entailed": 6,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 6,
+          "n_kb_entailed": 1,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 9,
+          "n_kb_entailed": 1,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        }
+      ],
+      "shipped": {
+        "description": [
+          0.0,
+          0.0
+        ],
+        "clause": [
+          0.42857142857142855,
+          0.003033367037411527
+        ],
+        "semantic": [
+          0.5,
+          1.0
+        ]
+      },
+      "shipped_semantic_counts": {
+        "n_kb_checked": 6,
+        "n_kb_entailed": 3,
+        "n_ct_checked": 994,
+        "n_ct_entailed": 994
+      },
+      "n_bprime": 6634,
+      "ne_match": true,
+      "replay_matches_kb": true
+    },
+    {
+      "model": "busybox-1.18.0_2cov",
+      "fold": 1,
+      "usable": false,
+      "n_perms": 20,
+      "perms": [
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.23076923076923078,
+            0.003033367037411527
+          ],
+          "semantic": [
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.2222222222222222,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.375,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.18181818181818182,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.2,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.3333333333333333,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.2,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.3333333333333333,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.2,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.375,
+            0.003033367037411527
+          ],
+          "semantic": [
+            0.5714285714285714,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.3333333333333333,
+            0.003033367037411527
+          ],
+          "semantic": [
+            0.25,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.2,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.1111111111111111,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.14285714285714285,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.07692307692307693,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.15384615384615385,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.16666666666666666,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.2727272727272727,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.2222222222222222,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.375,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.2,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.2222222222222222,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.2857142857142857,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.16666666666666666,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.3333333333333333,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.2,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.42857142857142855,
+            0.003033367037411527
+          ],
+          "semantic": [
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.25,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.14285714285714285,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.13333333333333333,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.2857142857142857,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.15384615384615385,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.25,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.16666666666666666,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.36363636363636365,
+            1.0
+          ]
+        }
+      ],
+      "perm_semantic_counts": [
+        {
+          "n_kb_checked": 12,
+          "n_kb_entailed": 4,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 8,
+          "n_kb_entailed": 3,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 10,
+          "n_kb_entailed": 2,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 5,
+          "n_kb_entailed": 1,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 5,
+          "n_kb_entailed": 1,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 7,
+          "n_kb_entailed": 4,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 8,
+          "n_kb_entailed": 2,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 9,
+          "n_kb_entailed": 1,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 13,
+          "n_kb_entailed": 1,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 12,
+          "n_kb_entailed": 4,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 11,
+          "n_kb_entailed": 3,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 8,
+          "n_kb_entailed": 3,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 9,
+          "n_kb_entailed": 2,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 6,
+          "n_kb_entailed": 1,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 5,
+          "n_kb_entailed": 1,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 6,
+          "n_kb_entailed": 2,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 7,
+          "n_kb_entailed": 1,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 14,
+          "n_kb_entailed": 4,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 12,
+          "n_kb_entailed": 3,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 11,
+          "n_kb_entailed": 4,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        }
+      ],
+      "shipped": {
+        "description": [
+          0.0,
+          0.0
+        ],
+        "clause": [
+          0.2727272727272727,
+          0.003033367037411527
+        ],
+        "semantic": [
+          0.3,
+          1.0
+        ]
+      },
+      "shipped_semantic_counts": {
+        "n_kb_checked": 10,
+        "n_kb_entailed": 3,
+        "n_ct_checked": 994,
+        "n_ct_entailed": 994
+      },
+      "n_bprime": 6634,
+      "ne_match": true,
+      "replay_matches_kb": true
+    },
+    {
+      "model": "busybox-1.18.0_2cov",
+      "fold": 2,
+      "usable": false,
+      "n_perms": 20,
+      "perms": [
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.3333333333333333,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.4,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.2727272727272727,
+            0.003033367037411527
+          ],
+          "semantic": [
+            0.3,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.26666666666666666,
+            0.004044489383215369
+          ],
+          "semantic": [
+            0.2857142857142857,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.3333333333333333,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.6,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.3333333333333333,
+            0.003033367037411527
+          ],
+          "semantic": [
+            0.625,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.25,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.14285714285714285,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.25,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.2857142857142857,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.25,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.42857142857142855,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.25,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.2857142857142857,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.4,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.25,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.2857142857142857,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.5,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.16666666666666666,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.2727272727272727,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.16666666666666666,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.18181818181818182,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.2857142857142857,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.16666666666666666,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.25,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.2857142857142857,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.2222222222222222,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.25,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.25,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.2857142857142857,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.2857142857142857,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.16666666666666666,
+            0.0020222446916076846
+          ],
+          "semantic": [
+            0.36363636363636365,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.0,
+            0.0
+          ],
+          "clause": [
+            0.2727272727272727,
+            0.003033367037411527
+          ],
+          "semantic": [
+            0.3,
+            1.0
+          ]
+        }
+      ],
+      "perm_semantic_counts": [
+        {
+          "n_kb_checked": 5,
+          "n_kb_entailed": 2,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 10,
+          "n_kb_entailed": 3,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 14,
+          "n_kb_entailed": 4,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 5,
+          "n_kb_entailed": 3,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 8,
+          "n_kb_entailed": 5,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 7,
+          "n_kb_entailed": 1,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 7,
+          "n_kb_entailed": 2,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 7,
+          "n_kb_entailed": 3,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 7,
+          "n_kb_entailed": 2,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 4,
+          "n_kb_entailed": 1,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 6,
+          "n_kb_entailed": 3,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 11,
+          "n_kb_entailed": 3,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 11,
+          "n_kb_entailed": 2,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 6,
+          "n_kb_entailed": 1,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 7,
+          "n_kb_entailed": 2,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 8,
+          "n_kb_entailed": 2,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 7,
+          "n_kb_entailed": 2,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 6,
+          "n_kb_entailed": 2,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 11,
+          "n_kb_entailed": 4,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 10,
+          "n_kb_entailed": 3,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        }
+      ],
+      "shipped": {
+        "description": [
+          0.0,
+          0.0
+        ],
+        "clause": [
+          0.2,
+          0.0020222446916076846
+        ],
+        "semantic": [
+          0.2222222222222222,
+          1.0
+        ]
+      },
+      "shipped_semantic_counts": {
+        "n_kb_checked": 9,
+        "n_kb_entailed": 2,
+        "n_ct_checked": 994,
+        "n_ct_entailed": 994
+      },
+      "n_bprime": 6634,
+      "ne_match": true,
+      "replay_matches_kb": true
+    },
+    {
+      "model": "busybox-1.18.0_ff",
+      "fold": 0,
+      "usable": true,
+      "n_perms": 20,
+      "perms": [
+        {
+          "description": [
+            0.6262975778546713,
+            0.4
+          ],
+          "clause": [
+            0.7146892655367232,
+            0.5116279069767442
+          ],
+          "semantic": [
+            0.7326732673267327,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.6189655172413793,
+            0.3966850828729282
+          ],
+          "clause": [
+            0.7158931082981715,
+            0.5146612740141557
+          ],
+          "semantic": [
+            0.7366197183098592,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.6196213425129088,
+            0.39779005524861877
+          ],
+          "clause": [
+            0.7134831460674157,
+            0.5136501516683518
+          ],
+          "semantic": [
+            0.7369901547116737,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.6161790017211703,
+            0.39558011049723757
+          ],
+          "clause": [
+            0.7086834733893558,
+            0.5116279069767442
+          ],
+          "semantic": [
+            0.7363253856942497,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.6116838487972509,
+            0.39337016574585637
+          ],
+          "clause": [
+            0.7094972067039106,
+            0.5136501516683518
+          ],
+          "semantic": [
+            0.7342657342657343,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.6234887737478411,
+            0.3988950276243094
+          ],
+          "clause": [
+            0.7122708039492243,
+            0.5106167846309403
+          ],
+          "semantic": [
+            0.7358757062146892,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.6155172413793103,
+            0.39447513812154694
+          ],
+          "clause": [
+            0.7100840336134454,
+            0.512639029322548
+          ],
+          "semantic": [
+            0.7363253856942497,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.6193771626297578,
+            0.39558011049723757
+          ],
+          "clause": [
+            0.7154929577464789,
+            0.5136501516683518
+          ],
+          "semantic": [
+            0.7348377997179125,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.6202749140893471,
+            0.3988950276243094
+          ],
+          "clause": [
+            0.7096774193548387,
+            0.5116279069767442
+          ],
+          "semantic": [
+            0.7331460674157303,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.6185567010309279,
+            0.39779005524861877
+          ],
+          "clause": [
+            0.7100840336134454,
+            0.512639029322548
+          ],
+          "semantic": [
+            0.7391304347826086,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.629757785467128,
+            0.4022099447513812
+          ],
+          "clause": [
+            0.7165021156558533,
+            0.5136501516683518
+          ],
+          "semantic": [
+            0.7401129943502824,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.6234887737478411,
+            0.3988950276243094
+          ],
+          "clause": [
+            0.7126760563380282,
+            0.5116279069767442
+          ],
+          "semantic": [
+            0.7376586741889986,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.6153846153846154,
+            0.39779005524861877
+          ],
+          "clause": [
+            0.7089136490250696,
+            0.5146612740141557
+          ],
+          "semantic": [
+            0.7322175732217573,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.6245674740484429,
+            0.3988950276243094
+          ],
+          "clause": [
+            0.7122708039492243,
+            0.5106167846309403
+          ],
+          "semantic": [
+            0.7344632768361582,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.6185567010309279,
+            0.39779005524861877
+          ],
+          "clause": [
+            0.7100840336134454,
+            0.512639029322548
+          ],
+          "semantic": [
+            0.7363253856942497,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.6161790017211703,
+            0.39558011049723757
+          ],
+          "clause": [
+            0.7110799438990182,
+            0.512639029322548
+          ],
+          "semantic": [
+            0.7345505617977528,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.6219931271477663,
+            0.4
+          ],
+          "clause": [
+            0.7110799438990182,
+            0.512639029322548
+          ],
+          "semantic": [
+            0.7373595505617978,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.6179001721170396,
+            0.3966850828729282
+          ],
+          "clause": [
+            0.7124824684431977,
+            0.5136501516683518
+          ],
+          "semantic": [
+            0.7345505617977528,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.6228373702422145,
+            0.39779005524861877
+          ],
+          "clause": [
+            0.7140845070422536,
+            0.512639029322548
+          ],
+          "semantic": [
+            0.7362482369534555,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.6120689655172413,
+            0.39226519337016574
+          ],
+          "clause": [
+            0.7100840336134454,
+            0.512639029322548
+          ],
+          "semantic": [
+            0.7321178120617111,
+            1.0
+          ]
+        }
+      ],
+      "perm_semantic_counts": [
+        {
+          "n_kb_checked": 707,
+          "n_kb_entailed": 518,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 710,
+          "n_kb_entailed": 523,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 711,
+          "n_kb_entailed": 524,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 713,
+          "n_kb_entailed": 525,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 715,
+          "n_kb_entailed": 525,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 708,
+          "n_kb_entailed": 521,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 713,
+          "n_kb_entailed": 525,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 709,
+          "n_kb_entailed": 521,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 712,
+          "n_kb_entailed": 522,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 713,
+          "n_kb_entailed": 527,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 708,
+          "n_kb_entailed": 524,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 709,
+          "n_kb_entailed": 523,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 717,
+          "n_kb_entailed": 525,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 708,
+          "n_kb_entailed": 520,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 713,
+          "n_kb_entailed": 525,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 712,
+          "n_kb_entailed": 523,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 712,
+          "n_kb_entailed": 525,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 712,
+          "n_kb_entailed": 523,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 709,
+          "n_kb_entailed": 522,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 713,
+          "n_kb_entailed": 522,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        }
+      ],
+      "shipped": {
+        "description": [
+          0.6153846153846154,
+          0.39779005524861877
+        ],
+        "clause": [
+          0.705718270571827,
+          0.5116279069767442
+        ],
+        "semantic": [
+          0.7360335195530726,
+          1.0
+        ]
+      },
+      "shipped_semantic_counts": {
+        "n_kb_checked": 716,
+        "n_kb_entailed": 527,
+        "n_ct_checked": 994,
+        "n_ct_entailed": 994
+      },
+      "n_bprime": 3899,
+      "ne_match": true,
+      "replay_matches_kb": true
+    },
+    {
+      "model": "busybox-1.18.0_ff",
+      "fold": 1,
+      "usable": true,
+      "n_perms": 20,
+      "perms": [
+        {
+          "description": [
+            0.5460030165912518,
+            0.4
+          ],
+          "clause": [
+            0.6477272727272727,
+            0.5187057633973711
+          ],
+          "semantic": [
+            0.672566371681416,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5434131736526946,
+            0.4011049723756906
+          ],
+          "clause": [
+            0.6444723618090452,
+            0.5187057633973711
+          ],
+          "semantic": [
+            0.6729559748427673,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5440956651718983,
+            0.4022099447513812
+          ],
+          "clause": [
+            0.6416040100250626,
+            0.5176946410515673
+          ],
+          "semantic": [
+            0.6725219573400251,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5442278860569715,
+            0.4011049723756906
+          ],
+          "clause": [
+            0.6440251572327044,
+            0.5176946410515673
+          ],
+          "semantic": [
+            0.672544080604534,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.545045045045045,
+            0.4011049723756906
+          ],
+          "clause": [
+            0.6469849246231156,
+            0.5207280080889788
+          ],
+          "semantic": [
+            0.6742138364779874,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5434131736526946,
+            0.4011049723756906
+          ],
+          "clause": [
+            0.644918444165621,
+            0.5197168857431749
+          ],
+          "semantic": [
+            0.6721105527638191,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.552870090634441,
+            0.4044198895027624
+          ],
+          "clause": [
+            0.6518987341772152,
+            0.5207280080889788
+          ],
+          "semantic": [
+            0.6730038022813688,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5442278860569715,
+            0.4011049723756906
+          ],
+          "clause": [
+            0.6465408805031446,
+            0.5197168857431749
+          ],
+          "semantic": [
+            0.672544080604534,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5487256371814093,
+            0.4044198895027624
+          ],
+          "clause": [
+            0.6457286432160804,
+            0.5197168857431749
+          ],
+          "semantic": [
+            0.6729559748427673,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5480480480480481,
+            0.40331491712707185
+          ],
+          "clause": [
+            0.6465408805031446,
+            0.5197168857431749
+          ],
+          "semantic": [
+            0.672544080604534,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.544360902255639,
+            0.4
+          ],
+          "clause": [
+            0.6452830188679245,
+            0.5187057633973711
+          ],
+          "semantic": [
+            0.6750629722921915,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5464071856287425,
+            0.40331491712707185
+          ],
+          "clause": [
+            0.6461731493099122,
+            0.5207280080889788
+          ],
+          "semantic": [
+            0.6733668341708543,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5480480480480481,
+            0.40331491712707185
+          ],
+          "clause": [
+            0.6473551637279596,
+            0.5197168857431749
+          ],
+          "semantic": [
+            0.6733921815889029,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5434131736526946,
+            0.4011049723756906
+          ],
+          "clause": [
+            0.6457286432160804,
+            0.5197168857431749
+          ],
+          "semantic": [
+            0.6729559748427673,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5444947209653092,
+            0.3988950276243094
+          ],
+          "clause": [
+            0.6469104665825978,
+            0.5187057633973711
+          ],
+          "semantic": [
+            0.6717171717171717,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5434131736526946,
+            0.4011049723756906
+          ],
+          "clause": [
+            0.6444723618090452,
+            0.5187057633973711
+          ],
+          "semantic": [
+            0.6742138364779874,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5435435435435435,
+            0.4
+          ],
+          "clause": [
+            0.6457286432160804,
+            0.5197168857431749
+          ],
+          "semantic": [
+            0.6742138364779874,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5426008968609866,
+            0.4011049723756906
+          ],
+          "clause": [
+            0.6428571428571429,
+            0.5187057633973711
+          ],
+          "semantic": [
+            0.6737766624843162,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.545045045045045,
+            0.4011049723756906
+          ],
+          "clause": [
+            0.6457286432160804,
+            0.5197168857431749
+          ],
+          "semantic": [
+            0.6754716981132075,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5434131736526946,
+            0.4011049723756906
+          ],
+          "clause": [
+            0.6424090338770388,
+            0.5176946410515673
+          ],
+          "semantic": [
+            0.6721105527638191,
+            1.0
+          ]
+        }
+      ],
+      "perm_semantic_counts": [
+        {
+          "n_kb_checked": 791,
+          "n_kb_entailed": 532,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 795,
+          "n_kb_entailed": 535,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 797,
+          "n_kb_entailed": 536,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 794,
+          "n_kb_entailed": 534,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 795,
+          "n_kb_entailed": 536,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 796,
+          "n_kb_entailed": 535,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 789,
+          "n_kb_entailed": 531,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 794,
+          "n_kb_entailed": 534,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 795,
+          "n_kb_entailed": 535,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 794,
+          "n_kb_entailed": 534,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 794,
+          "n_kb_entailed": 536,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 796,
+          "n_kb_entailed": 536,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 793,
+          "n_kb_entailed": 534,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 795,
+          "n_kb_entailed": 535,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 792,
+          "n_kb_entailed": 532,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 795,
+          "n_kb_entailed": 536,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 795,
+          "n_kb_entailed": 536,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 797,
+          "n_kb_entailed": 537,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 795,
+          "n_kb_entailed": 537,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 796,
+          "n_kb_entailed": 535,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        }
+      ],
+      "shipped": {
+        "description": [
+          0.5411061285500748,
+          0.4
+        ],
+        "clause": [
+          0.6428571428571429,
+          0.5187057633973711
+        ],
+        "semantic": [
+          0.6737766624843162,
+          1.0
+        ]
+      },
+      "shipped_semantic_counts": {
+        "n_kb_checked": 797,
+        "n_kb_entailed": 537,
+        "n_ct_checked": 994,
+        "n_ct_entailed": 994
+      },
+      "n_bprime": 3432,
+      "ne_match": true,
+      "replay_matches_kb": true
+    },
+    {
+      "model": "busybox-1.18.0_ff",
+      "fold": 2,
+      "usable": true,
+      "n_perms": 20,
+      "perms": [
+        {
+          "description": [
+            0.5253256150506512,
+            0.4011049723756906
+          ],
+          "clause": [
+            0.6277372262773723,
+            0.5217391304347826
+          ],
+          "semantic": [
+            0.6528623629719854,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5304347826086957,
+            0.4044198895027624
+          ],
+          "clause": [
+            0.6280487804878049,
+            0.5207280080889788
+          ],
+          "semantic": [
+            0.652014652014652,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.523121387283237,
+            0.4
+          ],
+          "clause": [
+            0.6269744835965978,
+            0.5217391304347826
+          ],
+          "semantic": [
+            0.6520681265206812,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5312046444121916,
+            0.4044198895027624
+          ],
+          "clause": [
+            0.6312576312576312,
+            0.5227502527805864
+          ],
+          "semantic": [
+            0.6515892420537898,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5290697674418605,
+            0.4022099447513812
+          ],
+          "clause": [
+            0.6308068459657702,
+            0.5217391304347826
+          ],
+          "semantic": [
+            0.6523867809057528,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5224312590448625,
+            0.3988950276243094
+          ],
+          "clause": [
+            0.6265206812652068,
+            0.5207280080889788
+          ],
+          "semantic": [
+            0.6540803897685749,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5268505079825835,
+            0.4011049723756906
+          ],
+          "clause": [
+            0.6288156288156288,
+            0.5207280080889788
+          ],
+          "semantic": [
+            0.6515892420537898,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5244956772334294,
+            0.4022099447513812
+          ],
+          "clause": [
+            0.6274271844660194,
+            0.5227502527805864
+          ],
+          "semantic": [
+            0.6524908869987849,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5260869565217391,
+            0.4011049723756906
+          ],
+          "clause": [
+            0.6292682926829268,
+            0.5217391304347826
+          ],
+          "semantic": [
+            0.652014652014652,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5253256150506512,
+            0.4011049723756906
+          ],
+          "clause": [
+            0.6277372262773723,
+            0.5217391304347826
+          ],
+          "semantic": [
+            0.6516443361753959,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5246376811594203,
+            0.4
+          ],
+          "clause": [
+            0.6277372262773723,
+            0.5217391304347826
+          ],
+          "semantic": [
+            0.6540803897685749,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5266955266955267,
+            0.40331491712707185
+          ],
+          "clause": [
+            0.6257594167679222,
+            0.5207280080889788
+          ],
+          "semantic": [
+            0.6532846715328468,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5224312590448625,
+            0.3988950276243094
+          ],
+          "clause": [
+            0.6269744835965978,
+            0.5217391304347826
+          ],
+          "semantic": [
+            0.6532846715328468,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5304347826086957,
+            0.4044198895027624
+          ],
+          "clause": [
+            0.6285018270401949,
+            0.5217391304347826
+          ],
+          "semantic": [
+            0.6524390243902439,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5305232558139535,
+            0.40331491712707185
+          ],
+          "clause": [
+            0.6308068459657702,
+            0.5217391304347826
+          ],
+          "semantic": [
+            0.6511627906976745,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5311143270622286,
+            0.40552486187845305
+          ],
+          "clause": [
+            0.6304878048780488,
+            0.5227502527805864
+          ],
+          "semantic": [
+            0.6507936507936508,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5245664739884393,
+            0.4011049723756906
+          ],
+          "clause": [
+            0.6269744835965978,
+            0.5217391304347826
+          ],
+          "semantic": [
+            0.6508515815085159,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.523121387283237,
+            0.4
+          ],
+          "clause": [
+            0.6289537712895377,
+            0.5227502527805864
+          ],
+          "semantic": [
+            0.6528623629719854,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5289855072463768,
+            0.40331491712707185
+          ],
+          "clause": [
+            0.6272838002436053,
+            0.5207280080889788
+          ],
+          "semantic": [
+            0.651219512195122,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5318840579710145,
+            0.40552486187845305
+          ],
+          "clause": [
+            0.630937880633374,
+            0.5237613751263903
+          ],
+          "semantic": [
+            0.6536585365853659,
+            1.0
+          ]
+        }
+      ],
+      "perm_semantic_counts": [
+        {
+          "n_kb_checked": 821,
+          "n_kb_entailed": 536,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 819,
+          "n_kb_entailed": 534,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 822,
+          "n_kb_entailed": 536,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 818,
+          "n_kb_entailed": 533,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 817,
+          "n_kb_entailed": 533,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 821,
+          "n_kb_entailed": 537,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 818,
+          "n_kb_entailed": 533,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 823,
+          "n_kb_entailed": 537,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 819,
+          "n_kb_entailed": 534,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 821,
+          "n_kb_entailed": 535,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 821,
+          "n_kb_entailed": 537,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 822,
+          "n_kb_entailed": 537,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 822,
+          "n_kb_entailed": 537,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 820,
+          "n_kb_entailed": 535,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 817,
+          "n_kb_entailed": 532,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 819,
+          "n_kb_entailed": 533,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 822,
+          "n_kb_entailed": 535,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 821,
+          "n_kb_entailed": 536,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 820,
+          "n_kb_entailed": 534,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 820,
+          "n_kb_entailed": 536,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        }
+      ],
+      "shipped": {
+        "description": [
+          0.5319767441860465,
+          0.4044198895027624
+        ],
+        "clause": [
+          0.6328029375764994,
+          0.5227502527805864
+        ],
+        "semantic": [
+          0.6507352941176471,
+          1.0
+        ]
+      },
+      "shipped_semantic_counts": {
+        "n_kb_checked": 816,
+        "n_kb_entailed": 531,
+        "n_ct_checked": 994,
+        "n_ct_entailed": 994
+      },
+      "n_bprime": 3397,
+      "ne_match": true,
+      "replay_matches_kb": true
+    },
+    {
+      "model": "busybox-1.18.0_rs_1n",
+      "fold": 0,
+      "usable": true,
+      "n_perms": 20,
+      "perms": [
+        {
+          "description": [
+            0.5688202247191011,
+            0.44751381215469616
+          ],
+          "clause": [
+            0.6488169364881694,
+            0.5267947421638018
+          ],
+          "semantic": [
+            0.6745635910224439,
+            0.9979879275653923
+          ]
+        },
+        {
+          "description": [
+            0.5666199158485273,
+            0.44640883977900553
+          ],
+          "clause": [
+            0.6488169364881694,
+            0.5267947421638018
+          ],
+          "semantic": [
+            0.6745635910224439,
+            0.9979879275653923
+          ]
+        },
+        {
+          "description": [
+            0.5664335664335665,
+            0.44751381215469616
+          ],
+          "clause": [
+            0.6472049689440994,
+            0.5267947421638018
+          ],
+          "semantic": [
+            0.6753731343283582,
+            0.9979879275653923
+          ]
+        },
+        {
+          "description": [
+            0.5724331926863573,
+            0.44972375690607735
+          ],
+          "clause": [
+            0.65375,
+            0.5288169868554095
+          ],
+          "semantic": [
+            0.6733416770963705,
+            0.9979879275653923
+          ]
+        },
+        {
+          "description": [
+            0.5688202247191011,
+            0.44751381215469616
+          ],
+          "clause": [
+            0.6496259351620948,
+            0.5267947421638018
+          ],
+          "semantic": [
+            0.6741573033707865,
+            0.9979879275653923
+          ]
+        },
+        {
+          "description": [
+            0.5754583921015515,
+            0.450828729281768
+          ],
+          "clause": [
+            0.6528822055137845,
+            0.5267947421638018
+          ],
+          "semantic": [
+            0.6725219573400251,
+            0.9979879275653923
+          ]
+        },
+        {
+          "description": [
+            0.5704225352112676,
+            0.44751381215469616
+          ],
+          "clause": [
+            0.6520650813516896,
+            0.5267947421638018
+          ],
+          "semantic": [
+            0.6729323308270677,
+            0.9979879275653923
+          ]
+        },
+        {
+          "description": [
+            0.5694249649368864,
+            0.4486187845303867
+          ],
+          "clause": [
+            0.6488169364881694,
+            0.5267947421638018
+          ],
+          "semantic": [
+            0.6745635910224439,
+            0.9979879275653923
+          ]
+        },
+        {
+          "description": [
+            0.5682137834036568,
+            0.44640883977900553
+          ],
+          "clause": [
+            0.6496259351620948,
+            0.5267947421638018
+          ],
+          "semantic": [
+            0.6741573033707865,
+            0.9979879275653923
+          ]
+        },
+        {
+          "description": [
+            0.5624123422159888,
+            0.4430939226519337
+          ],
+          "clause": [
+            0.6484472049689441,
+            0.5278058645096056
+          ],
+          "semantic": [
+            0.6753731343283582,
+            0.9979879275653923
+          ]
+        },
+        {
+          "description": [
+            0.5666199158485273,
+            0.44640883977900553
+          ],
+          "clause": [
+            0.6472049689440994,
+            0.5267947421638018
+          ],
+          "semantic": [
+            0.6753731343283582,
+            0.9979879275653923
+          ]
+        },
+        {
+          "description": [
+            0.5672268907563025,
+            0.44751381215469616
+          ],
+          "clause": [
+            0.6492537313432836,
+            0.5278058645096056
+          ],
+          "semantic": [
+            0.6749688667496887,
+            0.9979879275653923
+          ]
+        },
+        {
+          "description": [
+            0.5708274894810659,
+            0.44972375690607735
+          ],
+          "clause": [
+            0.6517412935323383,
+            0.5298281092012134
+          ],
+          "semantic": [
+            0.6749688667496887,
+            0.9979879275653923
+          ]
+        },
+        {
+          "description": [
+            0.5658263305322129,
+            0.44640883977900553
+          ],
+          "clause": [
+            0.6480099502487562,
+            0.5267947421638018
+          ],
+          "semantic": [
+            0.6749688667496887,
+            0.9979879275653923
+          ]
+        },
+        {
+          "description": [
+            0.5678321678321678,
+            0.4486187845303867
+          ],
+          "clause": [
+            0.6492537313432836,
+            0.5278058645096056
+          ],
+          "semantic": [
+            0.6749688667496887,
+            0.9979879275653923
+          ]
+        },
+        {
+          "description": [
+            0.5694249649368864,
+            0.4486187845303867
+          ],
+          "clause": [
+            0.6488169364881694,
+            0.5267947421638018
+          ],
+          "semantic": [
+            0.6745635910224439,
+            0.9979879275653923
+          ]
+        },
+        {
+          "description": [
+            0.5672268907563025,
+            0.44751381215469616
+          ],
+          "clause": [
+            0.6480099502487562,
+            0.5267947421638018
+          ],
+          "semantic": [
+            0.6749688667496887,
+            0.9979879275653923
+          ]
+        },
+        {
+          "description": [
+            0.5680224403927069,
+            0.44751381215469616
+          ],
+          "clause": [
+            0.6480099502487562,
+            0.5267947421638018
+          ],
+          "semantic": [
+            0.6749688667496887,
+            0.9979879275653923
+          ]
+        },
+        {
+          "description": [
+            0.569620253164557,
+            0.44751381215469616
+          ],
+          "clause": [
+            0.651685393258427,
+            0.5278058645096056
+          ],
+          "semantic": [
+            0.67375,
+            0.9979879275653923
+          ]
+        },
+        {
+          "description": [
+            0.561624649859944,
+            0.4430939226519337
+          ],
+          "clause": [
+            0.6476426799007444,
+            0.5278058645096056
+          ],
+          "semantic": [
+            0.675776397515528,
+            0.9979879275653923
+          ]
+        }
+      ],
+      "perm_semantic_counts": [
+        {
+          "n_kb_checked": 802,
+          "n_kb_entailed": 541,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 992
+        },
+        {
+          "n_kb_checked": 802,
+          "n_kb_entailed": 541,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 992
+        },
+        {
+          "n_kb_checked": 804,
+          "n_kb_entailed": 543,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 992
+        },
+        {
+          "n_kb_checked": 799,
+          "n_kb_entailed": 538,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 992
+        },
+        {
+          "n_kb_checked": 801,
+          "n_kb_entailed": 540,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 992
+        },
+        {
+          "n_kb_checked": 797,
+          "n_kb_entailed": 536,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 992
+        },
+        {
+          "n_kb_checked": 798,
+          "n_kb_entailed": 537,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 992
+        },
+        {
+          "n_kb_checked": 802,
+          "n_kb_entailed": 541,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 992
+        },
+        {
+          "n_kb_checked": 801,
+          "n_kb_entailed": 540,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 992
+        },
+        {
+          "n_kb_checked": 804,
+          "n_kb_entailed": 543,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 992
+        },
+        {
+          "n_kb_checked": 804,
+          "n_kb_entailed": 543,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 992
+        },
+        {
+          "n_kb_checked": 803,
+          "n_kb_entailed": 542,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 992
+        },
+        {
+          "n_kb_checked": 803,
+          "n_kb_entailed": 542,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 992
+        },
+        {
+          "n_kb_checked": 803,
+          "n_kb_entailed": 542,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 992
+        },
+        {
+          "n_kb_checked": 803,
+          "n_kb_entailed": 542,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 992
+        },
+        {
+          "n_kb_checked": 802,
+          "n_kb_entailed": 541,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 992
+        },
+        {
+          "n_kb_checked": 803,
+          "n_kb_entailed": 542,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 992
+        },
+        {
+          "n_kb_checked": 803,
+          "n_kb_entailed": 542,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 992
+        },
+        {
+          "n_kb_checked": 800,
+          "n_kb_entailed": 539,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 992
+        },
+        {
+          "n_kb_checked": 805,
+          "n_kb_entailed": 544,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 992
+        }
+      ],
+      "shipped": {
+        "description": [
+          0.5690140845070423,
+          0.44640883977900553
+        ],
+        "clause": [
+          0.6525,
+          0.5278058645096056
+        ],
+        "semantic": [
+          0.6733416770963705,
+          0.9979879275653923
+        ]
+      },
+      "shipped_semantic_counts": {
+        "n_kb_checked": 799,
+        "n_kb_entailed": 538,
+        "n_ct_checked": 994,
+        "n_ct_entailed": 992
+      },
+      "n_bprime": 2580,
+      "ne_match": true,
+      "replay_matches_kb": true
+    },
+    {
+      "model": "busybox-1.18.0_rs_1n",
+      "fold": 1,
+      "usable": true,
+      "n_perms": 20,
+      "perms": [
+        {
+          "description": [
+            0.5873015873015873,
+            0.44972375690607735
+          ],
+          "clause": [
+            0.6666666666666666,
+            0.5278058645096056
+          ],
+          "semantic": [
+            0.6930946291560103,
+            0.9989939637826962
+          ]
+        },
+        {
+          "description": [
+            0.588150289017341,
+            0.44972375690607735
+          ],
+          "clause": [
+            0.6675191815856778,
+            0.5278058645096056
+          ],
+          "semantic": [
+            0.6927016645326505,
+            0.9989939637826962
+          ]
+        },
+        {
+          "description": [
+            0.5821325648414986,
+            0.44640883977900553
+          ],
+          "clause": [
+            0.6641221374045801,
+            0.5278058645096056
+          ],
+          "semantic": [
+            0.6942675159235668,
+            0.9989939637826962
+          ]
+        },
+        {
+          "description": [
+            0.5844155844155844,
+            0.44751381215469616
+          ],
+          "clause": [
+            0.6675191815856778,
+            0.5278058645096056
+          ],
+          "semantic": [
+            0.6927016645326505,
+            0.9989939637826962
+          ]
+        },
+        {
+          "description": [
+            0.5861070911722142,
+            0.44751381215469616
+          ],
+          "clause": [
+            0.6683738796414853,
+            0.5278058645096056
+          ],
+          "semantic": [
+            0.6923076923076923,
+            0.9989939637826962
+          ]
+        },
+        {
+          "description": [
+            0.5861070911722142,
+            0.44751381215469616
+          ],
+          "clause": [
+            0.6666666666666666,
+            0.5278058645096056
+          ],
+          "semantic": [
+            0.6930946291560103,
+            0.9989939637826962
+          ]
+        },
+        {
+          "description": [
+            0.5818965517241379,
+            0.44751381215469616
+          ],
+          "clause": [
+            0.6637055837563451,
+            0.5288169868554095
+          ],
+          "semantic": [
+            0.6950444726810674,
+            0.9989939637826962
+          ]
+        },
+        {
+          "description": [
+            0.5867052023121387,
+            0.4486187845303867
+          ],
+          "clause": [
+            0.6675191815856778,
+            0.5278058645096056
+          ],
+          "semantic": [
+            0.6927016645326505,
+            0.9989939637826962
+          ]
+        },
+        {
+          "description": [
+            0.5878962536023055,
+            0.450828729281768
+          ],
+          "clause": [
+            0.6670918367346939,
+            0.5288169868554095
+          ],
+          "semantic": [
+            0.6934865900383141,
+            0.9989939637826962
+          ]
+        },
+        {
+          "description": [
+            0.5858585858585859,
+            0.4486187845303867
+          ],
+          "clause": [
+            0.669220945083014,
+            0.5298281092012134
+          ],
+          "semantic": [
+            0.6930946291560103,
+            0.9989939637826962
+          ]
+        },
+        {
+          "description": [
+            0.5867052023121387,
+            0.4486187845303867
+          ],
+          "clause": [
+            0.6687979539641944,
+            0.5288169868554095
+          ],
+          "semantic": [
+            0.6927016645326505,
+            0.9989939637826962
+          ]
+        },
+        {
+          "description": [
+            0.5873015873015873,
+            0.44972375690607735
+          ],
+          "clause": [
+            0.6666666666666666,
+            0.5278058645096056
+          ],
+          "semantic": [
+            0.6930946291560103,
+            0.9989939637826962
+          ]
+        },
+        {
+          "description": [
+            0.5878962536023055,
+            0.450828729281768
+          ],
+          "clause": [
+            0.664968152866242,
+            0.5278058645096056
+          ],
+          "semantic": [
+            0.6938775510204082,
+            0.9989939637826962
+          ]
+        },
+        {
+          "description": [
+            0.5895953757225434,
+            0.450828729281768
+          ],
+          "clause": [
+            0.6683738796414853,
+            0.5278058645096056
+          ],
+          "semantic": [
+            0.6923076923076923,
+            0.9989939637826962
+          ]
+        },
+        {
+          "description": [
+            0.5841726618705037,
+            0.4486187845303867
+          ],
+          "clause": [
+            0.6632782719186785,
+            0.5278058645096056
+          ],
+          "semantic": [
+            0.6946564885496184,
+            0.9989939637826962
+          ]
+        },
+        {
+          "description": [
+            0.5835734870317003,
+            0.44751381215469616
+          ],
+          "clause": [
+            0.664968152866242,
+            0.5278058645096056
+          ],
+          "semantic": [
+            0.6938775510204082,
+            0.9989939637826962
+          ]
+        },
+        {
+          "description": [
+            0.5821325648414986,
+            0.44640883977900553
+          ],
+          "clause": [
+            0.6662420382165605,
+            0.5288169868554095
+          ],
+          "semantic": [
+            0.6938775510204082,
+            0.9989939637826962
+          ]
+        },
+        {
+          "description": [
+            0.5853658536585366,
+            0.450828729281768
+          ],
+          "clause": [
+            0.6632782719186785,
+            0.5278058645096056
+          ],
+          "semantic": [
+            0.6946564885496184,
+            0.9989939637826962
+          ]
+        },
+        {
+          "description": [
+            0.5815295815295816,
+            0.4453038674033149
+          ],
+          "clause": [
+            0.6658163265306123,
+            0.5278058645096056
+          ],
+          "semantic": [
+            0.6934865900383141,
+            0.9989939637826962
+          ]
+        },
+        {
+          "description": [
+            0.5846599131693199,
+            0.44640883977900553
+          ],
+          "clause": [
+            0.6687979539641944,
+            0.5288169868554095
+          ],
+          "semantic": [
+            0.6927016645326505,
+            0.9989939637826962
+          ]
+        }
+      ],
+      "perm_semantic_counts": [
+        {
+          "n_kb_checked": 782,
+          "n_kb_entailed": 542,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 993
+        },
+        {
+          "n_kb_checked": 781,
+          "n_kb_entailed": 541,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 993
+        },
+        {
+          "n_kb_checked": 785,
+          "n_kb_entailed": 545,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 993
+        },
+        {
+          "n_kb_checked": 781,
+          "n_kb_entailed": 541,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 993
+        },
+        {
+          "n_kb_checked": 780,
+          "n_kb_entailed": 540,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 993
+        },
+        {
+          "n_kb_checked": 782,
+          "n_kb_entailed": 542,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 993
+        },
+        {
+          "n_kb_checked": 787,
+          "n_kb_entailed": 547,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 993
+        },
+        {
+          "n_kb_checked": 781,
+          "n_kb_entailed": 541,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 993
+        },
+        {
+          "n_kb_checked": 783,
+          "n_kb_entailed": 543,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 993
+        },
+        {
+          "n_kb_checked": 782,
+          "n_kb_entailed": 542,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 993
+        },
+        {
+          "n_kb_checked": 781,
+          "n_kb_entailed": 541,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 993
+        },
+        {
+          "n_kb_checked": 782,
+          "n_kb_entailed": 542,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 993
+        },
+        {
+          "n_kb_checked": 784,
+          "n_kb_entailed": 544,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 993
+        },
+        {
+          "n_kb_checked": 780,
+          "n_kb_entailed": 540,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 993
+        },
+        {
+          "n_kb_checked": 786,
+          "n_kb_entailed": 546,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 993
+        },
+        {
+          "n_kb_checked": 784,
+          "n_kb_entailed": 544,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 993
+        },
+        {
+          "n_kb_checked": 784,
+          "n_kb_entailed": 544,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 993
+        },
+        {
+          "n_kb_checked": 786,
+          "n_kb_entailed": 546,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 993
+        },
+        {
+          "n_kb_checked": 783,
+          "n_kb_entailed": 543,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 993
+        },
+        {
+          "n_kb_checked": 781,
+          "n_kb_entailed": 541,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 993
+        }
+      ],
+      "shipped": {
+        "description": [
+          0.5862068965517241,
+          0.450828729281768
+        ],
+        "clause": [
+          0.664968152866242,
+          0.5278058645096056
+        ],
+        "semantic": [
+          0.6938775510204082,
+          0.9989939637826962
+        ]
+      },
+      "shipped_semantic_counts": {
+        "n_kb_checked": 784,
+        "n_kb_entailed": 544,
+        "n_ct_checked": 994,
+        "n_ct_entailed": 993
+      },
+      "n_bprime": 2536,
+      "ne_match": true,
+      "replay_matches_kb": true
+    },
+    {
+      "model": "busybox-1.18.0_rs_1n",
+      "fold": 2,
+      "usable": true,
+      "n_perms": 20,
+      "perms": [
+        {
+          "description": [
+            0.6186830015313936,
+            0.44640883977900553
+          ],
+          "clause": [
+            0.7029569892473119,
+            0.5288169868554095
+          ],
+          "semantic": [
+            0.7267833109017496,
+            0.9979879275653923
+          ]
+        },
+        {
+          "description": [
+            0.6164383561643836,
+            0.44751381215469616
+          ],
+          "clause": [
+            0.6978609625668449,
+            0.5278058645096056
+          ],
+          "semantic": [
+            0.7282463186077643,
+            0.9979879275653923
+          ]
+        },
+        {
+          "description": [
+            0.6202143950995406,
+            0.44751381215469616
+          ],
+          "clause": [
+            0.7012113055181696,
+            0.5267947421638018
+          ],
+          "semantic": [
+            0.7264150943396226,
+            0.9979879275653923
+          ]
+        },
+        {
+          "description": [
+            0.6171516079632465,
+            0.4453038674033149
+          ],
+          "clause": [
+            0.7021563342318059,
+            0.5267947421638018
+          ],
+          "semantic": [
+            0.7260458839406208,
+            0.9979879275653923
+          ]
+        },
+        {
+          "description": [
+            0.6226993865030674,
+            0.4486187845303867
+          ],
+          "clause": [
+            0.7012113055181696,
+            0.5267947421638018
+          ],
+          "semantic": [
+            0.7264150943396226,
+            0.9979879275653923
+          ]
+        },
+        {
+          "description": [
+            0.6192660550458715,
+            0.44751381215469616
+          ],
+          "clause": [
+            0.7002688172043011,
+            0.5267947421638018
+          ],
+          "semantic": [
+            0.7267833109017496,
+            0.9979879275653923
+          ]
+        },
+        {
+          "description": [
+            0.6173780487804879,
+            0.44751381215469616
+          ],
+          "clause": [
+            0.6974564926372155,
+            0.5267947421638018
+          ],
+          "semantic": [
+            0.7278820375335121,
+            0.9979879275653923
+          ]
+        },
+        {
+          "description": [
+            0.6207951070336392,
+            0.4486187845303867
+          ],
+          "clause": [
+            0.7002688172043011,
+            0.5267947421638018
+          ],
+          "semantic": [
+            0.7267833109017496,
+            0.9979879275653923
+          ]
+        },
+        {
+          "description": [
+            0.6137404580152672,
+            0.44419889502762433
+          ],
+          "clause": [
+            0.6983914209115282,
+            0.5267947421638018
+          ],
+          "semantic": [
+            0.72751677852349,
+            0.9979879275653923
+          ]
+        },
+        {
+          "description": [
+            0.6207951070336392,
+            0.4486187845303867
+          ],
+          "clause": [
+            0.7006711409395974,
+            0.5278058645096056
+          ],
+          "semantic": [
+            0.7271505376344086,
+            0.9979879275653923
+          ]
+        },
+        {
+          "description": [
+            0.6207951070336392,
+            0.4486187845303867
+          ],
+          "clause": [
+            0.7029569892473119,
+            0.5288169868554095
+          ],
+          "semantic": [
+            0.7267833109017496,
+            0.9979879275653923
+          ]
+        },
+        {
+          "description": [
+            0.6198473282442748,
+            0.4486187845303867
+          ],
+          "clause": [
+            0.6993288590604027,
+            0.5267947421638018
+          ],
+          "semantic": [
+            0.7271505376344086,
+            0.9979879275653923
+          ]
+        },
+        {
+          "description": [
+            0.6202143950995406,
+            0.44751381215469616
+          ],
+          "clause": [
+            0.7012113055181696,
+            0.5267947421638018
+          ],
+          "semantic": [
+            0.7264150943396226,
+            0.9979879275653923
+          ]
+        },
+        {
+          "description": [
+            0.614329268292683,
+            0.4453038674033149
+          ],
+          "clause": [
+            0.7010723860589813,
+            0.5288169868554095
+          ],
+          "semantic": [
+            0.72751677852349,
+            0.9979879275653923
+          ]
+        },
+        {
+          "description": [
+            0.6173780487804879,
+            0.44751381215469616
+          ],
+          "clause": [
+            0.6997319034852547,
+            0.5278058645096056
+          ],
+          "semantic": [
+            0.72751677852349,
+            0.9979879275653923
+          ]
+        },
+        {
+          "description": [
+            0.6137404580152672,
+            0.44419889502762433
+          ],
+          "clause": [
+            0.702013422818792,
+            0.5288169868554095
+          ],
+          "semantic": [
+            0.7271505376344086,
+            0.9979879275653923
+          ]
+        },
+        {
+          "description": [
+            0.6152671755725191,
+            0.4453038674033149
+          ],
+          "clause": [
+            0.6987951807228916,
+            0.5278058645096056
+          ],
+          "semantic": [
+            0.7278820375335121,
+            0.9979879275653923
+          ]
+        },
+        {
+          "description": [
+            0.6207951070336392,
+            0.4486187845303867
+          ],
+          "clause": [
+            0.7016129032258065,
+            0.5278058645096056
+          ],
+          "semantic": [
+            0.7267833109017496,
+            0.9979879275653923
+          ]
+        },
+        {
+          "description": [
+            0.6190476190476191,
+            0.4453038674033149
+          ],
+          "clause": [
+            0.7021563342318059,
+            0.5267947421638018
+          ],
+          "semantic": [
+            0.7260458839406208,
+            0.9979879275653923
+          ]
+        },
+        {
+          "description": [
+            0.6204268292682927,
+            0.44972375690607735
+          ],
+          "clause": [
+            0.6983914209115282,
+            0.5267947421638018
+          ],
+          "semantic": [
+            0.72751677852349,
+            0.9979879275653923
+          ]
+        }
+      ],
+      "perm_semantic_counts": [
+        {
+          "n_kb_checked": 743,
+          "n_kb_entailed": 540,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 992
+        },
+        {
+          "n_kb_checked": 747,
+          "n_kb_entailed": 544,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 992
+        },
+        {
+          "n_kb_checked": 742,
+          "n_kb_entailed": 539,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 992
+        },
+        {
+          "n_kb_checked": 741,
+          "n_kb_entailed": 538,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 992
+        },
+        {
+          "n_kb_checked": 742,
+          "n_kb_entailed": 539,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 992
+        },
+        {
+          "n_kb_checked": 743,
+          "n_kb_entailed": 540,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 992
+        },
+        {
+          "n_kb_checked": 746,
+          "n_kb_entailed": 543,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 992
+        },
+        {
+          "n_kb_checked": 743,
+          "n_kb_entailed": 540,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 992
+        },
+        {
+          "n_kb_checked": 745,
+          "n_kb_entailed": 542,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 992
+        },
+        {
+          "n_kb_checked": 744,
+          "n_kb_entailed": 541,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 992
+        },
+        {
+          "n_kb_checked": 743,
+          "n_kb_entailed": 540,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 992
+        },
+        {
+          "n_kb_checked": 744,
+          "n_kb_entailed": 541,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 992
+        },
+        {
+          "n_kb_checked": 742,
+          "n_kb_entailed": 539,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 992
+        },
+        {
+          "n_kb_checked": 745,
+          "n_kb_entailed": 542,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 992
+        },
+        {
+          "n_kb_checked": 745,
+          "n_kb_entailed": 542,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 992
+        },
+        {
+          "n_kb_checked": 744,
+          "n_kb_entailed": 541,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 992
+        },
+        {
+          "n_kb_checked": 746,
+          "n_kb_entailed": 543,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 992
+        },
+        {
+          "n_kb_checked": 743,
+          "n_kb_entailed": 540,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 992
+        },
+        {
+          "n_kb_checked": 741,
+          "n_kb_entailed": 538,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 992
+        },
+        {
+          "n_kb_checked": 745,
+          "n_kb_entailed": 542,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 992
+        }
+      ],
+      "shipped": {
+        "description": [
+          0.6198473282442748,
+          0.4486187845303867
+        ],
+        "clause": [
+          0.6993288590604027,
+          0.5267947421638018
+        ],
+        "semantic": [
+          0.7271505376344086,
+          0.9979879275653923
+        ]
+      },
+      "shipped_semantic_counts": {
+        "n_kb_checked": 744,
+        "n_kb_entailed": 541,
+        "n_ct_checked": 994,
+        "n_ct_entailed": 992
+      },
+      "n_bprime": 2512,
+      "ne_match": true,
+      "replay_matches_kb": true
+    },
+    {
+      "model": "busybox-1.18.0_rs_m",
+      "fold": 0,
+      "usable": true,
+      "n_perms": 20,
+      "perms": [
+        {
+          "description": [
+            0.5370370370370371,
+            0.2883977900552486
+          ],
+          "clause": [
+            0.6886395511921458,
+            0.49646107178968657
+          ],
+          "semantic": [
+            0.7120786516853933,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5319587628865979,
+            0.2850828729281768
+          ],
+          "clause": [
+            0.6885474860335196,
+            0.49848331648129424
+          ],
+          "semantic": [
+            0.7090909090909091,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5360824742268041,
+            0.287292817679558
+          ],
+          "clause": [
+            0.6928471248246845,
+            0.4994944388270981
+          ],
+          "semantic": [
+            0.7134831460674157,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5432098765432098,
+            0.29171270718232045
+          ],
+          "clause": [
+            0.6919831223628692,
+            0.4974721941354904
+          ],
+          "semantic": [
+            0.7126760563380282,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5433884297520661,
+            0.2906077348066298
+          ],
+          "clause": [
+            0.6943661971830986,
+            0.49848331648129424
+          ],
+          "semantic": [
+            0.7108603667136812,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5424430641821946,
+            0.28950276243093925
+          ],
+          "clause": [
+            0.6952247191011236,
+            0.5005055611729019
+          ],
+          "semantic": [
+            0.7130801687763713,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5370370370370371,
+            0.2883977900552486
+          ],
+          "clause": [
+            0.6904761904761905,
+            0.49848331648129424
+          ],
+          "semantic": [
+            0.7124824684431977,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5403726708074534,
+            0.2883977900552486
+          ],
+          "clause": [
+            0.6905766526019691,
+            0.49646107178968657
+          ],
+          "semantic": [
+            0.7112676056338029,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5456431535269709,
+            0.2906077348066298
+          ],
+          "clause": [
+            0.695898161244696,
+            0.4974721941354904
+          ],
+          "semantic": [
+            0.71671388101983,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5409836065573771,
+            0.29171270718232045
+          ],
+          "clause": [
+            0.6890756302521008,
+            0.4974721941354904
+          ],
+          "semantic": [
+            0.7082748948106592,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5422680412371134,
+            0.2906077348066298
+          ],
+          "clause": [
+            0.6938202247191011,
+            0.4994944388270981
+          ],
+          "semantic": [
+            0.7088607594936709,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5413223140495868,
+            0.28950276243093925
+          ],
+          "clause": [
+            0.6933895921237694,
+            0.49848331648129424
+          ],
+          "semantic": [
+            0.7126760563380282,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5319587628865979,
+            0.2850828729281768
+          ],
+          "clause": [
+            0.6885474860335196,
+            0.49848331648129424
+          ],
+          "semantic": [
+            0.7132867132867133,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5403726708074534,
+            0.2883977900552486
+          ],
+          "clause": [
+            0.6929577464788732,
+            0.4974721941354904
+          ],
+          "semantic": [
+            0.7122708039492243,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5357873210633947,
+            0.28950276243093925
+          ],
+          "clause": [
+            0.6861924686192469,
+            0.4974721941354904
+          ],
+          "semantic": [
+            0.7081005586592178,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5381443298969072,
+            0.2883977900552486
+          ],
+          "clause": [
+            0.6886395511921458,
+            0.49646107178968657
+          ],
+          "semantic": [
+            0.7092696629213483,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5351239669421488,
+            0.2861878453038674
+          ],
+          "clause": [
+            0.6890756302521008,
+            0.4974721941354904
+          ],
+          "semantic": [
+            0.7110799438990182,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5430327868852459,
+            0.292817679558011
+          ],
+          "clause": [
+            0.6896067415730337,
+            0.49646107178968657
+          ],
+          "semantic": [
+            0.7074542897327707,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5402061855670103,
+            0.28950276243093925
+          ],
+          "clause": [
+            0.6933895921237694,
+            0.49848331648129424
+          ],
+          "semantic": [
+            0.7126760563380282,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5351239669421488,
+            0.2861878453038674
+          ],
+          "clause": [
+            0.6900420757363254,
+            0.4974721941354904
+          ],
+          "semantic": [
+            0.7106741573033708,
+            1.0
+          ]
+        }
+      ],
+      "perm_semantic_counts": [
+        {
+          "n_kb_checked": 712,
+          "n_kb_entailed": 507,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 715,
+          "n_kb_entailed": 507,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 712,
+          "n_kb_entailed": 508,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 710,
+          "n_kb_entailed": 506,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 709,
+          "n_kb_entailed": 504,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 711,
+          "n_kb_entailed": 507,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 713,
+          "n_kb_entailed": 508,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 710,
+          "n_kb_entailed": 505,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 706,
+          "n_kb_entailed": 506,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 713,
+          "n_kb_entailed": 505,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 711,
+          "n_kb_entailed": 504,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 710,
+          "n_kb_entailed": 506,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 715,
+          "n_kb_entailed": 510,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 709,
+          "n_kb_entailed": 505,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 716,
+          "n_kb_entailed": 507,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 712,
+          "n_kb_entailed": 505,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 713,
+          "n_kb_entailed": 507,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 711,
+          "n_kb_entailed": 503,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 710,
+          "n_kb_entailed": 506,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 712,
+          "n_kb_entailed": 506,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        }
+      ],
+      "shipped": {
+        "description": [
+          0.5390946502057613,
+          0.28950276243093925
+        ],
+        "clause": [
+          0.6900420757363254,
+          0.4974721941354904
+        ],
+        "semantic": [
+          0.7120786516853933,
+          1.0
+        ]
+      },
+      "shipped_semantic_counts": {
+        "n_kb_checked": 712,
+        "n_kb_entailed": 507,
+        "n_ct_checked": 994,
+        "n_ct_entailed": 994
+      },
+      "n_bprime": 4789,
+      "ne_match": true,
+      "replay_matches_kb": true
+    },
+    {
+      "model": "busybox-1.18.0_rs_m",
+      "fold": 1,
+      "usable": true,
+      "n_perms": 20,
+      "perms": [
+        {
+          "description": [
+            0.5300429184549357,
+            0.2729281767955801
+          ],
+          "clause": [
+            0.6902017291066282,
+            0.48432760364004046
+          ],
+          "semantic": [
+            0.7113997113997114,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5421166306695464,
+            0.2773480662983425
+          ],
+          "clause": [
+            0.6947674418604651,
+            0.4833164812942366
+          ],
+          "semantic": [
+            0.7147016011644832,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5450643776824035,
+            0.28066298342541435
+          ],
+          "clause": [
+            0.6947674418604651,
+            0.4833164812942366
+          ],
+          "semantic": [
+            0.7132459970887919,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5310492505353319,
+            0.2740331491712707
+          ],
+          "clause": [
+            0.6873198847262247,
+            0.48230535894843274
+          ],
+          "semantic": [
+            0.7056277056277056,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5340425531914894,
+            0.2773480662983425
+          ],
+          "clause": [
+            0.6873198847262247,
+            0.48230535894843274
+          ],
+          "semantic": [
+            0.70995670995671,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5452586206896551,
+            0.2795580110497238
+          ],
+          "clause": [
+            0.6967930029154519,
+            0.4833164812942366
+          ],
+          "semantic": [
+            0.7182481751824817,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5376344086021505,
+            0.27624309392265195
+          ],
+          "clause": [
+            0.691304347826087,
+            0.48230535894843274
+          ],
+          "semantic": [
+            0.7111756168359942,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5268817204301075,
+            0.27071823204419887
+          ],
+          "clause": [
+            0.6883116883116883,
+            0.48230535894843274
+          ],
+          "semantic": [
+            0.7124277456647399,
+            0.9989939637826962
+          ]
+        },
+        {
+          "description": [
+            0.5376344086021505,
+            0.27624309392265195
+          ],
+          "clause": [
+            0.6927536231884058,
+            0.4833164812942366
+          ],
+          "semantic": [
+            0.7126269956458636,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5364806866952789,
+            0.27624309392265195
+          ],
+          "clause": [
+            0.6917510853835022,
+            0.4833164812942366
+          ],
+          "semantic": [
+            0.7115942028985507,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5386266094420601,
+            0.2773480662983425
+          ],
+          "clause": [
+            0.6947674418604651,
+            0.4833164812942366
+          ],
+          "semantic": [
+            0.7161572052401747,
+            0.9989939637826962
+          ]
+        },
+        {
+          "description": [
+            0.5421166306695464,
+            0.2773480662983425
+          ],
+          "clause": [
+            0.6963503649635037,
+            0.48230535894843274
+          ],
+          "semantic": [
+            0.7178362573099415,
+            0.9989939637826962
+          ]
+        },
+        {
+          "description": [
+            0.5341880341880342,
+            0.27624309392265195
+          ],
+          "clause": [
+            0.6897546897546898,
+            0.4833164812942366
+          ],
+          "semantic": [
+            0.7109826589595376,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5399568034557235,
+            0.27624309392265195
+          ],
+          "clause": [
+            0.6972343522561864,
+            0.48432760364004046
+          ],
+          "semantic": [
+            0.7157434402332361,
+            0.9989939637826962
+          ]
+        },
+        {
+          "description": [
+            0.5399568034557235,
+            0.27624309392265195
+          ],
+          "clause": [
+            0.6962209302325582,
+            0.48432760364004046
+          ],
+          "semantic": [
+            0.7147016011644832,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5356371490280778,
+            0.2740331491712707
+          ],
+          "clause": [
+            0.6936416184971098,
+            0.48533872598584427
+          ],
+          "semantic": [
+            0.7134587554269175,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5309168443496801,
+            0.2751381215469613
+          ],
+          "clause": [
+            0.6892086330935252,
+            0.48432760364004046
+          ],
+          "semantic": [
+            0.707492795389049,
+            0.9989939637826962
+          ]
+        },
+        {
+          "description": [
+            0.5341880341880342,
+            0.27624309392265195
+          ],
+          "clause": [
+            0.6897546897546898,
+            0.4833164812942366
+          ],
+          "semantic": [
+            0.7124277456647399,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5367965367965368,
+            0.2740331491712707
+          ],
+          "clause": [
+            0.6923076923076923,
+            0.48230535894843274
+          ],
+          "semantic": [
+            0.7122093023255814,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5442764578833693,
+            0.27845303867403315
+          ],
+          "clause": [
+            0.6963503649635037,
+            0.48230535894843274
+          ],
+          "semantic": [
+            0.716374269005848,
+            0.9989939637826962
+          ]
+        }
+      ],
+      "perm_semantic_counts": [
+        {
+          "n_kb_checked": 693,
+          "n_kb_entailed": 493,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 687,
+          "n_kb_entailed": 491,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 687,
+          "n_kb_entailed": 490,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 693,
+          "n_kb_entailed": 489,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 693,
+          "n_kb_entailed": 492,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 685,
+          "n_kb_entailed": 492,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 689,
+          "n_kb_entailed": 490,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 692,
+          "n_kb_entailed": 493,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 993
+        },
+        {
+          "n_kb_checked": 689,
+          "n_kb_entailed": 491,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 690,
+          "n_kb_entailed": 491,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 687,
+          "n_kb_entailed": 492,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 993
+        },
+        {
+          "n_kb_checked": 684,
+          "n_kb_entailed": 491,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 993
+        },
+        {
+          "n_kb_checked": 692,
+          "n_kb_entailed": 492,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 686,
+          "n_kb_entailed": 491,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 993
+        },
+        {
+          "n_kb_checked": 687,
+          "n_kb_entailed": 491,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 691,
+          "n_kb_entailed": 493,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 694,
+          "n_kb_entailed": 491,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 993
+        },
+        {
+          "n_kb_checked": 692,
+          "n_kb_entailed": 493,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 688,
+          "n_kb_entailed": 490,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 684,
+          "n_kb_entailed": 490,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 993
+        }
+      ],
+      "shipped": {
+        "description": [
+          0.5277777777777778,
+          0.2729281767955801
+        ],
+        "clause": [
+          0.6872309899569584,
+          0.48432760364004046
+        ],
+        "semantic": [
+          0.7112068965517241,
+          1.0
+        ]
+      },
+      "shipped_semantic_counts": {
+        "n_kb_checked": 696,
+        "n_kb_entailed": 495,
+        "n_ct_checked": 994,
+        "n_ct_entailed": 994
+      },
+      "n_bprime": 4754,
+      "ne_match": true,
+      "replay_matches_kb": true
+    },
+    {
+      "model": "busybox-1.18.0_rs_m",
+      "fold": 2,
+      "usable": true,
+      "n_perms": 20,
+      "perms": [
+        {
+          "description": [
+            0.5395256916996047,
+            0.30165745856353593
+          ],
+          "clause": [
+            0.6814404432132964,
+            0.4974721941354904
+          ],
+          "semantic": [
+            0.7073509015256588,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5508982035928144,
+            0.30497237569060776
+          ],
+          "clause": [
+            0.6904761904761905,
+            0.49848331648129424
+          ],
+          "semantic": [
+            0.7208976157082749,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5524193548387096,
+            0.3027624309392265
+          ],
+          "clause": [
+            0.6929577464788732,
+            0.4974721941354904
+          ],
+          "semantic": [
+            0.7150916784203103,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5553319919517102,
+            0.30497237569060776
+          ],
+          "clause": [
+            0.6933895921237694,
+            0.49848331648129424
+          ],
+          "semantic": [
+            0.7154929577464789,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5542168674698795,
+            0.30497237569060776
+          ],
+          "clause": [
+            0.6952247191011236,
+            0.5005055611729019
+          ],
+          "semantic": [
+            0.7158931082981715,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5544354838709677,
+            0.30386740331491713
+          ],
+          "clause": [
+            0.6943661971830986,
+            0.49848331648129424
+          ],
+          "semantic": [
+            0.7122708039492243,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5537525354969574,
+            0.30165745856353593
+          ],
+          "clause": [
+            0.692090395480226,
+            0.4954499494438827
+          ],
+          "semantic": [
+            0.7114568599717115,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5449101796407185,
+            0.30165745856353593
+          ],
+          "clause": [
+            0.6885474860335196,
+            0.49848331648129424
+          ],
+          "semantic": [
+            0.7118881118881119,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5584677419354839,
+            0.3060773480662983
+          ],
+          "clause": [
+            0.6967559943582511,
+            0.4994944388270981
+          ],
+          "semantic": [
+            0.7189265536723164,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.545816733067729,
+            0.3027624309392265
+          ],
+          "clause": [
+            0.6885474860335196,
+            0.49848331648129424
+          ],
+          "semantic": [
+            0.7090909090909091,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5481927710843374,
+            0.30165745856353593
+          ],
+          "clause": [
+            0.6904761904761905,
+            0.49848331648129424
+          ],
+          "semantic": [
+            0.7138849929873773,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5528942115768463,
+            0.3060773480662983
+          ],
+          "clause": [
+            0.6942496493688639,
+            0.5005055611729019
+          ],
+          "semantic": [
+            0.7162921348314607,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5553319919517102,
+            0.30497237569060776
+          ],
+          "clause": [
+            0.6957746478873239,
+            0.4994944388270981
+          ],
+          "semantic": [
+            0.7179125528913963,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5469061876247505,
+            0.3027624309392265
+          ],
+          "clause": [
+            0.6909090909090909,
+            0.4994944388270981
+          ],
+          "semantic": [
+            0.7156862745098039,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5511022044088176,
+            0.30386740331491713
+          ],
+          "clause": [
+            0.6942496493688639,
+            0.5005055611729019
+          ],
+          "semantic": [
+            0.7134831460674157,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5535353535353535,
+            0.3027624309392265
+          ],
+          "clause": [
+            0.6995768688293371,
+            0.5015166835187057
+          ],
+          "semantic": [
+            0.7175141242937854,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5537848605577689,
+            0.30718232044198895
+          ],
+          "clause": [
+            0.6928471248246845,
+            0.4994944388270981
+          ],
+          "semantic": [
+            0.7162921348314607,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.547808764940239,
+            0.30386740331491713
+          ],
+          "clause": [
+            0.6867132867132867,
+            0.49646107178968657
+          ],
+          "semantic": [
+            0.7086834733893558,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.5476190476190477,
+            0.30497237569060776
+          ],
+          "clause": [
+            0.6885474860335196,
+            0.49848331648129424
+          ],
+          "semantic": [
+            0.7076923076923077,
+            1.0
+          ]
+        },
+        {
+          "description": [
+            0.55,
+            0.30386740331491713
+          ],
+          "clause": [
+            0.6928471248246845,
+            0.4994944388270981
+          ],
+          "semantic": [
+            0.7134831460674157,
+            1.0
+          ]
+        }
+      ],
+      "perm_semantic_counts": [
+        {
+          "n_kb_checked": 721,
+          "n_kb_entailed": 510,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 713,
+          "n_kb_entailed": 514,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 709,
+          "n_kb_entailed": 507,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 710,
+          "n_kb_entailed": 508,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 711,
+          "n_kb_entailed": 509,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 709,
+          "n_kb_entailed": 505,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 707,
+          "n_kb_entailed": 503,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 715,
+          "n_kb_entailed": 509,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 708,
+          "n_kb_entailed": 509,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 715,
+          "n_kb_entailed": 507,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 713,
+          "n_kb_entailed": 509,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 712,
+          "n_kb_entailed": 510,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 709,
+          "n_kb_entailed": 509,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 714,
+          "n_kb_entailed": 511,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 712,
+          "n_kb_entailed": 508,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 708,
+          "n_kb_entailed": 508,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 712,
+          "n_kb_entailed": 510,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 714,
+          "n_kb_entailed": 506,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 715,
+          "n_kb_entailed": 506,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        },
+        {
+          "n_kb_checked": 712,
+          "n_kb_entailed": 508,
+          "n_ct_checked": 994,
+          "n_ct_entailed": 994
+        }
+      ],
+      "shipped": {
+        "description": [
+          0.546,
+          0.30165745856353593
+        ],
+        "clause": [
+          0.6913407821229051,
+          0.5005055611729019
+        ],
+        "semantic": [
+          0.7104895104895105,
+          1.0
+        ]
+      },
+      "shipped_semantic_counts": {
+        "n_kb_checked": 715,
+        "n_kb_entailed": 508,
+        "n_ct_checked": 994,
+        "n_ct_entailed": 994
+      },
+      "n_bprime": 4369,
+      "ne_match": true,
+      "replay_matches_kb": true
+    }
+  ]
+}
