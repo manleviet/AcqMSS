@@ -218,3 +218,38 @@ Commit `2a4772b`.
 3. Should `revision_ne_minimization._recall` and the accuracy reads of `check_paper_numbers` section 4 also leave out and count unusable folds? Neither reads precision, so both were left as they are.
 4. `extract_results` replaces the stored accuracy and |KB| aggregates only when a cell has an unusable fold, which keeps Round 1 byte-identical. Is that acceptable, or should it always recompute?
 5. `tests/test_quacq_faithful_findc.py` is out of the R2 artifact because it needs the ConMin evaluator. Should it be moved onto the shipped runner at A8, or stay out?
+
+## Follow-up after acceptance (Viet-Man, 2026-12-09 14:34)
+Decisions: Q1 and Q2 (claims 1b and 2) are writing decisions for Viet-Man and the claims gate, so the code and the dry-run labels stay as they are. Q5 is decided at A8.
+
+**Q3: accuracy in `check_paper_numbers` section 4** (commit `f6b4da7`).
+- The cell-by-cell comparison with the accept-everything share now leaves unusable folds out of both sides and counts them, as for the three tiers.
+- On Round 1 the output is identical (491 numbers).
+- A test runs the script on a synthetic tree, where the unusable fold would otherwise pull the cell below the baseline. It fails on the old code.
+- `revision_ne_minimization._recall` keeps every fold. A comment now says why: it describes the preprocessing, not a delivered theory.
+
+**Q4: recompute only where a cell has an unusable fold** (`f6b4da7`).
+- A test now recomputes every committed cell that has no unusable fold (more than 200 cells in R1 and R2) and requires the stored values exactly. It caught two things:
+  - **Accuracy and SD.** `statistics.mean` and `statistics.stdev` differed from the stored values in the last bit on a third of the cells. `fold_aggregates` now uses the run's own formulas (sum/len, numpy's sample SD), and mean, SD and |MSS| are now exact on every cell.
+  - **|KB|, not resolved: the stored data disagrees with itself.** On 38 ConGen cells (19 in R1, 19 in R2), `performance.kb_size.n_kb_mean` is not the fold mean of `n_kb`. It is +1 on most cells and +2/3 on a few (REAL-FM-7 RS(3n) and RS(m), arcade RS(m)). The paper's |KB| is the fold mean of `len(kb_constraints)`, which equals `n_kb`. So `extract_results`, which prints the stored aggregate, differs from the paper by +1 on those cells. A cell recomputed because of an unusable fold (REAL-FM-4 2-COV, arcade 2-COV, Decisional 2-COV) is printed on the paper's basis.
+  - That half of the test is a strict xfail naming the issue, so the suite stays green and the test goes red once the two values agree. Where the +1 comes from is not traced: the files enter history already re-scored at `9162802`.
+
+**Claim 5: exact test under zero and tied differences** (commits `68243a8`, `8046199`).
+- **What the INVALID mark was.** Claim 5 had no zero difference. Two cells tie in |difference|: `fqa_rs_2n` and `fqa_rs_3n`, which have the same fold values in a different order. The old counter lumped "tied/zero" together, and scipy's exact path ignores ties without a warning.
+- **The rule, now the same for every claim (`signed_rank_test`):**
+  - A zero difference is dropped and named (Wilcoxon's `zero_method='wilcox'`), and the test runs on the n left, stated as `n_test`.
+  - Tied |differences| take mid-ranks. p comes from the exact conditional distribution of the positive-rank sum, over all 2^n sign assignments, computed by dynamic programming over doubled ranks.
+  - The floor, UNTESTABLE and Holm use `n_test`.
+  - The seven-KB report states the method in its header, and per claim it names the zero cells and the tied cells.
+- **Checks:**
+  - Without ties the new test equals scipy's `method='exact'` bit for bit, on 200 random tie-free samples.
+  - With ties and zeros it equals the enumerated distribution.
+  - The random test first drew samples that contained ± pairs (tied |d|); on 19 of 200 of them scipy's exact p differed from the true one by 3 to 11 %. That is the silent error the old INVALID mark guarded against.
+- **Round 1 is unchanged** (it has neither zeros nor ties): `significance.md` and the `r1_rescore` output are byte-identical, and `check_paper_numbers`, `check_paper_tables` and `r1_rescore_check` pass.
+- **Dry run:** claim 5 is unchanged numerically (24/24 one way, so p = 2/2^24 with or without the tie) and is no longer marked INVALID. No claim has a zero difference.
+- **Tests:** 9 new in `tests/test_significance_seven_kbs.py`, all failing on the previous script.
+
+**Suite:** 682 passed and 1 skipped, plus the 11 new tests: 693 passed, 1 skipped (t9) and 1 xfailed (the |KB| one) in 5 min 51 s on `8046199`. No red test.
+
+### Open after the follow-up
+1. Which |KB| should `extract_results` print, the stored aggregate or the paper's fold mean? And where does the +1 in the stored aggregate come from?
