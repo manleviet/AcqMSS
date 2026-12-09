@@ -1,0 +1,592 @@
+{
+  "provenance": {
+    "script": "apps/sosym_r1/measure_mss_as_cabsc_condition.py",
+    "source": "data/results_sosym_r2/r1_rescore/congen",
+    "inputs": "data",
+    "measured": "2026-12-09T09:30:36Z",
+    "cells": [
+      "busybox-1.18.0_2cov",
+      "busybox-1.18.0_ff",
+      "busybox-1.18.0_rs_1n",
+      "busybox-1.18.0_rs_m"
+    ],
+    "note": "B' = kb_constraints u redundant_constraints; A = bias constraints accepting every TRAINING positive; scores through KBComparator, the comparator the paper's tables use."
+  },
+  "summary": {
+    "folds": 9,
+    "folds_without_ne": 0,
+    "folds_where_reduce_changed_the_theory": 0,
+    "folds_where_reduce_changed_the_theory_bg_on_the_left_only": 0,
+    "folds_where_A_strictly_contains_Bprime": 0,
+    "folds_where_Bprime_is_not_contained_in_A": 0,
+    "constraints_in_A_not_in_Bprime": [],
+    "folds_whose_semantic_recall_moved": 0,
+    "folds_whose_semantic_precision_moved": 9,
+    "semantic_f1_delta_bprime_minus_kb": {
+      "median": -0.005901336720686712,
+      "max": 0.1261567511063162,
+      "min": -0.17109138054600947
+    }
+  },
+  "summary_all_folds": {
+    "folds": 12,
+    "folds_without_ne": 0,
+    "folds_where_reduce_changed_the_theory": 0,
+    "folds_where_reduce_changed_the_theory_bg_on_the_left_only": 0,
+    "folds_where_A_strictly_contains_Bprime": 3,
+    "folds_where_Bprime_is_not_contained_in_A": 0,
+    "constraints_in_A_not_in_Bprime": [
+      "c2016",
+      "c2627",
+      "c673"
+    ]
+  },
+  "folds": [
+    {
+      "model": "busybox-1.18.0_2cov",
+      "fold": 0,
+      "usable": false,
+      "n_ne": 1,
+      "n_train_pos": 0,
+      "n_bias": 6635,
+      "n_kb": 4,
+      "n_bprime": 6634,
+      "n_a": 6635,
+      "a_minus_bprime": [
+        "c2627"
+      ],
+      "bprime_minus_a": [],
+      "equivalent_to_kb": {
+        "given_bg_and_ne": true,
+        "bg_on_the_left_only": true
+      },
+      "kb": {
+        "description": [
+          0.0,
+          0.0
+        ],
+        "clause": [
+          0.42857142857142855,
+          0.003033367037411527
+        ],
+        "semantic": [
+          0.5,
+          1.0
+        ]
+      },
+      "bprime": {
+        "description": [
+          0.12842930358757915,
+          0.9414364640883978
+        ],
+        "clause": [
+          0.1474793077501881,
+          0.9908998988877654
+        ],
+        "semantic": [
+          0.4157706093189964,
+          1.0
+        ]
+      }
+    },
+    {
+      "model": "busybox-1.18.0_2cov",
+      "fold": 1,
+      "usable": false,
+      "n_ne": 1,
+      "n_train_pos": 0,
+      "n_bias": 6635,
+      "n_kb": 8,
+      "n_bprime": 6634,
+      "n_a": 6635,
+      "a_minus_bprime": [
+        "c673"
+      ],
+      "bprime_minus_a": [],
+      "equivalent_to_kb": {
+        "given_bg_and_ne": true,
+        "bg_on_the_left_only": true
+      },
+      "kb": {
+        "description": [
+          0.0,
+          0.0
+        ],
+        "clause": [
+          0.2727272727272727,
+          0.003033367037411527
+        ],
+        "semantic": [
+          0.3,
+          1.0
+        ]
+      },
+      "bprime": {
+        "description": [
+          0.12842930358757915,
+          0.9414364640883978
+        ],
+        "clause": [
+          0.1474793077501881,
+          0.9908998988877654
+        ],
+        "semantic": [
+          0.4156930430164631,
+          1.0
+        ]
+      }
+    },
+    {
+      "model": "busybox-1.18.0_2cov",
+      "fold": 2,
+      "usable": false,
+      "n_ne": 1,
+      "n_train_pos": 0,
+      "n_bias": 6635,
+      "n_kb": 8,
+      "n_bprime": 6634,
+      "n_a": 6635,
+      "a_minus_bprime": [
+        "c2016"
+      ],
+      "bprime_minus_a": [],
+      "equivalent_to_kb": {
+        "given_bg_and_ne": true,
+        "bg_on_the_left_only": true
+      },
+      "kb": {
+        "description": [
+          0.0,
+          0.0
+        ],
+        "clause": [
+          0.2,
+          0.0020222446916076846
+        ],
+        "semantic": [
+          0.2222222222222222,
+          1.0
+        ]
+      },
+      "bprime": {
+        "description": [
+          0.12842930358757915,
+          0.9414364640883978
+        ],
+        "clause": [
+          0.1474793077501881,
+          0.9908998988877654
+        ],
+        "semantic": [
+          0.4157706093189964,
+          1.0
+        ]
+      }
+    },
+    {
+      "model": "busybox-1.18.0_ff",
+      "fold": 0,
+      "usable": true,
+      "n_ne": 1,
+      "n_train_pos": 261,
+      "n_bias": 6635,
+      "n_kb": 585,
+      "n_bprime": 3899,
+      "n_a": 3899,
+      "a_minus_bprime": [],
+      "bprime_minus_a": [],
+      "equivalent_to_kb": {
+        "given_bg_and_ne": true,
+        "bg_on_the_left_only": true
+      },
+      "kb": {
+        "description": [
+          0.6153846153846154,
+          0.39779005524861877
+        ],
+        "clause": [
+          0.705718270571827,
+          0.5116279069767442
+        ],
+        "semantic": [
+          0.7360335195530726,
+          1.0
+        ]
+      },
+      "bprime": {
+        "description": [
+          0.2185175686073352,
+          0.9414364640883978
+        ],
+        "clause": [
+          0.24980881978078,
+          0.9908998988877654
+        ],
+        "semantic": [
+          0.5891491985203453,
+          1.0
+        ]
+      }
+    },
+    {
+      "model": "busybox-1.18.0_ff",
+      "fold": 1,
+      "usable": true,
+      "n_ne": 1,
+      "n_train_pos": 261,
+      "n_bias": 6635,
+      "n_kb": 669,
+      "n_bprime": 3432,
+      "n_a": 3432,
+      "a_minus_bprime": [],
+      "bprime_minus_a": [],
+      "equivalent_to_kb": {
+        "given_bg_and_ne": true,
+        "bg_on_the_left_only": true
+      },
+      "kb": {
+        "description": [
+          0.5411061285500748,
+          0.4
+        ],
+        "clause": [
+          0.6428571428571429,
+          0.5187057633973711
+        ],
+        "semantic": [
+          0.6737766624843162,
+          1.0
+        ]
+      },
+      "bprime": {
+        "description": [
+          0.24825174825174826,
+          0.9414364640883978
+        ],
+        "clause": [
+          0.28364688856729375,
+          0.9908998988877654
+        ],
+        "semantic": [
+          0.6655509065550906,
+          1.0
+        ]
+      }
+    },
+    {
+      "model": "busybox-1.18.0_ff",
+      "fold": 2,
+      "usable": true,
+      "n_ne": 1,
+      "n_train_pos": 262,
+      "n_bias": 6635,
+      "n_kb": 688,
+      "n_bprime": 3397,
+      "n_a": 3397,
+      "a_minus_bprime": [],
+      "bprime_minus_a": [],
+      "equivalent_to_kb": {
+        "given_bg_and_ne": true,
+        "bg_on_the_left_only": true
+      },
+      "kb": {
+        "description": [
+          0.5319767441860465,
+          0.4044198895027624
+        ],
+        "clause": [
+          0.6328029375764994,
+          0.5227502527805864
+        ],
+        "semantic": [
+          0.6507352941176471,
+          1.0
+        ]
+      },
+      "bprime": {
+        "description": [
+          0.2508095378274948,
+          0.9414364640883978
+        ],
+        "clause": [
+          0.28646594562993277,
+          0.9908998988877654
+        ],
+        "semantic": [
+          0.6722050126724867,
+          1.0
+        ]
+      }
+    },
+    {
+      "model": "busybox-1.18.0_rs_1n",
+      "fold": 0,
+      "usable": true,
+      "n_ne": 1,
+      "n_train_pos": 512,
+      "n_bias": 6635,
+      "n_kb": 710,
+      "n_bprime": 2580,
+      "n_a": 2580,
+      "a_minus_bprime": [],
+      "bprime_minus_a": [],
+      "equivalent_to_kb": {
+        "given_bg_and_ne": true,
+        "bg_on_the_left_only": true
+      },
+      "kb": {
+        "description": [
+          0.5690140845070423,
+          0.44640883977900553
+        ],
+        "clause": [
+          0.6525,
+          0.5278058645096056
+        ],
+        "semantic": [
+          0.6733416770963705,
+          0.9979879275653923
+        ]
+      },
+      "bprime": {
+        "description": [
+          0.3302325581395349,
+          0.9414364640883978
+        ],
+        "clause": [
+          0.3763440860215054,
+          0.9908998988877654
+        ],
+        "semantic": [
+          0.8711952487008167,
+          0.9979879275653923
+        ]
+      }
+    },
+    {
+      "model": "busybox-1.18.0_rs_1n",
+      "fold": 1,
+      "usable": true,
+      "n_ne": 1,
+      "n_train_pos": 513,
+      "n_bias": 6635,
+      "n_kb": 696,
+      "n_bprime": 2536,
+      "n_a": 2536,
+      "a_minus_bprime": [],
+      "bprime_minus_a": [],
+      "equivalent_to_kb": {
+        "given_bg_and_ne": true,
+        "bg_on_the_left_only": true
+      },
+      "kb": {
+        "description": [
+          0.5862068965517241,
+          0.450828729281768
+        ],
+        "clause": [
+          0.664968152866242,
+          0.5278058645096056
+        ],
+        "semantic": [
+          0.6938775510204082,
+          0.9989939637826962
+        ]
+      },
+      "bprime": {
+        "description": [
+          0.3359621451104101,
+          0.9414364640883978
+        ],
+        "clause": [
+          0.3828125,
+          0.9908998988877654
+        ],
+        "semantic": [
+          0.8856603773584906,
+          0.9989939637826962
+        ]
+      }
+    },
+    {
+      "model": "busybox-1.18.0_rs_1n",
+      "fold": 2,
+      "usable": true,
+      "n_ne": 1,
+      "n_train_pos": 513,
+      "n_bias": 6635,
+      "n_kb": 655,
+      "n_bprime": 2512,
+      "n_a": 2512,
+      "a_minus_bprime": [],
+      "bprime_minus_a": [],
+      "equivalent_to_kb": {
+        "given_bg_and_ne": true,
+        "bg_on_the_left_only": true
+      },
+      "kb": {
+        "description": [
+          0.6198473282442748,
+          0.4486187845303867
+        ],
+        "clause": [
+          0.6993288590604027,
+          0.5267947421638018
+        ],
+        "semantic": [
+          0.7271505376344086,
+          0.9979879275653923
+        ]
+      },
+      "bprime": {
+        "description": [
+          0.339171974522293,
+          0.9414364640883978
+        ],
+        "clause": [
+          0.3864353312302839,
+          0.9908998988877654
+        ],
+        "semantic": [
+          0.8937547600913938,
+          0.9979879275653923
+        ]
+      }
+    },
+    {
+      "model": "busybox-1.18.0_rs_m",
+      "fold": 0,
+      "usable": true,
+      "n_ne": 1,
+      "n_train_pos": 12,
+      "n_bias": 6635,
+      "n_kb": 486,
+      "n_bprime": 4789,
+      "n_a": 4789,
+      "a_minus_bprime": [],
+      "bprime_minus_a": [],
+      "equivalent_to_kb": {
+        "given_bg_and_ne": true,
+        "bg_on_the_left_only": true
+      },
+      "kb": {
+        "description": [
+          0.5390946502057613,
+          0.28950276243093925
+        ],
+        "clause": [
+          0.6900420757363254,
+          0.4974721941354904
+        ],
+        "semantic": [
+          0.7120786516853933,
+          1.0
+        ]
+      },
+      "bprime": {
+        "description": [
+          0.17790770515765295,
+          0.9414364640883978
+        ],
+        "clause": [
+          0.20374220374220375,
+          0.9908998988877654
+        ],
+        "semantic": [
+          0.4933597621407334,
+          1.0
+        ]
+      }
+    },
+    {
+      "model": "busybox-1.18.0_rs_m",
+      "fold": 1,
+      "usable": true,
+      "n_ne": 1,
+      "n_train_pos": 13,
+      "n_bias": 6635,
+      "n_kb": 468,
+      "n_bprime": 4754,
+      "n_a": 4754,
+      "a_minus_bprime": [],
+      "bprime_minus_a": [],
+      "equivalent_to_kb": {
+        "given_bg_and_ne": true,
+        "bg_on_the_left_only": true
+      },
+      "kb": {
+        "description": [
+          0.5277777777777778,
+          0.2729281767955801
+        ],
+        "clause": [
+          0.6872309899569584,
+          0.48432760364004046
+        ],
+        "semantic": [
+          0.7112068965517241,
+          1.0
+        ]
+      },
+      "bprime": {
+        "description": [
+          0.1792175010517459,
+          0.9414364640883978
+        ],
+        "clause": [
+          0.20523560209424083,
+          0.9908998988877654
+        ],
+        "semantic": [
+          0.49750847119792707,
+          1.0
+        ]
+      }
+    },
+    {
+      "model": "busybox-1.18.0_rs_m",
+      "fold": 2,
+      "usable": true,
+      "n_ne": 1,
+      "n_train_pos": 13,
+      "n_bias": 6635,
+      "n_kb": 500,
+      "n_bprime": 4369,
+      "n_a": 4369,
+      "a_minus_bprime": [],
+      "bprime_minus_a": [],
+      "equivalent_to_kb": {
+        "given_bg_and_ne": true,
+        "bg_on_the_left_only": true
+      },
+      "kb": {
+        "description": [
+          0.546,
+          0.30165745856353593
+        ],
+        "clause": [
+          0.6913407821229051,
+          0.5005055611729019
+        ],
+        "semantic": [
+          0.7104895104895105,
+          1.0
+        ]
+      },
+      "bprime": {
+        "description": [
+          0.19501029983978027,
+          0.9414364640883978
+        ],
+        "clause": [
+          0.22318378501480302,
+          0.9908998988877654
+        ],
+        "semantic": [
+          0.5366594360086768,
+          1.0
+        ]
+      }
+    }
+  ]
+}
