@@ -1,7 +1,7 @@
 ---
 phase: 6
 title: "Phase 6: Side experiments on KB6 and KB7"
-status: in-progress
+status: done
 priority: P2
 effort: "4h code + about 4h machine time (about 5h with decision 1)"
 dependencies: [1, 2]
@@ -200,6 +200,8 @@ New `tests/test_side_experiments.py`, on REAL-FM-7:
 
 ## Steps
 1. **Code:** the changes to B and C, the launcher, the tests, the config for A. Tests run only while no timed fold does. One commit. **Done: `dbec4fb`**, 642 passed, 1 skipped. An independent review found two launcher defects (an orphaned command lost the lock; the deadline stopped while the machine slept), both fixed and tested before the commit.
+**Steps 2 to 7 done on 2026-12-09, 10:21 to 11:57, moved to office hours by Viet-Man ([report](./reports/phase-06-side-experiments-report.md)).**
+
 2. **Reproduction gate** on KB1 to KB4, and A's check on Round 1's config (0.5 h). With decision 1 = yes, then KB5 (1.1 h).
 3. **A** on KB6 and KB7 (0.3 h).
 4. **B** on KB7, then KB6 (0.5 h).
