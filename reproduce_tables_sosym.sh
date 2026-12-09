@@ -180,8 +180,11 @@ fi
 # ---------------------------------------------------------------- 4. tables
 say "4/6  generate tables -> $TABLES_DIR"
 mkdir -p "$TABLES_DIR"
+# --kb-size stored: Round 1's |KB| column is the stored n_kb_mean, which also counts
+# the negative examples Reduce retained (the article's |KB| does not); kept so these
+# tables stay byte-identical.
 python3 -m apps.extract_results --results-dir "$R1" --output-dir "$TABLES_DIR" \
-  || die "extract_results"
+  --kb-size stored || die "extract_results"
 python3 apps/sosym_r1/measure_corrected_gap_table.py > "$TABLES_DIR/corrected-gap-table.md" \
   || die "gap table"
 python3 apps/sosym_r1/significance_tests.py > "$TABLES_DIR/significance.md" \

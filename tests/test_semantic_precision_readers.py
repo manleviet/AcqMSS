@@ -357,19 +357,61 @@ def test_recomputing_a_cell_without_unusable_folds_gives_the_stored_values():
     assert off == []
 
 
-@pytest.mark.xfail(strict=True, reason=(
-    "the stored performance.kb_size.n_kb_mean is not the mean of the folds' n_kb on 38 "
-    "committed ConGen cells (19 Round 1 + 19 Round 2; +1 on most, +2/3 on some), while "
-    "the paper's |KB| is the fold mean of len(kb_constraints). Which value "
-    "extract_results should print is open; strict, so this goes red once they agree."))
-def test_recomputed_kb_size_equals_the_stored_aggregate():
-    off = []
-    for path, d in _committed_cells():
-        want = ((d.get('performance') or {}).get('kb_size') or {}).get('n_kb_mean')
-        got = er.fold_aggregates(d['folds'])[3]
-        if want is not None and got != want:
-            off.append(str(path))
-    assert off == []
+def _fold_mean_n_kb(folds):
+    kept = [f['statistics']['n_kb'] for f in folds if er.usable(f)]
+    return sum(kept) / len(kept) if kept else None
+
+
+def test_round_one_kb_size_is_the_stored_aggregate_which_counts_retained_ne():
+    """Round 1's results_tables print the stored performance.kb_size.n_kb_mean
+    (reproduce_tables_sosym.sh passes --kb-size stored) and stay byte-identical. That
+    aggregate is len(Reduce's output), so since ff4566b it also counts the memorized
+    negative examples Reduce retained: on every Round 1 ConGen cell it equals the fold
+    mean of len(kb_constraints) + len(ne_constraints), not the article's |KB|."""
+    cells = sorted((REPO / R1 / 'congen').glob('*_cv_incremental.json'))
+    assert len(cells) == 28
+    with_ne = 0
+    for path in cells:
+        d = json.loads(path.read_text())
+        stored = d['performance']['kb_size']['n_kb_mean']
+        assert er.load_cv_result(path, er.KB_STORED).n_kb_mean == stored, path.name
+        folds = d['folds']
+        assert stored == pytest.approx(
+            sum(len(f['kb_constraints']) + len(f.get('ne_constraints') or []) for f in folds)
+            / len(folds), abs=1e-9), path.name
+        with_ne += stored != _fold_mean_n_kb(folds)
+    assert with_ne == 19          # the cells where Reduce kept a negative example
+
+
+def test_round_one_results_tables_regenerate_byte_identical(tmp_path):
+    import subprocess
+    subprocess.run([sys.executable, '-m', 'apps.extract_results', '--results-dir', str(R1),
+                    '--output-dir', str(tmp_path), '--kb-size', 'stored'],
+                   cwd=REPO, check=True, capture_output=True,
+                   env={**__import__('os').environ, 'PYTHONPATH': str(REPO)})
+    for name in ('results_tables.md', 'results_tables.tex'):
+        assert (tmp_path / name).read_bytes() == (REPO / R1 / 'tables' / name).read_bytes()
+
+
+def test_round_two_kb_size_is_the_per_fold_mean_over_usable_folds():
+    """From Round 2 on, |KB| is the fold mean of statistics.n_kb over usable folds, as
+    the article prints it, whatever the stored aggregate says."""
+    paths = sorted({*REPO.glob('data/results_sosym_r2/**/*_cv_incremental*.json')})
+    seen_ne = seen_unusable = 0
+    for path in paths:
+        d = json.loads(path.read_text())
+        folds = d.get('folds') or []
+        if not folds or any(f.get('evaluation') is None for f in folds):
+            continue
+        r = er.load_cv_result(path)
+        if r is None:
+            continue
+        want = _fold_mean_n_kb(folds)
+        assert r.n_kb_mean == want, path
+        stored = ((d.get('performance') or {}).get('kb_size') or {}).get('n_kb_mean')
+        seen_ne += stored is not None and stored != want
+        seen_unusable += any(not er.usable(f) for f in folds)
+    assert seen_ne >= 24 and seen_unusable >= 1   # both cases are exercised
 
 
 # ------------------------------------------------ check_paper_numbers, section 4

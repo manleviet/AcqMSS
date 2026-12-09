@@ -273,7 +273,16 @@ def fold_aggregates(folds: list) -> tuple:
     return mean_accuracy, std_accuracy, _stat_mean('n_mss'), _stat_mean('n_kb')
 
 
-def load_cv_result(filepath: Path) -> Optional[CVResult]:
+# |KB| per cell. Round 2 on: the per-fold mean of statistics.n_kb over usable folds,
+# which is what the article prints (len(kb_constraints) per fold). Round 1's
+# results_tables keep the stored performance.kb_size.n_kb_mean, which since ff4566b
+# also counts the memorized negative examples Reduce retained, so that Round 1 stays
+# byte-identical; reproduce_tables_sosym.sh asks for it with --kb-size stored.
+KB_FOLD_MEAN = 'fold-mean'
+KB_STORED = 'stored'
+
+
+def load_cv_result(filepath: Path, kb_size_source: str = KB_FOLD_MEAN) -> Optional[CVResult]:
     """Load CV result from JSON file."""
     parsed = parse_filename(filepath.name)
     if not parsed:
@@ -405,6 +414,11 @@ def load_cv_result(filepath: Path) -> Optional[CVResult]:
     n_kb_mean = kb_size.get('n_kb_mean', 0)
     if n_unusable:
         mean_accuracy, std_accuracy, n_mss_mean, n_kb_mean = fold_aggregates(quality_folds)
+    if kb_size_source == KB_FOLD_MEAN:
+        n_kb_mean = fold_aggregates(quality_folds)[3]
+    elif kb_size_source != KB_STORED:
+        raise ValueError(f'kb_size_source must be {KB_FOLD_MEAN!r} or {KB_STORED!r}, '
+                         f'got {kb_size_source!r}')
 
     def _count(value: Optional[float]) -> Optional[int]:
         return None if value is None else round(value)
@@ -500,7 +514,8 @@ def _find_matching_eval(results_dir: Path, model: str, strategy: str, mode: str)
     return None
 
 
-def load_all_results(results_dir: Path) -> Dict[str, Dict[str, Dict[str, CVResult]]]:
+def load_all_results(results_dir: Path, kb_size_source: str = KB_FOLD_MEAN
+                     ) -> Dict[str, Dict[str, Dict[str, CVResult]]]:
     """Load all CV results. Returns: {model: {strategy: {mode: CVResult}}}
 
     Priority: embedded eval in unified JSON > separate *_eval.json > nothing
@@ -514,7 +529,7 @@ def load_all_results(results_dir: Path) -> Dict[str, Dict[str, Dict[str, CVResul
     # that saw only part of the tree looks like.
     for filepath in sorted(list(results_dir.glob('*_cv_*.json'))
                            + list(results_dir.glob('*/*_cv_*.json'))):
-        result = load_cv_result(filepath)
+        result = load_cv_result(filepath, kb_size_source)
         if result:
             # Only look for external eval if embedded is absent
             if not result.has_strategy_eval:
@@ -1191,6 +1206,10 @@ def main():
                         help='Directory containing CV result JSON files')
     parser.add_argument('--output-dir', type=str, default=None,
                         help='Directory to save generated tables')
+    parser.add_argument('--kb-size', choices=[KB_FOLD_MEAN, KB_STORED], default=KB_FOLD_MEAN,
+                        help='|KB| per cell: the per-fold mean over usable folds (default, '
+                             'as the article prints it) or the stored n_kb_mean, which also '
+                             'counts retained negative examples (Round 1 tables only)')
     parser.add_argument('--mode', type=str, choices=['incremental', 'non-incremental', 'both'],
                         default=None, help='Solver mode to include in tables')
     args = parser.parse_args()
@@ -1210,7 +1229,7 @@ def main():
     mode = args.mode or general.get('mode', 'both')
 
     logger.info("Loading results from: %s", results_dir)
-    results = load_all_results(results_dir)
+    results = load_all_results(results_dir, args.kb_size)
     # Refuse to render nothing. An empty load prints a full set of tables with '-' in
     # every cell, which is indistinguishable from a genuine table of missing cells and
     # has already shipped once that way. Fail where the cause is visible.
