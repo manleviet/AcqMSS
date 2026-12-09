@@ -41,6 +41,13 @@ No acquisition is re-run. **Approved by Viet-Man on 2026-12-09, as written at `f
 
 **Stop rules stand.** After the reproduction gate on KB1 to KB4, and before the KB6 and KB7 runs, the result is reported to Viet-Man if anything other than semantic precision differs from Round 1.
 
+## Wording decisions (Viet-Man, 2026-12-09, after the run)
+Phase 6 is accepted. The article and the response letter take the results as follows.
+1. **Reduce order.** The article states the new figures over usable folds: largest movement 0.37, median of the other folds 0.006, largest of the other folds 0.052, 12 folds above 0.1, description tier 0.46. It adds that no KB6 or KB7 fold exceeds 0.1. Why the twelve changed (three Round 1 folds now unusable, three others above 0.1 under the corrected precision) goes to the response letter, not the article.
+2. **CABSC.** The article says "1.06 to 58.2". The explanation of the former 950 (KB5 2-COV, all three folds unusable) goes to the letter.
+
+Paper figures are generated from `data/results_sosym_r2/side_experiments_pooled.json` by the table scripts. No value is typed by hand.
+
 The options as they were put to Viet-Man follow.
 
 
