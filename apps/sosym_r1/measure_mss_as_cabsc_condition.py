@@ -4,6 +4,10 @@
     PYTHONPATH=. python3 apps/sosym_r1/measure_mss_as_cabsc_condition.py \
         --cv-dir data/results_sosym_r1/congen --out data/results_sosym_r1/cabsc_condition/cabsc_condition.json
 
+    # a KB whose inputs live elsewhere (ubuntu-12.04, decisional)
+    ... --cv-dir data/results_sosym_r2/congen/decisional/congen \
+        --inputs data/results_sosym_r2/inputs --out <file>
+
 WHY B' IS THE CABSC CONDITION
 -----------------------------
 CABSC returns, among all models that accept every positive example, the one admitting
@@ -45,6 +49,14 @@ TWO MEASUREMENTS, TWO PREDICTIONS, BOTH WRITTEN TO BE FALSIFIED
 Both halves of the comparison are bias-derived sets: run_compare.py scores
 fold['kb_constraints'] and never the memorized not-e-, and B' is bias constraints only
 (`redundant_ne_constraints` is a separate field and is not read here).
+
+USABLE FOLDS
+------------
+A fold the usability gate marked (its theory contradicts the root) is measured and kept
+in ``folds`` with ``usable: false``. ``summary`` is over usable folds only, and null when
+there are none. ``summary_all_folds`` carries the counts that need no score -- the two
+equivalence checks and A against B' -- over every fold: on an unusable fold the check
+with BG and NE on both sides holds trivially, the stricter one does not.
 """
 from __future__ import annotations
 
@@ -52,12 +64,15 @@ import argparse
 import json
 import statistics
 import sys
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 
+from conacq.atomic_io import write_json_atomic                              # noqa: E402
 from conacq.bias import BiasIO                                              # noqa: E402
 from conacq.eval import apply_folds, load_folds                             # noqa: E402
 from conacq.eval.kb_comparator import ComparationStrategy, KBComparator     # noqa: E402
@@ -66,12 +81,101 @@ from conacq.examples import ExampleIO                                       # no
 from conacq.eval.semantic_equivalence import SemanticEquivalenceChecker     # noqa: E402
 from conacq.oracle.ground_truth import GroundTruthData                      # noqa: E402
 
-STEMS = ['busybox-1.18.0', 'arcade-game', 'REAL-FM-7', 'REAL-FM-4', 'fqa']
 TIERS = ('description', 'clause', 'semantic')
 
+# Where a scored cell's inputs live. The KB is read from the CV file's name and every
+# input is looked up under one --inputs directory (bias/, examples/, folds/), so a cell
+# whose inputs are missing stops the run before anything is measured. The target is
+# always data/fms/<kb>.uvl. measure_reduce_order_sensitivity.py imports these: both
+# scripts ship in the release, so the helpers live in one of them.
+STRATEGIES = ('2cov', 'ff', 'rs_1n', 'rs_2n', 'rs_3n', 'rs_m')
 
-def stem_of(name: str) -> str | None:
-    return next((s for s in STEMS if name.startswith(s + '_')), None)
+
+@dataclass(frozen=True)
+class CellInputs:
+    cell: str
+    kb: str
+    cv: Path
+    bias: Path
+    examples: Path
+    folds: Path
+    target: Path
+
+
+def split_cell(cell: str) -> Tuple[str, str]:
+    """"arcade-game_rs_m" -> ("arcade-game", "rs_m"); two strategies hold an underscore."""
+    for strategy in STRATEGIES:
+        if cell.endswith(f'_{strategy}'):
+            return cell[: -len(strategy) - 1], strategy
+    raise ValueError(f'no known sampling strategy in {cell!r}')
+
+
+def cell_of(cv: Path) -> str:
+    return cv.name.split('_cv_')[0]
+
+
+def resolve_cells(cv_files: Iterable[Path], inputs: Path,
+                  only: Optional[Sequence[str]] = None) -> Dict[str, List[CellInputs]]:
+    """Group the CV files by KB, with every input checked to exist.
+
+    Raises ``SystemExit`` naming every problem at once: a file whose name has no known
+    strategy, a missing input, a cell given twice, a name in ``only`` that matches no
+    file, or nothing to measure at all.
+    """
+    problems: List[str] = []
+    found: Dict[str, CellInputs] = {}
+    for cv in sorted(cv_files):
+        cell = cell_of(cv)
+        if only and cell not in only:
+            continue
+        try:
+            kb, _ = split_cell(cell)
+        except ValueError as exc:
+            problems.append(f'{cv}: {exc}')
+            continue
+        if cell in found:
+            problems.append(f'{cell}: given twice ({found[cell].cv} and {cv})')
+            continue
+        entry = CellInputs(cell, kb, cv,
+                           inputs / 'bias' / f'{kb}-bias.json',
+                           inputs / 'examples' / f'{cell}.json',
+                           inputs / 'folds' / f'{cell}_folds.json',
+                           REPO / 'data' / 'fms' / f'{kb}.uvl')
+        missing = [p for p in (entry.bias, entry.examples, entry.folds, entry.target)
+                   if not p.is_file()]
+        if missing:
+            problems.append(f'{cell}: missing ' + ', '.join(map(str, missing)))
+            continue
+        found[cell] = entry
+    if only:
+        problems += [f'{name}: matches no CV file' for name in only if name not in found]
+    if not found and not problems:
+        problems.append('no CV file to measure')
+    if problems:
+        raise SystemExit('\n'.join(['FAIL: cannot measure these cells:'] + problems))
+
+    by_kb: Dict[str, List[CellInputs]] = {}
+    for entry in found.values():
+        by_kb.setdefault(entry.kb, []).append(entry)
+    return by_kb
+
+
+def fold_usable(fold: dict) -> bool:
+    """False only for a fold the usability gate marked: its theory contradicts the root.
+
+    Round 1's committed files predate the gate and carry no mark; their folds count as
+    usable, which is what Round 1 assumed.
+    """
+    return (fold.get('evaluation') or {}).get('usable', True) is not False
+
+
+def shown(path: Path) -> str:
+    """A path as provenance: repository-relative when it is inside the repository."""
+    resolved = Path(path).resolve()
+    try:
+        return str(resolved.relative_to(REPO))
+    except ValueError:
+        return str(resolved)
 
 
 def ids_of(entries) -> list:
@@ -155,12 +259,12 @@ def theories_equivalent(bias, bprime, kb_names, fold) -> dict:
     }
 
 
-def run_cell(cv_path: Path, bias, comparator) -> list:
-    model_name = cv_path.name.split('_cv_')[0]
-    ex = ExampleIO.load_json(str(REPO / 'data' / 'examples' / f'{model_name}.json'))
+def run_cell(cell: CellInputs, bias, comparator) -> list:
+    model_name = cell.cell
+    ex = ExampleIO.load_json(str(cell.examples))
     pos = [e.assignments for e in ex.positive]
     neg = [e.assignments for e in ex.negative]
-    folds = load_folds(str(REPO / 'data' / 'folds' / f'{model_name}_folds.json'))
+    folds = load_folds(str(cell.folds))
     var_of = {f.name: f.id for f in bias.features}
 
     # The premise of Proposition 1, asserted rather than assumed: every example is a
@@ -172,7 +276,7 @@ def run_cell(cv_path: Path, bias, comparator) -> list:
                          f'assignments; A cannot be computed by evaluation')
 
     rows = []
-    for fold in json.loads(cv_path.read_text())['folds']:
+    for fold in json.loads(cell.cv.read_text())['folds']:
         idx = fold['fold_index']
         kb_names = ids_of(fold['kb_constraints'])
         bprime = list(dict.fromkeys(kb_names + ids_of(fold['redundant_constraints'])))
@@ -185,7 +289,7 @@ def run_cell(cv_path: Path, bias, comparator) -> list:
         equivalent = theories_equivalent(bias, bprime, kb_names, fold)
 
         rows.append({
-            'model': model_name, 'fold': idx,
+            'model': model_name, 'fold': idx, 'usable': fold_usable(fold),
             'n_ne': len(fold.get('ne_constraints') or []),
             'n_train_pos': len(train_pos),
             'n_bias': fold['statistics']['n_bias'],
@@ -200,30 +304,40 @@ def run_cell(cv_path: Path, bias, comparator) -> list:
             'bprime': score(bprime, fold, comparator),
         })
         print(f"  {model_name} f{idx}: |KB|={len(kb_names)} |B'|={len(bprime)} "
-              f"|A|={len(a_set)} NE={rows[-1]['n_ne']}", flush=True)
+              f"|A|={len(a_set)} NE={rows[-1]['n_ne']}"
+              f"{'' if rows[-1]['usable'] else ' (unusable)'}", flush=True)
     return rows
 
 
-def summarize(rows: list) -> dict:
-    """The two predictions, decided on the rows rather than argued."""
-    no_ne = [r for r in rows if r['n_ne'] == 0]
-    recall_moved = [r for r in rows if r['kb']['semantic'][1] != r['bprime']['semantic'][1]]
-    precision_moved = [r for r in rows if r['kb']['semantic'][0] != r['bprime']['semantic'][0]]
+def structure(rows: list) -> dict:
+    """The counts that need no score: the two equivalence checks and A against B'."""
     strict = [r for r in rows if r['a_minus_bprime']]
-    reversed_ = [r for r in rows if r['bprime_minus_a']]
     return {
         'folds': len(rows),
-        'folds_without_ne': len(no_ne),
+        'folds_without_ne': sum(1 for r in rows if r['n_ne'] == 0),
         'folds_where_reduce_changed_the_theory':
             sum(1 for r in rows if not r['equivalent_to_kb']['given_bg_and_ne']),
         'folds_where_reduce_changed_the_theory_bg_on_the_left_only':
             sum(1 for r in rows if not r['equivalent_to_kb']['bg_on_the_left_only']),
-        'folds_whose_semantic_recall_moved': len(recall_moved),
-        'folds_whose_semantic_precision_moved': len(precision_moved),
         'folds_where_A_strictly_contains_Bprime': len(strict),
-        'folds_where_Bprime_is_not_contained_in_A': len(reversed_),
+        'folds_where_Bprime_is_not_contained_in_A':
+            sum(1 for r in rows if r['bprime_minus_a']),
         'constraints_in_A_not_in_Bprime': sorted(
             {c for r in strict for c in r['a_minus_bprime']}),
+    }
+
+
+def summarize(rows: list) -> dict | None:
+    """The two predictions, decided on the USABLE rows; None when there are none."""
+    rows = [r for r in rows if r['usable']]
+    if not rows:
+        return None
+    return {
+        **structure(rows),
+        'folds_whose_semantic_recall_moved': sum(
+            1 for r in rows if r['kb']['semantic'][1] != r['bprime']['semantic'][1]),
+        'folds_whose_semantic_precision_moved': sum(
+            1 for r in rows if r['kb']['semantic'][0] != r['bprime']['semantic'][0]),
         'semantic_f1_delta_bprime_minus_kb': {
             'median': statistics.median(
                 f1(*r['bprime']['semantic']) - f1(*r['kb']['semantic']) for r in rows),
@@ -233,31 +347,28 @@ def summarize(rows: list) -> dict:
     }
 
 
-def main() -> int:
+def main(argv: list | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--cv-dir', default=str(REPO / 'data' / 'results_sosym_r1' / 'congen'))
+    ap.add_argument('--inputs', default=str(REPO / 'data'),
+                    help='directory holding bias/, examples/ and folds/ (default: data)')
     ap.add_argument('--cells', nargs='+', help='restrict to these units, e.g. fqa_rs_2n')
     ap.add_argument('--out', required=True)
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
 
-    by_stem: dict = {}
-    for cv in sorted(Path(args.cv_dir).rglob('*_cv_*.json')):
-        model = cv.name.split('_cv_')[0]
-        if args.cells and model not in args.cells:
-            continue
-        by_stem.setdefault(stem_of(model), []).append(cv)
+    by_kb = resolve_cells(Path(args.cv_dir).rglob('*_cv_*.json'),
+                          Path(args.inputs), args.cells)
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
 
     rows: list = []
-    for stem, cvs in by_stem.items():
-        if stem is None:
-            continue
-        print(f'{stem}: {len(cvs)} cell(s)', flush=True)
-        bias = BiasIO.load_from_json(str(REPO / 'data' / 'bias' / f'{stem}-bias.json'))
-        comparator = KBComparator(
-            GroundTruthData.from_uvl(REPO / 'data' / 'fms' / f'{stem}.uvl'), bias)
-        for cv in cvs:
-            rows += run_cell(cv, bias, comparator)
+    for kb, cells in by_kb.items():
+        print(f'{kb}: {len(cells)} cell(s)', flush=True)
+        bias = BiasIO.load_from_json(str(cells[0].bias))
+        comparator = KBComparator(GroundTruthData.from_uvl(cells[0].target), bias)
+        for cell in cells:
+            rows += run_cell(cell, bias, comparator)
 
     # A positive count, never the absence of an error: an empty run would otherwise
     # write a tidy summary of nothing and exit 0.
@@ -265,21 +376,21 @@ def main() -> int:
         print('FAIL: no folds measured', file=sys.stderr)
         return 1
 
-    out = Path(args.out)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps({
+    write_json_atomic(out, {
         # Provenance in the file, not in a note beside it: a measurement whose inputs
         # are named somewhere else is one nobody can re-run.
         'provenance': {
             'script': 'apps/sosym_r1/measure_mss_as_cabsc_condition.py',
-            'source': str(Path(args.cv_dir).relative_to(REPO)),
+            'source': shown(Path(args.cv_dir)),
+            'inputs': shown(Path(args.inputs)),
             'measured': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
             'cells': sorted({r['model'] for r in rows}),
             'note': "B' = kb_constraints u redundant_constraints; A = bias constraints "
                     "accepting every TRAINING positive; scores through KBComparator, the "
                     "comparator the paper's tables use.",
         },
-        'summary': summarize(rows), 'folds': rows}, indent=2))
+        'summary': summarize(rows), 'summary_all_folds': structure(rows),
+        'folds': rows})
     print(f'\n{json.dumps(summarize(rows), indent=2)}')
     print(f'\n{len(rows)} folds -> {out}')
     return 0

@@ -1,0 +1,91 @@
+# Rule-learner baselines on KB6 (ubuntu-12.04) and KB7 (decisional), over the SAME folds
+# the ConGen sweep used. Learners, seed, solver and the 10-per-class reporting threshold are
+# Round 1's (run_baselines_config.toml), unchanged.
+# Run with: python -m apps.run_baselines apps/conf/run_baselines_kb6_kb7.toml -o <scratch>
+#
+# All 12 units have a ConGen result. From the stored training sizes, RS(m), 2-COV and FF
+# fall below the threshold on every fold; KB7 RS(n) reaches it on fold 2 only.
+#
+# Never aim -o at a committed tree. Run to scratch, inspect, then copy in.
+
+[general]
+seed = 42
+output_dir = "data/results"
+verbose = true
+
+[evaluation]
+solver_name = "glucose4"
+learners = ["ripper", "cn2", "decision_tree"]
+
+[[models]]
+name = "ubuntu-12.04_rs_1n"
+oracle = "data/fms/ubuntu-12.04.uvl"
+bias = "data/results_sosym_r2/inputs/bias/ubuntu-12.04-bias.json"
+examples = "data/results_sosym_r2/inputs/examples/ubuntu-12.04_rs_1n.json"
+folds_path = "data/results_sosym_r2/inputs/folds/ubuntu-12.04_rs_1n_folds.json"
+[[models]]
+name = "ubuntu-12.04_rs_2n"
+oracle = "data/fms/ubuntu-12.04.uvl"
+bias = "data/results_sosym_r2/inputs/bias/ubuntu-12.04-bias.json"
+examples = "data/results_sosym_r2/inputs/examples/ubuntu-12.04_rs_2n.json"
+folds_path = "data/results_sosym_r2/inputs/folds/ubuntu-12.04_rs_2n_folds.json"
+[[models]]
+name = "ubuntu-12.04_rs_3n"
+oracle = "data/fms/ubuntu-12.04.uvl"
+bias = "data/results_sosym_r2/inputs/bias/ubuntu-12.04-bias.json"
+examples = "data/results_sosym_r2/inputs/examples/ubuntu-12.04_rs_3n.json"
+folds_path = "data/results_sosym_r2/inputs/folds/ubuntu-12.04_rs_3n_folds.json"
+[[models]]
+name = "ubuntu-12.04_rs_m"
+oracle = "data/fms/ubuntu-12.04.uvl"
+bias = "data/results_sosym_r2/inputs/bias/ubuntu-12.04-bias.json"
+examples = "data/results_sosym_r2/inputs/examples/ubuntu-12.04_rs_m.json"
+folds_path = "data/results_sosym_r2/inputs/folds/ubuntu-12.04_rs_m_folds.json"
+[[models]]
+name = "ubuntu-12.04_2cov"
+oracle = "data/fms/ubuntu-12.04.uvl"
+bias = "data/results_sosym_r2/inputs/bias/ubuntu-12.04-bias.json"
+examples = "data/results_sosym_r2/inputs/examples/ubuntu-12.04_2cov.json"
+folds_path = "data/results_sosym_r2/inputs/folds/ubuntu-12.04_2cov_folds.json"
+[[models]]
+name = "ubuntu-12.04_ff"
+oracle = "data/fms/ubuntu-12.04.uvl"
+bias = "data/results_sosym_r2/inputs/bias/ubuntu-12.04-bias.json"
+examples = "data/results_sosym_r2/inputs/examples/ubuntu-12.04_ff.json"
+folds_path = "data/results_sosym_r2/inputs/folds/ubuntu-12.04_ff_folds.json"
+[[models]]
+name = "decisional_rs_1n"
+oracle = "data/fms/decisional.uvl"
+bias = "data/results_sosym_r2/inputs/bias/decisional-bias.json"
+examples = "data/results_sosym_r2/inputs/examples/decisional_rs_1n.json"
+folds_path = "data/results_sosym_r2/inputs/folds/decisional_rs_1n_folds.json"
+[[models]]
+name = "decisional_rs_2n"
+oracle = "data/fms/decisional.uvl"
+bias = "data/results_sosym_r2/inputs/bias/decisional-bias.json"
+examples = "data/results_sosym_r2/inputs/examples/decisional_rs_2n.json"
+folds_path = "data/results_sosym_r2/inputs/folds/decisional_rs_2n_folds.json"
+[[models]]
+name = "decisional_rs_3n"
+oracle = "data/fms/decisional.uvl"
+bias = "data/results_sosym_r2/inputs/bias/decisional-bias.json"
+examples = "data/results_sosym_r2/inputs/examples/decisional_rs_3n.json"
+folds_path = "data/results_sosym_r2/inputs/folds/decisional_rs_3n_folds.json"
+[[models]]
+name = "decisional_rs_m"
+oracle = "data/fms/decisional.uvl"
+bias = "data/results_sosym_r2/inputs/bias/decisional-bias.json"
+examples = "data/results_sosym_r2/inputs/examples/decisional_rs_m.json"
+folds_path = "data/results_sosym_r2/inputs/folds/decisional_rs_m_folds.json"
+[[models]]
+name = "decisional_2cov"
+oracle = "data/fms/decisional.uvl"
+bias = "data/results_sosym_r2/inputs/bias/decisional-bias.json"
+examples = "data/results_sosym_r2/inputs/examples/decisional_2cov.json"
+folds_path = "data/results_sosym_r2/inputs/folds/decisional_2cov_folds.json"
+[[models]]
+name = "decisional_ff"
+oracle = "data/fms/decisional.uvl"
+bias = "data/results_sosym_r2/inputs/bias/decisional-bias.json"
+examples = "data/results_sosym_r2/inputs/examples/decisional_ff.json"
+folds_path = "data/results_sosym_r2/inputs/folds/decisional_ff_folds.json"
