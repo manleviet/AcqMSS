@@ -1,7 +1,7 @@
 ---
 phase: 6
 title: "Phase 6: Side experiments on KB6 and KB7"
-status: pending
+status: in-progress
 priority: P2
 effort: "4h code + about 4h machine time (about 5h with decision 1)"
 dependencies: [1, 2]
@@ -15,7 +15,7 @@ Three Round 1 analyses cover KB1 to KB5 only. They are extended to KB6 (ubuntu-1
 - **B. CABSC condition:** B′ (the MSS before Reduce) scored beside the delivered KB.
 - **C. Reduce-order sensitivity:** 20 Reduce input orders per fold.
 
-No acquisition is re-run. **Nothing here runs before Viet-Man has checked this file.**
+No acquisition is re-run. **Approved by Viet-Man on 2026-12-09, as written at `fb63a5f`, with the three decisions below.**
 
 **Out of scope:**
 - The seven-KB tables and the gates on the article's numbers (`make_paper_tables.py`, `check_paper_numbers.py`, `revision_*.py`). They pin Round 1's five KBs and belong to the table work.
@@ -34,7 +34,15 @@ No acquisition is re-run. **Nothing here runs before Viet-Man has checked this f
 
 **Sharing the machine.** None of the three reports a runtime, so load from other work does not affect their results. They still must not run beside a QuAcq or ConGen fold, because that fold's runtime is a reported column.
 
-## Decisions for Viet-Man
+## Decisions (Viet-Man, 2026-12-09)
+1. **B and C are repeated on KB1 to KB5.** The converted values become a check on them.
+2. **They run in the idle gap before 08:00 on weekdays, through the launcher.** On a day without a gap they keep the planned place: after v2y on KB6, before v2. Code and tests come first and are committed before any data.
+3. **KB7 RS(n) is printed in the rule-learner table, marked "1 of 3 folds".** It is kept out of every pooled figure and of every significance test.
+
+**Stop rules stand.** After the reproduction gate on KB1 to KB4, and before the KB6 and KB7 runs, the result is reported to Viet-Man if anything other than semantic precision differs from Round 1.
+
+The options as they were put to Viet-Man follow.
+
 
 ### 1. Repeat B and C on KB1 to KB5? Recommended: yes, 1.1 h more
 Two Round 2 corrections move Round 1's figures, so KB1 to KB5 as committed cannot be pooled with KB6 and KB7:
@@ -74,9 +82,11 @@ Only one of its folds reaches the declared minimum of 10 training examples per c
   | ConGen results (B, C) | `data/results_sosym_r2/congen/ubuntu-12.04/congen/*_cv_incremental.json` | `data/results_sosym_r2/congen/decisional/congen/*_cv_incremental.json` |
 
 - **Unusable folds:** the six 2cov folds of KB6 and KB7 contradict the root. B and C measure them and mark them `usable: false`. No summary counts their P, R or F1.
-- **Lock and deadline:** every run goes through a small launcher, `apps/sosym_r2/run_untimed.py`.
+- **Lock and deadline:** every run goes through a small launcher, `apps/sosym_r2/run_untimed.py` (exit 3: a sweep holds the lock, or the lock's directory is missing; 4: deadline already past; 124: stopped at the deadline). It passes the lock to the command, so an orphaned command still excludes a sweep, and checks the deadline against the wall clock, which keeps counting while the machine sleeps.
   - It takes the sweep's own lock (`logs/sweep.log`) and exits if a sweep holds it, so a timed fold and a side experiment can never overlap.
   - It kills its child at `--until`. Without this, a process that outlives the window would hold the lock and stop the 17:30 sweep from starting.
+- **Checks:** `apps/sosym_r2/side_experiment_gate.py` runs the reproduction gate (`--round1`) and the acceptance checks against the committed scores (`--cv-dir`, `--folds`, `--usable`).
+- **Release boundary:** B and C are in `release/sosym-r1/keep-list` and `apps/sosym_r2/` is not, so the input helpers (`resolve_cells`, `fold_usable`) live in B's script and C imports them from there.
 - **Commits:** code and tests, then data, then report. No change to `conacq/`, and none to the modules the sweep imports (`interactive_units.py`, `quacq_soundness.py`, `quacq_unit_table.py`).
 - **Outputs** go to a scratch directory and are copied into `data/results_sosym_r2/` once the acceptance checks pass. `data/results_sosym_r1/` does not change.
 
@@ -189,7 +199,7 @@ New `tests/test_side_experiments.py`, on REAL-FM-7:
 **Total: about 4 h, or 5 h with decision 1.** C's Reduce times were measured with tracemalloc on, and the script runs without it, so C is probably overestimated. A and B are the least certain, but small.
 
 ## Steps
-1. **Code:** the changes to B and C, the launcher, the tests, the config for A. Tests run only while no timed fold does. One commit.
+1. **Code:** the changes to B and C, the launcher, the tests, the config for A. Tests run only while no timed fold does. One commit. **Done: `dbec4fb`**, 642 passed, 1 skipped. An independent review found two launcher defects (an orphaned command lost the lock; the deadline stopped while the machine slept), both fixed and tested before the commit.
 2. **Reproduction gate** on KB1 to KB4, and A's check on Round 1's config (0.5 h). With decision 1 = yes, then KB5 (1.1 h).
 3. **A** on KB6 and KB7 (0.3 h).
 4. **B** on KB7, then KB6 (0.5 h).

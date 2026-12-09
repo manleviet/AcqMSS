@@ -73,6 +73,7 @@ Re-run both iterative modes (example_only and example_first) with faithful FindC
   - `fallback_clauses`.
 - A run with no collapse stores `null`.
 - The snapshot is also scored, as its own row in the score file, so the paper can report the theory as it stood before the first fallback.
+- **Scoring at the one-pass re-score (Viet-Man, 2026-12-09):** `sem_P`, `sem_R`, `sem_F1` and `exact_equiv` score the delivered theory with its fallback clauses. The snapshot row stays bias-only. The unit table keeps `n_fallback_clauses` per fold. Not applied before that re-score.
 
 ## Soundness check
 - **Script:** new `apps/sosym_r2/quacq_soundness.py`. Its logic is that of `feat/conmin-r1:apps/conmin_r1/quacq_soundness_check.py` (`check()`): every learned clause must be entailed by Cτ ∪ root.

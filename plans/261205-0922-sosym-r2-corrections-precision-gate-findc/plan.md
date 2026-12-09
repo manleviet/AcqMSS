@@ -27,7 +27,7 @@ R1 is re-scored from its saved theories, with no re-learning (Phase 3). The P3 r
 | 3 | [Re-score R1](./phase-03-r1-rescore.md) | P1 + P2 data | Done ([report](./reports/phase-03-r1-rescore-report.md)) |
 | 4 | [FindC port + reproduction gate](./phase-04-findc-port.md) | P3 code | Done ([report](./reports/phase-04-findc-port-report.md), [FindC soundness](./reports/findc-soundness-report.md)) |
 | 5 | [Iterative re-run](./phase-05-iterative-rerun.md) | P3 runs | In progress: KB1-KB4 done ([KB1-KB3](./reports/phase-05-kb1-kb3-report.md), [KB4](./reports/phase-05-kb4-report.md)), KB5 running |
-| 6 | [Side experiments on KB6 and KB7](./phase-06-side-experiments.md) | Rule learners, CABSC condition, Reduce order | Planned, waits for Viet-Man's check |
+| 6 | [Side experiments on KB6 and KB7](./phase-06-side-experiments.md) | Rule learners, CABSC condition, Reduce order | Approved 2026-12-09; code done (`dbec4fb`), runs pending |
 
 **Order:**
 - Phases 1, 2 and 4 are independent code changes. They are done one at a time and each is committed separately.
@@ -145,6 +145,14 @@ Two reviewers (Assumption Destroyer, Failure Mode Analyst) gave 14 findings, 12 
 - **ConMin (was open question 2):** answered. ConMin is not re-scored in this effort, and that is accepted.
   - `conacq/eval/conmin_slice_scorer.py` behaves as the P1 fix makes it.
   - The Phase 1 report names the ConMin files the fix would affect on re-scoring. <!-- Gate edit 3 -->
+
+## Decisions of 2026-12-09 (Viet-Man)
+- **Scoring of QuAcq's fallback clauses**, applied at the one-pass re-score and not before:
+  - `sem_P`, `sem_R`, `sem_F1` and `exact_equiv` all score the **delivered theory, with its fallback clauses**.
+  - The first-collapse snapshot row stays the **bias-only** theory.
+  - The unit table keeps `n_fallback_clauses` per fold.
+  - Basis: [KB4 example-first, both scorings](./reports/kb4-fallback-scoring.md). There, v2 scores the same either way. For v2y the choice moves equivalence (18 of 18 with the clauses, 0 of 18 without) and recall (1.000 against 0.998).
+- **Phase 6** is approved as written (`fb63a5f`). Its three decisions are recorded in the phase file.
 
 ## Open questions
 None open at the plan gate.
