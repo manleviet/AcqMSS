@@ -1,0 +1,104 @@
+DRY RUN: KB5 to KB7 iterative cells pending; v2y before the one-pass re-score
+Seven KBs, QuAcq variant v2y. Wilcoxon signed-rank, exact, two-sided; Holm over the claims whose floor p <= 0.05.
+  congen_kb1_kb5: data/results_sosym_r2/r1_rescore/congen
+  congen_kb6_kb7: data/results_sosym_r2/congen/<kb>/congen
+  iterative: data/results_sosym_r2/interactive/v2y
+  rule_learners: data/results_sosym_r2/r1_rescore/baselines/baselines.json, data/results_sosym_r2/baselines/baselines.json
+
+claim                                      n   median D    wins           p     floor p  Holm                    note
+1a ConGen vs iterative, no oracle         23    +0.7477  23/23    2.384e-07   2.384e-07  4.768e-07 REJECT H0     at the exact-test floor (2/2^23) — report as p < 1e-7
+1b ConGen vs iterative, with oracle       23    -0.1616   0/23    2.384e-07   2.384e-07  4.768e-07 REJECT H0     OPPOSITE DIRECTION: median <= 0. at the exact-test floor (2/2^23) — report as p < 1e-7
+3  semantic tier vs description tier      36    +0.3110  36/36    2.910e-11   2.910e-11  1.164e-10 REJECT H0     at the exact-test floor (2/2^36) — report as p < 1e-7
+5  oracle access helps the baseline       24    +0.9059  24/24    1.192e-07   1.192e-07  3.576e-07 REJECT H0     INVALID: 1 tied/zero difference(s) -- the exact test does not apply and scipy will not say so
+2  2-COV vs random sampling                3    +0.0430   2/3     7.500e-01   2.500e-01  not tested              UNTESTABLE: floor p=0.2500 > 0.05
+
+1a ConGen vs iterative, no oracle
+  excluded (19):
+    REAL-FM-7_2cov (congen no value, 3 unusable fold(s) left out)
+    busybox-1.18.0_rs_1n (example_only pending)
+    busybox-1.18.0_rs_2n (congen not_run; example_only not_run)
+    busybox-1.18.0_rs_3n (congen not_run; example_only not_run)
+    busybox-1.18.0_rs_m (example_only pending)
+    busybox-1.18.0_2cov (congen no value, 3 unusable fold(s) left out; example_only pending)
+    busybox-1.18.0_ff (example_only pending)
+    ubuntu-12.04_rs_1n (example_only pending)
+    ubuntu-12.04_rs_2n (example_only pending)
+    ubuntu-12.04_rs_3n (example_only pending)
+    ubuntu-12.04_rs_m (example_only pending)
+    ubuntu-12.04_2cov (congen no value, 3 unusable fold(s) left out; example_only pending)
+    ubuntu-12.04_ff (example_only pending)
+    decisional_rs_1n (example_only pending)
+    decisional_rs_2n (example_only pending)
+    decisional_rs_3n (example_only pending)
+    decisional_rs_m (example_only pending)
+    decisional_2cov (congen no value, 3 unusable fold(s) left out; example_only pending)
+    decisional_ff (example_only pending)
+  unusable folds left out of a used cell: arcade-game_2cov congen 1, REAL-FM-4_2cov congen 1
+  against the claim: none
+
+1b ConGen vs iterative, with oracle
+  excluded (19):
+    REAL-FM-7_2cov (congen no value, 3 unusable fold(s) left out)
+    busybox-1.18.0_rs_1n (example_first pending)
+    busybox-1.18.0_rs_2n (congen not_run; example_first not_run)
+    busybox-1.18.0_rs_3n (congen not_run; example_first not_run)
+    busybox-1.18.0_rs_m (example_first pending)
+    busybox-1.18.0_2cov (congen no value, 3 unusable fold(s) left out; example_first pending)
+    busybox-1.18.0_ff (example_first pending)
+    ubuntu-12.04_rs_1n (example_first pending)
+    ubuntu-12.04_rs_2n (example_first pending)
+    ubuntu-12.04_rs_3n (example_first pending)
+    ubuntu-12.04_rs_m (example_first pending)
+    ubuntu-12.04_2cov (congen no value, 3 unusable fold(s) left out; example_first pending)
+    ubuntu-12.04_ff (example_first pending)
+    decisional_rs_1n (example_first pending)
+    decisional_rs_2n (example_first pending)
+    decisional_rs_3n (example_first pending)
+    decisional_rs_m (example_first pending)
+    decisional_2cov (congen no value, 3 unusable fold(s) left out; example_first pending)
+    decisional_ff (example_first pending)
+  unusable folds left out of a used cell: arcade-game_2cov congen 1, REAL-FM-4_2cov congen 1
+  against the claim: REAL-FM-7_rs_1n, REAL-FM-7_rs_2n, REAL-FM-7_rs_3n, REAL-FM-7_rs_m, REAL-FM-7_ff, fqa_rs_1n, fqa_rs_2n, fqa_rs_3n, fqa_rs_m, fqa_2cov, fqa_ff, arcade-game_rs_1n, arcade-game_rs_2n, arcade-game_rs_3n, arcade-game_rs_m, arcade-game_2cov, arcade-game_ff, REAL-FM-4_rs_1n, REAL-FM-4_rs_2n, REAL-FM-4_rs_3n, REAL-FM-4_rs_m, REAL-FM-4_2cov, REAL-FM-4_ff
+
+3  semantic tier vs description tier
+  excluded (6):
+    REAL-FM-7_2cov (congen no value, 3 unusable fold(s) left out)
+    busybox-1.18.0_rs_2n (congen not_run)
+    busybox-1.18.0_rs_3n (congen not_run)
+    busybox-1.18.0_2cov (congen no value, 3 unusable fold(s) left out)
+    ubuntu-12.04_2cov (congen no value, 3 unusable fold(s) left out)
+    decisional_2cov (congen no value, 3 unusable fold(s) left out)
+  unusable folds left out of a used cell: arcade-game_2cov congen 1, REAL-FM-4_2cov congen 1
+  against the claim: none
+
+5  oracle access helps the baseline
+  excluded (18):
+    busybox-1.18.0_rs_1n (example_first pending; example_only pending)
+    busybox-1.18.0_rs_2n (example_first not_run; example_only not_run)
+    busybox-1.18.0_rs_3n (example_first not_run; example_only not_run)
+    busybox-1.18.0_rs_m (example_first pending; example_only pending)
+    busybox-1.18.0_2cov (example_first pending; example_only pending)
+    busybox-1.18.0_ff (example_first pending; example_only pending)
+    ubuntu-12.04_rs_1n (example_first pending; example_only pending)
+    ubuntu-12.04_rs_2n (example_first pending; example_only pending)
+    ubuntu-12.04_rs_3n (example_first pending; example_only pending)
+    ubuntu-12.04_rs_m (example_first pending; example_only pending)
+    ubuntu-12.04_2cov (example_first pending; example_only pending)
+    ubuntu-12.04_ff (example_first pending; example_only pending)
+    decisional_rs_1n (example_first pending; example_only pending)
+    decisional_rs_2n (example_first pending; example_only pending)
+    decisional_rs_3n (example_first pending; example_only pending)
+    decisional_rs_m (example_first pending; example_only pending)
+    decisional_2cov (example_first pending; example_only pending)
+    decisional_ff (example_first pending; example_only pending)
+  unusable folds left out of a used cell: none
+  against the claim: none
+
+2  2-COV vs random sampling
+  excluded (4):
+    REAL-FM-7 (2cov congen no value, 3 unusable fold(s) left out)
+    busybox-1.18.0 (2cov congen no value, 3 unusable fold(s) left out)
+    ubuntu-12.04 (2cov congen no value, 3 unusable fold(s) left out)
+    decisional (2cov congen no value, 3 unusable fold(s) left out)
+  unusable folds left out of a used cell: arcade-game_2cov congen 1, REAL-FM-4_2cov congen 1
+  against the claim: fqa
