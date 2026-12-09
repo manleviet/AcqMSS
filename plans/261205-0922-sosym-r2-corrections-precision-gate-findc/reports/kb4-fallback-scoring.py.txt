@@ -1,0 +1,57 @@
+"""KB4 example_first, both scorings side by side. Reads committed files, writes a CSV in scratch."""
+import csv, json, sys, time
+from pathlib import Path
+from statistics import mean
+from conacq.oracle.ground_truth import GroundTruthData
+from conacq.bias import BiasIO
+from conacq.eval.kb_comparator import KBComparator, ComparationStrategy, SemanticStandardPrecision
+from conacq.eval.result_loader import ConGenResultData
+from conacq.eval.semantic_equivalence import SemanticEquivalenceChecker
+from apps.run_compare import _bias_clauses, exact_equivalence
+
+ROOT = Path('data/results_sosym_r2/interactive')
+gt = GroundTruthData.from_uvl(Path('data/fms/REAL-FM-4.uvl'))
+bias = BiasIO.load_from_json('data/bias/REAL-FM-4-bias.json')
+comp = KBComparator(gt, bias)
+ct = [list(c) for c in gt.clauses]
+
+def score(kb, bg):
+    r = SemanticEquivalenceChecker(kb_clauses=kb, ct_clauses=ct, bg_clauses=bg).check_equivalence()
+    s = SemanticStandardPrecision(r.n_kb_checked, r.n_kb_checked - len(r.unentailed_kb),
+                                  r.n_ct_checked, r.n_ct_checked - len(r.unentailed_ct))
+    return s, r.is_equivalent
+
+rows = []
+for variant in ('v2y', 'v2'):
+    for strat in ('rs_1n', 'rs_2n', 'rs_3n', 'rs_m', '2cov', 'ff'):
+        data = json.load(open(ROOT / variant / f'REAL-FM-4_{strat}_cv_incremental_example_first.json'))
+        for f in data['folds']:
+            b = _bias_clauses(f, bias)
+            fb = [list(c) for c in f.get('fallback_clauses', [])]
+            ne = [list(c) for c in f.get('ne_clauses', [])]
+            bg = [list(c) for c in f.get('bg_clauses', [])]
+            assert not ne, len(ne)
+            a, ea = score(b, bg)
+            d, ed = score(b + fb, bg)
+            m = f['evaluation']['semantic']['metrics']
+            # the two recomputations must give the committed numbers
+            assert abs(a.f1 - m['f1_score']) < 1e-9 and abs(a.recall - m['recall']) < 1e-9
+            assert ed == f['evaluation']['exact_equiv']
+            rows.append(dict(variant=variant, strategy=strat, fold=f['fold_index'],
+                n_constraints=len(f['kb_constraints']), n_bias_clauses=a.n_kb_checked,
+                n_fallback=len(fb), n_fallback_distinct=len({tuple(sorted(c)) for c in fb}),
+                fallback_len=f'{min(map(len, fb))}-{max(map(len, fb))}' if fb else '',
+                fallback_unentailed=(d.n_kb_checked - d.n_kb_entailed) - (a.n_kb_checked - a.n_kb_entailed),
+                P_a=a.precision, R_a=a.recall, F1_a=a.f1, eq_a=ea,
+                P_b=d.precision, R_b=d.recall, F1_b=d.f1, eq_b=ed,
+                ct_gain=d.n_ct_entailed - a.n_ct_entailed, n_ct=a.n_ct_checked,
+                F1_mixed=2*a.precision*d.recall/(a.precision+d.recall)))
+out = Path(sys.argv[1])
+with out.open('w') as fh:
+    w = csv.DictWriter(fh, rows[0]); w.writeheader(); w.writerows(rows)
+for r in rows:
+    print(' '.join(f'{v:.4f}' if isinstance(v, float) else str(v) for v in r.values()))
+for v in ('v2y', 'v2'):
+    s = [r for r in rows if r['variant'] == v]
+    print(v, len(s), {k: round(mean(r[k] for r in s), 4) for k in ('P_a','R_a','F1_a','P_b','R_b','F1_b','F1_mixed','n_fallback')},
+          'eq', sum(r['eq_a'] for r in s), sum(r['eq_b'] for r in s))
