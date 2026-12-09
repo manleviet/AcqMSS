@@ -88,8 +88,19 @@ def split_unit(unit: str) -> tuple[str, str]:
     raise ValueError(f'no known sampling strategy in {unit!r}')
 
 
-def f1(precision: float, recall: float) -> float:
+def f1(precision: float | None, recall: float) -> float:
+    """F1 is 0 by convention on an empty KB, where precision is undefined (None)."""
+    if precision is None:
+        return 0.0
     return 0.0 if (precision + recall) == 0 else 2 * precision * recall / (precision + recall)
+
+
+def usable(fold: dict) -> bool:
+    """False for a fold whose theory contradicts the root axiom: left out of every
+    quality figure here and counted. A measurement row carries the flag at its top
+    level, a fold file inside ``evaluation``; either one marks the fold."""
+    return (fold.get('usable') is not False
+            and (fold.get('evaluation') or {}).get('usable') is not False)
 
 
 def f1_spreads(fold_record: dict) -> dict[str, float]:
@@ -122,7 +133,11 @@ def run(check, repo: Path) -> None:
     print('\n[order] S6.4: how far the reduction order can move a score (F1, not P and R)')
     data = json.loads((repo / 'data' / 'results_sosym_r1' / 'order_sensitivity'
                        / 'order_sensitivity.json').read_text())
-    spreads = [(r['model'], r['fold'], f1_spreads(r)) for r in data['folds']]
+    rows = [r for r in data['folds'] if usable(r)]
+    if len(rows) < len(data['folds']):
+        print(f'      note: {len(data["folds"]) - len(rows)} unusable fold(s) left out '
+              f'of the spreads')
+    spreads = [(r['model'], r['fold'], f1_spreads(r)) for r in rows]
     check('folds measured', len(spreads), 84)
 
     degenerate = [(m, f, s) for m, f, s in spreads if s['semantic'] > DEGENERATE_THRESHOLD]
@@ -148,6 +163,11 @@ def run(check, repo: Path) -> None:
     folds = json.loads((repo / 'data' / 'results_sosym_r1' / 'congen'
                         / f"{PAPER_TIER_EXAMPLE['model']}_{PAPER_TIER_EXAMPLE['sampling']}"
                           '_cv_incremental.json').read_text())['folds']
+    quality = [fo for fo in folds if usable(fo)]
+    if len(quality) < len(folds):
+        print(f'      note: {len(folds) - len(quality)} unusable fold(s) left out of the '
+              f'tier means')
+    folds = quality
     for tier in ('description', 'semantic'):
         mean = statistics.mean(
             fo['evaluation'][tier]['metrics']['f1_score'] for fo in folds)

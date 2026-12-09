@@ -88,8 +88,19 @@ def half_up(value: float, places: int) -> str:
     return f'{int(text):,}' if places == 0 else text
 
 
-def f1(precision: float, recall: float) -> float:
+def f1(precision: float | None, recall: float) -> float:
+    """F1 is 0 by convention on an empty KB, where precision is undefined (None)."""
+    if precision is None:
+        return 0.0
     return 0.0 if (precision + recall) == 0 else 2 * precision * recall / (precision + recall)
+
+
+def usable(fold: dict) -> bool:
+    """False for a fold whose theory contradicts the root axiom: left out of every
+    quality figure here and counted. A measurement row carries the flag at its top
+    level, a fold file inside ``evaluation``; either one marks the fold."""
+    return (fold.get('usable') is not False
+            and (fold.get('evaluation') or {}).get('usable') is not False)
 
 
 def table11_printed(repo: Path) -> dict:
@@ -101,7 +112,7 @@ def table11_printed(repo: Path) -> dict:
     out = {}
     for sampling in SAMPLINGS:
         for stem, _label in KNOWLEDGE_BASES:
-            fs = folds(repo, stem, sampling, 'congen')
+            fs = [f for f in folds(repo, stem, sampling, 'congen') or [] if usable(f)]
             if fs:
                 b = statistics.mean(f['statistics']['n_mss'] for f in fs)
                 k = statistics.mean(len(f['kb_constraints']) for f in fs)
@@ -173,7 +184,13 @@ def run(check, repo: Path) -> None:
 
     # Not printed since 2026-10-01. The per-fold extremes, as a stability statistic of
     # the measurement: a mean over folds hides the 6,634-against-4 fold behind them.
-    ratios = [r['n_bprime'] / r['n_kb'] for r in rows]
+    # The sizes and the F1 below are quality figures, over usable folds only; the
+    # equivalence and the identification of A are measured on every fold.
+    quality = [r for r in rows if usable(r)]
+    if len(quality) < len(rows):
+        print(f'      note: {len(rows) - len(quality)} unusable fold(s) left out of the '
+              f'size factors and the F1 differences')
+    ratios = [r['n_bprime'] / r['n_kb'] for r in quality]
     check('stability (not printed): per-fold size factor, smallest',
           half_up(min(ratios), 1), FOLD_SIZE_FACTOR[0])
     check('stability (not printed): per-fold size factor, largest',
@@ -186,7 +203,7 @@ def run(check, repo: Path) -> None:
     # DIFFERS BY, so the magnitude: one fold moves the other way (+0.023) and a signed
     # median would report a different quantity than the sentence claims. Both readings
     # give 0.221 here, and the gate pins the one the words mean.
-    deltas = [abs(f1(*r['bprime']['semantic']) - f1(*r['kb']['semantic'])) for r in rows]
+    deltas = [abs(f1(*r['bprime']['semantic']) - f1(*r['kb']['semantic'])) for r in quality]
     check('semantic F1 difference at the median, as printed',
           half_up(statistics.median(deltas), 3), PAPER_F1_MEDIAN)
     check('semantic F1 difference at its largest, as printed',

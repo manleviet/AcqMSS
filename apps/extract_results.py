@@ -67,6 +67,31 @@ KB_COLS = "c" * len(KB_NAMES)
 # as a measurement.
 ABSENT = "n/a"          # no result file for this (knowledge base, sampling, mode)
 UNSCORED = "-"          # a run exists, but this strategy tier was not scored
+# A third absence: the run was scored, but no fold left a value to average -- every
+# fold was unusable, or the semantic precision was undefined (empty KB) on all of them.
+# Printing 0 there would turn "no value" into a measured zero.
+UNDEFINED = "--"
+TEX_PM = " $\\pm$ "
+
+
+def usable(fold: Dict) -> bool:
+    """False for a fold whose theory contradicts the root axiom (run_compare's gate).
+
+    Such a fold carries no tier scores. It is left out of every QUALITY mean --
+    accuracy, the tiers, the sizes of what was learned -- and counted instead. Cost
+    (runtime, checks, memory) keeps it: that work was done.
+    """
+    return (fold.get('evaluation') or {}).get('usable') is not False
+
+
+def _fmt(value: Optional[float], spec: str) -> str:
+    """``value`` formatted, or UNDEFINED when nothing was left to average."""
+    return UNDEFINED if value is None else format(value, spec)
+
+
+def _fmt_pm(mean: Optional[float], std: Optional[float], spec: str, sep: str) -> str:
+    return UNDEFINED if mean is None else f"{mean:{spec}}{sep}{std:{spec}}"
+
 
 # Sampling strategies in order
 STRATEGIES = ['rs_1n', 'rs_2n', 'rs_3n', 'rs_m', '2cov', 'ff']
@@ -83,8 +108,9 @@ class CVResult:
     strategy: str
     mode: str  # 'incremental' or 'non-incremental'
     n_folds: int
-    mean_accuracy: float
-    std_accuracy: float
+    # Over usable folds; None when every fold is unusable.
+    mean_accuracy: Optional[float]
+    std_accuracy: Optional[float]
     fold_accuracies: List[float]
     # Performance
     runtime_mean_ms: float
@@ -94,49 +120,56 @@ class CVResult:
     memory_max_mb: float
     # KB size
     n_bias: int
-    n_mss_mean: float
-    n_kb_mean: float
+    n_mss_mean: Optional[float]
+    n_kb_mean: Optional[float]
     n_intersected: int
     total_runtime_ms: float
     # Example counts (from training set)
     n_positive: int = 0
     n_negative: int = 0
-    # Fold-level metrics (precision, recall, F1, specificity)
-    precision_mean: float = 0.0
-    precision_std: float = 0.0
-    recall_mean: float = 0.0
-    recall_std: float = 0.0
-    f1_mean: float = 0.0
-    f1_std: float = 0.0
-    specificity_mean: float = 0.0
-    specificity_std: float = 0.0
-    # Strategy evaluation on intersected KB (description strategy)
-    desc_accuracy: float = 0.0
-    desc_precision: float = 0.0
-    desc_recall: float = 0.0
-    desc_f1: float = 0.0
+    # Fold-level metrics (precision, recall, F1, specificity), over usable folds; None
+    # when no fold left a value.
+    precision_mean: Optional[float] = 0.0
+    precision_std: Optional[float] = 0.0
+    recall_mean: Optional[float] = 0.0
+    recall_std: Optional[float] = 0.0
+    f1_mean: Optional[float] = 0.0
+    f1_std: Optional[float] = 0.0
+    specificity_mean: Optional[float] = 0.0
+    specificity_std: Optional[float] = 0.0
+    # Strategy evaluation on intersected KB (description strategy). Every tier value is
+    # None when no fold left one to average (see UNDEFINED).
+    desc_accuracy: Optional[float] = 0.0
+    desc_precision: Optional[float] = 0.0
+    desc_recall: Optional[float] = 0.0
+    desc_f1: Optional[float] = 0.0
     # Strategy evaluation on intersected KB (clause strategy)
-    clause_accuracy: float = 0.0
-    clause_precision: float = 0.0
-    clause_recall: float = 0.0
-    clause_f1: float = 0.0
+    clause_accuracy: Optional[float] = 0.0
+    clause_precision: Optional[float] = 0.0
+    clause_recall: Optional[float] = 0.0
+    clause_f1: Optional[float] = 0.0
     # Strategy evaluation on intersected KB (semantic strategy). Reported as its own
     # table rather than as three more columns on the three-tier one: adding P and R to
     # that table makes it 27 columns, which does not fit even as ``table*``, and moving
     # Desc/Clause to an appendix to make room would remove the comparison the three-tier
     # question is about.
-    sem_accuracy: float = 0.0
-    sem_precision: float = 0.0
-    sem_recall: float = 0.0
-    sem_f1: float = 0.0
+    sem_accuracy: Optional[float] = 0.0
+    sem_precision: Optional[float] = 0.0
+    sem_recall: Optional[float] = 0.0
+    sem_f1: Optional[float] = 0.0
     # Absolute counts beside the rates. With recall saturated the practitioner-facing
     # quantity stops being a ratio and becomes a workload: fp is how many delivered
     # constraints are not entailed by the target and must be reviewed away, fn how many
     # must still be authored. |Cτ| = tp + fn, so the target size comes free and the
     # "reached only on the smallest instance" claim becomes checkable from the table.
-    sem_tp: int = 0
-    sem_fp: int = 0
-    sem_fn: int = 0
+    sem_tp: Optional[int] = 0
+    sem_fp: Optional[int] = 0
+    sem_fn: Optional[int] = 0
+    # What the quality means above leave out, so that a mean over fewer folds says so:
+    # folds the root-consistency gate flagged, and usable folds whose semantic
+    # precision is undefined because the learned KB is empty.
+    n_unusable: int = 0
+    sem_precision_undefined: int = 0
     # Fold-agreement, NOT a quality score: |intersection of the folds' KBs| over the mean
     # fold KB size. Reported separately and never mixed into the tiers.
     intersect_n_kb: int = 0
@@ -238,6 +271,10 @@ def load_cv_result(filepath: Path) -> Optional[CVResult]:
     memory = perf.get('memory', {})
     kb_size = perf.get('kb_size', {})
 
+    # Quality means are over the usable folds; cost means keep every fold.
+    quality_folds = [f for f in data.get('folds') or [] if usable(f)]
+    n_unusable = len(data.get('folds') or []) - len(quality_folds)
+
     # Extract per-fold data
     n_bias, n_positive, n_negative = 0, 0, 0
     fold_precisions, fold_recalls, fold_f1s, fold_specificities = [], [], [], []
@@ -247,17 +284,18 @@ def load_cv_result(filepath: Path) -> Optional[CVResult]:
         train_size = first_fold.get('train_size', {})
         n_positive = train_size.get('positive', 0)
         n_negative = train_size.get('negative', 0)
-        for fold in data['folds']:
+        for fold in quality_folds:
             metrics = fold.get('metrics', {})
             if metrics:
-                fold_precisions.append(metrics.get('precision', 0.0))
-                fold_recalls.append(metrics.get('recall', 0.0))
-                fold_f1s.append(metrics.get('f1_score', 0.0))
-                fold_specificities.append(metrics.get('specificity', 0.0))
+                for key, sink in (('precision', fold_precisions), ('recall', fold_recalls),
+                                  ('f1_score', fold_f1s), ('specificity', fold_specificities)):
+                    value = metrics.get(key, 0.0)
+                    if value is not None:
+                        sink.append(value)
 
     def _mean_std(values):
         if not values:
-            return 0.0, 0.0
+            return None, None
         m = statistics.mean(values)
         s = statistics.pstdev(values) if len(values) > 1 else 0.0
         return m, s
@@ -277,15 +315,19 @@ def load_cv_result(filepath: Path) -> Optional[CVResult]:
     # of every fold's KB, so its recall can only fall and its value shrinks as the fold
     # count grows: a quantity that moves with k is not a property of the method, and it is
     # kept below as a stability statistic rather than a quality score.
-    def _fold_mean(tier: str, key: str) -> float:
+    # A None value -- the semantic precision of an empty KB -- is left out, never read
+    # as 0; with nothing left the mean is None and prints as UNDEFINED.
+    def _fold_mean(tier: str, key: str) -> Optional[float]:
         vals = [((f.get('evaluation') or {}).get(tier) or {}).get('metrics', {}).get(key)
-                for f in data.get('folds', [])]
+                for f in quality_folds]
         vals = [v for v in vals if v is not None]
-        return statistics.mean(vals) if vals else 0.0
+        return statistics.mean(vals) if vals else None
 
-    has_strategy_eval = any((f.get('evaluation') or {}).get('semantic')
-                            or (f.get('evaluation') or {}).get('description')
-                            for f in data.get('folds', []))
+    # A fold flagged unusable was scored too: the scorer is what flagged it.
+    has_strategy_eval = (n_unusable > 0
+                         or any((f.get('evaluation') or {}).get('semantic')
+                                or (f.get('evaluation') or {}).get('description')
+                                for f in data.get('folds', [])))
     desc_eval = {k: _fold_mean('description', k) for k in
                  ('accuracy', 'precision', 'recall', 'f1_score')}
     clause_eval = {k: _fold_mean('clause', k) for k in
@@ -314,9 +356,12 @@ def load_cv_result(filepath: Path) -> Optional[CVResult]:
     pos_share_fold_mean = statistics.mean(_shares) if _shares else 0.0
     pos_share_pooled = _P / (_P + _N) if (_P + _N) else 0.0
     fold_semantic = []
-    for fold in data.get('folds', []):
+    sem_precision_undefined = 0
+    for fold in quality_folds:
         sm = ((fold.get('evaluation') or {}).get('semantic') or {}).get('metrics')
         if sm:
+            if sm.get('precision', 0.0) is None:
+                sem_precision_undefined += 1
             fold_semantic.append({
                 'fold': fold.get('fold_index'),
                 'precision': sm.get('precision', 0.0),
@@ -328,11 +373,32 @@ def load_cv_result(filepath: Path) -> Optional[CVResult]:
                 'exact_equiv': (fold.get('evaluation') or {}).get('exact_equiv'),
             })
 
+    # The run's own accuracy and |KB| aggregates were written before the scorer flagged
+    # any fold, so they include the unusable ones. Where a fold was flagged they are
+    # recomputed over the usable folds, in the run's own statistics (sample SD).
+    mean_accuracy = data.get('mean_accuracy', 0)
+    std_accuracy = data.get('std_accuracy', 0)
+    n_mss_mean = kb_size.get('n_mss_mean') or 0
+    n_kb_mean = kb_size.get('n_kb_mean', 0)
+    if n_unusable:
+        accs = [f['accuracy'] for f in quality_folds if f.get('accuracy') is not None]
+        mean_accuracy = statistics.mean(accs) if accs else None
+        std_accuracy = (statistics.stdev(accs) if len(accs) > 1 else 0.0) if accs else None
+
+        def _stat_mean(key: str) -> Optional[float]:
+            vals = [(f.get('statistics') or {}).get(key) for f in quality_folds]
+            vals = [v for v in vals if v is not None]
+            return statistics.mean(vals) if vals else None
+        n_mss_mean, n_kb_mean = _stat_mean('n_mss'), _stat_mean('n_kb')
+
+    def _count(value: Optional[float]) -> Optional[int]:
+        return None if value is None else round(value)
+
     return CVResult(
         model=model, strategy=strategy, mode=mode, method=method,
         n_folds=data.get('n_folds', 5),
-        mean_accuracy=data.get('mean_accuracy', 0),
-        std_accuracy=data.get('std_accuracy', 0),
+        mean_accuracy=mean_accuracy,
+        std_accuracy=std_accuracy,
         fold_accuracies=data.get('fold_accuracies', []),
         runtime_mean_ms=runtime.get('mean_ms', 0),
         runtime_std_ms=runtime.get('std_ms', 0),
@@ -343,8 +409,8 @@ def load_cv_result(filepath: Path) -> Optional[CVResult]:
         checks_std=checks.get('std', 0),
         memory_max_mb=memory.get('max_mb', 0),
         n_bias=n_bias,
-        n_mss_mean=kb_size.get('n_mss_mean') or 0,
-        n_kb_mean=kb_size.get('n_kb_mean', 0),
+        n_mss_mean=n_mss_mean,
+        n_kb_mean=n_kb_mean,
         n_intersected=(intersected_data.get('n_kb', 0)
                        if isinstance(intersected_data, dict)
                        else data.get('n_intersected', 0)),
@@ -354,21 +420,23 @@ def load_cv_result(filepath: Path) -> Optional[CVResult]:
         recall_mean=rec_m, recall_std=rec_s,
         f1_mean=f1_m, f1_std=f1_s,
         specificity_mean=spec_m, specificity_std=spec_s,
-        desc_accuracy=desc_eval.get('accuracy', 0.0),
-        desc_precision=desc_eval.get('precision', 0.0),
-        desc_recall=desc_eval.get('recall', 0.0),
-        desc_f1=desc_eval.get('f1_score', 0.0),
-        clause_accuracy=clause_eval.get('accuracy', 0.0),
-        clause_precision=clause_eval.get('precision', 0.0),
-        clause_recall=clause_eval.get('recall', 0.0),
-        clause_f1=clause_eval.get('f1_score', 0.0),
-        sem_accuracy=sem_eval.get('accuracy', 0.0),
-        sem_precision=sem_eval.get('precision', 0.0),
-        sem_recall=sem_eval.get('recall', 0.0),
-        sem_f1=sem_eval.get('f1_score', 0.0),
-        sem_tp=round(sem_eval.get('true_positives', 0)),
-        sem_fp=round(sem_eval.get('false_positives', 0)),
-        sem_fn=round(sem_eval.get('false_negatives', 0)),
+        desc_accuracy=desc_eval['accuracy'],
+        desc_precision=desc_eval['precision'],
+        desc_recall=desc_eval['recall'],
+        desc_f1=desc_eval['f1_score'],
+        clause_accuracy=clause_eval['accuracy'],
+        clause_precision=clause_eval['precision'],
+        clause_recall=clause_eval['recall'],
+        clause_f1=clause_eval['f1_score'],
+        sem_accuracy=sem_eval['accuracy'],
+        sem_precision=sem_eval['precision'],
+        sem_recall=sem_eval['recall'],
+        sem_f1=sem_eval['f1_score'],
+        sem_tp=_count(sem_eval['true_positives']),
+        sem_fp=_count(sem_eval['false_positives']),
+        sem_fn=_count(sem_eval['false_negatives']),
+        n_unusable=n_unusable,
+        sem_precision_undefined=sem_precision_undefined,
         intersect_n_kb=intersect_n,
         intersect_share=intersect_share,
         exact_equiv_attained=equiv.get('attained', 0),
@@ -544,21 +612,22 @@ def generate_accuracy_table(results: Dict, mode: str, fmt: str) -> str:
     title = "Accuracy by Sampling Strategy"
     if fmt == 'md':
         return _compact_grid_md(f"Table: {title}", results, mode,
-                                lambda r: f"{r.mean_accuracy:.4f} ± {r.std_accuracy:.4f}")
+                                lambda r: _fmt_pm(r.mean_accuracy, r.std_accuracy, '.4f', ' ± '))
     return _compact_grid_latex(title, "accuracy", results, mode,
-                               lambda r: f"{r.mean_accuracy:.4f} $\\pm$ {r.std_accuracy:.4f}")
+                               lambda r: _fmt_pm(r.mean_accuracy, r.std_accuracy, '.4f', TEX_PM))
 
 
 def generate_accuracy_compact(results: Dict, mode: str) -> str:
     """Compact accuracy (fewer decimals, MD only)."""
     return _compact_grid_md("Table: Accuracy (Compact)", results, mode,
-                            lambda r: f"{r.mean_accuracy:.2f}±{r.std_accuracy:.2f}")
+                            lambda r: _fmt_pm(r.mean_accuracy, r.std_accuracy, '.2f', '±'))
 
 
 def generate_fold_metrics_table(results: Dict, mode: str, fmt: str) -> str:
     """Fold-level Precision/Recall/F1."""
     title = "Precision / Recall / F1"
-    cell = lambda r: f"{r.precision_mean:.2f}/{r.recall_mean:.2f}/{r.f1_mean:.2f}"
+    cell = lambda r: "/".join(_fmt(v, '.2f') for v in
+                               (r.precision_mean, r.recall_mean, r.f1_mean))
     if fmt == 'md':
         return _compact_grid_md(f"Table: Fold Metrics ({title})", results, mode, cell)
     return _compact_grid_latex(title, "fold_metrics", results, mode, cell)
@@ -603,7 +672,7 @@ def generate_strategy_eval_table(results: Dict, mode: str, fmt: str, eval_strate
         'semantic': lambda r: (r.sem_recall, r.sem_precision, r.sem_f1),
     }[eval_strategy]
     cell = lambda r: (
-        "/".join(f"{v:.2f}" for v in _CELL(r)) if r.has_strategy_eval else "-"
+        "/".join(_fmt(v, '.2f') for v in _CELL(r)) if r.has_strategy_eval else "-"
     )
 
     if fmt == 'md':
@@ -621,7 +690,7 @@ def generate_three_tier_f1_table(results: Dict, mode: str, fmt: str) -> str:
     """
     title = "Three-tier F1 on Intersected KB (Desc / Clause / Sem)"
     cell = lambda r: (
-        f"{r.desc_f1:.2f}/{r.clause_f1:.2f}/{r.sem_f1:.2f}"
+        "/".join(_fmt(v, '.2f') for v in (r.desc_f1, r.clause_f1, r.sem_f1))
         if r.has_strategy_eval else "-"
     )
     if fmt == 'md':
@@ -685,13 +754,42 @@ def generate_semantic_folds_md(results: Dict, mode: str) -> str:
                         f"| {_METHOD_LABEL.get(r.method, r.method)} | {model} | {strat} "
                         f"| {fs['fold']} | {fs['tp'] + fs['fn']} | {fs['tp']} "
                         f"| {fs['fp']} | {fs['fn']} "
-                        f"| {fs['recall']:.4f} | {fs['precision']:.4f} "
-                        f"| {fs['f1_score']:.4f} "
+                        f"| {_fmt(fs['recall'], '.4f')} | {_fmt(fs['precision'], '.4f')} "
+                        f"| {_fmt(fs['f1_score'], '.4f')} "
                         f"| {'--' if eq is None else int(bool(eq))} |")
                     rows += 1
     if not rows:
         return ""
     return "\n".join(lines)
+
+
+def generate_excluded_folds_md(results: Dict, mode: str) -> str:
+    """What the quality means leave out, per cell. Empty when nothing was left out.
+
+    A mean over fewer folds than the run made must say so, or it reads as a mean over
+    all of them.
+    """
+    lines = [f"## Table: Folds left out of the quality means ({mode.capitalize()} Mode)", "",
+             "`unusable` = folds whose delivered theory contradicts the root axiom: left "
+             "out of every quality mean (accuracy, the tiers, |KB|), kept in cost. "
+             "`undefined P` = usable folds whose semantic precision is undefined (empty "
+             f"KB): left out of the precision mean only. `{UNDEFINED}` in a cell = no "
+             "value left to average.", "",
+             "| Method | KB | Strategy | unusable | undefined P |",
+             "|:---|:---|:---|---:|---:|"]
+    rows = 0
+    for model in sorted(results):
+        for strat in sorted(results[model]):
+            for key, r in sorted(results[model][strat].items()):
+                if not (key == mode or key.startswith(f'{mode}::')):
+                    continue
+                if not (r.n_unusable or r.sem_precision_undefined):
+                    continue
+                lines.append(
+                    f"| {_METHOD_LABEL.get(r.method, r.method)} | {model} | {strat} "
+                    f"| {r.n_unusable} | {r.sem_precision_undefined} |")
+                rows += 1
+    return "\n".join(lines) if rows else ""
 
 
 def generate_trivial_baseline_md(results: Dict, mode: str) -> str:
@@ -721,7 +819,7 @@ def generate_trivial_baseline_md(results: Dict, mode: str) -> str:
                 lines.append(
                     f"| {_METHOD_LABEL.get(r.method, r.method)} | {model} | {strat} "
                     f"| {r.pos_share_fold_mean:.4f} | {r.pos_share_pooled:.4f} "
-                    f"| {r.mean_accuracy:.4f} |")
+                    f"| {_fmt(r.mean_accuracy, '.4f')} |")
                 rows += 1
     return "\n".join(lines) if rows else ""
 
@@ -780,10 +878,12 @@ def generate_semantic_counts_md(results: Dict, mode: str) -> str:
             for key, r in sorted(results[model][strat].items()):
                 if not (key == mode or key.startswith(f'{mode}::')) or not r.has_strategy_eval:
                     continue
+                ctau = None if None in (r.sem_tp, r.sem_fn) else r.sem_tp + r.sem_fn
                 lines.append(
                     f"| {_METHOD_LABEL.get(r.method, r.method)} | {model} | {strat} "
-                    f"| {r.sem_tp + r.sem_fn} | {r.sem_tp} | {r.sem_fp} | {r.sem_fn} "
-                    f"| {r.sem_recall:.4f} | {r.sem_precision:.4f} | {r.sem_f1:.4f} |")
+                    f"| {_fmt(ctau, '')} | {_fmt(r.sem_tp, '')} | {_fmt(r.sem_fp, '')} "
+                    f"| {_fmt(r.sem_fn, '')} | {_fmt(r.sem_recall, '.4f')} "
+                    f"| {_fmt(r.sem_precision, '.4f')} | {_fmt(r.sem_f1, '.4f')} |")
                 rows += 1
     return "\n".join(lines) if rows else ""
 
@@ -814,7 +914,7 @@ def generate_semantic_prf_table(results: Dict, mode: str, fmt: str) -> str:
     """
     title = "Semantic tier on Intersected KB — R/P/F1"
     cell = lambda r: (
-        f"{r.sem_recall:.2f}/{r.sem_precision:.2f}/{r.sem_f1:.2f}"
+        "/".join(_fmt(v, '.2f') for v in (r.sem_recall, r.sem_precision, r.sem_f1))
         if r.has_strategy_eval else "-"
     )
     if fmt == 'md':
@@ -842,7 +942,7 @@ def generate_performance_table(results: Dict, mode: str, fmt: str) -> str:
                     f" {r.runtime_mean_ms:.2f} ± {r.runtime_std_ms:.2f} |"
                     f" {r.checks_mean:.0f} ± {r.checks_std:.0f} |"
                     f" {r.memory_max_mb:.2f} | {r.n_bias} |"
-                    f" {r.n_mss_mean:.1f} | {r.n_kb_mean:.1f} |")
+                    f" {_fmt(r.n_mss_mean, '.1f')} | {_fmt(r.n_kb_mean, '.1f')} |")
         return "\n".join(lines)
 
     # LaTeX
@@ -859,7 +959,7 @@ def generate_performance_table(results: Dict, mode: str, fmt: str) -> str:
                 f" {r.runtime_mean_ms:.2f} $\\pm$ {r.runtime_std_ms:.2f} &"
                 f" {r.checks_mean:.0f} $\\pm$ {r.checks_std:.0f} &"
                 f" {r.memory_max_mb:.2f} & {r.n_bias} &"
-                f" {r.n_mss_mean:.1f} & {r.n_kb_mean:.1f} \\\\")
+                f" {_fmt(r.n_mss_mean, '.1f')} & {_fmt(r.n_kb_mean, '.1f')} \\\\")
             first_row = False
         if not first_row:
             body.append("\\midrule")
@@ -872,8 +972,10 @@ def generate_performance_table(results: Dict, mode: str, fmt: str) -> str:
 
 def generate_kb_summary(results: Dict, mode: str, fmt: str) -> str:
     """KB summary table (bias/kb/intersected/reduction)."""
-    def _reduction(r):
-        return (1 - r.n_kb_mean / r.n_bias) * 100 if r.n_bias > 0 else 0
+    def _reduction(r, percent: str) -> str:
+        if r.n_kb_mean is None:
+            return UNDEFINED
+        return f"{(1 - r.n_kb_mean / r.n_bias) * 100 if r.n_bias > 0 else 0:.1f}{percent}"
 
     if fmt == 'md':
         lines = [f"## Table: KB Summary ({mode.capitalize()})", "",
@@ -886,8 +988,8 @@ def generate_kb_summary(results: Dict, mode: str, fmt: str) -> str:
                     continue
                 lines.append(
                     f"| {kb} | {STRATEGY_NAMES[s]} |"
-                    f" {r.n_bias} | {r.n_kb_mean:.1f} |"
-                    f" {r.n_intersected} | {_reduction(r):.1f}% |")
+                    f" {r.n_bias} | {_fmt(r.n_kb_mean, '.1f')} |"
+                    f" {r.n_intersected} | {_reduction(r, '%')} |")
         return "\n".join(lines)
 
     # LaTeX
@@ -899,10 +1001,11 @@ def generate_kb_summary(results: Dict, mode: str, fmt: str) -> str:
             if not r:
                 continue
             kb_col = kb if first_row else ""
+            tex_reduction = _reduction(r, "\\%")
             body.append(
                 f"{kb_col} & {STRATEGY_NAMES[s]} &"
-                f" {r.n_bias} & {r.n_kb_mean:.1f} &"
-                f" {r.n_intersected} & {_reduction(r):.1f}\\% \\\\")
+                f" {r.n_bias} & {_fmt(r.n_kb_mean, '.1f')} &"
+                f" {r.n_intersected} & {tex_reduction} \\\\")
             first_row = False
         if not first_row:
             body.append("\\midrule")
@@ -928,7 +1031,7 @@ def generate_incremental_comparison(results: Dict, fmt: str) -> str:
                     ms = 'Inc' if mode == 'incremental' else 'Non-Inc'
                     lines.append(
                         f"| {kb} | {STRATEGY_NAMES[s]} | {ms} |"
-                        f" {r.mean_accuracy:.4f} | {r.runtime_mean_ms:.2f} |"
+                        f" {_fmt(r.mean_accuracy, '.4f')} | {r.runtime_mean_ms:.2f} |"
                         f" {r.checks_mean:.0f} |")
         return "\n".join(lines)
 
@@ -947,7 +1050,7 @@ def generate_incremental_comparison(results: Dict, fmt: str) -> str:
                 ms = 'Inc' if mode == 'incremental' else 'Non-Inc'
                 body.append(
                     f"{kb_col} & {s_col} & {ms} &"
-                    f" {r.mean_accuracy:.4f} & {r.runtime_mean_ms:.2f} &"
+                    f" {_fmt(r.mean_accuracy, '.4f')} & {r.runtime_mean_ms:.2f} &"
                     f" {r.checks_mean:.0f} \\\\")
                 first_kb = False
                 first_s = False
@@ -1013,7 +1116,8 @@ def generate_table9(results: Dict, mode: str, fmt: str) -> str:
             row = f"| {STRATEGY_NAMES[s]} |"
             for kb in KB_NAMES:
                 r = _get_result(results, kb, s, mode)
-                row += f" {r.mean_accuracy:.4f} ± {r.std_accuracy:.4f} |" if r else f" {ABSENT} |"
+                row += (f" {_fmt_pm(r.mean_accuracy, r.std_accuracy, '.4f', ' ± ')} |" if r
+                        else f" {ABSENT} |")
             lines.append(row)
         return "\n".join(lines)
 
@@ -1023,7 +1127,8 @@ def generate_table9(results: Dict, mode: str, fmt: str) -> str:
         row = STRATEGY_NAMES[s]
         for kb in KB_NAMES:
             r = _get_result(results, kb, s, mode)
-            row += f" & {r.mean_accuracy:.4f} $\\pm$ {r.std_accuracy:.4f}" if r else f" & {ABSENT}"
+            row += (f" & {_fmt_pm(r.mean_accuracy, r.std_accuracy, '.4f', TEX_PM)}" if r
+                    else f" & {ABSENT}")
         body.append(row + " \\\\")
     return _latex_wrap(f"{title} - {mode.capitalize()}", f"table9_{mode}",
                        "l" + KB_COLS, f"Strategy & {KB_HEADER_TEX} \\\\", body)
@@ -1039,7 +1144,7 @@ def generate_single_strategy_table(
         for kb in KB_NAMES:
             r = _get_result(results, kb, strategy, mode)
             if r:
-                lines.append(f"| {kb} | {r.mean_accuracy:.4f} ± {r.std_accuracy:.4f} |")
+                lines.append(f"| {kb} | {_fmt_pm(r.mean_accuracy, r.std_accuracy, '.4f', ' ± ')} |")
             else:
                 lines.append(f"| {kb} | - |")
         return "\n".join(lines)
@@ -1049,7 +1154,7 @@ def generate_single_strategy_table(
     for kb in KB_NAMES:
         r = _get_result(results, kb, strategy, mode)
         if r:
-            body.append(f"{kb} & {r.mean_accuracy:.4f} $\\pm$ {r.std_accuracy:.4f} \\\\")
+            body.append(f"{kb} & {_fmt_pm(r.mean_accuracy, r.std_accuracy, '.4f', TEX_PM)} \\\\")
         else:
             body.append(f"{kb} & - \\\\")
     return _latex_wrap(f"{title} - {mode.capitalize()}", f"table{table_num}_{mode}",
@@ -1194,6 +1299,9 @@ def main():
             folds_md = generate_semantic_folds_md(results, mode)
             if folds_md:
                 md_content.append("\n" + folds_md)
+            excluded_md = generate_excluded_folds_md(results, mode)
+            if excluded_md:
+                md_content.append("\n" + excluded_md)
             for eval_strat in ['description', 'clause', 'semantic']:
                 md_content.append("\n" + generate_strategy_eval_table(results, mode, 'md', eval_strat))
                 latex_content.append("\n" + generate_strategy_eval_table(results, mode, 'latex', eval_strat))

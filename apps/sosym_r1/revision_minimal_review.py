@@ -94,9 +94,23 @@ def semantic_f1(fold: dict) -> float:
     return fold['evaluation']['semantic']['metrics']['f1_score']
 
 
+def semantic_precision(fold: dict) -> float | None:
+    """None on an empty KB: no precision exists there, and it is never read as 0."""
+    return fold['evaluation']['semantic']['metrics']['precision']
+
+
+def usable(fold: dict) -> bool:
+    """False for a fold whose theory contradicts the root axiom. It carries no tier
+    scores; it is left out of every quality figure here and counted. Cost keeps it."""
+    return (fold.get('evaluation') or {}).get('usable') is not False
+
+
 def run(check, repo: Path) -> None:
     cells = {(stem, samp): folds_of(repo, stem, samp)
              for stem, _ in KBS for samp in SAMPLINGS if (stem, samp) not in NOT_RUN}
+    # Checks and runtime are over every fold; accuracy and the tiers over usable ones.
+    quality = {k: [f for f in v if usable(f)] for k, v in cells.items()}
+    unusable = sum(len(cells[k]) - len(quality[k]) for k in cells)
 
     print('\n[review] S6.2.1: checks per phase, and what the sampling strategy decides')
     check('KB3 AcqMss checks, RS(n)', round(acqmss_checks(cells[('arcade-game', 'rs_1n')])),
@@ -134,18 +148,18 @@ def run(check, repo: Path) -> None:
     for stem, label in KBS:
         if (stem, 'rs_2n') in NOT_RUN:
             continue
-        a = [accuracy(cells[(stem, s)]) for s in ('rs_1n', 'rs_2n', 'rs_3n')]
+        a = [accuracy(quality[(stem, s)]) for s in ('rs_1n', 'rs_2n', 'rs_3n')]
         check(f'{label}: accuracy rises with RS(n) < RS(2n) < RS(3n)',
               a[0] < a[1] < a[2], True)
-    check('KB2: RS(m) accuracy, as printed', render(accuracy(cells[('fqa', 'rs_m')]), 3),
+    check('KB2: RS(m) accuracy, as printed', render(accuracy(quality[('fqa', 'rs_m')]), 3),
           PAPER_KB2_RS[0])
-    check('KB2: RS(3n) accuracy, as printed', render(accuracy(cells[('fqa', 'rs_3n')]), 3),
+    check('KB2: RS(3n) accuracy, as printed', render(accuracy(quality[('fqa', 'rs_3n')]), 3),
           PAPER_KB2_RS[1])
 
     # "2-wise coverage yields the highest accuracy on every knowledge base"
     spans = {}
     for stem, label in KBS:
-        per_samp = {s: accuracy(cells[(stem, s)]) for s in SAMPLINGS
+        per_samp = {s: accuracy(quality[(stem, s)]) for s in SAMPLINGS
                     if (stem, s) not in NOT_RUN}
         check(f'{label}: 2-COV is the most accurate strategy',
               per_samp['2cov'] == max(per_samp.values()), True)
@@ -165,12 +179,12 @@ def run(check, repo: Path) -> None:
     confusion = {k: 0 for k in ('true_positives', 'true_negatives',
                                 'false_positives', 'false_negatives')}
     worst = 0
-    for folds in cells.values():
+    for folds in quality.values():
         for fold in folds:
             for key in confusion:
                 confusion[key] += fold['metrics'][key]
             worst = max(worst, fold['metrics']['false_positives'])
-    check('folds scored for accuracy', sum(len(f) for f in cells.values()), 84)
+    check('folds scored for accuracy', sum(len(f) for f in quality.values()), 84)
     # Per fold, not only in sum: a sum of zero is also what two folds of +1 and -1 would
     # give, and a count cannot go negative only because nothing here makes it.
     check('largest false-positive count on ANY fold', worst, 0)
@@ -187,7 +201,7 @@ def run(check, repo: Path) -> None:
     tiers = {k: {tier: statistics.mean(f['evaluation'][tier]['metrics']['f1_score']
                                        for f in v)
                  for tier in ('description', 'clause', 'semantic')}
-             for k, v in cells.items()}
+             for k, v in quality.items() if v}
     check('combinations scored', len(tiers), PAPER_COMBINATIONS)
     check('combinations where semantic F1 is BELOW clause F1',
           [k for k, v in tiers.items() if v['semantic'] < v['clause']], [])
@@ -197,8 +211,16 @@ def run(check, repo: Path) -> None:
           [k for k, v in tiers.items() if v['semantic'] <= v['description']], [])
 
     # S6.2.4 and S6.3: "semantic precision stays below 1 on all of them".
-    precision = {k: statistics.mean(f['evaluation']['semantic']['metrics']['precision']
-                                    for f in v) for k, v in cells.items()}
+    # An empty KB has no precision: it is left out of the mean and counted, never read
+    # as 0, and a combination with none left has no precision to compare.
+    defined = {k: [p for f in v if (p := semantic_precision(f)) is not None]
+               for k, v in quality.items()}
+    undefined = sum(len(quality[k]) - len(defined[k]) for k in quality)
+    precision = {k: statistics.mean(v) for k, v in defined.items() if v}
+    if unusable or undefined:
+        print(f'      note: {unusable} unusable fold(s) left out of every quality figure '
+              f'here; {undefined} fold(s) with undefined semantic precision left out of '
+              f'the precision means')
     check('combinations where semantic precision reaches 1',
           [k for k, v in precision.items() if v >= 1.0], [])
     check('   ... the closest any combination gets, as printed',
@@ -210,14 +232,14 @@ def run(check, repo: Path) -> None:
     # is about combinations, which are means over three folds, and one fold does reach
     # 1.000. Gating the per-fold count would assert something the paper does not claim.
     per_fold_perfect = [(stem, samp, f['fold_index'])
-                        for (stem, samp), folds in cells.items() for f in folds
-                        if f['evaluation']['semantic']['metrics']['precision'] >= 1.0]
+                        for (stem, samp), folds in quality.items() for f in folds
+                        if (p := semantic_precision(f)) is not None and p >= 1.0]
     print(f'      note: {len(per_fold_perfect)} of 84 folds reach semantic precision '
           f'1.000 ({", ".join(f"{a} {b} f{c}" for a, b, c in per_fold_perfect)}); every '
           f'combination mean stays below 1, which is what the paper claims.')
 
     equivalent = [(stem, samp, f['fold_index'])
-                  for (stem, samp), folds in cells.items() for f in folds
+                  for (stem, samp), folds in quality.items() for f in folds
                   if f.get('evaluation', {}).get('exact_equiv') in (1, True)]
     check('folds reaching exact equivalence, as S6.4 says', len(equivalent),
           PAPER_EQUIVALENT_FOLDS)
@@ -225,7 +247,7 @@ def run(check, repo: Path) -> None:
     check('   ... the fold it happens on, quoted by the letter', equivalent[0],
           LETTER_EQUIVALENT_UNIT)
     perfect = [(stem, samp, f['fold_index'])
-               for (stem, samp), folds in cells.items() for f in folds
+               for (stem, samp), folds in quality.items() for f in folds
                if semantic_f1(f) == 1.0]
     check('folds with semantic F1 exactly 1.000', perfect, equivalent)
 

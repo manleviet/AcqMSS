@@ -69,6 +69,18 @@ def _semantic(fold: dict) -> dict:
     return fold['evaluation']['semantic']['metrics']
 
 
+def usable(fold: dict) -> bool:
+    """False for a fold whose theory contradicts the root axiom. It carries no tier
+    scores; it is left out of every quality figure here and counted. Cost keeps it."""
+    return (fold.get('evaluation') or {}).get('usable') is not False
+
+
+def quality_folds(repo: Path, stem: str, sampling: str) -> list[dict] | None:
+    """A ConGen cell's usable folds, or None where the unit was never run."""
+    fs = folds(repo, stem, sampling, 'congen')
+    return None if fs is None else [f for f in fs if usable(f)]
+
+
 def bias_constraints(repo: Path, stem: str) -> int:
     """|B| for one model, from the committed bias statistics."""
     for line in (repo / BIAS / f'{stem}-bias-stats.txt').read_text().splitlines():
@@ -80,20 +92,33 @@ def bias_constraints(repo: Path, stem: str) -> int:
 def run(check, repo: Path) -> None:
     print('\n[headline] the semantic figures the abstract and the conclusion quote')
     recall, recall_by_fold, precision, false_positives, scored = {}, {}, {}, 0, 0
+    unusable = undefined = 0
     for sampling in SAMPLINGS:
         for stem, _label in KNOWLEDGE_BASES:
-            fs = folds(repo, stem, sampling, 'congen')
+            every = folds(repo, stem, sampling, 'congen') or []
+            fs = [f for f in every if usable(f)]
+            unusable += len(every) - len(fs)
             if not fs:
                 continue
             cell = (sampling, stem)
             recall_by_fold[cell] = [_semantic(f)['recall'] for f in fs]
             recall[cell] = statistics.mean(recall_by_fold[cell])
-            precision[cell] = statistics.mean(_semantic(f)['precision'] for f in fs)
+            # An empty KB has no precision. It is left out of the mean and counted,
+            # never read as 0; a cell with none left has no precision to compare.
+            defined = [_semantic(f)['precision'] for f in fs
+                       if _semantic(f)['precision'] is not None]
+            undefined += len(fs) - len(defined)
+            if defined:
+                precision[cell] = statistics.mean(defined)
             for f in fs:
                 metrics = f.get('metrics') or {}
                 if metrics:
                     scored += 1
                     false_positives += metrics.get('false_positives', 0)
+    if unusable or undefined:
+        print(f'      note: {unusable} unusable fold(s) left out of every quality figure '
+              f'here; {undefined} fold(s) with undefined semantic precision left out of '
+              f'the precision means')
     check('combinations scored', len(recall), PAPER_CELLS)
     check('combinations at semantic recall 1.000',
           sum(1 for v in recall.values() if abs(v - 1.0) < 1e-9), PAPER_RECALL_SATURATED)
@@ -130,7 +155,7 @@ def run(check, repo: Path) -> None:
     reduction = {}
     for sampling in SAMPLINGS:
         for stem, _label in KNOWLEDGE_BASES:
-            fs = folds(repo, stem, sampling, 'congen')
+            fs = quality_folds(repo, stem, sampling)
             if not fs:
                 continue
             kb = statistics.mean(len(f['kb_constraints']) for f in fs)
@@ -146,7 +171,7 @@ def run(check, repo: Path) -> None:
     check('   ... and the combination it is at', highest, PAPER_REDUCTION_EXTREMES['highest'])
 
     kb1 = {s: statistics.mean(len(f['kb_constraints'])
-                              for f in folds(repo, 'REAL-FM-7', s, 'congen'))
+                              for f in quality_folds(repo, 'REAL-FM-7', s))
            for s in SAMPLINGS}
     b1 = bias_constraints(repo, 'REAL-FM-7')
     for sampling, printed in PAPER_KB1_KB_ROUNDED.items():
@@ -183,9 +208,13 @@ def run(check, repo: Path) -> None:
     print('\n[threats] how far the twelve degenerate folds move, and the median that hides them')
     import json
     from revision_order_and_working_example import DEGENERATE_THRESHOLD, f1_spreads
+    from revision_order_and_working_example import usable as measured_usable
     data = json.loads((repo / 'data' / 'results_sosym_r1' / 'order_sensitivity'
                        / 'order_sensitivity.json').read_text())
-    spreads = [f1_spreads(r)['semantic'] for r in data['folds']]
+    spreads = [f1_spreads(r)['semantic'] for r in data['folds'] if measured_usable(r)]
+    if len(spreads) < len(data['folds']):
+        print(f'      note: {len(data["folds"]) - len(spreads)} unusable fold(s) left out '
+              f'of the spreads')
     check('folds measured across 20 orders', len(spreads), 84)
     degenerate = [s for s in spreads if s > DEGENERATE_THRESHOLD]
     check('the twelve that move most', len(degenerate), 12)
