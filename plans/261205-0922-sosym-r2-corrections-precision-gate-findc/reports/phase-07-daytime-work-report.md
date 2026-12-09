@@ -253,3 +253,31 @@ Decisions: Q1 and Q2 (claims 1b and 2) are writing decisions for Viet-Man and th
 
 ### Open after the follow-up
 1. Which |KB| should `extract_results` print, the stored aggregate or the paper's fold mean? And where does the +1 in the stored aggregate come from?
+
+## Second follow-up (Viet-Man, 2026-12-09 15:17)
+
+**1. `extract_results` printing |KB| as the per-fold mean: stopped, as instructed.**
+- The paper tables (`tab_kb_size.tex`) use the per-fold mean, but the Round 1 tables `extract_results` writes do not. `data/results_sosym_r1/tables/results_tables.{md,tex}` (from `reproduce_tables_sosym.sh` step 4) print the stored `n_kb_mean`.
+- HEAD regenerates both files byte-identical.
+- With the per-fold mean, 38 lines of the `.md` and 42 of the `.tex` change: the |KB| and reduction columns of the 19 affected R1 cells. For example, KB1 RS(3n) goes from 13.7 to 13.0, KB1 2-COV from 9.7 to 8.7, KB1 FF from 17.0 to 16.0.
+- The change was tried in the working tree and reverted; nothing was committed. The strict xfail stays.
+- Waiting on a decision: regenerate the R1 file, or apply the rule from Round 2 on.
+
+**2. The +1 in `n_kb_mean`: the cause is found, read-only.**
+- **The two writers:**
+  - `performance.kb_size.n_kb_mean` is the fold mean of the run metric `n_kb`. That metric comes from `collect(..., extra={'n_kb': result.n_kb})` at `conacq/runners/congen_runner.py:195-199`, declared at `conacq/runners/metrics.py:99` and aggregated at `cross_validation.py:333`. `result.n_kb` is `len(kb)` of Reduce's output (`conacq/algorithms/acqmss/congen.py:144`). Reduce's output is NE + B′, so it includes the memorized ¬e⁻ facts that survived Reduce.
+  - The fold's `statistics.n_kb` is `len(kb_names)` (`congen_runner.py:230`), the learned bias constraints only, with `n_ne = len(ne_names)` beside it (`:231`). `kb_constraints` is written from the same `kb_names`.
+- **What differs:** only the surviving NE facts. The root clause, fallback clauses, redundant constraints and duplicates are counted the same way on both sides, and neither side drops unusable folds.
+- **Check:** `mean(len(kb_constraints) + len(ne_constraints))` equals the stored `n_kb_mean` in 191 of 191 committed CV files under `data/`, with nothing unexplained.
+- **Why a fold is +0 or +1:** since `faa00ef` the training NE are reduced first and discharge each other, so each fold keeps 0 or 1.
+  - A fold shows +0 when its NE were all entailed: every fqa and ubuntu-12.04 fold, REAL-FM-7 RS(n) and RS(2n), and RS(m) folds 1 and 2 of REAL-FM-4 and Decisional.
+  - Or when it had no training negatives: RS(m) fold 0 on every model. That is why REAL-FM-7 RS(m) and arcade RS(m) show +2/3.
+- **Introduced by `ff4566b`** (2026-08-23, "report memorized ¬e⁻ apart from the learned bias constraints"):
+  - It split `kb_names` from `ne_names` and made the fold statistics count B′ only.
+  - It left the `collect()` extra feeding `len(NE + B′)`, which dates from `20cfae8`, when `kb_constraints` still included NE.
+  - The gap is already in the pre-re-score originals (`data/results_sosym/congen`, `52af7c3`). Neither re-score touched `kb_constraints`, `ne_constraints`, `statistics` or `performance`.
+- **Paper impact:** none, since every paper reader counts `len(kb_constraints)`. Only the `performance` block (aggregate and per fold) and `extract_results` carry the +1.
+- No data was rewritten. The cause goes into the artifact notes when the stored aggregate is fixed at the one-pass re-score.
+- **Side finding, not verified:** in 29 of the 69 surviving NE facts, the NE's blocking clause equals the root unit clause (for example `NOT(eShop = false)` → `[[1]]`). If the background knowledge given to Reduce held the root axiom, these would be discarded as entailed. So that background knowledge may lack the root clause. This touches `conacq/`, so it was not followed up during the sweep window.
+
+**3. Round 1 significance and the scipy tie issue: not affected.** No Round 1 claim (1a, 1b, 3, 5, 2) has a zero or tied |difference|, in either `data/results_sosym_r1` or `r1_rescore`. So every p-value printed in Round 1 is the exact test's own.
