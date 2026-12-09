@@ -1,0 +1,399 @@
+# Allowlist for the Round 2 (SoSyM minor revision) artifact.
+#
+# DERIVED FROM release/sosym-r1/keep-list, with every difference stated in this file:
+#   - dropped: the four test files that 3163d3f deleted because ../explanation v0.1.1 now
+#     holds them (tests/resources/incomplete_catalog.cnf, tests/resources/prod_1_1.cnf,
+#     tests/resources/smartwatch_inconsistent.fide,
+#     tests/test_transformations_characterization.py);
+#   - dropped: conacq/config/ and conacq/fm/, prefixes that match no tracked file;
+#   - added: the Round 2 code, tests and data, in the section "Round 2" at the end.
+# release/check_keep_list.py runs first in carve.sh and fails on an entry that matches
+# no tracked file, or on a kept module importing one that is not kept.
+#
+# patches/ starts as a copy of Round 1's and is refreshed when this target is carved;
+# check_keep_list.py reads it only for the imports those patches remove.
+#
+# Allowlist for the public ConGen evaluation artifact.
+#
+# ALLOWLIST, NEVER A BLOCKLIST. A blocklist fails silently on the file nobody thought
+# of; this project has proved that four times -- apps/conf/run_conmin_config.toml and
+# tests/test_make_tables.py matched no path filter anyone wrote, and one of them was
+# live in the working tree. An allowlist fails loudly instead: the omitted file is
+# simply absent, and reproduce_tables_sosym.sh stops.
+#
+# Each line is a path prefix relative to the repository root, matched against
+# `git ls-files`. Blank lines and lines starting with # are ignored.
+#
+# What this CANNOT do: remove a function from a file that is kept. Those are content
+# edits and live as named patches in release/patches/ -- see release/carve.sh. An
+# allowlist that silently also edited files would be the hand-editing it replaces.
+
+# ---- source ---------------------------------------------------------------
+# conacq/ minus the ConMin algorithm, evaluator, scorer and runner. ConMin stays in
+# the development repository, where it works; it is simply not this artifact's subject.
+conacq/algorithms/__init__.py
+# ConGen itself. Every file is the subject of the paper.
+conacq/algorithms/acqmss/
+# The iterative baseline every comparison in the paper is against.
+conacq/algorithms/quacq/
+conacq/atomic_io.py
+# Bias construction; no algorithm-specific files live here.
+conacq/bias/
+# conacq/eval file by file: a `conacq/eval/` prefix re-admits conmin_cv_evaluator.py
+# and conmin_slice_scorer.py.
+conacq/eval/__init__.py
+conacq/eval/accuracy.py
+conacq/eval/cross_validation.py
+conacq/eval/cv_partials.py
+conacq/eval/folds.py
+conacq/eval/kb_comparator.py
+conacq/eval/metrics.py
+conacq/eval/progressive_evaluation.py
+conacq/eval/report.py
+conacq/eval/result_loader.py
+conacq/eval/semantic_equivalence.py
+# Example IO. Generation and reading, no algorithm branches.
+conacq/examples/
+# The oracle. Shared, and neutral between algorithms.
+conacq/oracle/
+conacq/runners/__init__.py
+conacq/runners/base_runner.py
+conacq/runners/congen_runner.py
+conacq/runners/metrics.py
+conacq/runners/quacq_runner.py
+conacq/__init__.py
+
+# ---- entry points ---------------------------------------------------------
+apps/__init__.py
+apps/_harness.py
+# apps/sosym_r1/ file by file, NOT as a prefix. measure_corrected_gap_table.py lives
+# there and reports a second result tree this artifact does not ship; a directory
+# prefix would re-admit it on the next carve, and the output-equals-allowlist gate
+# could not catch that -- the allowlist would be the thing asking for it.
+apps/sosym_r1/check_paper_numbers.py
+apps/sosym_r1/check_paper_tables.py
+apps/sosym_r1/check_table_coverage.py
+apps/sosym_r1/check_timing_provenance.py
+apps/sosym_r1/count_target_clauses.py
+apps/sosym_r1/make_paper_tables.py
+# Two contracts of the generation pipeline that the paper no longer states: the FF
+# sampler's 10n safety bound and one solver per negative in GenerateNE. Kept because
+# the committed example sets and preprocessing costs were produced under them.
+apps/sosym_r1/generator_contracts.py
+# Produces data/results_sosym_r1/cabsc_condition/, which the gate reads: B' scored as
+# the CABSC condition, and A recomputed to decide Proposition 1's identification. It
+# ships because the artifact should be able to regenerate what it prints, not only
+# re-read it.
+apps/sosym_r1/measure_mss_as_cabsc_condition.py
+apps/sosym_r1/measure_exact_equivalence.py
+apps/sosym_r1/measure_ne_accuracy_effect.py
+apps/sosym_r1/measure_ne_per_example.py
+apps/sosym_r1/measure_ne_recall_delta.py
+apps/sosym_r1/measure_reduce_order_sensitivity.py
+apps/sosym_r1/probe_query_budget.py
+apps/sosym_r1/probe_query_spin.py
+apps/sosym_r1/significance_tests.py
+# The revision's own figures, asserted by check_paper_numbers.py, which IMPORTS these
+# nine, plus generator_contracts. Omitting one would not shrink the gate quietly -- the gate would not start --
+# but they are listed for the same reason as everything else: an artifact that prints a
+# number ships what recomputes it.
+apps/sosym_r1/revision_bias_composition.py
+apps/sosym_r1/revision_cabsc_condition.py
+apps/sosym_r1/revision_comparison_prose.py
+apps/sosym_r1/revision_ea2468_limit.py
+apps/sosym_r1/revision_headline_claims.py
+apps/sosym_r1/revision_minimal_review.py
+apps/sosym_r1/revision_order_and_working_example.py
+apps/sosym_r1/revision_run_cost.py
+apps/sosym_r1/revision_target_theory_size.py
+# Not a figure module: the 28-cell grid the last two read, kept separate so two
+# modules quantifying over "all 28 combinations" cannot disagree about which 28.
+apps/sosym_r1/revision_cells.py
+# The numbers the paper and letter quote about negative-example minimization being
+# optional, gated in check_paper_numbers like the nine above; readme_counts holds the
+# README's stated gate counts to what the gates print.
+apps/sosym_r1/revision_ne_minimization.py
+apps/sosym_r1/readme_counts.py
+# What produced and compares data/results_sosym_r1_rawne/: the raw-NE sweep driver, the
+# per-fold comparison and SAT equivalence, and the re-scoring with retained ¬e- counted.
+apps/sosym_r1/run_ne_raw_sweep.py
+apps/sosym_r1/compare_ne_raw_vs_reduced.py
+apps/sosym_r1/ne_theory_checks.py
+apps/sosym_r1/score_with_retained_ne.py
+apps/sosym_r1/summarize_ne_raw_vs_reduced.py
+# The proof that those nine assert anything: it re-runs each one with its expected value
+# altered and requires the failure. Ships for the same reason falsify_hygiene_patterns.sh
+# would if it were artifact-side -- a reviewer can re-earn the trust rather than take it.
+apps/sosym_r1/mutate_revision_checks.py
+# The table generator, as a package. A directory prefix is safe here because the
+# package exists only to build the paper's fragments -- every module in it is on the
+# path from committed JSON to a printed cell, and a file added to it later is by
+# construction part of that path or it is in the wrong place.
+apps/sosym_r1/paper_tables/
+# The table gate, as a package. Same reasoning, opposite direction: everything here
+# re-reads the same JSON to check the generator, and it must stay separate from the
+# generator's package so that neither can quietly start importing the other.
+apps/sosym_r1/audit_tables/
+# Run configs. Verified to contain no file naming a dropped cell.
+apps/conf/
+# Renders data/bias-config/README.md from the YAML configs. It ships because the file
+# it renders ships, and because check-release-hygiene.sh runs its --check against the
+# carve: a description of the data is only trustworthy while something re-derives it.
+apps/describe_bias_configs.py
+apps/extract_results.py
+apps/generate_bias_config.py
+apps/generate_bias_files.py
+apps/generate_cv_folds.py
+apps/generate_examples.py
+apps/run_baselines.py
+apps/run_compare.py
+apps/run_congen.py
+apps/run_cv.py
+apps/run_evaluation.py
+apps/run_quacq.py
+
+# ---- provenance, not reproduction -----------------------------------------
+# The sweep record. sweep-ledger.json is NOT inert: check_timing_provenance.py reads
+# it, and that gate runs before any table is emitted.
+tools/sosym_r1/README.md
+tools/sosym_r1/backfill_ne_clauses.py
+tools/sosym_r1/calibrate_multiplier.py
+# NOT congen_check_unit_factors.py: it reads data/results/congen, a tree this
+# artifact does not ship, and its own header calls those inputs stale.
+tools/sosym_r1/make_score_configs.py
+tools/sosym_r1/make_single_kb_fixture.py
+tools/sosym_r1/measurements.jsonl
+tools/sosym_r1/sweep-ledger.json
+tools/sosym_r1/sweep_queue.py
+tools/sosym_r1/sweep_units.py
+tools/sosym_r1/verify_examples_bundle.py
+# The two ea2468 feasibility probes. The first is the SOURCE of the 95-second rate the
+# paper quotes for the size limit: that run's raw sampler output was never committed and
+# no longer exists, so the report IS the provenance, and check_paper_numbers.py parses
+# its figures rather than restating them. The second is cited by the first and settles
+# its open question. They ship through prose-ea2468-probe-reports.patch, which rewords
+# the four spots naming a sibling algorithm's runners and a numbered review item.
+plans/reports/measurement-260822-0149-ea2468-congen-feasibility-probe-report.md
+plans/reports/measurement-260822-1330-ea2468-ff-acqmss-feasibility-probe-report.md
+# The raw-vs-reduced negative-example measurement that revision_ne_minimization gates.
+plans/reports/measurement-260930-0524-congen-raw-vs-reduced-negative-examples-report.md
+
+# ---- data -----------------------------------------------------------------
+# data/examples and data/folds are filtered by carve.sh to the cells that have a
+# result. Sets for busybox RS(2n)/RS(3n) and the ea2468 family produced no number and
+# are 148.6 MB; the filter is mechanical, not a list, so it cannot drift.
+data/bias/
+# YAML bias configs; one per model, all of them still referenced.
+data/bias-config/
+# Filtered below by carve.sh to cells that have a result -- mechanically, not by list.
+data/examples/
+# The nine feature models. All are inputs to results that ship.
+data/fms/
+# Filtered with data/examples by the same mechanical rule.
+data/folds/
+# NOT data/kb_eval/: it is the scored output of an earlier run over data/results,
+# which this artifact does not ship, and nothing here reads it. Measured, not
+# assumed -- `git grep data/kb_eval` over the carve returns no reader.
+#
+# The cap probes and the per-cell run configs; the tree the timing ledger describes.
+data/results_sosym/
+# The acquisition results every table in the paper is computed from, plus the tables.
+data/results_sosym_r1/
+# The ConGen sweep rerun without negative-example minimization (27 of the 28 cells),
+# its scoring configs, and the comparison JSON the gate reads. Every tracked file in it
+# is evidence for a quoted number; the per-fold partials are untracked and never ship.
+data/results_sosym_r1_rawne/
+
+# ---- tests ----------------------------------------------------------------
+# tests/ file by file. Thirty are dropped: the ConMin and make_tables tests, and
+# files byte-identical with ../explanation/tests/ that nothing here still reads.
+#
+# Byte-identical was NOT the test -- "who reads it" was. tests/__init__.py ships because
+# tests/ is imported as a package by conftest.py and five others. The three resources
+# Round 1 kept for the same reason went to ../explanation with their readers in 3163d3f.
+tests/__init__.py
+tests/conftest.py
+tests/fixtures/t11_oracle_net/congen_runner.json
+tests/fixtures/t11_oracle_net/layer23_prepared_and_e2e.json
+tests/fixtures/t11_oracle_net/queries_REAL-FM-7.json
+tests/fixtures/t11_oracle_net/queries_arcade-game.json
+tests/fixtures/t11_oracle_net/queries_busybox-1.18.0.json
+tests/fixtures/t11_oracle_net/trace_REAL-FM-7.json
+tests/fixtures/t11_oracle_net/trace_arcade-game.json
+tests/fixtures/t11_oracle_net/trace_busybox-1.18.0.json
+tests/resource_paths.py
+# Derived from fold 0 of the committed REAL-FM-7 RS(n) result by
+# tools/sosym_r1/make_single_kb_fixture.py; test_evaluation.py reads it.
+tests/resources/congen_kb_REAL-FM-7_rs_1n_fold0.json
+tests/t11_e2e_harness.py
+tests/t11_oracle_net_helpers.py
+tests/test_apps_logging.py
+tests/test_assumption_slicer.py
+tests/test_atomic_io.py
+tests/test_baselines_feature_table.py
+tests/test_baselines_learners.py
+tests/test_baselines_rule_cnf.py
+tests/test_baselines_tree_rules.py
+tests/test_bias_io.py
+tests/test_boundary_guard.py
+tests/test_congen.py
+tests/test_congen_neg_mode.py
+tests/test_cv_fold_partials.py
+tests/test_encoding.py
+tests/test_evaluation.py
+tests/test_example_generators_rng_guard.py
+tests/test_feature_frequency_reachable_coverage.py
+tests/test_fmoracle_partial_query.py
+tests/test_generator_characterization.py
+tests/test_oracle_model.py
+tests/test_oracle_protocols.py
+tests/test_quacq.py
+tests/test_query_converter.py
+tests/test_semantic_equivalence.py
+tests/test_semantic_scorer_positive_control.py
+tests/test_t11_congen_runner_net.py
+tests/test_t11_e2e_learned_kb.py
+tests/test_t11_oracle_trace_net.py
+tests/test_t11_prepared_task_ids.py
+tests/test_t11_purity_guards.py
+tests/test_t9_metrics_safety_net.py
+tests/test_task_immutability.py
+
+# ---- root -----------------------------------------------------------------
+# NOT uv.lock: it pins name = "acqmss" and flamapy 2.0.1 with no explanation, which
+# contradicts the rewritten pyproject.toml. `uv sync` would build the wrong
+# environment and say nothing.
+#
+# NOT reproduce_tables.sh or freshness_gate.py: those belong to the other project.
+#
+# NOT scripts/check-release-hygiene.sh: a checker that enumerates the terms it forbids
+# is, inside the artifact, the disclosure it exists to prevent. It stays in the
+# development repository and runs against the carve from there.
+LICENSE
+pyproject.toml
+reproduce_tables_sosym.sh
+
+# ---- modules the first keep-list missed ------------------------------------
+# Each has importers in shipped code; found by diffing the scripted carve against
+# the hand-built one, which is what that comparison is for.
+# Rule-learner baselines (5 importers) and example generation (9).
+conacq/baselines/
+# Example generators: ConGen's own input pipeline.
+conacq/example_generators/
+conacq/config.py
+conacq/kb_model.py
+conacq/oracle_bias_model_builder.py
+# Builds the t11 oracle-net fixtures three shipped test modules read.
+scripts/build_t11_oracle_net_fixtures.py
+.gitignore
+
+# ---- docs -----------------------------------------------------------------
+# Listed file by file, not as `docs/`. Four documents do not ship:
+#   adr/0018-profiler-counter-naming-convention.md  -- names the other project's terms
+#   codebase-summary.md                             -- describes the shared repository
+#   eval-pipeline.md                                -- opens by disclaiming itself, then
+#                                                      points at files this repo lacks
+#   journals/260726-make-tables-generator-build.md  -- build log for a dropped generator
+#   project-roadmap.md, project-overview-pdr.md    -- describe an ongoing project,
+#                                                     not this artifact; they invite a
+#                                                     reader onto a roadmap they cannot
+#                                                     follow
+# A `docs/` prefix would quietly re-admit all four the next time someone re-carves.
+docs/README.md
+# Each ADR by name. A `docs/adr/` prefix would re-admit 0018 -- and the
+# output-equals-allowlist gate could not catch that, because the allowlist
+# would be the thing saying to include it.
+docs/adr/0001-redesign-from-baseline.md
+docs/adr/0002-three-package-layering.md
+docs/adr/0003-profiling-as-top-level-package.md
+docs/adr/0004-checker-is-the-port-backend-is-the-adapter.md
+docs/adr/0005-oracle-bias-builder-lives-in-conacq.md
+docs/adr/0006-evaluation-stays-inside-conacq.md
+docs/adr/0007-no-runtime-read-only-views.md
+docs/adr/0008-run-result-and-result-data-stay-separate.md
+docs/adr/0009-the-oracle-answers-it-does-not-provision.md
+docs/adr/0010-roles-are-declared-not-inferred.md
+docs/adr/0011-completion-bypasses-the-checker-port.md
+docs/adr/0012-immutability-at-construction-not-at-read.md
+docs/adr/0013-is-consistent-and-find-model-are-two-questions.md
+docs/adr/0014-parallel-executor-deferred-to-canonical.md
+docs/adr/0015-example-mode-pool-shuffle-must-be-seeded.md
+docs/adr/0016-shuffle-bias-is-a-no-op-for-quacq.md
+docs/adr/0017-reduce-discards-mss-order.md
+docs/adr/0019-defects-found-reviewing-the-artifact.md
+docs/adr/README.md
+docs/code-standards.md
+docs/congen.md
+docs/quacq.md
+docs/system-architecture.md
+
+# ---- Round 2 ----------------------------------------------------------------
+# The root-consistency gate (P2): run_compare and cross_validation import it.
+conacq/eval/theory_consistency.py
+# Per-phase timing log; run_cv imports it.
+apps/phase_log.py
+# apps/sosym_r2/ file by file, NOT as a prefix, for the same reason as apps/sosym_r1/.
+#   model selection (6.1.2, decision D8): the candidate table and what it is built from
+apps/sosym_r2/README.md
+apps/sosym_r2/__init__.py
+apps/sosym_r2/bias_coverage.py
+apps/sosym_r2/candidate_table.py
+apps/sosym_r2/ctc_forms.py
+apps/sosym_r2/model_profile.py
+apps/sosym_r2/provenance.py
+apps/sosym_r2/shortlist.py
+apps/sosym_r2/text_bound.py
+#   the GenerateNE cost probe that ruled uClibc out on time
+apps/sosym_r2/ne_probe.py
+apps/sosym_r2/run_probe.py
+#   the faithful-FindC iterative re-run: units, sweep, soundness, unit table, gates
+apps/sosym_r2/findc_pattern_check.py
+apps/sosym_r2/interactive_units.py
+apps/sosym_r2/quacq_reproduction_gate.py
+apps/sosym_r2/quacq_soundness.py
+apps/sosym_r2/quacq_sweep.py
+apps/sosym_r2/quacq_unit_table.py
+#   the Round 1 re-score check (P1 + P2)
+apps/sosym_r2/r1_rescore_check.py
+#   the side experiments on seven KBs: launcher, gate, pooling
+apps/sosym_r2/run_untimed.py
+apps/sosym_r2/side_experiment_gate.py
+apps/sosym_r2/side_experiment_pool.py
+# The Round 2 table generator, as a package. A directory prefix is safe for the same
+# reason as Round 1's paper_tables/: every module in it is on the path from committed
+# JSON to a printed cell.
+apps/sosym_r2/paper_tables/
+# Round 2 results: re-scored Round 1, KB6/KB7 inputs and ConGen runs, the iterative
+# re-run, the side experiments, the candidate table and the probes behind the model
+# choice, and the generated tables. Every tracked file is evidence for a number the
+# article or the letter quotes, or the record of the run behind one.
+data/results_sosym_r2/
+# Round 2 tests: semantic precision, the consistency gate, the FindC port and its
+# re-run, the side experiments, the seven-KB tables and significance.
+# NOT tests/test_quacq_faithful_findc.py: it drives QuAcq through
+# conacq/eval/conmin_cv_evaluator.py, which this artifact does not ship. Moving it onto
+# the shipped runner is decided when this target is carved.
+# NOT tests/test_release_keep_list.py: release/ never ships.
+tests/findc_fuzz.py
+tests/test_admpool_solver_call_accounting.py
+tests/test_bias_config_yaml_names.py
+tests/test_exact_equivalence_fallback.py
+tests/test_findc_outside_candidates.py
+tests/test_findc_refuted_candidates.py
+tests/test_findc_root_selected.py
+tests/test_findc_soundness.py
+tests/test_kb_comparator_reproducible.py
+tests/test_model_summary_r2.py
+tests/test_paper_tables_r2.py
+tests/test_phase_log.py
+tests/test_quacq_collapse_path.py
+tests/test_quacq_query_budget.py
+tests/test_quacq_rerun.py
+tests/test_quacq_variant.py
+tests/test_semantic_precision_readers.py
+tests/test_semantic_standard_precision.py
+tests/test_side_experiments.py
+tests/test_significance_seven_kbs.py
+tests/test_sosym_r2_exclusions.py
+tests/test_theory_consistency_gate.py
+tests/test_tracemalloc_switch.py

@@ -49,6 +49,12 @@ while IFS= read -r line || [ -n "$line" ]; do
 done < "$T/keep-list"
 [ "$bare" -eq 0 ] || die "every keep-list directory prefix needs a comment saying why the whole directory is safe"
 
+# Every entry must match a tracked file, and every repository module a kept file imports
+# must be kept. carve.sh matches by prefix and the count assertion below only bounds the
+# total, so an entry for a deleted file used to pass silently.
+python3 release/check_keep_list.py "$T/keep-list" \
+  || die "keep-list check: a dead entry or a missing import (see above)"
+
 # Portable read loop, not mapfile: macOS ships bash 3.2 at /bin/bash and has no
 # mapfile. The dangerous part is not that it is missing -- it is that an unset array
 # yields nothing, the carve produces an empty tree, and an empty tree looks exactly
