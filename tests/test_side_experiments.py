@@ -310,3 +310,25 @@ def test_launcher_refuses_a_deadline_already_past(tmp_path):
     until = (datetime.now() - timedelta(seconds=1)).isoformat()
     assert run_untimed.main(['--until', until, '--lock', str(tmp_path / 'l'), '--',
                              sys.executable, '-c', 'pass']) == run_untimed.EXIT_LATE
+
+
+# ---------------------------------------------------------------- pooled figures
+
+def test_pooled_kb1_to_kb5_equal_the_values_converted_before_the_run():
+    """The plan converted Round 1's stored P and R to the corrected precision on the
+    usable folds, without a run. The re-measured files must give the same figures."""
+    from apps.sosym_r2 import side_experiment_pool as pool
+    figures = pool.pool()['kb1-kb5']
+    semantic = figures['order_sensitivity']['f1_spread']['semantic']
+    assert figures['order_sensitivity']['folds'] == 76
+    assert len(semantic['above_threshold']) == 12
+    # 0.37497: the plan's "0.38" rounded the converted 0.375 a second time.
+    assert round(semantic['max'], 3) == 0.375
+    assert round(semantic['others_median'], 3) == 0.006
+    assert round(semantic['others_max'], 3) == 0.052
+    assert round(figures['order_sensitivity']['f1_spread']['description']['max'], 2) == 0.46
+    b = figures['cabsc_condition']
+    assert (b['usable_folds'], b['kb_equivalent_to_bprime_given_bg_and_ne']['all']) == (76, 84)
+    assert (b['folds_with_a_training_positive'], b['a_equals_bprime_on_those']) == (73, 73)
+    assert round(b['semantic_f1_abs_difference']['median'], 3) == 0.084
+    assert round(b['semantic_f1_abs_difference']['max'], 3) == 0.576
