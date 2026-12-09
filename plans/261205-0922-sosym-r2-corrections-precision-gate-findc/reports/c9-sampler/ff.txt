@@ -1,0 +1,6 @@
+REAL-FM-7_ff.json: n=14 partial_size_max=5 kept_pos=6 {'target': 4, 'full': 2} replay_equals_committed=True
+fqa_ff.json: n=179 partial_size_max=6 kept_pos=63 {'full': 55, 'target': 7, 'neither': 1} replay_equals_committed=True
+arcade-game_ff.json: n=65 partial_size_max=6 kept_pos=25 {'full': 6, 'neither': 2, 'target': 17} replay_equals_committed=True
+REAL-FM-4_ff.json: n=291 partial_size_max=6 kept_pos=106 {'neither': 7, 'full': 68, 'target': 31} replay_equals_committed=True
+decisional_ff.json: n=142 partial_size_max=6 kept_pos=59 {'full': 41, 'target': 16, 'neither': 2} replay_equals_committed=True
+ubuntu-12.04_ff.json: n=267 partial_size_max=6 kept_pos=76 {'full': 65, 'target': 10, 'neither': 1} replay_equals_committed=True

@@ -1,0 +1,7 @@
+REAL-FM-7_rs_1n.json: n=14 cap=7 calls=38 kept_pos=13 k_min=0 k_med=4 k_max=7 fallbacks=20 replay_equals_committed=True kept_from_fallback=8 kept_honoured=5 honoured_k_med=1 honoured_k_max=7
+fqa_rs_1n.json: n=179 cap=89 calls=212 kept_pos=162 k_min=0 k_med=42 k_max=89 fallbacks=175 replay_equals_committed=True kept_from_fallback=132 kept_honoured=30 honoured_k_med=9 honoured_k_max=29
+arcade-game_rs_1n.json: n=65 cap=32 calls=133 kept_pos=59 k_min=0 k_med=17 k_max=32 fallbacks=113 replay_equals_committed=True kept_from_fallback=50 kept_honoured=9 honoured_k_med=5 honoured_k_max=15
+REAL-FM-4_rs_1n.json: n=291 cap=145 calls=335 kept_pos=262 k_min=1 k_med=68 k_max=145 fallbacks=314 replay_equals_committed=True kept_from_fallback=244 kept_honoured=18 honoured_k_med=5 honoured_k_max=35
+decisional_rs_1n.json: n=142 cap=71 calls=152 kept_pos=128 k_min=0 k_med=35 k_max=71 fallbacks=124 replay_equals_committed=True kept_from_fallback=105 kept_honoured=23 honoured_k_med=8 honoured_k_max=45
+ubuntu-12.04_rs_1n.json: n=267 cap=133 calls=258 kept_pos=241 k_min=0 k_med=68 k_max=133 fallbacks=237 replay_equals_committed=True kept_from_fallback=224 kept_honoured=17 honoured_k_med=6 honoured_k_max=22
+busybox-1.18.0_rs_1n.json: n=854 cap=427 calls=794 kept_pos=769 k_min=0 k_med=212 k_max=425 fallbacks=729 replay_equals_committed=True kept_from_fallback=707 kept_honoured=62 honoured_k_med=16 honoured_k_max=124
