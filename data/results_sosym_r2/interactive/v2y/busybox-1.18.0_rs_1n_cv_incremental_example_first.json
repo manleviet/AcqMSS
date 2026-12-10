@@ -1,0 +1,2418 @@
+{
+  "n_folds": 3,
+  "fold_accuracies": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "mean_accuracy": 1.0,
+  "std_accuracy": 0.0,
+  "total_runtime_ms": 21782585.90837498,
+  "intersected_kb": {
+    "kb_constraints": [
+      {
+        "id": "c1235",
+        "description": "INSTALL_APPLET_DONT_alt --alternative--> ['INSTALL_APPLET_SYMLINKS', 'INSTALL_APPLET_HARDLINKS', 'INSTALL_APPLET_SCRIPT_WRAPPERS', 'INSTALL_APPLET_DONT']"
+      },
+      {
+        "id": "c1254",
+        "description": "ASH --optional--> ASH_BUILTIN_PRINTF"
+      },
+      {
+        "id": "c1256",
+        "description": "ASH --optional--> ASH_ALIAS"
+      },
+      {
+        "id": "c165",
+        "description": "root --mandatory--> FEATURE_SH_IS_HUSH_alt"
+      },
+      {
+        "id": "c167",
+        "description": "FEATURE_SH_IS_HUSH_alt --alternative--> ['FEATURE_SH_IS_ASH', 'FEATURE_SH_IS_HUSH', 'FEATURE_SH_IS_NONE']"
+      },
+      {
+        "id": "c2285",
+        "description": "DEPMOD excludes MODPROBE_SMALL"
+      },
+      {
+        "id": "c2362",
+        "description": "FEATURE_INSMOD_KSYMOOPS_SYMBOLS requires FEATURE_2_4_MODULES"
+      },
+      {
+        "id": "c2365",
+        "description": "FEATURE_INSMOD_LOADINKMEM requires FEATURE_2_4_MODULES"
+      },
+      {
+        "id": "c2374",
+        "description": "FEATURE_INSMOD_VERSION_CHECKING requires FEATURE_2_4_MODULES"
+      },
+      {
+        "id": "c258",
+        "description": "ADDUSER --optional--> FEATURE_ADDUSER_LONG_OPTIONS"
+      },
+      {
+        "id": "c290",
+        "description": "DEVFSD --optional--> DEVFSD_MODLOAD"
+      },
+      {
+        "id": "c292",
+        "description": "DEVFSD --optional--> DEVFSD_VERBOSE"
+      },
+      {
+        "id": "c2960",
+        "description": "FEATURE_CHECK_UNICODE_IN_ENV excludes UNICODE_USING_LOCALE"
+      },
+      {
+        "id": "c3110",
+        "description": "FEATURE_IFUPDOWN_IFCONFIG_BUILTIN excludes FEATURE_IFUPDOWN_IP"
+      },
+      {
+        "id": "c339",
+        "description": "CROND --mandatory--> FEATURE_CROND_DIR"
+      },
+      {
+        "id": "c35",
+        "description": "UNICODE_SUPPORT --mandatory--> LAST_SUPPORTED_WCHAR"
+      },
+      {
+        "id": "c3717",
+        "description": "FEATURE_INSMOD_LOAD_MAP requires INSMOD"
+      },
+      {
+        "id": "c4309",
+        "description": "FEATURE_SH_NOFORK requires FEATURE_PREFER_APPLETS"
+      },
+      {
+        "id": "c4312",
+        "description": "FEATURE_SH_STANDALONE requires FEATURE_PREFER_APPLETS"
+      },
+      {
+        "id": "c4414",
+        "description": "FEATURE_PS_UNUSUAL_SYSTEMS requires FEATURE_PS_TIME"
+      },
+      {
+        "id": "c502",
+        "description": "TAR --optional--> FEATURE_TAR_CREATE"
+      },
+      {
+        "id": "c5603",
+        "description": "INSMOD excludes MODPROBE_SMALL"
+      },
+      {
+        "id": "c5875",
+        "description": "UNICODE_USING_LOCALE requires LOCALE_SUPPORT"
+      },
+      {
+        "id": "c5885",
+        "description": "LSMOD excludes MODPROBE_SMALL"
+      },
+      {
+        "id": "c6008",
+        "description": "MODPROBE excludes MODPROBE_SMALL"
+      },
+      {
+        "id": "c6083",
+        "description": "MODPROBE_SMALL excludes RMMOD"
+      },
+      {
+        "id": "c6260",
+        "description": "PIE excludes STATIC"
+      },
+      {
+        "id": "c6632",
+        "description": "UNICODE_BIDI_SUPPORT excludes UNICODE_USING_LOCALE"
+      },
+      {
+        "id": "c666",
+        "description": "HUSH --optional--> HUSH_IF"
+      },
+      {
+        "id": "c848",
+        "description": "TRACEROUTE --optional--> FEATURE_TRACEROUTE_VERBOSE"
+      },
+      {
+        "id": "c867",
+        "description": "FEATURE_BASH_IS_HUSH_alt --alternative--> ['FEATURE_BASH_IS_ASH', 'FEATURE_BASH_IS_HUSH', 'FEATURE_BASH_IS_NONE']"
+      },
+      {
+        "id": "c969",
+        "description": "DMALLOC_alt --alternative--> ['NO_DEBUG_LIB', 'DMALLOC', 'EFENCE']"
+      }
+    ],
+    "bg_clauses": [
+      [
+        1
+      ]
+    ],
+    "n_kb": 32,
+    "evaluation": null
+  },
+  "folds": [
+    {
+      "fold_index": 0,
+      "accuracy": 1.0,
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "specificity": 1.0,
+        "true_positives": 257,
+        "true_negatives": 29,
+        "false_positives": 0,
+        "false_negatives": 0
+      },
+      "performance": {
+        "runtime_ms": 21702711.764334,
+        "consistency_checks": 3498,
+        "memory_peak_mb": 226.31987476348877,
+        "quacq_runtime_ms": 21702166.807333007,
+        "query_generation_runtime_ms": 3036183.0036288593,
+        "findscope_runtime_ms": 113278867.307376,
+        "findc_runtime_ms": 290891.1987891188,
+        "dis_gen_runtime_ms": 422.72174800746143,
+        "reduce_runtime_ms": 1181.415042025037,
+        "solver_time_ms": 2549850.376997878,
+        "is_consistent_calls": 4348817,
+        "is_consistent_test_cases_calls": 0,
+        "quacq_calls": 1,
+        "query_generation_calls": 318,
+        "query_generation_consistency_checks": 1079368,
+        "prune_calls": 1482,
+        "prune_is_consistent_calls": 3277864,
+        "findscope_calls": 4183,
+        "findc_calls": 126,
+        "findc_consistency_checks": 343,
+        "dis_gen_calls": 36,
+        "dis_gen_consistency_checks": 36,
+        "reduce_calls": 1,
+        "redundancy_consistency_checks": 116,
+        "profiler": {
+          "query_generation_consistency_checks": 1079368,
+          "solver_time": {
+            "count": 4357727,
+            "total": 2549.850376997878,
+            "mean": 0.0005851331157270471,
+            "min": 1.9999999494757503e-05,
+            "max": 0.00413499999922351,
+            "median": 0.000594999999520951,
+            "stddev": 6.490823950897061e-05
+          },
+          "solver_time_accum": 2549.850376997878,
+          "is_consistent_calls": 4348817,
+          "query_generation_runtime": {
+            "count": 318,
+            "total": 3036.1830036288593,
+            "mean": 9.547745294430376,
+            "min": 0.003971916972659528,
+            "max": 129.83279287500773,
+            "median": 1.1706570415117312,
+            "stddev": 19.7120903505939
+          },
+          "query_generation_calls": 318,
+          "paper_consistency_checks": 3498,
+          "prune_is_consistent_calls": 3277864,
+          "quacq_prune_complete_pruned": 4197,
+          "prune_calls": 1482,
+          "findscope_calls": 4183,
+          "findscope_runtime": {
+            "count": 4183,
+            "total": 113278.867307376,
+            "mean": 27.080771529375088,
+            "min": 5.332985892891884e-06,
+            "max": 300.1297849160037,
+            "median": 6.481669333006721,
+            "stddev": 39.65790042828965
+          },
+          "findc_consistency_checks": 343,
+          "findc_calls": 126,
+          "findc_runtime": {
+            "count": 126,
+            "total": 290.8911987891188,
+            "mean": 2.308660307850149,
+            "min": 0.01068566698813811,
+            "max": 75.91119079099735,
+            "median": 0.021310479496605694,
+            "stddev": 10.216900255073599
+          },
+          "quacq_learned_additions": 115,
+          "quacq_prune_partial_pruned": 541,
+          "dis_gen_consistency_checks": 36,
+          "dis_gen_calls": 36,
+          "dis_gen_runtime": {
+            "count": 36,
+            "total": 0.42272174800746143,
+            "mean": 0.01174227077798504,
+            "min": 0.0068692080094479024,
+            "max": 0.04257666604826227,
+            "median": 0.008167666499502957,
+            "stddev": 0.007423987168943991
+          },
+          "quacq_findc_pick_any": 11,
+          "quacq_findc_max_depth": 2,
+          "quacq_findc_inner_learned": 1,
+          "quacq_findc_collapse": 6,
+          "quacq_findc_no_candidate": 6,
+          "quacq_collapse_fallbacks": 6,
+          "redundancy_consistency_checks": 116,
+          "reduce_calls": 1,
+          "reduce_runtime": {
+            "count": 1,
+            "total": 1.181415042025037,
+            "mean": 1.181415042025037,
+            "min": 1.181415042025037,
+            "max": 1.181415042025037
+          },
+          "quacq_calls": 1,
+          "quacq_runtime": {
+            "count": 1,
+            "total": 21702.166807333007,
+            "mean": 21702.166807333007,
+            "min": 21702.166807333007,
+            "max": 21702.166807333007
+          },
+          "quacq_total_time": {
+            "count": 1,
+            "total": 21702.711764334003,
+            "mean": 21702.711764334003,
+            "min": 21702.711764334003,
+            "max": 21702.711764334003
+          }
+        }
+      },
+      "kb_constraints": [
+        {
+          "id": "c1256",
+          "description": "ASH --optional--> ASH_ALIAS"
+        },
+        {
+          "id": "c1264",
+          "description": "ASH --optional--> ASH_BUILTIN_ECHO"
+        },
+        {
+          "id": "c292",
+          "description": "DEVFSD --optional--> DEVFSD_VERBOSE"
+        },
+        {
+          "id": "c290",
+          "description": "DEVFSD --optional--> DEVFSD_MODLOAD"
+        },
+        {
+          "id": "c1260",
+          "description": "ASH --optional--> ASH_BASH_COMPAT"
+        },
+        {
+          "id": "c1254",
+          "description": "ASH --optional--> ASH_BUILTIN_PRINTF"
+        },
+        {
+          "id": "c258",
+          "description": "ADDUSER --optional--> FEATURE_ADDUSER_LONG_OPTIONS"
+        },
+        {
+          "id": "c969",
+          "description": "DMALLOC_alt --alternative--> ['NO_DEBUG_LIB', 'DMALLOC', 'EFENCE']"
+        },
+        {
+          "id": "c948",
+          "description": "AR --optional--> FEATURE_AR_CREATE"
+        },
+        {
+          "id": "c1118",
+          "description": "MODPROBE_SMALL --optional--> MODPROBE"
+        },
+        {
+          "id": "c6008",
+          "description": "MODPROBE excludes MODPROBE_SMALL"
+        },
+        {
+          "id": "c5772",
+          "description": "LOAD_POLICY requires SELINUX"
+        },
+        {
+          "id": "c1276",
+          "description": "ASH --optional--> ASH_EXPAND_PRMT"
+        },
+        {
+          "id": "c3108",
+          "description": "FEATURE_IFUPDOWN_IFCONFIG_BUILTIN requires FEATURE_IFUPDOWN_IP"
+        },
+        {
+          "id": "c3110",
+          "description": "FEATURE_IFUPDOWN_IFCONFIG_BUILTIN excludes FEATURE_IFUPDOWN_IP"
+        },
+        {
+          "id": "c165",
+          "description": "root --mandatory--> FEATURE_SH_IS_HUSH_alt"
+        },
+        {
+          "id": "c167",
+          "description": "FEATURE_SH_IS_HUSH_alt --alternative--> ['FEATURE_SH_IS_ASH', 'FEATURE_SH_IS_HUSH', 'FEATURE_SH_IS_NONE']"
+        },
+        {
+          "id": "c543",
+          "description": "root --mandatory--> IFUPDOWN_UDHCPC_CMD_OPTIONS"
+        },
+        {
+          "id": "c4312",
+          "description": "FEATURE_SH_STANDALONE requires FEATURE_PREFER_APPLETS"
+        },
+        {
+          "id": "c5885",
+          "description": "LSMOD excludes MODPROBE_SMALL"
+        },
+        {
+          "id": "c1112",
+          "description": "MODPROBE_SMALL --optional--> LSMOD"
+        },
+        {
+          "id": "c4309",
+          "description": "FEATURE_SH_NOFORK requires FEATURE_PREFER_APPLETS"
+        },
+        {
+          "id": "c5603",
+          "description": "INSMOD excludes MODPROBE_SMALL"
+        },
+        {
+          "id": "c3717",
+          "description": "FEATURE_INSMOD_LOAD_MAP requires INSMOD"
+        },
+        {
+          "id": "c1122",
+          "description": "MODPROBE_SMALL --optional--> INSMOD"
+        },
+        {
+          "id": "c1414",
+          "description": "FEATURE_INSMOD_LOAD_MAP --optional--> FEATURE_INSMOD_LOAD_MAP_FULL"
+        },
+        {
+          "id": "c2283",
+          "description": "DEPMOD requires MODPROBE_SMALL"
+        },
+        {
+          "id": "c4414",
+          "description": "FEATURE_PS_UNUSUAL_SYSTEMS requires FEATURE_PS_TIME"
+        },
+        {
+          "id": "c6258",
+          "description": "PIE requires STATIC"
+        },
+        {
+          "id": "c2365",
+          "description": "FEATURE_INSMOD_LOADINKMEM requires FEATURE_2_4_MODULES"
+        },
+        {
+          "id": "c1235",
+          "description": "INSTALL_APPLET_DONT_alt --alternative--> ['INSTALL_APPLET_SYMLINKS', 'INSTALL_APPLET_HARDLINKS', 'INSTALL_APPLET_SCRIPT_WRAPPERS', 'INSTALL_APPLET_DONT']"
+        },
+        {
+          "id": "c5295",
+          "description": "GETENFORCE requires SELINUX"
+        },
+        {
+          "id": "c848",
+          "description": "TRACEROUTE --optional--> FEATURE_TRACEROUTE_VERBOSE"
+        },
+        {
+          "id": "c1184",
+          "description": "FIND --optional--> FEATURE_FIND_CONTEXT"
+        },
+        {
+          "id": "c2362",
+          "description": "FEATURE_INSMOD_KSYMOOPS_SYMBOLS requires FEATURE_2_4_MODULES"
+        },
+        {
+          "id": "c1738",
+          "description": "FEATURE_SH_IS_ASH requires ASH"
+        },
+        {
+          "id": "c6082",
+          "description": "RMMOD requires MODPROBE_SMALL"
+        },
+        {
+          "id": "c2285",
+          "description": "DEPMOD excludes MODPROBE_SMALL"
+        },
+        {
+          "id": "c2724",
+          "description": "FEATURE_BASH_IS_HUSH requires HUSH"
+        },
+        {
+          "id": "c4694",
+          "description": "FEATURE_SH_IS_ASH excludes NOMMU"
+        },
+        {
+          "id": "c5875",
+          "description": "UNICODE_USING_LOCALE requires LOCALE_SUPPORT"
+        },
+        {
+          "id": "c35",
+          "description": "UNICODE_SUPPORT --mandatory--> LAST_SUPPORTED_WCHAR"
+        },
+        {
+          "id": "c6632",
+          "description": "UNICODE_BIDI_SUPPORT excludes UNICODE_USING_LOCALE"
+        },
+        {
+          "id": "c3072",
+          "description": "FEATURE_FIND_CONTEXT requires SELINUX"
+        },
+        {
+          "id": "c6327",
+          "description": "RESTORECON requires SELINUX"
+        },
+        {
+          "id": "c6083",
+          "description": "MODPROBE_SMALL excludes RMMOD"
+        },
+        {
+          "id": "c1604",
+          "description": "IFCONFIG --optional--> FEATURE_IFCONFIG_SLIP"
+        },
+        {
+          "id": "c627",
+          "description": "INSTALL_SH_APPLET_SCRIPT_WRAPPER_alt --alternative--> ['INSTALL_SH_APPLET_SYMLINK', 'INSTALL_SH_APPLET_HARDLINK', 'INSTALL_SH_APPLET_SCRIPT_WRAPPER']"
+        },
+        {
+          "id": "c424",
+          "description": "HTTPD --optional--> FEATURE_HTTPD_BASIC_AUTH"
+        },
+        {
+          "id": "c1398",
+          "description": "WC --optional--> FEATURE_WC_LARGE"
+        },
+        {
+          "id": "c1161",
+          "description": "root --mandatory--> CROSS_COMPILER_PREFIX"
+        },
+        {
+          "id": "c3309",
+          "description": "FEATURE_IFUPDOWN_IP requires IFUPDOWN"
+        },
+        {
+          "id": "c92",
+          "description": "CPIO --optional--> FEATURE_CPIO_O"
+        },
+        {
+          "id": "c5133",
+          "description": "FEATURE_TAR_SELINUX requires TAR"
+        },
+        {
+          "id": "c442",
+          "description": "MKDIR --optional--> FEATURE_MKDIR_LONG_OPTIONS"
+        },
+        {
+          "id": "c1426",
+          "description": "INETD --optional--> FEATURE_INETD_RPC"
+        },
+        {
+          "id": "c998",
+          "description": "MKSWAP --optional--> FEATURE_MKSWAP_UUID"
+        },
+        {
+          "id": "c502",
+          "description": "TAR --optional--> FEATURE_TAR_CREATE"
+        },
+        {
+          "id": "c1458",
+          "description": "VI --optional--> FEATURE_VI_WIN_RESIZE"
+        },
+        {
+          "id": "c5112",
+          "description": "FEATURE_TAR_SELINUX requires SELINUX"
+        },
+        {
+          "id": "c690",
+          "description": "FEATURE_TFTP_BLOCKSIZE --optional--> FEATURE_TFTP_PROGRESS_BAR"
+        },
+        {
+          "id": "c646",
+          "description": "HUSH --optional--> HUSH_CASE"
+        },
+        {
+          "id": "c982",
+          "description": "IP --optional--> FEATURE_IP_ADDRESS"
+        },
+        {
+          "id": "c852",
+          "description": "TRACEROUTE --optional--> TRACEROUTE6"
+        },
+        {
+          "id": "c867",
+          "description": "FEATURE_BASH_IS_HUSH_alt --alternative--> ['FEATURE_BASH_IS_ASH', 'FEATURE_BASH_IS_HUSH', 'FEATURE_BASH_IS_NONE']"
+        },
+        {
+          "id": "c6260",
+          "description": "PIE excludes STATIC"
+        },
+        {
+          "id": "c750",
+          "description": "HDPARM --optional--> FEATURE_HDPARM_GET_IDENTITY"
+        },
+        {
+          "id": "c1144",
+          "description": "FEATURE_FDISK_WRITABLE --optional--> FEATURE_AIX_LABEL"
+        },
+        {
+          "id": "c876",
+          "description": "DU --optional--> FEATURE_DU_DEFAULT_BLOCKSIZE_1K"
+        },
+        {
+          "id": "c1246",
+          "description": "ENV --optional--> FEATURE_ENV_LONG_OPTIONS"
+        },
+        {
+          "id": "c846",
+          "description": "TRACEROUTE --optional--> FEATURE_TRACEROUTE_USE_ICMP"
+        },
+        {
+          "id": "c362",
+          "description": "READLINK --optional--> FEATURE_READLINK_FOLLOW"
+        },
+        {
+          "id": "c1103",
+          "description": "FEATURE_LAST_SMALL_alt --alternative--> ['FEATURE_LAST_SMALL', 'FEATURE_LAST_FANCY']"
+        },
+        {
+          "id": "c1101",
+          "description": "LAST --mandatory--> FEATURE_LAST_SMALL_alt"
+        },
+        {
+          "id": "c2374",
+          "description": "FEATURE_INSMOD_VERSION_CHECKING requires FEATURE_2_4_MODULES"
+        },
+        {
+          "id": "c1478",
+          "description": "VI --optional--> FEATURE_VI_YANKMARK"
+        },
+        {
+          "id": "c78",
+          "description": "CHAT --optional--> FEATURE_CHAT_IMPLICIT_CR"
+        },
+        {
+          "id": "c984",
+          "description": "IP --optional--> FEATURE_IP_SHORT_FORMS"
+        },
+        {
+          "id": "c276",
+          "description": "MOUNT --optional--> FEATURE_MOUNT_FLAGS"
+        },
+        {
+          "id": "c195",
+          "description": "SYSLOGD --mandatory--> FEATURE_SYSLOGD_READ_BUFFER_SIZE"
+        },
+        {
+          "id": "c420",
+          "description": "FEATURE_HTTPD_CGI --optional--> FEATURE_HTTPD_SET_REMOTE_PORT_TO_ENV"
+        },
+        {
+          "id": "c1582",
+          "description": "NC --optional--> NC_EXTRA"
+        },
+        {
+          "id": "c923",
+          "description": "IFUPDOWN --mandatory--> IFUPDOWN_IFSTATE_PATH"
+        },
+        {
+          "id": "c1134",
+          "description": "LOGIN --optional--> FEATURE_NOLOGIN"
+        },
+        {
+          "id": "c101",
+          "description": "SV --mandatory--> SV_DEFAULT_SERVICE_DIR"
+        },
+        {
+          "id": "c1274",
+          "description": "ASH --optional--> ASH_RANDOM_SUPPORT"
+        },
+        {
+          "id": "c274",
+          "description": "MOUNT --optional--> FEATURE_MOUNT_FAKE"
+        },
+        {
+          "id": "c336",
+          "description": "CROND --optional--> FEATURE_CROND_CALL_SENDMAIL"
+        },
+        {
+          "id": "c339",
+          "description": "CROND --mandatory--> FEATURE_CROND_DIR"
+        },
+        {
+          "id": "c4764",
+          "description": "FEATURE_SH_IS_HUSH requires HUSH"
+        },
+        {
+          "id": "c666",
+          "description": "HUSH --optional--> HUSH_IF"
+        },
+        {
+          "id": "c934",
+          "description": "FEATURE_SUID --optional--> FEATURE_SUID_CONFIG"
+        },
+        {
+          "id": "c1526",
+          "description": "UDHCPD --optional--> DHCPRELAY"
+        },
+        {
+          "id": "c322",
+          "description": "FEATURE_MDEV_CONF --optional--> FEATURE_MDEV_EXEC"
+        },
+        {
+          "id": "c460",
+          "description": "POPMAILDIR --optional--> FEATURE_POPMAILDIR_DELIVERY"
+        },
+        {
+          "id": "c356",
+          "description": "UMOUNT --optional--> FEATURE_UMOUNT_ALL"
+        },
+        {
+          "id": "c2145",
+          "description": "CHCON requires SELINUX"
+        },
+        {
+          "id": "c6439",
+          "description": "SELINUXENABLED requires SELINUX"
+        },
+        {
+          "id": "c1016",
+          "description": "LS --optional--> FEATURE_LS_FOLLOWLINKS"
+        },
+        {
+          "id": "c986",
+          "description": "IP --optional--> FEATURE_IP_RARE_PROTOCOLS"
+        },
+        {
+          "id": "c734",
+          "description": "CHOWN --optional--> FEATURE_CHOWN_LONG_OPTIONS"
+        },
+        {
+          "id": "c560",
+          "description": "INIT --optional--> FEATURE_INIT_SCTTY"
+        },
+        {
+          "id": "c541",
+          "description": "FEATURE_MAKEDEVS_TABLE_alt --alternative--> ['FEATURE_MAKEDEVS_LEAF', 'FEATURE_MAKEDEVS_TABLE']"
+        },
+        {
+          "id": "c2960",
+          "description": "FEATURE_CHECK_UNICODE_IN_ENV excludes UNICODE_USING_LOCALE"
+        },
+        {
+          "id": "c1258",
+          "description": "ASH --optional--> ASH_CMDCMD"
+        },
+        {
+          "id": "c1354",
+          "description": "SU --optional--> FEATURE_SU_SYSLOG"
+        },
+        {
+          "id": "c672",
+          "description": "HUSH --optional--> HUSH_LOOPS"
+        },
+        {
+          "id": "c758",
+          "description": "HDPARM --optional--> FEATURE_HDPARM_HDIO_DRIVE_RESET"
+        },
+        {
+          "id": "c418",
+          "description": "HTTPD --optional--> FEATURE_HTTPD_CGI"
+        },
+        {
+          "id": "c430",
+          "description": "HTTPD --optional--> FEATURE_HTTPD_RANGES"
+        },
+        {
+          "id": "c752",
+          "description": "HDPARM --optional--> FEATURE_HDPARM_HDIO_SCAN_HWIF"
+        },
+        {
+          "id": "c1620",
+          "description": "XARGS --optional--> FEATURE_XARGS_SUPPORT_CONFIRMATION"
+        },
+        {
+          "id": "c1490",
+          "description": "LESS --optional--> FEATURE_LESS_WINCH"
+        },
+        {
+          "id": "c1186",
+          "description": "FIND --optional--> FEATURE_FIND_PERM"
+        },
+        {
+          "id": "c756",
+          "description": "HDPARM --optional--> FEATURE_HDPARM_HDIO_UNREGISTER_HWIF"
+        }
+      ],
+      "ne_constraints": [],
+      "ne_clauses": [],
+      "bg_clauses": [
+        [
+          1
+        ]
+      ],
+      "redundant_constraints": [],
+      "redundant_ne_constraints": [],
+      "statistics": {
+        "n_bias": 6635,
+        "n_mss": null,
+        "n_kb": 115,
+        "n_ne": 0
+      },
+      "train_size": {
+        "positive": 512,
+        "negative": 56
+      },
+      "test_size": {
+        "positive": 257,
+        "negative": 29
+      },
+      "n_queries": 3498,
+      "convergence_reason": "timeout",
+      "consistent_with_root": true,
+      "quacq_variant": "v2y",
+      "first_collapse_kb": [
+        "c1256",
+        "c1264",
+        "c292",
+        "c290",
+        "c1260",
+        "c1254",
+        "c258",
+        "c969",
+        "c948",
+        "c1118",
+        "c6008",
+        "c5772",
+        "c1276",
+        "c3108",
+        "c3110",
+        "c165",
+        "c167",
+        "c543",
+        "c4312",
+        "c5885",
+        "c1112"
+      ],
+      "first_collapse_n_queries": 674,
+      "fallback_clauses": [
+        [
+          -193,
+          574,
+          569,
+          571
+        ],
+        [
+          -449,
+          574,
+          572
+        ],
+        [
+          -561,
+          574,
+          572
+        ],
+        [
+          228,
+          508,
+          553,
+          -634
+        ],
+        [
+          -681,
+          574,
+          566
+        ],
+        [
+          642,
+          -306,
+          328
+        ]
+      ],
+      "quacq_diagnostics": {
+        "quacq_bandaid_drops": 0,
+        "quacq_findc_unconfirmed": 0,
+        "quacq_findc_pick_any": 11,
+        "quacq_findc_no_candidate": 6,
+        "quacq_findc_no_candidate_superset": 0,
+        "quacq_learned_additions": 115,
+        "quacq_findc_collapse": 6,
+        "quacq_findc_no_rejecting": 0,
+        "quacq_collapse_fallbacks": 6,
+        "quacq_findc_unresolved": 0,
+        "quacq_findc_inner_learned": 1,
+        "quacq_findc_inner_collapse": 0,
+        "quacq_empty_scope_appends": 0,
+        "quacq_prune_partial_pruned": 541,
+        "quacq_prune_complete_pruned": 4197,
+        "quacq_findc_depth_limit": 0,
+        "quacq_findc_max_depth": 2,
+        "quacq_learned_not_entailed": 0
+      },
+      "evaluation": null
+    },
+    {
+      "fold_index": 1,
+      "accuracy": 1.0,
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "specificity": 1.0,
+        "true_positives": 256,
+        "true_negatives": 28,
+        "false_positives": 0,
+        "false_negatives": 0
+      },
+      "performance": {
+        "runtime_ms": 21621863.79891698,
+        "consistency_checks": 3443,
+        "memory_peak_mb": 225.57914447784424,
+        "quacq_runtime_ms": 21621597.495542023,
+        "query_generation_runtime_ms": 3023458.388930827,
+        "findscope_runtime_ms": 113046840.57503282,
+        "findc_runtime_ms": 261758.38778959587,
+        "dis_gen_runtime_ms": 469.2210019566119,
+        "reduce_runtime_ms": 1165.3799579944462,
+        "solver_time_ms": 2629338.6350010755,
+        "is_consistent_calls": 4339989,
+        "is_consistent_test_cases_calls": 0,
+        "quacq_calls": 1,
+        "query_generation_calls": 307,
+        "query_generation_consistency_checks": 1078089,
+        "prune_calls": 1475,
+        "prune_is_consistent_calls": 3271717,
+        "findscope_calls": 4080,
+        "findc_calls": 122,
+        "findc_consistency_checks": 356,
+        "dis_gen_calls": 41,
+        "dis_gen_consistency_checks": 41,
+        "reduce_calls": 1,
+        "redundancy_consistency_checks": 113,
+        "profiler": {
+          "query_generation_consistency_checks": 1078089,
+          "solver_time": {
+            "count": 4350316,
+            "total": 2629.3386350010755,
+            "mean": 0.0006044017572519044,
+            "min": 1.100000000064938e-05,
+            "max": 0.004260000000000375,
+            "median": 0.00061699999969278,
+            "stddev": 6.517977571588681e-05
+          },
+          "solver_time_accum": 2629.3386350010755,
+          "is_consistent_calls": 4339989,
+          "query_generation_runtime": {
+            "count": 307,
+            "total": 3023.458388930827,
+            "mean": 9.848398661012466,
+            "min": 0.003125582996290177,
+            "max": 242.2541674170061,
+            "median": 1.297135541040916,
+            "stddev": 25.999600714906162
+          },
+          "query_generation_calls": 307,
+          "paper_consistency_checks": 3443,
+          "prune_is_consistent_calls": 3271717,
+          "quacq_prune_complete_pruned": 4211,
+          "prune_calls": 1475,
+          "findscope_calls": 4080,
+          "findscope_runtime": {
+            "count": 4080,
+            "total": 113046.84057503281,
+            "mean": 27.707558964468827,
+            "min": 5.249981768429279e-06,
+            "max": 295.4205533749773,
+            "median": 5.937128875521012,
+            "stddev": 41.41275118515623
+          },
+          "findc_consistency_checks": 356,
+          "dis_gen_consistency_checks": 41,
+          "dis_gen_calls": 41,
+          "dis_gen_runtime": {
+            "count": 41,
+            "total": 0.46922100195661187,
+            "mean": 0.011444414681868582,
+            "min": 0.0037620000075548887,
+            "max": 0.022199916013050824,
+            "median": 0.010520541982259601,
+            "stddev": 0.004806197397882206
+          },
+          "findc_calls": 122,
+          "findc_runtime": {
+            "count": 122,
+            "total": 261.7583877895959,
+            "mean": 2.145560555652425,
+            "min": 0.010004415991716087,
+            "max": 58.18954179203138,
+            "median": 0.021779207978397608,
+            "stddev": 8.270840328139172
+          },
+          "quacq_learned_additions": 113,
+          "quacq_prune_partial_pruned": 540,
+          "quacq_findc_max_depth": 1,
+          "quacq_findc_pick_any": 13,
+          "quacq_findc_collapse": 6,
+          "quacq_findc_no_candidate": 6,
+          "quacq_collapse_fallbacks": 6,
+          "redundancy_consistency_checks": 113,
+          "reduce_calls": 1,
+          "reduce_runtime": {
+            "count": 1,
+            "total": 1.1653799579944462,
+            "mean": 1.1653799579944462,
+            "min": 1.1653799579944462,
+            "max": 1.1653799579944462
+          },
+          "quacq_calls": 1,
+          "quacq_runtime": {
+            "count": 1,
+            "total": 21621.597495542024,
+            "mean": 21621.597495542024,
+            "min": 21621.597495542024,
+            "max": 21621.597495542024
+          },
+          "quacq_total_time": {
+            "count": 1,
+            "total": 21621.86379891698,
+            "mean": 21621.86379891698,
+            "min": 21621.86379891698,
+            "max": 21621.86379891698
+          }
+        }
+      },
+      "kb_constraints": [
+        {
+          "id": "c1256",
+          "description": "ASH --optional--> ASH_ALIAS"
+        },
+        {
+          "id": "c574",
+          "description": "DEBUG --optional--> DEBUG_PESSIMIZE"
+        },
+        {
+          "id": "c1254",
+          "description": "ASH --optional--> ASH_BUILTIN_PRINTF"
+        },
+        {
+          "id": "c258",
+          "description": "ADDUSER --optional--> FEATURE_ADDUSER_LONG_OPTIONS"
+        },
+        {
+          "id": "c290",
+          "description": "DEVFSD --optional--> DEVFSD_MODLOAD"
+        },
+        {
+          "id": "c586",
+          "description": "ACPID --optional--> FEATURE_ACPID_COMPAT"
+        },
+        {
+          "id": "c294",
+          "description": "DEVFSD --optional--> DEVFSD_FG_NP"
+        },
+        {
+          "id": "c292",
+          "description": "DEVFSD --optional--> DEVFSD_VERBOSE"
+        },
+        {
+          "id": "c967",
+          "description": "root --mandatory--> DMALLOC_alt"
+        },
+        {
+          "id": "c969",
+          "description": "DMALLOC_alt --alternative--> ['NO_DEBUG_LIB', 'DMALLOC', 'EFENCE']"
+        },
+        {
+          "id": "c6008",
+          "description": "MODPROBE excludes MODPROBE_SMALL"
+        },
+        {
+          "id": "c5601",
+          "description": "INSMOD requires MODPROBE_SMALL"
+        },
+        {
+          "id": "c1186",
+          "description": "FIND --optional--> FEATURE_FIND_PERM"
+        },
+        {
+          "id": "c5603",
+          "description": "INSMOD excludes MODPROBE_SMALL"
+        },
+        {
+          "id": "c1014",
+          "description": "FEATURE_LS_COLOR --optional--> FEATURE_LS_COLOR_IS_DEFAULT"
+        },
+        {
+          "id": "c2362",
+          "description": "FEATURE_INSMOD_KSYMOOPS_SYMBOLS requires FEATURE_2_4_MODULES"
+        },
+        {
+          "id": "c1690",
+          "description": "FEATURE_BASH_IS_ASH requires ASH"
+        },
+        {
+          "id": "c867",
+          "description": "FEATURE_BASH_IS_HUSH_alt --alternative--> ['FEATURE_BASH_IS_ASH', 'FEATURE_BASH_IS_HUSH', 'FEATURE_BASH_IS_NONE']"
+        },
+        {
+          "id": "c6006",
+          "description": "MODPROBE requires MODPROBE_SMALL"
+        },
+        {
+          "id": "c3717",
+          "description": "FEATURE_INSMOD_LOAD_MAP requires INSMOD"
+        },
+        {
+          "id": "c167",
+          "description": "FEATURE_SH_IS_HUSH_alt --alternative--> ['FEATURE_SH_IS_ASH', 'FEATURE_SH_IS_HUSH', 'FEATURE_SH_IS_NONE']"
+        },
+        {
+          "id": "c1116",
+          "description": "MODPROBE_SMALL --optional--> RMMOD"
+        },
+        {
+          "id": "c6083",
+          "description": "MODPROBE_SMALL excludes RMMOD"
+        },
+        {
+          "id": "c3108",
+          "description": "FEATURE_IFUPDOWN_IFCONFIG_BUILTIN requires FEATURE_IFUPDOWN_IP"
+        },
+        {
+          "id": "c3110",
+          "description": "FEATURE_IFUPDOWN_IFCONFIG_BUILTIN excludes FEATURE_IFUPDOWN_IP"
+        },
+        {
+          "id": "c581",
+          "description": "BEEP --mandatory--> FEATURE_BEEP_FREQ"
+        },
+        {
+          "id": "c579",
+          "description": "BEEP --mandatory--> FEATURE_BEEP_LENGTH_MS"
+        },
+        {
+          "id": "c5883",
+          "description": "LSMOD requires MODPROBE_SMALL"
+        },
+        {
+          "id": "c1264",
+          "description": "ASH --optional--> ASH_BUILTIN_ECHO"
+        },
+        {
+          "id": "c2374",
+          "description": "FEATURE_INSMOD_VERSION_CHECKING requires FEATURE_2_4_MODULES"
+        },
+        {
+          "id": "c4414",
+          "description": "FEATURE_PS_UNUSUAL_SYSTEMS requires FEATURE_PS_TIME"
+        },
+        {
+          "id": "c6402",
+          "description": "RUNCON requires SELINUX"
+        },
+        {
+          "id": "c1656",
+          "description": "STATIC --optional--> PIE"
+        },
+        {
+          "id": "c1184",
+          "description": "FIND --optional--> FEATURE_FIND_CONTEXT"
+        },
+        {
+          "id": "c1235",
+          "description": "INSTALL_APPLET_DONT_alt --alternative--> ['INSTALL_APPLET_SYMLINKS', 'INSTALL_APPLET_HARDLINKS', 'INSTALL_APPLET_SCRIPT_WRAPPERS', 'INSTALL_APPLET_DONT']"
+        },
+        {
+          "id": "c4309",
+          "description": "FEATURE_SH_NOFORK requires FEATURE_PREFER_APPLETS"
+        },
+        {
+          "id": "c5885",
+          "description": "LSMOD excludes MODPROBE_SMALL"
+        },
+        {
+          "id": "c2365",
+          "description": "FEATURE_INSMOD_LOADINKMEM requires FEATURE_2_4_MODULES"
+        },
+        {
+          "id": "c1738",
+          "description": "FEATURE_SH_IS_ASH requires ASH"
+        },
+        {
+          "id": "c165",
+          "description": "root --mandatory--> FEATURE_SH_IS_HUSH_alt"
+        },
+        {
+          "id": "c5875",
+          "description": "UNICODE_USING_LOCALE requires LOCALE_SUPPORT"
+        },
+        {
+          "id": "c3879",
+          "description": "FEATURE_INSMOD_TRY_MMAP requires PLATFORM_LINUX"
+        },
+        {
+          "id": "c28",
+          "description": "UNICODE_SUPPORT --optional--> UNICODE_USING_LOCALE"
+        },
+        {
+          "id": "c356",
+          "description": "UMOUNT --optional--> FEATURE_UMOUNT_ALL"
+        },
+        {
+          "id": "c694",
+          "description": "TFTPD --optional--> FEATURE_TFTP_GET"
+        },
+        {
+          "id": "c94",
+          "description": "FEATURE_CPIO_O --optional--> FEATURE_CPIO_P"
+        },
+        {
+          "id": "c92",
+          "description": "CPIO --optional--> FEATURE_CPIO_O"
+        },
+        {
+          "id": "c4",
+          "description": "FEATURE_MOUNT_LOOP --optional--> FEATURE_MOUNT_LOOP_CREATE"
+        },
+        {
+          "id": "c4312",
+          "description": "FEATURE_SH_STANDALONE requires FEATURE_PREFER_APPLETS"
+        },
+        {
+          "id": "c1638",
+          "description": "PS --optional--> FEATURE_PS_TIME"
+        },
+        {
+          "id": "c34",
+          "description": "UNICODE_SUPPORT --optional--> UNICODE_PRESERVE_BROKEN"
+        },
+        {
+          "id": "c1398",
+          "description": "WC --optional--> FEATURE_WC_LARGE"
+        },
+        {
+          "id": "c2285",
+          "description": "DEPMOD excludes MODPROBE_SMALL"
+        },
+        {
+          "id": "c2283",
+          "description": "DEPMOD requires MODPROBE_SMALL"
+        },
+        {
+          "id": "c1049",
+          "description": "MAKEMIME --mandatory--> FEATURE_MIME_CHARSET"
+        },
+        {
+          "id": "c1058",
+          "description": "FEATURE_BRCTL_FANCY --optional--> FEATURE_BRCTL_SHOW"
+        },
+        {
+          "id": "c339",
+          "description": "CROND --mandatory--> FEATURE_CROND_DIR"
+        },
+        {
+          "id": "c418",
+          "description": "HTTPD --optional--> FEATURE_HTTPD_CGI"
+        },
+        {
+          "id": "c432",
+          "description": "HTTPD --optional--> FEATURE_HTTPD_ENCODE_URL_STR"
+        },
+        {
+          "id": "c1498",
+          "description": "FEATURE_LESS_DASHCMD --optional--> FEATURE_LESS_LINENUMS"
+        },
+        {
+          "id": "c35",
+          "description": "UNICODE_SUPPORT --mandatory--> LAST_SUPPORTED_WCHAR"
+        },
+        {
+          "id": "c2960",
+          "description": "FEATURE_CHECK_UNICODE_IN_ENV excludes UNICODE_USING_LOCALE"
+        },
+        {
+          "id": "c6260",
+          "description": "PIE excludes STATIC"
+        },
+        {
+          "id": "c21",
+          "description": "UNICODE_SUPPORT --mandatory--> SUBST_WCHAR"
+        },
+        {
+          "id": "c189",
+          "description": "FEATURE_IPC_SYSLOG --mandatory--> FEATURE_IPC_SYSLOG_BUFFER_SIZE"
+        },
+        {
+          "id": "c188",
+          "description": "SYSLOGD --optional--> FEATURE_IPC_SYSLOG"
+        },
+        {
+          "id": "c126",
+          "description": "BBCONFIG --optional--> FEATURE_COMPRESS_BBCONFIG"
+        },
+        {
+          "id": "c958",
+          "description": "ADDGROUP --optional--> FEATURE_ADDUSER_TO_GROUP"
+        },
+        {
+          "id": "c1414",
+          "description": "FEATURE_INSMOD_LOAD_MAP --optional--> FEATURE_INSMOD_LOAD_MAP_FULL"
+        },
+        {
+          "id": "c1250",
+          "description": "SPLIT --optional--> FEATURE_SPLIT_FANCY"
+        },
+        {
+          "id": "c627",
+          "description": "INSTALL_SH_APPLET_SCRIPT_WRAPPER_alt --alternative--> ['INSTALL_SH_APPLET_SYMLINK', 'INSTALL_SH_APPLET_HARDLINK', 'INSTALL_SH_APPLET_SCRIPT_WRAPPER']"
+        },
+        {
+          "id": "c483",
+          "description": "FEATURE_EDITING --mandatory--> FEATURE_EDITING_HISTORY"
+        },
+        {
+          "id": "c1598",
+          "description": "IFCONFIG --optional--> FEATURE_IFCONFIG_STATUS"
+        },
+        {
+          "id": "c820",
+          "description": "DD --optional--> FEATURE_DD_SIGNAL_HANDLING"
+        },
+        {
+          "id": "c284",
+          "description": "MOUNT --optional--> FEATURE_MOUNT_CIFS"
+        },
+        {
+          "id": "c400",
+          "description": "KILL --optional--> KILLALL5"
+        },
+        {
+          "id": "c1354",
+          "description": "SU --optional--> FEATURE_SU_SYSLOG"
+        },
+        {
+          "id": "c498",
+          "description": "TAR --optional--> FEATURE_TAR_SELINUX"
+        },
+        {
+          "id": "c1012",
+          "description": "LS --optional--> FEATURE_LS_COLOR"
+        },
+        {
+          "id": "c1010",
+          "description": "LS --optional--> FEATURE_LS_RECURSIVE"
+        },
+        {
+          "id": "c38",
+          "description": "UNICODE_SUPPORT --optional--> FEATURE_CHECK_UNICODE_IN_ENV"
+        },
+        {
+          "id": "c1485",
+          "description": "LESS --mandatory--> FEATURE_LESS_MAXLINES"
+        },
+        {
+          "id": "c1496",
+          "description": "LESS --optional--> FEATURE_LESS_DASHCMD"
+        },
+        {
+          "id": "c1626",
+          "description": "XARGS --optional--> FEATURE_XARGS_SUPPORT_TERMOPT"
+        },
+        {
+          "id": "c752",
+          "description": "HDPARM --optional--> FEATURE_HDPARM_HDIO_SCAN_HWIF"
+        },
+        {
+          "id": "c1604",
+          "description": "IFCONFIG --optional--> FEATURE_IFCONFIG_SLIP"
+        },
+        {
+          "id": "c6627",
+          "description": "UNICODE_BIDI_SUPPORT requires UNICODE_SUPPORT"
+        },
+        {
+          "id": "c1898",
+          "description": "BUILD_LIBBUSYBOX excludes FEATURE_PREFER_APPLETS"
+        },
+        {
+          "id": "c53",
+          "description": "root --mandatory--> UDHCP_DEBUG"
+        },
+        {
+          "id": "c3309",
+          "description": "FEATURE_IFUPDOWN_IP requires IFUPDOWN"
+        },
+        {
+          "id": "c4764",
+          "description": "FEATURE_SH_IS_HUSH requires HUSH"
+        },
+        {
+          "id": "c666",
+          "description": "HUSH --optional--> HUSH_IF"
+        },
+        {
+          "id": "c1233",
+          "description": "root --mandatory--> INSTALL_APPLET_DONT_alt"
+        },
+        {
+          "id": "c251",
+          "description": "root --mandatory--> EXTRA_CFLAGS"
+        },
+        {
+          "id": "c508",
+          "description": "TAR --optional--> FEATURE_TAR_UNAME_GNAME"
+        },
+        {
+          "id": "c184",
+          "description": "SYSLOGD --optional--> FEATURE_SYSLOGD_DUP"
+        },
+        {
+          "id": "c916",
+          "description": "IFUPDOWN --optional--> FEATURE_IFUPDOWN_IPV4"
+        },
+        {
+          "id": "c806",
+          "description": "UDHCPC --optional--> FEATURE_UDHCPC_ARPING"
+        },
+        {
+          "id": "c1622",
+          "description": "XARGS --optional--> FEATURE_XARGS_SUPPORT_QUOTES"
+        },
+        {
+          "id": "c865",
+          "description": "root --mandatory--> FEATURE_BASH_IS_HUSH_alt"
+        },
+        {
+          "id": "c408",
+          "description": "EJECT --optional--> FEATURE_EJECT_SCSI"
+        },
+        {
+          "id": "c195",
+          "description": "SYSLOGD --mandatory--> FEATURE_SYSLOGD_READ_BUFFER_SIZE"
+        },
+        {
+          "id": "c226",
+          "description": "UNLZMA --optional--> LZMA"
+        },
+        {
+          "id": "c1432",
+          "description": "INETD --optional--> FEATURE_INETD_SUPPORT_BUILTIN_TIME"
+        },
+        {
+          "id": "c636",
+          "description": "UNXZ --optional--> XZ"
+        },
+        {
+          "id": "c1436",
+          "description": "INETD --optional--> FEATURE_INETD_SUPPORT_BUILTIN_DAYTIME"
+        },
+        {
+          "id": "c52",
+          "description": "DMESG --optional--> FEATURE_DMESG_PRETTY"
+        },
+        {
+          "id": "c1460",
+          "description": "VI --optional--> FEATURE_VI_8BIT"
+        },
+        {
+          "id": "c1172",
+          "description": "FIND --optional--> FEATURE_FIND_REGEX"
+        },
+        {
+          "id": "c502",
+          "description": "TAR --optional--> FEATURE_TAR_CREATE"
+        },
+        {
+          "id": "c848",
+          "description": "TRACEROUTE --optional--> FEATURE_TRACEROUTE_VERBOSE"
+        },
+        {
+          "id": "c922",
+          "description": "FEATURE_IFUPDOWN_IP --optional--> FEATURE_IFUPDOWN_IP_BUILTIN"
+        },
+        {
+          "id": "c6632",
+          "description": "UNICODE_BIDI_SUPPORT excludes UNICODE_USING_LOCALE"
+        }
+      ],
+      "ne_constraints": [],
+      "ne_clauses": [],
+      "bg_clauses": [
+        [
+          1
+        ]
+      ],
+      "redundant_constraints": [],
+      "redundant_ne_constraints": [],
+      "statistics": {
+        "n_bias": 6635,
+        "n_mss": null,
+        "n_kb": 113,
+        "n_ne": 0
+      },
+      "train_size": {
+        "positive": 513,
+        "negative": 57
+      },
+      "test_size": {
+        "positive": 256,
+        "negative": 28
+      },
+      "n_queries": 3443,
+      "convergence_reason": "timeout",
+      "consistent_with_root": true,
+      "quacq_variant": "v2y",
+      "first_collapse_kb": [
+        "c1256",
+        "c574",
+        "c1254",
+        "c258",
+        "c290",
+        "c586",
+        "c294",
+        "c292",
+        "c967",
+        "c969",
+        "c6008",
+        "c5601",
+        "c1186",
+        "c5603",
+        "c1014",
+        "c2362",
+        "c1690",
+        "c867"
+      ],
+      "first_collapse_n_queries": 618,
+      "fallback_clauses": [
+        [
+          -561,
+          574,
+          572
+        ],
+        [
+          -193,
+          574,
+          569,
+          571
+        ],
+        [
+          -694,
+          574,
+          572
+        ],
+        [
+          228,
+          508,
+          553,
+          -634
+        ],
+        [
+          -800,
+          138,
+          180
+        ],
+        [
+          642,
+          -306,
+          328
+        ]
+      ],
+      "quacq_diagnostics": {
+        "quacq_bandaid_drops": 0,
+        "quacq_findc_unconfirmed": 0,
+        "quacq_findc_pick_any": 13,
+        "quacq_findc_no_candidate": 6,
+        "quacq_findc_no_candidate_superset": 0,
+        "quacq_learned_additions": 113,
+        "quacq_findc_collapse": 6,
+        "quacq_findc_no_rejecting": 0,
+        "quacq_collapse_fallbacks": 6,
+        "quacq_findc_unresolved": 0,
+        "quacq_findc_inner_learned": 0,
+        "quacq_findc_inner_collapse": 0,
+        "quacq_empty_scope_appends": 0,
+        "quacq_prune_partial_pruned": 540,
+        "quacq_prune_complete_pruned": 4211,
+        "quacq_findc_depth_limit": 0,
+        "quacq_findc_max_depth": 1,
+        "quacq_learned_not_entailed": 0
+      },
+      "evaluation": null
+    },
+    {
+      "fold_index": 2,
+      "accuracy": 1.0,
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "specificity": 1.0,
+        "true_positives": 256,
+        "true_negatives": 28,
+        "false_positives": 0,
+        "false_negatives": 0
+      },
+      "performance": {
+        "runtime_ms": 21780229.52129197,
+        "consistency_checks": 3603,
+        "memory_peak_mb": 228.71027088165283,
+        "quacq_runtime_ms": 21779893.691541046,
+        "query_generation_runtime_ms": 2939260.3583775344,
+        "findscope_runtime_ms": 114309384.99528822,
+        "findc_runtime_ms": 461613.13303909265,
+        "dis_gen_runtime_ms": 617.566498927772,
+        "reduce_runtime_ms": 1226.3612920069136,
+        "solver_time_ms": 2569376.9209994217,
+        "is_consistent_calls": 4347332,
+        "is_consistent_test_cases_calls": 0,
+        "quacq_calls": 1,
+        "query_generation_calls": 317,
+        "query_generation_consistency_checks": 1066859,
+        "prune_calls": 1533,
+        "prune_is_consistent_calls": 3290270,
+        "findscope_calls": 4298,
+        "findc_calls": 132,
+        "findc_consistency_checks": 395,
+        "dis_gen_calls": 46,
+        "dis_gen_consistency_checks": 46,
+        "reduce_calls": 1,
+        "redundancy_consistency_checks": 120,
+        "profiler": {
+          "query_generation_consistency_checks": 1066859,
+          "solver_time": {
+            "count": 4357690,
+            "total": 2569.3769209994216,
+            "mean": 0.0005896190231520419,
+            "min": 1.499999999055035e-05,
+            "max": 0.004634000000805827,
+            "median": 0.0006040000007487833,
+            "stddev": 7.476921814956642e-05
+          },
+          "solver_time_accum": 2569.3769209994216,
+          "is_consistent_calls": 4347332,
+          "query_generation_runtime": {
+            "count": 317,
+            "total": 2939.2603583775344,
+            "mean": 9.272114695197269,
+            "min": 0.0022789170034229755,
+            "max": 170.74603695899714,
+            "median": 1.4625229579978622,
+            "stddev": 21.41997340664566
+          },
+          "query_generation_calls": 317,
+          "paper_consistency_checks": 3603,
+          "prune_is_consistent_calls": 3290270,
+          "quacq_prune_complete_pruned": 4235,
+          "prune_calls": 1533,
+          "findscope_calls": 4298,
+          "findscope_runtime": {
+            "count": 4298,
+            "total": 114309.38499528822,
+            "mean": 26.59594811430624,
+            "min": 5.292007699608803e-06,
+            "max": 306.8544260409544,
+            "median": 10.254247313016094,
+            "stddev": 38.65426204001199
+          },
+          "findc_consistency_checks": 395,
+          "findc_calls": 132,
+          "findc_runtime": {
+            "count": 132,
+            "total": 461.61313303909265,
+            "mean": 3.497069189690096,
+            "min": 0.01045329199405387,
+            "max": 72.3231548750191,
+            "median": 0.022550979512743652,
+            "stddev": 12.010022702950863
+          },
+          "quacq_learned_additions": 118,
+          "quacq_prune_partial_pruned": 558,
+          "dis_gen_consistency_checks": 46,
+          "dis_gen_calls": 46,
+          "dis_gen_runtime": {
+            "count": 46,
+            "total": 0.617566498927772,
+            "mean": 0.01342535867234287,
+            "min": 0.007101750001311302,
+            "max": 0.061635499994736165,
+            "median": 0.011381375486962497,
+            "stddev": 0.008933209546040707
+          },
+          "quacq_findc_max_depth": 2,
+          "quacq_findc_inner_learned": 2,
+          "quacq_findc_pick_any": 13,
+          "quacq_findc_collapse": 6,
+          "quacq_findc_no_candidate": 6,
+          "quacq_collapse_fallbacks": 6,
+          "redundancy_consistency_checks": 120,
+          "reduce_calls": 1,
+          "reduce_runtime": {
+            "count": 1,
+            "total": 1.2263612920069136,
+            "mean": 1.2263612920069136,
+            "min": 1.2263612920069136,
+            "max": 1.2263612920069136
+          },
+          "quacq_calls": 1,
+          "quacq_runtime": {
+            "count": 1,
+            "total": 21779.893691541045,
+            "mean": 21779.893691541045,
+            "min": 21779.893691541045,
+            "max": 21779.893691541045
+          },
+          "quacq_total_time": {
+            "count": 1,
+            "total": 21780.22952129197,
+            "mean": 21780.22952129197,
+            "min": 21780.22952129197,
+            "max": 21780.22952129197
+          }
+        }
+      },
+      "kb_constraints": [
+        {
+          "id": "c1256",
+          "description": "ASH --optional--> ASH_ALIAS"
+        },
+        {
+          "id": "c1260",
+          "description": "ASH --optional--> ASH_BASH_COMPAT"
+        },
+        {
+          "id": "c292",
+          "description": "DEVFSD --optional--> DEVFSD_VERBOSE"
+        },
+        {
+          "id": "c1030",
+          "description": "EXPR --optional--> EXPR_MATH_SUPPORT_64"
+        },
+        {
+          "id": "c969",
+          "description": "DMALLOC_alt --alternative--> ['NO_DEBUG_LIB', 'DMALLOC', 'EFENCE']"
+        },
+        {
+          "id": "c1254",
+          "description": "ASH --optional--> ASH_BUILTIN_PRINTF"
+        },
+        {
+          "id": "c294",
+          "description": "DEVFSD --optional--> DEVFSD_FG_NP"
+        },
+        {
+          "id": "c948",
+          "description": "AR --optional--> FEATURE_AR_CREATE"
+        },
+        {
+          "id": "c290",
+          "description": "DEVFSD --optional--> DEVFSD_MODLOAD"
+        },
+        {
+          "id": "c258",
+          "description": "ADDUSER --optional--> FEATURE_ADDUSER_LONG_OPTIONS"
+        },
+        {
+          "id": "c1690",
+          "description": "FEATURE_BASH_IS_ASH requires ASH"
+        },
+        {
+          "id": "c865",
+          "description": "root --mandatory--> FEATURE_BASH_IS_HUSH_alt"
+        },
+        {
+          "id": "c867",
+          "description": "FEATURE_BASH_IS_HUSH_alt --alternative--> ['FEATURE_BASH_IS_ASH', 'FEATURE_BASH_IS_HUSH', 'FEATURE_BASH_IS_NONE']"
+        },
+        {
+          "id": "c3717",
+          "description": "FEATURE_INSMOD_LOAD_MAP requires INSMOD"
+        },
+        {
+          "id": "c165",
+          "description": "root --mandatory--> FEATURE_SH_IS_HUSH_alt"
+        },
+        {
+          "id": "c167",
+          "description": "FEATURE_SH_IS_HUSH_alt --alternative--> ['FEATURE_SH_IS_ASH', 'FEATURE_SH_IS_HUSH', 'FEATURE_SH_IS_NONE']"
+        },
+        {
+          "id": "c5603",
+          "description": "INSMOD excludes MODPROBE_SMALL"
+        },
+        {
+          "id": "c1122",
+          "description": "MODPROBE_SMALL --optional--> INSMOD"
+        },
+        {
+          "id": "c6006",
+          "description": "MODPROBE requires MODPROBE_SMALL"
+        },
+        {
+          "id": "c6008",
+          "description": "MODPROBE excludes MODPROBE_SMALL"
+        },
+        {
+          "id": "c1108",
+          "description": "MODPROBE_SMALL --optional--> DEPMOD"
+        },
+        {
+          "id": "c2285",
+          "description": "DEPMOD excludes MODPROBE_SMALL"
+        },
+        {
+          "id": "c557",
+          "description": "FEATURE_KILL_REMOVED --mandatory--> FEATURE_KILL_DELAY"
+        },
+        {
+          "id": "c556",
+          "description": "FEATURE_USE_INITTAB --optional--> FEATURE_KILL_REMOVED"
+        },
+        {
+          "id": "c920",
+          "description": "FEATURE_IFUPDOWN_IP --optional--> FEATURE_IFUPDOWN_IFCONFIG_BUILTIN"
+        },
+        {
+          "id": "c3110",
+          "description": "FEATURE_IFUPDOWN_IFCONFIG_BUILTIN excludes FEATURE_IFUPDOWN_IP"
+        },
+        {
+          "id": "c4414",
+          "description": "FEATURE_PS_UNUSUAL_SYSTEMS requires FEATURE_PS_TIME"
+        },
+        {
+          "id": "c132",
+          "description": "TR --optional--> FEATURE_TR_CLASSES"
+        },
+        {
+          "id": "c1270",
+          "description": "ASH --optional--> ASH_OPTIMIZE_FOR_SIZE"
+        },
+        {
+          "id": "c261",
+          "description": "ADDUSER --mandatory--> FIRST_SYSTEM_ID"
+        },
+        {
+          "id": "c5885",
+          "description": "LSMOD excludes MODPROBE_SMALL"
+        },
+        {
+          "id": "c6260",
+          "description": "PIE excludes STATIC"
+        },
+        {
+          "id": "c2362",
+          "description": "FEATURE_INSMOD_KSYMOOPS_SYMBOLS requires FEATURE_2_4_MODULES"
+        },
+        {
+          "id": "c923",
+          "description": "IFUPDOWN --mandatory--> IFUPDOWN_IFSTATE_PATH"
+        },
+        {
+          "id": "c918",
+          "description": "IFUPDOWN --optional--> FEATURE_IFUPDOWN_IP"
+        },
+        {
+          "id": "c3012",
+          "description": "FEATURE_FIND_CONTEXT requires FIND"
+        },
+        {
+          "id": "c1116",
+          "description": "MODPROBE_SMALL --optional--> RMMOD"
+        },
+        {
+          "id": "c809",
+          "description": "FEATURE_BUFFERS_GO_IN_BSS_alt --alternative--> ['FEATURE_BUFFERS_USE_MALLOC', 'FEATURE_BUFFERS_GO_ON_STACK', 'FEATURE_BUFFERS_GO_IN_BSS']"
+        },
+        {
+          "id": "c807",
+          "description": "root --mandatory--> FEATURE_BUFFERS_GO_IN_BSS_alt"
+        },
+        {
+          "id": "c1394",
+          "description": "USE_BB_CRYPT --optional--> USE_BB_CRYPT_SHA"
+        },
+        {
+          "id": "c2365",
+          "description": "FEATURE_INSMOD_LOADINKMEM requires FEATURE_2_4_MODULES"
+        },
+        {
+          "id": "c1235",
+          "description": "INSTALL_APPLET_DONT_alt --alternative--> ['INSTALL_APPLET_SYMLINKS', 'INSTALL_APPLET_HARDLINKS', 'INSTALL_APPLET_SCRIPT_WRAPPERS', 'INSTALL_APPLET_DONT']"
+        },
+        {
+          "id": "c483",
+          "description": "FEATURE_EDITING --mandatory--> FEATURE_EDITING_HISTORY"
+        },
+        {
+          "id": "c908",
+          "description": "RESIZE --optional--> FEATURE_RESIZE_PRINT"
+        },
+        {
+          "id": "c1616",
+          "description": "DOS2UNIX --optional--> UNIX2DOS"
+        },
+        {
+          "id": "c76",
+          "description": "CHAT --optional--> FEATURE_CHAT_NOFAIL"
+        },
+        {
+          "id": "c1132",
+          "description": "LOGIN --optional--> FEATURE_SECURETTY"
+        },
+        {
+          "id": "c5883",
+          "description": "LSMOD requires MODPROBE_SMALL"
+        },
+        {
+          "id": "c6258",
+          "description": "PIE requires STATIC"
+        },
+        {
+          "id": "c6083",
+          "description": "MODPROBE_SMALL excludes RMMOD"
+        },
+        {
+          "id": "c5875",
+          "description": "UNICODE_USING_LOCALE requires LOCALE_SUPPORT"
+        },
+        {
+          "id": "c922",
+          "description": "FEATURE_IFUPDOWN_IP --optional--> FEATURE_IFUPDOWN_IP_BUILTIN"
+        },
+        {
+          "id": "c101",
+          "description": "SV --mandatory--> SV_DEFAULT_SERVICE_DIR"
+        },
+        {
+          "id": "c2374",
+          "description": "FEATURE_INSMOD_VERSION_CHECKING requires FEATURE_2_4_MODULES"
+        },
+        {
+          "id": "c452",
+          "description": "FEATURE_INSTALLER --optional--> INSTALL_NO_USR"
+        },
+        {
+          "id": "c2606",
+          "description": "FEATURE_BASH_IS_ASH excludes NOMMU"
+        },
+        {
+          "id": "c502",
+          "description": "TAR --optional--> FEATURE_TAR_CREATE"
+        },
+        {
+          "id": "c1898",
+          "description": "BUILD_LIBBUSYBOX excludes FEATURE_PREFER_APPLETS"
+        },
+        {
+          "id": "c1562",
+          "description": "RMDIR --optional--> FEATURE_RMDIR_LONG_OPTIONS"
+        },
+        {
+          "id": "c1640",
+          "description": "PS --optional--> FEATURE_PS_ADDITIONAL_COLUMNS"
+        },
+        {
+          "id": "c1088",
+          "description": "HEXDUMP --optional--> FEATURE_HEXDUMP_REVERSE"
+        },
+        {
+          "id": "c1196",
+          "description": "FIND --optional--> FEATURE_FIND_GROUP"
+        },
+        {
+          "id": "c2145",
+          "description": "CHCON requires SELINUX"
+        },
+        {
+          "id": "c16",
+          "description": "SWAPONOFF --optional--> FEATURE_SWAPON_PRI"
+        },
+        {
+          "id": "c318",
+          "description": "MDEV --optional--> FEATURE_MDEV_LOAD_FIRMWARE"
+        },
+        {
+          "id": "c1233",
+          "description": "root --mandatory--> INSTALL_APPLET_DONT_alt"
+        },
+        {
+          "id": "c4312",
+          "description": "FEATURE_SH_STANDALONE requires FEATURE_PREFER_APPLETS"
+        },
+        {
+          "id": "c1582",
+          "description": "NC --optional--> NC_EXTRA"
+        },
+        {
+          "id": "c1308",
+          "description": "FEATURE_TOP_CPU_USAGE_PERCENTAGE --optional--> FEATURE_TOP_CPU_GLOBAL_PERCENTS"
+        },
+        {
+          "id": "c928",
+          "description": "IFUPDOWN --optional--> FEATURE_IFUPDOWN_IPV6"
+        },
+        {
+          "id": "c1304",
+          "description": "TOP --optional--> FEATURE_TOP_CPU_USAGE_PERCENTAGE"
+        },
+        {
+          "id": "c1314",
+          "description": "TOP --optional--> FEATURE_TOP_SMP_PROCESS"
+        },
+        {
+          "id": "c284",
+          "description": "MOUNT --optional--> FEATURE_MOUNT_CIFS"
+        },
+        {
+          "id": "c5970",
+          "description": "MATCHPATHCON requires SELINUX"
+        },
+        {
+          "id": "c6327",
+          "description": "RESTORECON requires SELINUX"
+        },
+        {
+          "id": "c260",
+          "description": "ADDUSER --optional--> FEATURE_CHECK_NAMES"
+        },
+        {
+          "id": "c534",
+          "description": "GREP --optional--> FEATURE_GREP_CONTEXT"
+        },
+        {
+          "id": "c1142",
+          "description": "FDISK --optional--> FEATURE_FDISK_WRITABLE"
+        },
+        {
+          "id": "c504",
+          "description": "TAR --optional--> FEATURE_TAR_OLDGNU_COMPATIBILITY"
+        },
+        {
+          "id": "c246",
+          "description": "SORT --optional--> FEATURE_SORT_BIG"
+        },
+        {
+          "id": "c848",
+          "description": "TRACEROUTE --optional--> FEATURE_TRACEROUTE_VERBOSE"
+        },
+        {
+          "id": "c1434",
+          "description": "INETD --optional--> FEATURE_INETD_SUPPORT_BUILTIN_CHARGEN"
+        },
+        {
+          "id": "c5295",
+          "description": "GETENFORCE requires SELINUX"
+        },
+        {
+          "id": "c1521",
+          "description": "UDHCPD --mandatory--> DHCPD_LEASES_FILE"
+        },
+        {
+          "id": "c897",
+          "description": "SETFONT --mandatory--> DEFAULT_SETFONT_DIR"
+        },
+        {
+          "id": "c2960",
+          "description": "FEATURE_CHECK_UNICODE_IN_ENV excludes UNICODE_USING_LOCALE"
+        },
+        {
+          "id": "c6632",
+          "description": "UNICODE_BIDI_SUPPORT excludes UNICODE_USING_LOCALE"
+        },
+        {
+          "id": "c798",
+          "description": "GETOPT --optional--> FEATURE_GETOPT_LONG"
+        },
+        {
+          "id": "c498",
+          "description": "TAR --optional--> FEATURE_TAR_SELINUX"
+        },
+        {
+          "id": "c1306",
+          "description": "FEATURE_TOP_CPU_USAGE_PERCENTAGE --optional--> FEATURE_TOP_DECIMALS"
+        },
+        {
+          "id": "c1638",
+          "description": "PS --optional--> FEATURE_PS_TIME"
+        },
+        {
+          "id": "c828",
+          "description": "RUN_PARTS --optional--> FEATURE_RUN_PARTS_LONG_OPTIONS"
+        },
+        {
+          "id": "c756",
+          "description": "HDPARM --optional--> FEATURE_HDPARM_HDIO_UNREGISTER_HWIF"
+        },
+        {
+          "id": "c390",
+          "description": "HALT --optional--> FEATURE_CALL_TELINIT"
+        },
+        {
+          "id": "c1310",
+          "description": "FEATURE_TOP_CPU_GLOBAL_PERCENTS --optional--> FEATURE_TOP_SMP_CPU"
+        },
+        {
+          "id": "c2000",
+          "description": "BUILD_LIBBUSYBOX excludes STATIC"
+        },
+        {
+          "id": "c35",
+          "description": "UNICODE_SUPPORT --mandatory--> LAST_SUPPORTED_WCHAR"
+        },
+        {
+          "id": "c21",
+          "description": "UNICODE_SUPPORT --mandatory--> SUBST_WCHAR"
+        },
+        {
+          "id": "c24",
+          "description": "UNICODE_SUPPORT --optional--> UNICODE_WIDE_WCHARS"
+        },
+        {
+          "id": "c276",
+          "description": "MOUNT --optional--> FEATURE_MOUNT_FLAGS"
+        },
+        {
+          "id": "c38",
+          "description": "UNICODE_SUPPORT --optional--> FEATURE_CHECK_UNICODE_IN_ENV"
+        },
+        {
+          "id": "c1190",
+          "description": "FIND --optional--> FEATURE_FIND_MMIN"
+        },
+        {
+          "id": "c4694",
+          "description": "FEATURE_SH_IS_ASH excludes NOMMU"
+        },
+        {
+          "id": "c2724",
+          "description": "FEATURE_BASH_IS_HUSH requires HUSH"
+        },
+        {
+          "id": "c666",
+          "description": "HUSH --optional--> HUSH_IF"
+        },
+        {
+          "id": "c1049",
+          "description": "MAKEMIME --mandatory--> FEATURE_MIME_CHARSET"
+        },
+        {
+          "id": "c1198",
+          "description": "FIND --optional--> FEATURE_FIND_TYPE"
+        },
+        {
+          "id": "c480",
+          "description": "FEATURE_EDITING --optional--> FEATURE_TAB_COMPLETION"
+        },
+        {
+          "id": "c200",
+          "description": "IPCALC --optional--> FEATURE_IPCALC_LONG_OPTIONS"
+        },
+        {
+          "id": "c4309",
+          "description": "FEATURE_SH_NOFORK requires FEATURE_PREFER_APPLETS"
+        },
+        {
+          "id": "c6634",
+          "description": "UNICODE_USING_LOCALE requires UNICODE_SUPPORT"
+        },
+        {
+          "id": "c426",
+          "description": "FEATURE_HTTPD_BASIC_AUTH --optional--> FEATURE_HTTPD_AUTH_MD5"
+        },
+        {
+          "id": "c5112",
+          "description": "FEATURE_TAR_SELINUX requires SELINUX"
+        },
+        {
+          "id": "c182",
+          "description": "SYSLOGD --optional--> FEATURE_ROTATE_LOGFILE"
+        },
+        {
+          "id": "c30",
+          "description": "UNICODE_SUPPORT --optional--> UNICODE_BIDI_SUPPORT"
+        },
+        {
+          "id": "c339",
+          "description": "CROND --mandatory--> FEATURE_CROND_DIR"
+        },
+        {
+          "id": "c1268",
+          "description": "ASH --optional--> ASH_GETOPTS"
+        },
+        {
+          "id": "c4",
+          "description": "FEATURE_MOUNT_LOOP --optional--> FEATURE_MOUNT_LOOP_CREATE"
+        },
+        {
+          "id": "c966",
+          "description": "RUNCON --optional--> FEATURE_RUNCON_LONG_OPTIONS"
+        }
+      ],
+      "ne_constraints": [],
+      "ne_clauses": [],
+      "bg_clauses": [
+        [
+          1
+        ]
+      ],
+      "redundant_constraints": [],
+      "redundant_ne_constraints": [],
+      "statistics": {
+        "n_bias": 6635,
+        "n_mss": null,
+        "n_kb": 119,
+        "n_ne": 0
+      },
+      "train_size": {
+        "positive": 513,
+        "negative": 57
+      },
+      "test_size": {
+        "positive": 256,
+        "negative": 28
+      },
+      "n_queries": 3603,
+      "convergence_reason": "timeout",
+      "consistent_with_root": true,
+      "quacq_variant": "v2y",
+      "first_collapse_kb": [
+        "c1256",
+        "c1260",
+        "c292",
+        "c1030",
+        "c969",
+        "c1254",
+        "c294",
+        "c948",
+        "c290",
+        "c258",
+        "c1690",
+        "c865",
+        "c867",
+        "c3717",
+        "c165",
+        "c167",
+        "c5603",
+        "c1122",
+        "c6006",
+        "c6008",
+        "c1108",
+        "c2285",
+        "c557",
+        "c556",
+        "c920",
+        "c3110",
+        "c4414",
+        "c132",
+        "c1270",
+        "c261",
+        "c5885",
+        "c6260",
+        "c2362",
+        "c923"
+      ],
+      "first_collapse_n_queries": 1011,
+      "fallback_clauses": [
+        [
+          228,
+          508,
+          553,
+          -634
+        ],
+        [
+          -561,
+          574,
+          572
+        ],
+        [
+          -193,
+          574,
+          569,
+          571
+        ],
+        [
+          -449,
+          574,
+          572
+        ],
+        [
+          -800,
+          138,
+          180
+        ],
+        [
+          -681,
+          574,
+          566
+        ]
+      ],
+      "quacq_diagnostics": {
+        "quacq_bandaid_drops": 0,
+        "quacq_findc_unconfirmed": 0,
+        "quacq_findc_pick_any": 13,
+        "quacq_findc_no_candidate": 6,
+        "quacq_findc_no_candidate_superset": 0,
+        "quacq_learned_additions": 118,
+        "quacq_findc_collapse": 6,
+        "quacq_findc_no_rejecting": 0,
+        "quacq_collapse_fallbacks": 6,
+        "quacq_findc_unresolved": 0,
+        "quacq_findc_inner_learned": 2,
+        "quacq_findc_inner_collapse": 0,
+        "quacq_empty_scope_appends": 0,
+        "quacq_prune_partial_pruned": 558,
+        "quacq_prune_complete_pruned": 4235,
+        "quacq_findc_depth_limit": 0,
+        "quacq_findc_max_depth": 2,
+        "quacq_learned_not_entailed": 0
+      },
+      "evaluation": null
+    }
+  ],
+  "performance": {
+    "n_runs": 3,
+    "runtime": {
+      "mean_ms": 21701601.69484765,
+      "std_ms": 79188.69677256055,
+      "min_ms": 21621863.79891698,
+      "max_ms": 21780229.52129197
+    },
+    "consistency_checks": {
+      "mean": 3514.6666666666665,
+      "std": 81.29165598838132,
+      "min": 3443,
+      "max": 3603
+    },
+    "memory": {
+      "mean_mb": 226.8697633743286,
+      "max_mb": 228.71027088165283
+    },
+    "quacq_runtime": {
+      "mean_ms": 21701219.331472024,
+      "std_ms": 79152.35119578318,
+      "min_ms": 21621597.495542023,
+      "max_ms": 21779893.691541046
+    },
+    "query_gen_runtime": {
+      "mean_ms": 2999633.9169790735,
+      "std_ms": 52670.71186592653,
+      "min_ms": 2939260.3583775344,
+      "max_ms": 3036183.0036288593
+    },
+    "findscope_runtime": {
+      "mean_ms": 113545030.95923235,
+      "std_ms": 672039.3741862498,
+      "min_ms": 113046840.57503282,
+      "max_ms": 114309384.99528822
+    },
+    "findc_runtime": {
+      "mean_ms": 338087.57320593577,
+      "std_ms": 107963.4341721983,
+      "min_ms": 261758.38778959587,
+      "max_ms": 461613.13303909265
+    },
+    "dis_gen_runtime": {
+      "mean_ms": 503.1697496306151,
+      "std_ms": 101.76201325531216,
+      "min_ms": 422.72174800746143,
+      "max_ms": 617.566498927772
+    },
+    "reduce_runtime": {
+      "mean_ms": 1191.0520973421324,
+      "std_ms": 31.61226662031043,
+      "min_ms": 1165.3799579944462,
+      "max_ms": 1226.3612920069136
+    },
+    "solver_time": {
+      "mean_ms": 2582855.310999458,
+      "std_ms": 41422.771971954535,
+      "min_ms": 2549850.376997878,
+      "max_ms": 2629338.6350010755
+    },
+    "is_consistent_calls": {
+      "mean": 4345379.333333333,
+      "std": 4726.846341201852,
+      "min": 4339989,
+      "max": 4348817
+    },
+    "is_consistent_test_cases_calls": {
+      "mean": 0,
+      "std": 0.0,
+      "min": 0,
+      "max": 0
+    },
+    "quacq_calls": {
+      "mean": 1,
+      "std": 0.0,
+      "min": 1,
+      "max": 1
+    },
+    "query_gen_calls": {
+      "mean": 314,
+      "std": 6.082762530298219,
+      "min": 307,
+      "max": 318
+    },
+    "query_gen_checks": {
+      "mean": 1074772,
+      "std": 6882.632999078187,
+      "min": 1066859,
+      "max": 1079368
+    },
+    "prune_calls": {
+      "mean": 1496.6666666666667,
+      "std": 31.65964834506747,
+      "min": 1475,
+      "max": 1533
+    },
+    "prune_ic_calls": {
+      "mean": 3279950.3333333335,
+      "std": 9450.822309901574,
+      "min": 3271717,
+      "max": 3290270
+    },
+    "findscope_calls": {
+      "mean": 4187,
+      "std": 109.05503197927182,
+      "min": 4080,
+      "max": 4298
+    },
+    "findc_calls": {
+      "mean": 126.66666666666667,
+      "std": 5.033222956847166,
+      "min": 122,
+      "max": 132
+    },
+    "findc_checks": {
+      "mean": 364.6666666666667,
+      "std": 27.061657993059725,
+      "min": 343,
+      "max": 395
+    },
+    "dis_gen_calls": {
+      "mean": 41,
+      "std": 5.0,
+      "min": 36,
+      "max": 46
+    },
+    "dis_gen_checks": {
+      "mean": 41,
+      "std": 5.0,
+      "min": 36,
+      "max": 46
+    },
+    "reduce_calls": {
+      "mean": 1,
+      "std": 0.0,
+      "min": 1,
+      "max": 1
+    },
+    "redundancy_consistency_checks": {
+      "mean": 116.33333333333333,
+      "std": 3.511884584284246,
+      "min": 113,
+      "max": 120
+    }
+  },
+  "summary": null
+}
