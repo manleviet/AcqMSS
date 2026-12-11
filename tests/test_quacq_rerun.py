@@ -12,7 +12,7 @@ from apps.sosym_r2 import quacq_sweep
 from apps.sosym_r2.interactive_units import BY_LABEL, KBS, Cell, cells
 from apps.sosym_r2.quacq_soundness import DELIVERED, SNAPSHOT, check_fold, target_of
 from apps.sosym_r2.quacq_sweep import EXIT_FAILED, EXIT_FLAG, EXIT_WINDOW, Stop, Sweep, flags
-from apps.sosym_r2.quacq_unit_table import delivered_row, snapshot_row
+from apps.sosym_r2.quacq_unit_table import delivered_row, fold_windows, snapshot_row
 from conacq.examples import ExampleIO
 from tests.resource_paths import BIAS_PATH, DATA_DIR, EXAMPLES_RS_1N_PATH, REPO_ROOT
 
@@ -271,10 +271,39 @@ def test_the_snapshot_row_scores_the_snapshot(fold):
     fold['fold_index'] = 0          # the only rs_1n test set of REAL-FM-7 with a negative example
     fold['first_collapse_n_queries'] = 40
     fold['first_collapse_kb'] = [c['id'] for c in fold['kb_constraints']]
-    full = snapshot_row(CELL, fold)
+    full = snapshot_row(CELL, fold, 'home')
     assert (full['theory'], full['queries'], full['sem_F1']) == (SNAPSHOT, 40, 1.0)
+    assert full['window'] == 'home'
     assert full['accuracy'] == 1.0
     fold['first_collapse_kb'] = []
     empty = snapshot_row(CELL, fold)
     assert empty['n_kb'] == 0
     assert empty['sem_R'] < 1.0 and empty['accuracy'] < 1.0
+
+
+def _write_jsonl(path, records):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(''.join(json.dumps(r) + '\n' for r in records))
+
+
+def test_a_fold_takes_the_window_of_the_launch_it_started_in(tmp_path):
+    _write_jsonl(tmp_path / 'logs' / 'windows.jsonl', [
+        {'sweep_pgid': 1, 'window': 'home', 'launched': '2026-12-10T20:11:29+01:00',
+         'until': '2026-12-11T08:00'},
+        {'sweep_pgid': 2, 'window': 'office', 'launched': '2026-12-11T08:31:00+01:00',
+         'until': '2026-12-11T16:30:00+01:00'}])
+    _write_jsonl(tmp_path / 'runs.jsonl', [
+        {'cell': 'a', 'fold': 0, 'start': '2026-12-10T14:08:37+01:00'},   # before the log began
+        {'cell': 'a', 'fold': 1, 'start': '2026-12-10T20:11:29+01:00'},
+        {'cell': 'a', 'fold': 2, 'start': '2026-12-11T02:12:11+01:00'},
+        {'cell': 'a', 'fold': 2, 'start': '2026-12-11T08:31:05+01:00'},   # re-run: the last one counts
+        {'cell': 'b', 'fold': 0, 'start': '2026-12-10T21:00:00+01:00'},
+        {'cell': 'b', 'fold': 0, 'start': '2026-12-11T17:00:00+01:00'}])  # re-run outside every launch
+    assert fold_windows(tmp_path) == {('a', 1): 'home', ('a', 2): 'office'}
+
+
+def test_without_a_window_log_no_fold_has_a_window(tmp_path, fold):
+    _write_jsonl(tmp_path / 'runs.jsonl', [{'cell': 'a', 'fold': 0, 'start': '2026-12-10T20:11:29+01:00'}])
+    assert fold_windows(tmp_path) == {}
+    assert delivered_row(CELL, fold)['window'] is None
+    assert delivered_row(CELL, fold, 'office')['window'] == 'office'

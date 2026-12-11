@@ -7,16 +7,22 @@ theory. Quality columns are empty until run_compare has scored the fold's CV fil
 ``cut_off`` marks a fold that the query cap or the timeout ended. ``test_neg`` is the number of
 negative examples in the fold's test set: where it is 0, accuracy is not interpretable.
 
+``window`` (home or office) is the machine window the fold's last run started in: the sweep
+launch logged in ``logs/windows.jsonl`` that was open at the fold's start time in ``runs.jsonl``.
+Folds that started before that log began have none.
+
     PYTHONPATH=. python -m apps.sosym_r2.quacq_unit_table [--markdown]   # also print it
 """
 from __future__ import annotations
 
 import argparse
 import csv
+import json
 import logging
+from datetime import datetime
 from functools import lru_cache
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 from apps.run_compare import compare_entry, theory_is_usable
 from apps.sosym_r2.interactive_units import ROOT, Cell, finished_folds
@@ -28,11 +34,35 @@ from conacq.eval.kb_comparator import ComparationStrategy, KBComparator
 from conacq.examples import ExampleIO
 from conacq.oracle.ground_truth import GroundTruthData
 
-COLUMNS = ('KB', 'strategy', 'fold', 'mode', 'variant', 'theory', 'queries', 'stop', 'cut_off',
+COLUMNS = ('KB', 'strategy', 'fold', 'mode', 'variant', 'window', 'theory', 'queries', 'stop', 'cut_off',
            'collapses', 'depth_limit_hits', 'max_depth', 'learned_not_entailed', 'n_kb', 'n_fallback_clauses',
            'usable', 'test_neg', 'accuracy', 'sem_P', 'sem_R', 'sem_F1', 'exact_equiv', 'runtime_s')
 
 CUT_OFF = {'max_queries': 'cap', 'timeout': 'timeout'}
+WINDOWS_LOG = Path('logs') / 'windows.jsonl'
+
+
+def _records(path: Path) -> List[dict]:
+    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()] \
+        if path.exists() else []
+
+
+def _time(text: str) -> datetime:
+    return datetime.fromisoformat(text).astimezone()       # no offset means local time
+
+
+def fold_windows(root: Path = ROOT) -> Dict[Tuple[str, int], str]:
+    """(cell id, fold) -> window of the launch that was open when the fold's last run started."""
+    launches = [(_time(w['launched']), _time(w['until']), w['window'])
+                for w in _records(root / WINDOWS_LOG)]
+    windows: Dict[Tuple[str, int], str] = {}
+    for run in _records(root / 'runs.jsonl'):
+        key, start = (run['cell'], run['fold']), _time(run['start'])
+        windows.pop(key, None)
+        for launched, until, window in launches:
+            if launched <= start < until:
+                windows[key] = window
+    return windows
 
 
 @lru_cache(maxsize=1)
@@ -46,11 +76,11 @@ def _semantic(evaluation: Optional[dict]) -> Dict[str, Any]:
     return {'sem_P': m.get('precision'), 'sem_R': m.get('recall'), 'sem_F1': m.get('f1_score')}
 
 
-def delivered_row(cell: Cell, fold: dict) -> Dict[str, Any]:
+def delivered_row(cell: Cell, fold: dict, window: Optional[str] = None) -> Dict[str, Any]:
     d = fold['quacq_diagnostics']
     return {
         'KB': cell.kb.label, 'strategy': cell.strategy, 'fold': fold['fold_index'],
-        'mode': cell.mode, 'variant': fold['quacq_variant'], 'theory': DELIVERED,
+        'mode': cell.mode, 'variant': fold['quacq_variant'], 'window': window, 'theory': DELIVERED,
         'queries': fold['n_queries'], 'stop': fold['convergence_reason'],
         'cut_off': CUT_OFF.get(fold['convergence_reason']),
         'collapses': d['quacq_collapse_fallbacks'],
@@ -65,7 +95,7 @@ def delivered_row(cell: Cell, fold: dict) -> Dict[str, Any]:
     }
 
 
-def snapshot_row(cell: Cell, fold: dict) -> Optional[Dict[str, Any]]:
+def snapshot_row(cell: Cell, fold: dict, window: Optional[str] = None) -> Optional[Dict[str, Any]]:
     """The first-collapse snapshot's row; None for a fold that did not collapse."""
     ids = fold['first_collapse_kb']
     if ids is None:
@@ -84,7 +114,7 @@ def snapshot_row(cell: Cell, fold: dict) -> Optional[Dict[str, Any]]:
         accuracy = calculator.calculate(test_pos, test_neg).metrics.accuracy
     return {
         'KB': cell.kb.label, 'strategy': cell.strategy, 'fold': fold['fold_index'],
-        'mode': cell.mode, 'variant': fold['quacq_variant'], 'theory': SNAPSHOT,
+        'mode': cell.mode, 'variant': fold['quacq_variant'], 'window': window, 'theory': SNAPSHOT,
         'queries': fold['first_collapse_n_queries'], 'n_kb': len(ids), 'n_fallback_clauses': 0,
         'usable': usable, 'test_neg': len(test_neg), 'accuracy': accuracy,
         **_semantic(compare_entry(entry, comparator, bias, [ComparationStrategy.SEMANTIC])
@@ -93,10 +123,11 @@ def snapshot_row(cell: Cell, fold: dict) -> Optional[Dict[str, Any]]:
 
 
 def unit_rows(root: Path = ROOT) -> List[Dict[str, Any]]:
-    rows = []
+    rows, windows = [], fold_windows(root)
     for cell, fold in finished_folds(root):
-        rows.append(delivered_row(cell, fold))
-        snapshot = snapshot_row(cell, fold)
+        window = windows.get((cell.id, fold['fold_index']))
+        rows.append(delivered_row(cell, fold, window))
+        snapshot = snapshot_row(cell, fold, window)
         if snapshot is not None:
             rows.append(snapshot)
     return rows
