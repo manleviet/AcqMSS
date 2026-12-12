@@ -1,0 +1,104 @@
+"""Static, read-only check of c449 on KB5: target, bias, fold result. No SAT solver.
+Entailment is shown only by syntax (a construct made of target clauses) or by unit
+propagation on the target (a conflict is a proof; no conflict decides nothing)."""
+import json, logging
+from pathlib import Path
+from conacq.oracle.ground_truth import GroundTruthData
+logging.disable(logging.WARNING)
+
+truth = GroundTruthData.from_uvl(Path('data/fms/busybox-1.18.0.uvl'))
+bias = json.loads(Path('data/bias/busybox-1.18.0-bias.json').read_text())
+ids = {f['name']: f['id'] for f in bias['features']}
+assert ids == truth.feature_map
+name = {i: f for f, i in ids.items()}
+root = truth.feature_map[truth.root_feature]
+show = lambda c: ' | '.join(('' if x > 0 else '!') + name[abs(x)] for x in sorted(c, key=lambda x: (x > 0, abs(x))))
+target = [list(c) for c in truth.clauses] + [[root]]
+tset = {frozenset(c) for c in target}
+
+def up_entails(clause):
+    """Unit propagation of target ∧ ¬clause; True if it reaches a conflict."""
+    val = {-l: True for l in clause}                 # literal -> true
+    assign = {abs(l): (-l > 0) for l in clause}
+    changed = True
+    while changed:
+        changed = False
+        for c in target:
+            free, sat = [], False
+            for l in c:
+                v = assign.get(abs(l))
+                if v is None: free.append(l)
+                elif v == (l > 0): sat = True; break
+            if sat: continue
+            if not free: return True
+            if len(free) == 1:
+                assign[abs(free[0])] = free[0] > 0; changed = True
+    return False
+
+def status(con):
+    cl = [frozenset(c) for c in con['clauses']]
+    if all(c in tset for c in cl): return 'entailed (only target clauses)'
+    if all(up_entails(list(c)) for c in cl): return 'entailed (unit propagation)'
+    bad = [c for c in cl if not up_entails(list(c))]
+    return 'not shown entailed; clause(s) unit propagation leaves open: ' + '; '.join(show(c) for c in bad)
+
+K = frozenset([-ids['INSTALL_APPLET_DONT'], ids['FEATURE_INSTALLER'], ids['FEATURE_PREFER_APPLETS'], ids['FEATURE_SH_STANDALONE']])
+print('K in target:', K in tset, '|', show(K))
+cons = {c['id']: c for c in bias['constraints']}
+c449 = next(c for c in bias['constraints'] if c['description'] == 'root --mandatory--> FEATURE_INSTALLER')
+print('c449 id', c449['id'], 'clauses:', [show(c) for c in c449['clauses']])
+for c in c449['clauses']:
+    red = frozenset(c) - {-root}
+    print('  clause', show(c), '-> with root:', show(red), '| subset of K:', red <= K, '| entailed by UP:', up_entails(list(c)))
+
+print('\nTarget clauses on FEATURE_INSTALLER:')
+for c in target:
+    if ids['FEATURE_INSTALLER'] in map(abs, c): print('  ', show(c))
+
+print('\nBias constructs that reject the assignment violating K (a clause within K, root aside):')
+rej = []
+for con in bias['constraints']:
+    if any(frozenset(c) - {-root} <= K for c in con['clauses']):
+        rej.append(con)
+d = json.load(open('data/results_sosym_r2/interactive/v2y/busybox-1.18.0_2cov_cv_incremental_example_first.json'))
+learned = [{c['id'] for c in f['kb_constraints']} for f in d['folds']]
+for con in rej:
+    cid = con['id'] if isinstance(con['id'], str) else f"c{con['id']}"
+    print(f"  {cid:6} {con['description']:60} learned in folds {[i for i,s in enumerate(learned) if cid in s]} | {status(con)}")
+
+# Witnesses of non-entailment: a full configuration that satisfies every target clause and
+# falsifies the clause. Only clause evaluation, no search.
+print('\nWitnesses from the KB5 example files (full configurations that satisfy the target):')
+configs = []
+for f in sorted(Path('data/examples').glob('busybox-1.18.0_*.json')):
+    ex = json.loads(f.read_text())
+    for e in ex['positive']:
+        a = {ids[k]: bool(v) for k, v in e['assignments'].items() if k in ids}
+        if len(a) == len(ids) and all(any(a[abs(l)] == (l > 0) for l in c) for c in target):
+            configs.append((f.name, a))
+print('  valid full configurations found:', len(configs))
+for con in rej:
+    for c in con['clauses']:
+        if frozenset(c) in tset or up_entails(list(c)): continue
+        w = next(((n, a) for n, a in configs if not any(a[abs(l)] == (l > 0) for l in c)), None)
+        print(f"  {con['description']:55} clause {show(c):45} witness: {w[0] if w else 'none in the files'}")
+
+# Which training negatives of fold 0 (2cov) violate K, or the other clause c449 can explain?
+X = frozenset([-ids['INSTALL_NO_USR'], ids['FEATURE_INSTALLER']])
+ex = json.loads(Path('data/examples/busybox-1.18.0_2cov.json').read_text())
+folds = json.loads(Path('data/folds/busybox-1.18.0_2cov_folds.json').read_text())
+print('\n2cov fold 0 negatives: n_neg folds', [len(x) for x in folds['negative_folds']])
+neg = ex['negative']
+for k, part in enumerate(folds['negative_folds']):
+    role = 'test of fold 0' if k == 0 else 'train of fold 0'
+    for i in part:
+        a = {ids[n]: bool(v) for n, v in neg[i]['assignments'].items() if n in ids}
+        viol = [c for c in tset if all(abs(l) in a for l in c) and not any(a[abs(l)] == (l > 0) for l in c)]
+        hit = [show(c) for c in viol if c in (K, X)]
+        print(f"  {neg[i]['id']:6} ({role}) violates {len(viol)} target clause(s); K or X among them: {hit or 'no'}; FI={a.get(ids['FEATURE_INSTALLER'])} IAD={a.get(ids['INSTALL_APPLET_DONT'])}")
+
+print('\nBias constructs that reject the assignment violating X =', show(X))
+for con in bias['constraints']:
+    if any(frozenset(c) - {-root} <= X for c in con['clauses']):
+        cid = con['id']
+        print(f"  {cid:6} {con['description']:55} learned in folds {[i for i,s in enumerate(learned) if cid in s]} | {status(con)}")
