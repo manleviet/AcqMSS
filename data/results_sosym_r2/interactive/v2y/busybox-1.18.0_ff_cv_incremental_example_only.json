@@ -1,0 +1,733 @@
+{
+  "n_folds": 3,
+  "fold_accuracies": [
+    0.9925373134328358,
+    1.0,
+    0.9774436090225563
+  ],
+  "mean_accuracy": 0.9899936408184641,
+  "std_accuracy": 0.011491318299423008,
+  "total_runtime_ms": 2765036.9363330537,
+  "intersected_kb": {
+    "kb_constraints": [],
+    "bg_clauses": [
+      [
+        1
+      ]
+    ],
+    "n_kb": 0,
+    "evaluation": null
+  },
+  "folds": [
+    {
+      "fold_index": 0,
+      "accuracy": 0.9925373134328358,
+      "metrics": {
+        "accuracy": 0.9925373134328358,
+        "precision": 0.9924242424242424,
+        "recall": 1.0,
+        "f1_score": 0.9961977186311787,
+        "specificity": 0.6666666666666666,
+        "true_positives": 131,
+        "true_negatives": 2,
+        "false_positives": 1,
+        "false_negatives": 0
+      },
+      "performance": {
+        "runtime_ms": 2753723.8483339315,
+        "consistency_checks": 179,
+        "memory_peak_mb": 62.66558647155762,
+        "quacq_runtime_ms": 2753507.5285000494,
+        "query_generation_runtime_ms": 1614145.5975025892,
+        "findscope_runtime_ms": 1016084.98720231,
+        "findc_runtime_ms": 89.48962483555079,
+        "dis_gen_runtime_ms": 30.503625981509686,
+        "reduce_runtime_ms": 10.412500007078052,
+        "solver_time_ms": 756537.2970001032,
+        "is_consistent_calls": 1373238,
+        "is_consistent_test_cases_calls": 0,
+        "quacq_calls": 1,
+        "query_generation_calls": 129,
+        "query_generation_consistency_checks": 741389,
+        "prune_calls": 140,
+        "prune_is_consistent_calls": 631834,
+        "findscope_calls": 77,
+        "findc_calls": 3,
+        "findc_consistency_checks": 12,
+        "dis_gen_calls": 2,
+        "dis_gen_consistency_checks": 2,
+        "reduce_calls": 1,
+        "redundancy_consistency_checks": 3,
+        "profiler": {
+          "query_generation_consistency_checks": 741389,
+          "solver_time": {
+            "count": 1373240,
+            "total": 756.5372970001032,
+            "mean": 0.0005509141133378748,
+            "min": 1.899999995202961e-05,
+            "max": 0.0027839999999628162,
+            "median": 0.0005510000000867876,
+            "stddev": 4.807988041708637e-05
+          },
+          "solver_time_accum": 756.5372970001032,
+          "is_consistent_calls": 1373238,
+          "query_generation_runtime": {
+            "count": 129,
+            "total": 1614.1455975025892,
+            "mean": 12.512756569787513,
+            "min": 0.0036219580797478557,
+            "max": 63.21709691698197,
+            "median": 5.936174915987067,
+            "stddev": 15.389284667474152
+          },
+          "query_generation_calls": 129,
+          "paper_consistency_checks": 179,
+          "prune_is_consistent_calls": 631834,
+          "quacq_prune_complete_pruned": 2735,
+          "prune_calls": 140,
+          "findscope_calls": 77,
+          "findscope_runtime": {
+            "count": 77,
+            "total": 1016.08498720231,
+            "mean": 13.195908924705325,
+            "min": 5.166977643966675e-06,
+            "max": 61.4424965409562,
+            "median": 0.0020154579542577267,
+            "stddev": 19.018714706788938
+          },
+          "quacq_prune_partial_pruned": 16,
+          "findc_consistency_checks": 12,
+          "dis_gen_consistency_checks": 2,
+          "dis_gen_calls": 2,
+          "dis_gen_runtime": {
+            "count": 2,
+            "total": 0.030503625981509686,
+            "mean": 0.015251812990754843,
+            "min": 0.014832208980806172,
+            "max": 0.015671417000703514,
+            "median": 0.015251812990754843,
+            "stddev": 0.0005934096816955454
+          },
+          "findc_calls": 3,
+          "findc_runtime": {
+            "count": 3,
+            "total": 0.08948962483555079,
+            "mean": 0.029829874945183594,
+            "min": 0.01509595790412277,
+            "max": 0.038436500006355345,
+            "median": 0.03595716692507267,
+            "stddev": 0.012820023660728267
+          },
+          "quacq_learned_additions": 3,
+          "redundancy_consistency_checks": 3,
+          "reduce_calls": 1,
+          "reduce_runtime": {
+            "count": 1,
+            "total": 0.010412500007078052,
+            "mean": 0.010412500007078052,
+            "min": 0.010412500007078052,
+            "max": 0.010412500007078052
+          },
+          "quacq_calls": 1,
+          "quacq_runtime": {
+            "count": 1,
+            "total": 2753.5075285000494,
+            "mean": 2753.5075285000494,
+            "min": 2753.5075285000494,
+            "max": 2753.5075285000494
+          },
+          "quacq_total_time": {
+            "count": 1,
+            "total": 2753.7238483339315,
+            "mean": 2753.7238483339315,
+            "min": 2753.7238483339315,
+            "max": 2753.7238483339315
+          }
+        }
+      },
+      "kb_constraints": [
+        {
+          "id": "c574",
+          "description": "DEBUG --optional--> DEBUG_PESSIMIZE"
+        },
+        {
+          "id": "c586",
+          "description": "ACPID --optional--> FEATURE_ACPID_COMPAT"
+        },
+        {
+          "id": "c867",
+          "description": "FEATURE_BASH_IS_HUSH_alt --alternative--> ['FEATURE_BASH_IS_ASH', 'FEATURE_BASH_IS_HUSH', 'FEATURE_BASH_IS_NONE']"
+        }
+      ],
+      "ne_constraints": [],
+      "ne_clauses": [],
+      "bg_clauses": [
+        [
+          1
+        ]
+      ],
+      "redundant_constraints": [],
+      "redundant_ne_constraints": [],
+      "statistics": {
+        "n_bias": 6635,
+        "n_mss": null,
+        "n_kb": 3,
+        "n_ne": 0
+      },
+      "train_size": {
+        "positive": 261,
+        "negative": 6
+      },
+      "test_size": {
+        "positive": 131,
+        "negative": 3
+      },
+      "n_queries": 179,
+      "convergence_reason": "pool_exhausted",
+      "consistent_with_root": true,
+      "quacq_variant": "v2y",
+      "first_collapse_kb": null,
+      "first_collapse_n_queries": null,
+      "fallback_clauses": [],
+      "quacq_diagnostics": {
+        "quacq_bandaid_drops": 0,
+        "quacq_findc_unconfirmed": 0,
+        "quacq_findc_pick_any": 0,
+        "quacq_findc_no_candidate": 0,
+        "quacq_findc_no_candidate_superset": 0,
+        "quacq_learned_additions": 3,
+        "quacq_findc_collapse": 0,
+        "quacq_findc_no_rejecting": 0,
+        "quacq_collapse_fallbacks": 0,
+        "quacq_findc_unresolved": 0,
+        "quacq_findc_inner_learned": 0,
+        "quacq_findc_inner_collapse": 0,
+        "quacq_empty_scope_appends": 0,
+        "quacq_prune_partial_pruned": 16,
+        "quacq_prune_complete_pruned": 2735,
+        "quacq_findc_depth_limit": 0,
+        "quacq_findc_max_depth": 0,
+        "quacq_learned_not_entailed": 0
+      },
+      "evaluation": null
+    },
+    {
+      "fold_index": 1,
+      "accuracy": 1.0,
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "specificity": 1.0,
+        "true_positives": 131,
+        "true_negatives": 3,
+        "false_positives": 0,
+        "false_negatives": 0
+      },
+      "performance": {
+        "runtime_ms": 2618716.9257090427,
+        "consistency_checks": 207,
+        "memory_peak_mb": 61.79849052429199,
+        "quacq_runtime_ms": 2618529.0879580425,
+        "query_generation_runtime_ms": 1384178.039672086,
+        "findscope_runtime_ms": 1523288.4555006167,
+        "findc_runtime_ms": 83.09733390342444,
+        "dis_gen_runtime_ms": 17.842125962488353,
+        "reduce_runtime_ms": 13.583875028416514,
+        "solver_time_ms": 725746.7780001509,
+        "is_consistent_calls": 1342490,
+        "is_consistent_test_cases_calls": 0,
+        "quacq_calls": 1,
+        "query_generation_calls": 140,
+        "query_generation_consistency_checks": 656026,
+        "prune_calls": 157,
+        "prune_is_consistent_calls": 686449,
+        "findscope_calls": 102,
+        "findc_calls": 4,
+        "findc_consistency_checks": 11,
+        "dis_gen_calls": 2,
+        "dis_gen_consistency_checks": 2,
+        "reduce_calls": 1,
+        "redundancy_consistency_checks": 4,
+        "profiler": {
+          "query_generation_consistency_checks": 656026,
+          "solver_time": {
+            "count": 1342492,
+            "total": 725.7467780001509,
+            "mean": 0.0005405967245988438,
+            "min": 8.999999998593466e-06,
+            "max": 0.0018170000000736763,
+            "median": 0.0005479999999806751,
+            "stddev": 4.9957423994451015e-05
+          },
+          "solver_time_accum": 725.7467780001509,
+          "is_consistent_calls": 1342490,
+          "query_generation_runtime": {
+            "count": 140,
+            "total": 1384.178039672086,
+            "mean": 9.886985997657757,
+            "min": 0.0021073329262435436,
+            "max": 79.50087854103185,
+            "median": 6.619774604041595,
+            "stddev": 12.875167862735752
+          },
+          "query_generation_calls": 140,
+          "paper_consistency_checks": 207,
+          "prune_is_consistent_calls": 686449,
+          "quacq_prune_complete_pruned": 3188,
+          "prune_calls": 157,
+          "findscope_calls": 102,
+          "findscope_runtime": {
+            "count": 102,
+            "total": 1523.2884555006167,
+            "mean": 14.934200544123692,
+            "min": 5.124951712787151e-06,
+            "max": 60.960958083043806,
+            "median": 0.002837478939909488,
+            "stddev": 20.803713587005934
+          },
+          "quacq_prune_partial_pruned": 25,
+          "findc_consistency_checks": 11,
+          "dis_gen_consistency_checks": 2,
+          "dis_gen_calls": 2,
+          "dis_gen_runtime": {
+            "count": 2,
+            "total": 0.017842125962488353,
+            "mean": 0.008921062981244177,
+            "min": 0.003965666983276606,
+            "max": 0.013876458979211748,
+            "median": 0.008921062981244177,
+            "stddev": 0.007007988227255097
+          },
+          "findc_calls": 4,
+          "findc_runtime": {
+            "count": 4,
+            "total": 0.08309733390342444,
+            "mean": 0.02077433347585611,
+            "min": 0.013958374969661236,
+            "max": 0.038497625035233796,
+            "median": 0.015320666949264705,
+            "stddev": 0.011866882540804615
+          },
+          "quacq_learned_additions": 4,
+          "redundancy_consistency_checks": 4,
+          "reduce_calls": 1,
+          "reduce_runtime": {
+            "count": 1,
+            "total": 0.013583875028416514,
+            "mean": 0.013583875028416514,
+            "min": 0.013583875028416514,
+            "max": 0.013583875028416514
+          },
+          "quacq_calls": 1,
+          "quacq_runtime": {
+            "count": 1,
+            "total": 2618.5290879580425,
+            "mean": 2618.5290879580425,
+            "min": 2618.5290879580425,
+            "max": 2618.5290879580425
+          },
+          "quacq_total_time": {
+            "count": 1,
+            "total": 2618.7169257090427,
+            "mean": 2618.7169257090427,
+            "min": 2618.7169257090427,
+            "max": 2618.7169257090427
+          }
+        }
+      },
+      "kb_constraints": [
+        {
+          "id": "c574",
+          "description": "DEBUG --optional--> DEBUG_PESSIMIZE"
+        },
+        {
+          "id": "c867",
+          "description": "FEATURE_BASH_IS_HUSH_alt --alternative--> ['FEATURE_BASH_IS_ASH', 'FEATURE_BASH_IS_HUSH', 'FEATURE_BASH_IS_NONE']"
+        },
+        {
+          "id": "c1254",
+          "description": "ASH --optional--> ASH_BUILTIN_PRINTF"
+        },
+        {
+          "id": "c586",
+          "description": "ACPID --optional--> FEATURE_ACPID_COMPAT"
+        }
+      ],
+      "ne_constraints": [],
+      "ne_clauses": [],
+      "bg_clauses": [
+        [
+          1
+        ]
+      ],
+      "redundant_constraints": [],
+      "redundant_ne_constraints": [],
+      "statistics": {
+        "n_bias": 6635,
+        "n_mss": null,
+        "n_kb": 4,
+        "n_ne": 0
+      },
+      "train_size": {
+        "positive": 261,
+        "negative": 6
+      },
+      "test_size": {
+        "positive": 131,
+        "negative": 3
+      },
+      "n_queries": 207,
+      "convergence_reason": "pool_exhausted",
+      "consistent_with_root": true,
+      "quacq_variant": "v2y",
+      "first_collapse_kb": null,
+      "first_collapse_n_queries": null,
+      "fallback_clauses": [],
+      "quacq_diagnostics": {
+        "quacq_bandaid_drops": 0,
+        "quacq_findc_unconfirmed": 0,
+        "quacq_findc_pick_any": 0,
+        "quacq_findc_no_candidate": 0,
+        "quacq_findc_no_candidate_superset": 0,
+        "quacq_learned_additions": 4,
+        "quacq_findc_collapse": 0,
+        "quacq_findc_no_rejecting": 0,
+        "quacq_collapse_fallbacks": 0,
+        "quacq_findc_unresolved": 0,
+        "quacq_findc_inner_learned": 0,
+        "quacq_findc_inner_collapse": 0,
+        "quacq_empty_scope_appends": 0,
+        "quacq_prune_partial_pruned": 25,
+        "quacq_prune_complete_pruned": 3188,
+        "quacq_findc_depth_limit": 0,
+        "quacq_findc_max_depth": 0,
+        "quacq_learned_not_entailed": 0
+      },
+      "evaluation": null
+    },
+    {
+      "fold_index": 2,
+      "accuracy": 0.9774436090225563,
+      "metrics": {
+        "accuracy": 0.9774436090225563,
+        "precision": 0.9774436090225563,
+        "recall": 1.0,
+        "f1_score": 0.988593155893536,
+        "specificity": 0.0,
+        "true_positives": 130,
+        "true_negatives": 0,
+        "false_positives": 3,
+        "false_negatives": 0
+      },
+      "performance": {
+        "runtime_ms": 2763941.622707993,
+        "consistency_checks": 166,
+        "memory_peak_mb": 61.326093673706055,
+        "quacq_runtime_ms": 2763752.429959015,
+        "query_generation_runtime_ms": 1592784.2316700844,
+        "findscope_runtime_ms": 1177478.422959568,
+        "findc_runtime_ms": 34.72749993670732,
+        "dis_gen_runtime_ms": 0,
+        "reduce_runtime_ms": 6.730791996233165,
+        "solver_time_ms": 743004.1279998438,
+        "is_consistent_calls": 1338149,
+        "is_consistent_test_cases_calls": 0,
+        "quacq_calls": 1,
+        "query_generation_calls": 133,
+        "query_generation_consistency_checks": 696153,
+        "prune_calls": 142,
+        "prune_is_consistent_calls": 641990,
+        "findscope_calls": 50,
+        "findc_calls": 2,
+        "findc_consistency_checks": 4,
+        "dis_gen_calls": 0,
+        "dis_gen_consistency_checks": 0,
+        "reduce_calls": 1,
+        "redundancy_consistency_checks": 2,
+        "profiler": {
+          "query_generation_consistency_checks": 696153,
+          "solver_time": {
+            "count": 1338149,
+            "total": 743.0041279998438,
+            "mean": 0.0005552476801909532,
+            "min": 2.2000000058142177e-05,
+            "max": 0.003015000000004875,
+            "median": 0.0005440000002181478,
+            "stddev": 8.868107360029033e-05
+          },
+          "solver_time_accum": 743.0041279998438,
+          "is_consistent_calls": 1338149,
+          "query_generation_runtime": {
+            "count": 133,
+            "total": 1592.7842316700844,
+            "mean": 11.975821290752515,
+            "min": 0.0016029580729082227,
+            "max": 152.4812801659573,
+            "median": 4.686391166993417,
+            "stddev": 20.389037712314398
+          },
+          "query_generation_calls": 133,
+          "paper_consistency_checks": 166,
+          "prune_is_consistent_calls": 641990,
+          "quacq_prune_complete_pruned": 3238,
+          "prune_calls": 142,
+          "findscope_calls": 50,
+          "findscope_runtime": {
+            "count": 50,
+            "total": 1177.478422959568,
+            "mean": 23.54956845919136,
+            "min": 9.833020158112049e-06,
+            "max": 84.32657974993344,
+            "median": 7.625486062490381,
+            "stddev": 30.527308075328246
+          },
+          "findc_consistency_checks": 4,
+          "findc_calls": 2,
+          "findc_runtime": {
+            "count": 2,
+            "total": 0.03472749993670732,
+            "mean": 0.01736374996835366,
+            "min": 0.014634958002716303,
+            "max": 0.020092541933991015,
+            "median": 0.01736374996835366,
+            "stddev": 0.0038590946066990855
+          },
+          "quacq_learned_additions": 2,
+          "redundancy_consistency_checks": 2,
+          "reduce_calls": 1,
+          "reduce_runtime": {
+            "count": 1,
+            "total": 0.006730791996233165,
+            "mean": 0.006730791996233165,
+            "min": 0.006730791996233165,
+            "max": 0.006730791996233165
+          },
+          "quacq_calls": 1,
+          "quacq_runtime": {
+            "count": 1,
+            "total": 2763.752429959015,
+            "mean": 2763.752429959015,
+            "min": 2763.752429959015,
+            "max": 2763.752429959015
+          },
+          "quacq_total_time": {
+            "count": 1,
+            "total": 2763.941622707993,
+            "mean": 2763.941622707993,
+            "min": 2763.941622707993,
+            "max": 2763.941622707993
+          }
+        }
+      },
+      "kb_constraints": [
+        {
+          "id": "c1256",
+          "description": "ASH --optional--> ASH_ALIAS"
+        },
+        {
+          "id": "c1254",
+          "description": "ASH --optional--> ASH_BUILTIN_PRINTF"
+        }
+      ],
+      "ne_constraints": [],
+      "ne_clauses": [],
+      "bg_clauses": [
+        [
+          1
+        ]
+      ],
+      "redundant_constraints": [],
+      "redundant_ne_constraints": [],
+      "statistics": {
+        "n_bias": 6635,
+        "n_mss": null,
+        "n_kb": 2,
+        "n_ne": 0
+      },
+      "train_size": {
+        "positive": 262,
+        "negative": 6
+      },
+      "test_size": {
+        "positive": 130,
+        "negative": 3
+      },
+      "n_queries": 166,
+      "convergence_reason": "pool_exhausted",
+      "consistent_with_root": true,
+      "quacq_variant": "v2y",
+      "first_collapse_kb": null,
+      "first_collapse_n_queries": null,
+      "fallback_clauses": [],
+      "quacq_diagnostics": {
+        "quacq_bandaid_drops": 0,
+        "quacq_findc_unconfirmed": 0,
+        "quacq_findc_pick_any": 0,
+        "quacq_findc_no_candidate": 0,
+        "quacq_findc_no_candidate_superset": 0,
+        "quacq_learned_additions": 2,
+        "quacq_findc_collapse": 0,
+        "quacq_findc_no_rejecting": 0,
+        "quacq_collapse_fallbacks": 0,
+        "quacq_findc_unresolved": 0,
+        "quacq_findc_inner_learned": 0,
+        "quacq_findc_inner_collapse": 0,
+        "quacq_empty_scope_appends": 0,
+        "quacq_prune_partial_pruned": 0,
+        "quacq_prune_complete_pruned": 3238,
+        "quacq_findc_depth_limit": 0,
+        "quacq_findc_max_depth": 0,
+        "quacq_learned_not_entailed": 0
+      },
+      "evaluation": null
+    }
+  ],
+  "performance": {
+    "n_runs": 3,
+    "runtime": {
+      "mean_ms": 2712127.4655836555,
+      "std_ms": 81057.06291273945,
+      "min_ms": 2618716.9257090427,
+      "max_ms": 2763941.622707993
+    },
+    "consistency_checks": {
+      "mean": 184,
+      "std": 20.952326839756964,
+      "min": 166,
+      "max": 207
+    },
+    "memory": {
+      "mean_mb": 61.93005688985189,
+      "max_mb": 62.66558647155762
+    },
+    "quacq_runtime": {
+      "mean_ms": 2711929.682139036,
+      "std_ms": 81049.32292436442,
+      "min_ms": 2618529.0879580425,
+      "max_ms": 2763752.429959015
+    },
+    "query_gen_runtime": {
+      "mean_ms": 1530369.2896149198,
+      "std_ms": 127055.05955074602,
+      "min_ms": 1384178.039672086,
+      "max_ms": 1614145.5975025892
+    },
+    "findscope_runtime": {
+      "mean_ms": 1238950.6218874983,
+      "std_ms": 259129.23994453833,
+      "min_ms": 1016084.98720231,
+      "max_ms": 1523288.4555006167
+    },
+    "findc_runtime": {
+      "mean_ms": 69.10481955856085,
+      "std_ms": 29.9427023517842,
+      "min_ms": 34.72749993670732,
+      "max_ms": 89.48962483555079
+    },
+    "dis_gen_runtime": {
+      "mean_ms": 16.115250647999346,
+      "std_ms": 15.324959160428513,
+      "min_ms": 0,
+      "max_ms": 30.503625981509686
+    },
+    "reduce_runtime": {
+      "mean_ms": 10.242389010575911,
+      "std_ms": 3.429706995480524,
+      "min_ms": 6.730791996233165,
+      "max_ms": 13.583875028416514
+    },
+    "solver_time": {
+      "mean_ms": 741762.7343333659,
+      "std_ms": 15432.751172360146,
+      "min_ms": 725746.7780001509,
+      "max_ms": 756537.2970001032
+    },
+    "is_consistent_calls": {
+      "mean": 1351292.3333333333,
+      "std": 19129.042953930897,
+      "min": 1338149,
+      "max": 1373238
+    },
+    "is_consistent_test_cases_calls": {
+      "mean": 0,
+      "std": 0.0,
+      "min": 0,
+      "max": 0
+    },
+    "quacq_calls": {
+      "mean": 1,
+      "std": 0.0,
+      "min": 1,
+      "max": 1
+    },
+    "query_gen_calls": {
+      "mean": 134,
+      "std": 5.5677643628300215,
+      "min": 129,
+      "max": 140
+    },
+    "query_gen_checks": {
+      "mean": 697856,
+      "std": 42706.97365770607,
+      "min": 656026,
+      "max": 741389
+    },
+    "prune_calls": {
+      "mean": 146.33333333333334,
+      "std": 9.29157324317757,
+      "min": 140,
+      "max": 157
+    },
+    "prune_ic_calls": {
+      "mean": 653424.3333333334,
+      "std": 29047.504889978645,
+      "min": 631834,
+      "max": 686449
+    },
+    "findscope_calls": {
+      "mean": 76.33333333333333,
+      "std": 26.00640946638604,
+      "min": 50,
+      "max": 102
+    },
+    "findc_calls": {
+      "mean": 3,
+      "std": 1.0,
+      "min": 2,
+      "max": 4
+    },
+    "findc_checks": {
+      "mean": 9,
+      "std": 4.358898943540674,
+      "min": 4,
+      "max": 12
+    },
+    "dis_gen_calls": {
+      "mean": 1.3333333333333333,
+      "std": 1.1547005383792515,
+      "min": 0,
+      "max": 2
+    },
+    "dis_gen_checks": {
+      "mean": 1.3333333333333333,
+      "std": 1.1547005383792515,
+      "min": 0,
+      "max": 2
+    },
+    "reduce_calls": {
+      "mean": 1,
+      "std": 0.0,
+      "min": 1,
+      "max": 1
+    },
+    "redundancy_consistency_checks": {
+      "mean": 3,
+      "std": 1.0,
+      "min": 2,
+      "max": 4
+    }
+  },
+  "summary": null
+}
