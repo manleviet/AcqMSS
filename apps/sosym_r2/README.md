@@ -14,6 +14,8 @@
 | `findc_pattern_check.py` | Where a "no" to a FindC query can come from a target clause outside FindC's candidates and leave only wrong ones; the table and the clause pairs of the seven KBs |
 | `interactive_units.py` | The cells of the iterative-baseline re-run (KB x strategy x mode x QuAcq variant), their run configs and result files |
 | `quacq_sweep.py` | Runs those cells, one fold per process, then scores each KB -> `data/results_sosym_r2/interactive`. Resumes per fold; stops on a flag, on a failure, or when a fold could outlive the machine window |
+| `tail_fill.py` | After a sweep that stopped for lack of time: runs example_only folds of KB7, then KB6, in the rest of the window. Discards a fold cut by the deadline; never runs example_first |
+| `launch_window.py` | Starts the sweep, then `tail_fill.py`, as one detached process group for a machine window (`office`, `home`), and records the launch in `logs/windows.jsonl` |
 | `quacq_soundness.py` | Checks that the target entails every learned constraint and fallback clause of every fold -> `soundness.csv` |
 | `quacq_unit_table.py` | One row per fold -> `units.csv`; `window` joined from `logs/windows.jsonl` by fold start time |
 | `r1_rescore_check.py` | Checks the Round 1 re-score (`data/results_sosym_r2/r1_rescore`) against the feat/conmin-r1 diagnostics copied to its `expected/` -> `rescore_check.{csv,md}` |
