@@ -7,3 +7,5 @@
 {"sweep_pgid": 57577, "window": "office", "launched": "2026-12-14T12:29:00+01:00", "until": "2026-12-14T16:25:00+01:00", "tail_fill_commit": "22ca27a9fc21ccbc55cce3027bf9570df393278c"}
 {"sweep_pgid": 75469, "window": "home", "launched": "2026-12-14T17:49:32+01:00", "until": "2026-12-15T07:55:00+01:00"}
 {"sweep_pgid": 75469, "window": "home", "launched": "2026-12-15T02:25:28+01:00", "until": "2026-12-15T07:55:00+01:00", "tail_fill_commit": "22ca27a9fc21ccbc55cce3027bf9570df393278c"}
+{"sweep_pgid": 21289, "window": "office", "launched": "2026-12-15T09:50:21+01:00", "until": "2026-12-15T16:25:00+01:00"}
+{"sweep_pgid": 94976, "window": "home", "launched": "2026-12-15T17:38:09+01:00", "until": "2026-12-16T07:55:00+01:00"}
