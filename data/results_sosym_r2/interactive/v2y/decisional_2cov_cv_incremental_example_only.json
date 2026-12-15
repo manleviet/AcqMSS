@@ -1,0 +1,743 @@
+{
+  "n_folds": 3,
+  "fold_accuracies": [
+    1.0,
+    0.8,
+    0.8
+  ],
+  "mean_accuracy": 0.8666666666666667,
+  "std_accuracy": 0.11547005383792512,
+  "total_runtime_ms": 9637467.317249976,
+  "intersected_kb": {
+    "kb_constraints": [
+      {
+        "id": "c4",
+        "description": "BusinessDrivers --or--> ['Customerssegmentationanddebugging', 'Planningandbudgetingformarketing', 'Managedataandlists', 'Marketinganalysis', 'Campaignmanagement', 'Easemarketingandadvertisingtasks', 'Managepotentialcustomersandresponses', 'Reducesalescycles', 'Increasesalesclosurerates', 'Improvecustomersretention', 'Implementanewsalesprocess', 'Managecustomerinformation', 'Managecustomercases', 'Recordcustomerserviceshistory', 'Increasecustomersbase', 'Implementacustomerserviceprocess', 'Improveclientsknowledge', 'Measurecustomerssatisfaction', 'Humanresourcescontrol', 'Newprocessesofhumanresources', 'Recruitment', 'Biodata_cv', 'Positionsanalysis_organizationalstructure', 'Payrollandsalariesmanagement', 'Performanceevaluation', 'Educationandtraning', 'Personalwellness_Benefits', 'Workplacehealth', 'Processesandorganizationchartmodeling', 'Newfinancialprocesses', 'Implementcontrolsoverfinancialprocesses', 'Accountmanagement', 'Accountspayablemanagement_Providers', 'Costingsystems', 'Fixedassetsfinancialmanagement', 'Bankreconciliationmanagement', 'Investmentcontrol', 'Financialobligationmanagement', 'Treasury', 'Analyticalaccounting', 'Budgetcontrolandmanagement', 'Capitalassetsmanagement', 'Stockmanagement', 'Storagemanagement', 'Purchasemanagement', 'Fixedassetsmanagement', 'Foreigntrade', 'Insurance', 'Productionordersmanagement', 'Purchaseordersmanagement', 'Capacityneedsplanning', 'Supplyplanning', 'Decreasedeliverytime', 'Integrationwithproviders', 'Providersmanagement', 'Rawmaterialsmanagement', 'Winerymanagement', 'Performcostscontrol', 'Orderanddeliverymanagement', 'Contactsmanagement', 'Modifyworkflowprocesses', 'Improveresponsiveness', 'Budgetmanagement', 'Createandconsolidatereports', 'Searchtrendsandrelations', 'Shareknowledge', 'Organizeserviceresources', 'Billingandreturn', 'Portfolio', 'Pricesanddiscountsmanagement', 'Promotionsmanagement', 'Feesandincentivesmanagement', 'Commercialvisitmanagement', 'Importsandexports', 'Servicecontractmanagement', 'Budgetcostsandtime', 'Automatebilling', 'Predictavailabilities', 'Costsandconsumptionstracking', 'Plancapacities', 'Planandmanagewineryandstoragecapacity', 'Merchandisetransportmanagement', 'Internationaltransportlogistics', 'Providerrelationsmanagement', 'Demandmanagement']"
+      }
+    ],
+    "bg_clauses": [
+      [
+        1
+      ]
+    ],
+    "n_kb": 1,
+    "evaluation": null
+  },
+  "folds": [
+    {
+      "fold_index": 0,
+      "accuracy": 1.0,
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "specificity": 1.0,
+        "true_positives": 0,
+        "true_negatives": 6,
+        "false_positives": 0,
+        "false_negatives": 0
+      },
+      "performance": {
+        "runtime_ms": 9387749.500333099,
+        "consistency_checks": 220,
+        "memory_peak_mb": 112.99168968200684,
+        "quacq_runtime_ms": 9387248.544874951,
+        "query_generation_runtime_ms": 72.51154002733529,
+        "findscope_runtime_ms": 61886523.58549053,
+        "findc_runtime_ms": 8844171.996834107,
+        "dis_gen_runtime_ms": 57.18829098623246,
+        "reduce_runtime_ms": 18.45645799767226,
+        "solver_time_ms": 2339769.7739995583,
+        "is_consistent_calls": 2561351,
+        "is_consistent_test_cases_calls": 0,
+        "quacq_calls": 1,
+        "query_generation_calls": 4,
+        "query_generation_consistency_checks": 24,
+        "prune_calls": 188,
+        "prune_is_consistent_calls": 2551230,
+        "findscope_calls": 238,
+        "findc_calls": 3,
+        "findc_consistency_checks": 10094,
+        "dis_gen_calls": 3,
+        "dis_gen_consistency_checks": 3,
+        "reduce_calls": 1,
+        "redundancy_consistency_checks": 3,
+        "profiler": {
+          "query_generation_consistency_checks": 24,
+          "solver_time": {
+            "count": 2561354,
+            "total": 2339.7697739995583,
+            "mean": 0.0009134894177062438,
+            "min": 1.1000000029071089e-05,
+            "max": 0.008211000000002855,
+            "median": 0.0009150000000772707,
+            "stddev": 9.012406798938672e-05
+          },
+          "solver_time_accum": 2339.7697739995583,
+          "is_consistent_calls": 2561351,
+          "query_generation_runtime": {
+            "count": 4,
+            "total": 0.07251154002733529,
+            "mean": 0.01812788500683382,
+            "min": 0.0027091659139841795,
+            "max": 0.03837720805313438,
+            "median": 0.015712583030108362,
+            "stddev": 0.014844262102150134
+          },
+          "query_generation_calls": 4,
+          "paper_consistency_checks": 220,
+          "findscope_calls": 238,
+          "findscope_runtime": {
+            "count": 238,
+            "total": 61886.52358549053,
+            "mean": 260.0274100230695,
+            "min": 4.790956154465675e-06,
+            "max": 8785.588623624993,
+            "median": 72.40139635402011,
+            "stddev": 771.9843026410074
+          },
+          "prune_is_consistent_calls": 2551230,
+          "quacq_prune_partial_pruned": 164,
+          "prune_calls": 188,
+          "findc_consistency_checks": 10094,
+          "dis_gen_consistency_checks": 3,
+          "dis_gen_calls": 3,
+          "dis_gen_runtime": {
+            "count": 3,
+            "total": 0.05718829098623246,
+            "mean": 0.019062763662077487,
+            "min": 0.008502874989062548,
+            "max": 0.024440707988105714,
+            "median": 0.024244708009064198,
+            "stddev": 0.009145656924890522
+          },
+          "findc_calls": 3,
+          "findc_runtime": {
+            "count": 3,
+            "total": 8844.171996834106,
+            "mean": 2948.057332278035,
+            "min": 0.038102125050500035,
+            "max": 8844.048769459012,
+            "median": 0.08512525004334748,
+            "stddev": 5106.078365148379
+          },
+          "quacq_learned_additions": 3,
+          "redundancy_consistency_checks": 3,
+          "reduce_calls": 1,
+          "reduce_runtime": {
+            "count": 1,
+            "total": 0.01845645799767226,
+            "mean": 0.01845645799767226,
+            "min": 0.01845645799767226,
+            "max": 0.01845645799767226
+          },
+          "quacq_calls": 1,
+          "quacq_runtime": {
+            "count": 1,
+            "total": 9387.24854487495,
+            "mean": 9387.24854487495,
+            "min": 9387.24854487495,
+            "max": 9387.24854487495
+          },
+          "quacq_total_time": {
+            "count": 1,
+            "total": 9387.749500333099,
+            "mean": 9387.749500333099,
+            "min": 9387.749500333099,
+            "max": 9387.749500333099
+          }
+        }
+      },
+      "kb_constraints": [
+        {
+          "id": "c10",
+          "description": "CustomerRelationshipManagement_CRM --or--> ['CRM_Marketingmodule', 'CRM_Salesmodule', 'CRM_Customersmodule']"
+        },
+        {
+          "id": "c4",
+          "description": "BusinessDrivers --or--> ['Customerssegmentationanddebugging', 'Planningandbudgetingformarketing', 'Managedataandlists', 'Marketinganalysis', 'Campaignmanagement', 'Easemarketingandadvertisingtasks', 'Managepotentialcustomersandresponses', 'Reducesalescycles', 'Increasesalesclosurerates', 'Improvecustomersretention', 'Implementanewsalesprocess', 'Managecustomerinformation', 'Managecustomercases', 'Recordcustomerserviceshistory', 'Increasecustomersbase', 'Implementacustomerserviceprocess', 'Improveclientsknowledge', 'Measurecustomerssatisfaction', 'Humanresourcescontrol', 'Newprocessesofhumanresources', 'Recruitment', 'Biodata_cv', 'Positionsanalysis_organizationalstructure', 'Payrollandsalariesmanagement', 'Performanceevaluation', 'Educationandtraning', 'Personalwellness_Benefits', 'Workplacehealth', 'Processesandorganizationchartmodeling', 'Newfinancialprocesses', 'Implementcontrolsoverfinancialprocesses', 'Accountmanagement', 'Accountspayablemanagement_Providers', 'Costingsystems', 'Fixedassetsfinancialmanagement', 'Bankreconciliationmanagement', 'Investmentcontrol', 'Financialobligationmanagement', 'Treasury', 'Analyticalaccounting', 'Budgetcontrolandmanagement', 'Capitalassetsmanagement', 'Stockmanagement', 'Storagemanagement', 'Purchasemanagement', 'Fixedassetsmanagement', 'Foreigntrade', 'Insurance', 'Productionordersmanagement', 'Purchaseordersmanagement', 'Capacityneedsplanning', 'Supplyplanning', 'Decreasedeliverytime', 'Integrationwithproviders', 'Providersmanagement', 'Rawmaterialsmanagement', 'Winerymanagement', 'Performcostscontrol', 'Orderanddeliverymanagement', 'Contactsmanagement', 'Modifyworkflowprocesses', 'Improveresponsiveness', 'Budgetmanagement', 'Createandconsolidatereports', 'Searchtrendsandrelations', 'Shareknowledge', 'Organizeserviceresources', 'Billingandreturn', 'Portfolio', 'Pricesanddiscountsmanagement', 'Promotionsmanagement', 'Feesandincentivesmanagement', 'Commercialvisitmanagement', 'Importsandexports', 'Servicecontractmanagement', 'Budgetcostsandtime', 'Automatebilling', 'Predictavailabilities', 'Costsandconsumptionstracking', 'Plancapacities', 'Planandmanagewineryandstoragecapacity', 'Merchandisetransportmanagement', 'Internationaltransportlogistics', 'Providerrelationsmanagement', 'Demandmanagement']"
+        },
+        {
+          "id": "c15",
+          "description": "ImplementationType --alternative--> ['Adquireanewsystem', 'Adaptanexistingsystem']"
+        }
+      ],
+      "ne_constraints": [],
+      "ne_clauses": [],
+      "bg_clauses": [
+        [
+          1
+        ]
+      ],
+      "redundant_constraints": [],
+      "redundant_ne_constraints": [],
+      "statistics": {
+        "n_bias": 13732,
+        "n_mss": null,
+        "n_kb": 3,
+        "n_ne": 0
+      },
+      "train_size": {
+        "positive": 0,
+        "negative": 10
+      },
+      "test_size": {
+        "positive": 0,
+        "negative": 6
+      },
+      "n_queries": 220,
+      "convergence_reason": "pool_exhausted",
+      "consistent_with_root": true,
+      "quacq_variant": "v2y",
+      "first_collapse_kb": null,
+      "first_collapse_n_queries": null,
+      "fallback_clauses": [],
+      "quacq_diagnostics": {
+        "quacq_bandaid_drops": 0,
+        "quacq_findc_unconfirmed": 0,
+        "quacq_findc_pick_any": 0,
+        "quacq_findc_no_candidate": 0,
+        "quacq_findc_no_candidate_superset": 0,
+        "quacq_learned_additions": 3,
+        "quacq_findc_collapse": 0,
+        "quacq_findc_no_rejecting": 0,
+        "quacq_collapse_fallbacks": 0,
+        "quacq_findc_unresolved": 0,
+        "quacq_findc_inner_learned": 0,
+        "quacq_findc_inner_collapse": 0,
+        "quacq_empty_scope_appends": 0,
+        "quacq_prune_partial_pruned": 164,
+        "quacq_prune_complete_pruned": 0,
+        "quacq_findc_depth_limit": 0,
+        "quacq_findc_max_depth": 0,
+        "quacq_learned_not_entailed": 0
+      },
+      "evaluation": null
+    },
+    {
+      "fold_index": 1,
+      "accuracy": 0.8,
+      "metrics": {
+        "accuracy": 0.8,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "specificity": 0.8,
+        "true_positives": 0,
+        "true_negatives": 4,
+        "false_positives": 1,
+        "false_negatives": 0
+      },
+      "performance": {
+        "runtime_ms": 8899237.65216698,
+        "consistency_checks": 197,
+        "memory_peak_mb": 109.36613273620605,
+        "quacq_runtime_ms": 8898857.626540937,
+        "query_generation_runtime_ms": 79.55087500158697,
+        "findscope_runtime_ms": 58771848.2862045,
+        "findc_runtime_ms": 8535876.889292035,
+        "dis_gen_runtime_ms": 53.58195805456489,
+        "reduce_runtime_ms": 12.39499996881932,
+        "solver_time_ms": 2376457.55900012,
+        "is_consistent_calls": 2466668,
+        "is_consistent_test_cases_calls": 0,
+        "quacq_calls": 1,
+        "query_generation_calls": 3,
+        "query_generation_consistency_checks": 23,
+        "prune_calls": 179,
+        "prune_is_consistent_calls": 2456428,
+        "findscope_calls": 205,
+        "findc_calls": 2,
+        "findc_consistency_checks": 10215,
+        "dis_gen_calls": 2,
+        "dis_gen_consistency_checks": 2,
+        "reduce_calls": 1,
+        "redundancy_consistency_checks": 2,
+        "profiler": {
+          "query_generation_consistency_checks": 23,
+          "solver_time": {
+            "count": 2466670,
+            "total": 2376.45755900012,
+            "mean": 0.0009634274382062133,
+            "min": 1.100000000064938e-05,
+            "max": 0.005717000000004191,
+            "median": 0.0009639999998398707,
+            "stddev": 9.260508537207424e-05
+          },
+          "solver_time_accum": 2376.45755900012,
+          "is_consistent_calls": 2466668,
+          "query_generation_runtime": {
+            "count": 3,
+            "total": 0.07955087500158697,
+            "mean": 0.026516958333862323,
+            "min": 1.1082971468567848e-05,
+            "max": 0.06840670900419354,
+            "median": 0.011133083025924861,
+            "stddev": 0.03670133689281247
+          },
+          "query_generation_calls": 3,
+          "paper_consistency_checks": 197,
+          "findscope_calls": 205,
+          "findscope_runtime": {
+            "count": 205,
+            "total": 58771.848286204506,
+            "mean": 286.69194285953415,
+            "min": 3.958400338888168e-05,
+            "max": 8476.876858958974,
+            "median": 75.70522383297794,
+            "stddev": 798.4096325992662
+          },
+          "prune_is_consistent_calls": 2456428,
+          "prune_calls": 179,
+          "quacq_prune_partial_pruned": 10,
+          "findc_consistency_checks": 10215,
+          "dis_gen_consistency_checks": 2,
+          "dis_gen_calls": 2,
+          "dis_gen_runtime": {
+            "count": 2,
+            "total": 0.05358195805456489,
+            "mean": 0.026790979027282447,
+            "min": 0.024385125027038157,
+            "max": 0.029196833027526736,
+            "median": 0.026790979027282447,
+            "stddev": 0.003402391356235038
+          },
+          "findc_calls": 2,
+          "findc_runtime": {
+            "count": 2,
+            "total": 8535.876889292034,
+            "mean": 4267.938444646017,
+            "min": 0.04137841705232859,
+            "max": 8535.835510874982,
+            "median": 4267.938444646017,
+            "stddev": 6035.717913873345
+          },
+          "quacq_learned_additions": 2,
+          "redundancy_consistency_checks": 2,
+          "reduce_calls": 1,
+          "reduce_runtime": {
+            "count": 1,
+            "total": 0.01239499996881932,
+            "mean": 0.01239499996881932,
+            "min": 0.01239499996881932,
+            "max": 0.01239499996881932
+          },
+          "quacq_calls": 1,
+          "quacq_runtime": {
+            "count": 1,
+            "total": 8898.857626540936,
+            "mean": 8898.857626540936,
+            "min": 8898.857626540936,
+            "max": 8898.857626540936
+          },
+          "quacq_total_time": {
+            "count": 1,
+            "total": 8899.23765216698,
+            "mean": 8899.23765216698,
+            "min": 8899.23765216698,
+            "max": 8899.23765216698
+          }
+        }
+      },
+      "kb_constraints": [
+        {
+          "id": "c4",
+          "description": "BusinessDrivers --or--> ['Customerssegmentationanddebugging', 'Planningandbudgetingformarketing', 'Managedataandlists', 'Marketinganalysis', 'Campaignmanagement', 'Easemarketingandadvertisingtasks', 'Managepotentialcustomersandresponses', 'Reducesalescycles', 'Increasesalesclosurerates', 'Improvecustomersretention', 'Implementanewsalesprocess', 'Managecustomerinformation', 'Managecustomercases', 'Recordcustomerserviceshistory', 'Increasecustomersbase', 'Implementacustomerserviceprocess', 'Improveclientsknowledge', 'Measurecustomerssatisfaction', 'Humanresourcescontrol', 'Newprocessesofhumanresources', 'Recruitment', 'Biodata_cv', 'Positionsanalysis_organizationalstructure', 'Payrollandsalariesmanagement', 'Performanceevaluation', 'Educationandtraning', 'Personalwellness_Benefits', 'Workplacehealth', 'Processesandorganizationchartmodeling', 'Newfinancialprocesses', 'Implementcontrolsoverfinancialprocesses', 'Accountmanagement', 'Accountspayablemanagement_Providers', 'Costingsystems', 'Fixedassetsfinancialmanagement', 'Bankreconciliationmanagement', 'Investmentcontrol', 'Financialobligationmanagement', 'Treasury', 'Analyticalaccounting', 'Budgetcontrolandmanagement', 'Capitalassetsmanagement', 'Stockmanagement', 'Storagemanagement', 'Purchasemanagement', 'Fixedassetsmanagement', 'Foreigntrade', 'Insurance', 'Productionordersmanagement', 'Purchaseordersmanagement', 'Capacityneedsplanning', 'Supplyplanning', 'Decreasedeliverytime', 'Integrationwithproviders', 'Providersmanagement', 'Rawmaterialsmanagement', 'Winerymanagement', 'Performcostscontrol', 'Orderanddeliverymanagement', 'Contactsmanagement', 'Modifyworkflowprocesses', 'Improveresponsiveness', 'Budgetmanagement', 'Createandconsolidatereports', 'Searchtrendsandrelations', 'Shareknowledge', 'Organizeserviceresources', 'Billingandreturn', 'Portfolio', 'Pricesanddiscountsmanagement', 'Promotionsmanagement', 'Feesandincentivesmanagement', 'Commercialvisitmanagement', 'Importsandexports', 'Servicecontractmanagement', 'Budgetcostsandtime', 'Automatebilling', 'Predictavailabilities', 'Costsandconsumptionstracking', 'Plancapacities', 'Planandmanagewineryandstoragecapacity', 'Merchandisetransportmanagement', 'Internationaltransportlogistics', 'Providerrelationsmanagement', 'Demandmanagement']"
+        },
+        {
+          "id": "c15",
+          "description": "ImplementationType --alternative--> ['Adquireanewsystem', 'Adaptanexistingsystem']"
+        }
+      ],
+      "ne_constraints": [],
+      "ne_clauses": [],
+      "bg_clauses": [
+        [
+          1
+        ]
+      ],
+      "redundant_constraints": [],
+      "redundant_ne_constraints": [],
+      "statistics": {
+        "n_bias": 13732,
+        "n_mss": null,
+        "n_kb": 2,
+        "n_ne": 0
+      },
+      "train_size": {
+        "positive": 0,
+        "negative": 11
+      },
+      "test_size": {
+        "positive": 0,
+        "negative": 5
+      },
+      "n_queries": 197,
+      "convergence_reason": "pool_exhausted",
+      "consistent_with_root": true,
+      "quacq_variant": "v2y",
+      "first_collapse_kb": null,
+      "first_collapse_n_queries": null,
+      "fallback_clauses": [],
+      "quacq_diagnostics": {
+        "quacq_bandaid_drops": 0,
+        "quacq_findc_unconfirmed": 0,
+        "quacq_findc_pick_any": 0,
+        "quacq_findc_no_candidate": 0,
+        "quacq_findc_no_candidate_superset": 0,
+        "quacq_learned_additions": 2,
+        "quacq_findc_collapse": 0,
+        "quacq_findc_no_rejecting": 0,
+        "quacq_collapse_fallbacks": 0,
+        "quacq_findc_unresolved": 0,
+        "quacq_findc_inner_learned": 0,
+        "quacq_findc_inner_collapse": 0,
+        "quacq_empty_scope_appends": 0,
+        "quacq_prune_partial_pruned": 10,
+        "quacq_prune_complete_pruned": 0,
+        "quacq_findc_depth_limit": 0,
+        "quacq_findc_max_depth": 0,
+        "quacq_learned_not_entailed": 0
+      },
+      "evaluation": null
+    },
+    {
+      "fold_index": 2,
+      "accuracy": 0.8,
+      "metrics": {
+        "accuracy": 0.8,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "specificity": 0.8,
+        "true_positives": 0,
+        "true_negatives": 4,
+        "false_positives": 1,
+        "false_negatives": 0
+      },
+      "performance": {
+        "runtime_ms": 9636223.585375004,
+        "consistency_checks": 230,
+        "memory_peak_mb": 116.91238212585449,
+        "quacq_runtime_ms": 9635851.365749957,
+        "query_generation_runtime_ms": 79.79766698554158,
+        "findscope_runtime_ms": 63010052.0209258,
+        "findc_runtime_ms": 8530116.821917007,
+        "dis_gen_runtime_ms": 52.08762502297759,
+        "reduce_runtime_ms": 18.268750049173832,
+        "solver_time_ms": 2472536.300000504,
+        "is_consistent_calls": 2639384,
+        "is_consistent_test_cases_calls": 0,
+        "quacq_calls": 1,
+        "query_generation_calls": 4,
+        "query_generation_consistency_checks": 26,
+        "prune_calls": 193,
+        "prune_is_consistent_calls": 2629205,
+        "findscope_calls": 248,
+        "findc_calls": 3,
+        "findc_consistency_checks": 10150,
+        "dis_gen_calls": 2,
+        "dis_gen_consistency_checks": 2,
+        "reduce_calls": 1,
+        "redundancy_consistency_checks": 3,
+        "profiler": {
+          "query_generation_consistency_checks": 26,
+          "solver_time": {
+            "count": 2639386,
+            "total": 2472.536300000504,
+            "mean": 0.0009367846537037417,
+            "min": 1.1999999998124622e-05,
+            "max": 0.004695999999967171,
+            "median": 0.0009559999998600688,
+            "stddev": 6.0582601631224254e-05
+          },
+          "solver_time_accum": 2472.536300000504,
+          "is_consistent_calls": 2639384,
+          "query_generation_runtime": {
+            "count": 4,
+            "total": 0.07979766698554158,
+            "mean": 0.019949416746385396,
+            "min": 0.006861125002615154,
+            "max": 0.05492408305872232,
+            "median": 0.009006229462102056,
+            "stddev": 0.023360351319913514
+          },
+          "query_generation_calls": 4,
+          "paper_consistency_checks": 230,
+          "findscope_calls": 248,
+          "findscope_runtime": {
+            "count": 248,
+            "total": 63010.052020925796,
+            "mean": 254.07279040695886,
+            "min": 4.917033948004246e-06,
+            "max": 8471.349979665945,
+            "median": 69.42570447945036,
+            "stddev": 733.4389034891634
+          },
+          "prune_is_consistent_calls": 2629205,
+          "quacq_prune_partial_pruned": 227,
+          "prune_calls": 193,
+          "findc_consistency_checks": 10150,
+          "findc_calls": 3,
+          "findc_runtime": {
+            "count": 3,
+            "total": 8530.116821917007,
+            "mean": 2843.3722739723357,
+            "min": 0.030438082991167903,
+            "max": 8529.962698042043,
+            "median": 0.12368579197209328,
+            "stddev": 4924.731768382392
+          },
+          "quacq_learned_additions": 3,
+          "dis_gen_consistency_checks": 2,
+          "dis_gen_calls": 2,
+          "dis_gen_runtime": {
+            "count": 2,
+            "total": 0.05208762502297759,
+            "mean": 0.026043812511488795,
+            "min": 0.023709375062026083,
+            "max": 0.028378249960951507,
+            "median": 0.026043812511488795,
+            "stddev": 0.0033013931015418237
+          },
+          "redundancy_consistency_checks": 3,
+          "reduce_calls": 1,
+          "reduce_runtime": {
+            "count": 1,
+            "total": 0.018268750049173832,
+            "mean": 0.018268750049173832,
+            "min": 0.018268750049173832,
+            "max": 0.018268750049173832
+          },
+          "quacq_calls": 1,
+          "quacq_runtime": {
+            "count": 1,
+            "total": 9635.851365749957,
+            "mean": 9635.851365749957,
+            "min": 9635.851365749957,
+            "max": 9635.851365749957
+          },
+          "quacq_total_time": {
+            "count": 1,
+            "total": 9636.223585375003,
+            "mean": 9636.223585375003,
+            "min": 9636.223585375003,
+            "max": 9636.223585375003
+          }
+        }
+      },
+      "kb_constraints": [
+        {
+          "id": "c3027",
+          "description": "Campaignmanagement requires CRM_Marketingmodule"
+        },
+        {
+          "id": "c4",
+          "description": "BusinessDrivers --or--> ['Customerssegmentationanddebugging', 'Planningandbudgetingformarketing', 'Managedataandlists', 'Marketinganalysis', 'Campaignmanagement', 'Easemarketingandadvertisingtasks', 'Managepotentialcustomersandresponses', 'Reducesalescycles', 'Increasesalesclosurerates', 'Improvecustomersretention', 'Implementanewsalesprocess', 'Managecustomerinformation', 'Managecustomercases', 'Recordcustomerserviceshistory', 'Increasecustomersbase', 'Implementacustomerserviceprocess', 'Improveclientsknowledge', 'Measurecustomerssatisfaction', 'Humanresourcescontrol', 'Newprocessesofhumanresources', 'Recruitment', 'Biodata_cv', 'Positionsanalysis_organizationalstructure', 'Payrollandsalariesmanagement', 'Performanceevaluation', 'Educationandtraning', 'Personalwellness_Benefits', 'Workplacehealth', 'Processesandorganizationchartmodeling', 'Newfinancialprocesses', 'Implementcontrolsoverfinancialprocesses', 'Accountmanagement', 'Accountspayablemanagement_Providers', 'Costingsystems', 'Fixedassetsfinancialmanagement', 'Bankreconciliationmanagement', 'Investmentcontrol', 'Financialobligationmanagement', 'Treasury', 'Analyticalaccounting', 'Budgetcontrolandmanagement', 'Capitalassetsmanagement', 'Stockmanagement', 'Storagemanagement', 'Purchasemanagement', 'Fixedassetsmanagement', 'Foreigntrade', 'Insurance', 'Productionordersmanagement', 'Purchaseordersmanagement', 'Capacityneedsplanning', 'Supplyplanning', 'Decreasedeliverytime', 'Integrationwithproviders', 'Providersmanagement', 'Rawmaterialsmanagement', 'Winerymanagement', 'Performcostscontrol', 'Orderanddeliverymanagement', 'Contactsmanagement', 'Modifyworkflowprocesses', 'Improveresponsiveness', 'Budgetmanagement', 'Createandconsolidatereports', 'Searchtrendsandrelations', 'Shareknowledge', 'Organizeserviceresources', 'Billingandreturn', 'Portfolio', 'Pricesanddiscountsmanagement', 'Promotionsmanagement', 'Feesandincentivesmanagement', 'Commercialvisitmanagement', 'Importsandexports', 'Servicecontractmanagement', 'Budgetcostsandtime', 'Automatebilling', 'Predictavailabilities', 'Costsandconsumptionstracking', 'Plancapacities', 'Planandmanagewineryandstoragecapacity', 'Merchandisetransportmanagement', 'Internationaltransportlogistics', 'Providerrelationsmanagement', 'Demandmanagement']"
+        },
+        {
+          "id": "c10",
+          "description": "CustomerRelationshipManagement_CRM --or--> ['CRM_Marketingmodule', 'CRM_Salesmodule', 'CRM_Customersmodule']"
+        }
+      ],
+      "ne_constraints": [],
+      "ne_clauses": [],
+      "bg_clauses": [
+        [
+          1
+        ]
+      ],
+      "redundant_constraints": [],
+      "redundant_ne_constraints": [],
+      "statistics": {
+        "n_bias": 13732,
+        "n_mss": null,
+        "n_kb": 3,
+        "n_ne": 0
+      },
+      "train_size": {
+        "positive": 0,
+        "negative": 11
+      },
+      "test_size": {
+        "positive": 0,
+        "negative": 5
+      },
+      "n_queries": 230,
+      "convergence_reason": "pool_exhausted",
+      "consistent_with_root": true,
+      "quacq_variant": "v2y",
+      "first_collapse_kb": null,
+      "first_collapse_n_queries": null,
+      "fallback_clauses": [],
+      "quacq_diagnostics": {
+        "quacq_bandaid_drops": 0,
+        "quacq_findc_unconfirmed": 0,
+        "quacq_findc_pick_any": 0,
+        "quacq_findc_no_candidate": 0,
+        "quacq_findc_no_candidate_superset": 0,
+        "quacq_learned_additions": 3,
+        "quacq_findc_collapse": 0,
+        "quacq_findc_no_rejecting": 0,
+        "quacq_collapse_fallbacks": 0,
+        "quacq_findc_unresolved": 0,
+        "quacq_findc_inner_learned": 0,
+        "quacq_findc_inner_collapse": 0,
+        "quacq_empty_scope_appends": 0,
+        "quacq_prune_partial_pruned": 227,
+        "quacq_prune_complete_pruned": 0,
+        "quacq_findc_depth_limit": 0,
+        "quacq_findc_max_depth": 0,
+        "quacq_learned_not_entailed": 0
+      },
+      "evaluation": null
+    }
+  ],
+  "performance": {
+    "n_runs": 3,
+    "runtime": {
+      "mean_ms": 9307736.912625028,
+      "std_ms": 374951.432962233,
+      "min_ms": 8899237.65216698,
+      "max_ms": 9636223.585375004
+    },
+    "consistency_checks": {
+      "mean": 215.66666666666666,
+      "std": 16.921386861996073,
+      "min": 197,
+      "max": 230
+    },
+    "memory": {
+      "mean_mb": 113.09006818135579,
+      "max_mb": 116.91238212585449
+    },
+    "quacq_runtime": {
+      "mean_ms": 9307319.179055281,
+      "std_ms": 374941.95623932825,
+      "min_ms": 8898857.626540937,
+      "max_ms": 9635851.365749957
+    },
+    "query_gen_runtime": {
+      "mean_ms": 77.28669400482129,
+      "std_ms": 4.137245243197616,
+      "min_ms": 72.51154002733529,
+      "max_ms": 79.79766698554158
+    },
+    "findscope_runtime": {
+      "mean_ms": 61222807.96420694,
+      "std_ms": 2195673.36908368,
+      "min_ms": 58771848.2862045,
+      "max_ms": 63010052.0209258
+    },
+    "findc_runtime": {
+      "mean_ms": 8636721.902681049,
+      "std_ms": 179680.13459235115,
+      "min_ms": 8530116.821917007,
+      "max_ms": 8844171.996834107
+    },
+    "dis_gen_runtime": {
+      "mean_ms": 54.28595802125832,
+      "std_ms": 2.6221956986474013,
+      "min_ms": 52.08762502297759,
+      "max_ms": 57.18829098623246
+    },
+    "reduce_runtime": {
+      "mean_ms": 16.37340267188847,
+      "std_ms": 3.4466758796445185,
+      "min_ms": 12.39499996881932,
+      "max_ms": 18.45645799767226
+    },
+    "solver_time": {
+      "mean_ms": 2396254.544333394,
+      "std_ms": 68561.49121631151,
+      "min_ms": 2339769.7739995583,
+      "max_ms": 2472536.300000504
+    },
+    "is_consistent_calls": {
+      "mean": 2555801,
+      "std": 86491.65300189378,
+      "min": 2466668,
+      "max": 2639384
+    },
+    "is_consistent_test_cases_calls": {
+      "mean": 0,
+      "std": 0.0,
+      "min": 0,
+      "max": 0
+    },
+    "quacq_calls": {
+      "mean": 1,
+      "std": 0.0,
+      "min": 1,
+      "max": 1
+    },
+    "query_gen_calls": {
+      "mean": 3.6666666666666665,
+      "std": 0.5773502691896257,
+      "min": 3,
+      "max": 4
+    },
+    "query_gen_checks": {
+      "mean": 24.333333333333332,
+      "std": 1.5275252316519468,
+      "min": 23,
+      "max": 26
+    },
+    "prune_calls": {
+      "mean": 186.66666666666666,
+      "std": 7.094598884597588,
+      "min": 179,
+      "max": 193
+    },
+    "prune_ic_calls": {
+      "mean": 2545621,
+      "std": 86524.95936433603,
+      "min": 2456428,
+      "max": 2629205
+    },
+    "findscope_calls": {
+      "mean": 230.33333333333334,
+      "std": 22.501851775650227,
+      "min": 205,
+      "max": 248
+    },
+    "findc_calls": {
+      "mean": 2.6666666666666665,
+      "std": 0.5773502691896257,
+      "min": 2,
+      "max": 3
+    },
+    "findc_checks": {
+      "mean": 10153,
+      "std": 60.55575942881073,
+      "min": 10094,
+      "max": 10215
+    },
+    "dis_gen_calls": {
+      "mean": 2.3333333333333335,
+      "std": 0.5773502691896257,
+      "min": 2,
+      "max": 3
+    },
+    "dis_gen_checks": {
+      "mean": 2.3333333333333335,
+      "std": 0.5773502691896257,
+      "min": 2,
+      "max": 3
+    },
+    "reduce_calls": {
+      "mean": 1,
+      "std": 0.0,
+      "min": 1,
+      "max": 1
+    },
+    "redundancy_consistency_checks": {
+      "mean": 2.6666666666666665,
+      "std": 0.5773502691896257,
+      "min": 2,
+      "max": 3
+    }
+  },
+  "summary": null
+}
