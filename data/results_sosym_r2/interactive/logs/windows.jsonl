@@ -10,3 +10,5 @@
 {"sweep_pgid": 21289, "window": "office", "launched": "2026-12-15T09:50:21+01:00", "until": "2026-12-15T16:25:00+01:00"}
 {"sweep_pgid": 94976, "window": "home", "launched": "2026-12-15T17:38:09+01:00", "until": "2026-12-16T07:55:00+01:00"}
 {"sweep_pgid": 94976, "window": "home", "launched": "2026-12-16T02:53:59+01:00", "until": "2026-12-16T07:55:00+01:00", "tail_fill_commit": "22ca27a9fc21ccbc55cce3027bf9570df393278c"}
+{"sweep_pgid": 30461, "window": "office", "launched": "2026-12-16T09:33:44+01:00", "until": "2026-12-16T16:25:00+01:00"}
+{"sweep_pgid": 70024, "window": "home", "launched": "2026-12-16T17:35:52+01:00", "until": "2026-12-17T07:55:00+01:00"}
