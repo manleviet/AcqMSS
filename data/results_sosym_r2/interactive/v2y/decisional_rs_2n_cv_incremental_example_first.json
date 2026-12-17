@@ -473,7 +473,981 @@
       ]
     ],
     "n_kb": 114,
-    "evaluation": null
+    "evaluation": {
+      "description": {
+        "metrics": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "specificity": 0.0,
+          "true_positives": 114,
+          "true_negatives": 0,
+          "false_positives": 0,
+          "false_negatives": 0
+        },
+        "tp": [
+          {
+            "id": "c1",
+            "description": "DecISIonAL --mandatory--> BusinessDrivers"
+          },
+          {
+            "id": "c10",
+            "description": "CustomerRelationshipManagement_CRM --or--> ['CRM_Marketingmodule', 'CRM_Salesmodule', 'CRM_Customersmodule']"
+          },
+          {
+            "id": "c10334",
+            "description": "Improveresponsiveness requires SupplyChainManagement_SCM"
+          },
+          {
+            "id": "c11009",
+            "description": "Internationaltransportlogistics requires SupplyChainManagement_SCM"
+          },
+          {
+            "id": "c11933",
+            "description": "Merchandisetransportmanagement requires SupplyChainManagement_SCM"
+          },
+          {
+            "id": "c12",
+            "description": "EnterpriseResourcePlanning_ERP --or--> ['ERP_Humanresourcesmodule', 'ERP_Financialmodule', 'ERP_Administrativemodule', 'ERP_Productionmodule', 'ERP_Clientsmodule', 'ERP_Supplymanagementmodule', 'ERP_BusinessIntelligencemodule', 'ERP_Marketingandsalesmodule', 'ERP_Providersmanagementmodule']"
+          },
+          {
+            "id": "c12035",
+            "description": "Modifyworkflowprocesses requires SupplyChainManagement_SCM"
+          },
+          {
+            "id": "c1241",
+            "description": "Bankreconciliationmanagement requires ERP_Financialmodule"
+          },
+          {
+            "id": "c12665",
+            "description": "Planandmanagewineryandstoragecapacity requires SupplyChainManagement_SCM"
+          },
+          {
+            "id": "c13",
+            "description": "DecISIonAL --mandatory--> ImplementationType"
+          },
+          {
+            "id": "c131",
+            "description": "Accountmanagement requires ERP_Financialmodule"
+          },
+          {
+            "id": "c13310",
+            "description": "Providerrelationsmanagement requires SupplyChainManagement_SCM"
+          },
+          {
+            "id": "c15",
+            "description": "ImplementationType --alternative--> ['Adquireanewsystem', 'Adaptanexistingsystem']"
+          },
+          {
+            "id": "c1517",
+            "description": "Billingandreturn requires ERP_Marketingandsalesmodule"
+          },
+          {
+            "id": "c17",
+            "description": "DecISIonAL --mandatory--> Outsourcing"
+          },
+          {
+            "id": "c1781",
+            "description": "Biodata_cv requires ERP_Humanresourcesmodule"
+          },
+          {
+            "id": "c19",
+            "description": "Outsourcing --alternative--> ['Outsourcecustomization', 'Outsourcemostofthedevelopmentandintegration', 'Outsourcethemanagementofacompletebusinessprocess', 'Outsourcetheimplementationprojectmanagement']"
+          },
+          {
+            "id": "c2042",
+            "description": "Budgetcontrolandmanagement requires ERP_Financialmodule"
+          },
+          {
+            "id": "c21",
+            "description": "DecISIonAL --mandatory--> SolutionType"
+          },
+          {
+            "id": "c23",
+            "description": "SolutionType --alternative--> ['Commercial', 'OpenSource']"
+          },
+          {
+            "id": "c2315",
+            "description": "Budgetcostsandtime requires ERP_Providersmanagementmodule"
+          },
+          {
+            "id": "c25",
+            "description": "DecISIonAL --mandatory--> DeploymentModel"
+          },
+          {
+            "id": "c2555",
+            "description": "Budgetmanagement requires ERP_BusinessIntelligencemodule"
+          },
+          {
+            "id": "c27",
+            "description": "DeploymentModel --alternative--> ['Onpremise', 'SofwareasaService_SaaS', 'InfrastructureasaService_IaaS']"
+          },
+          {
+            "id": "c2859",
+            "description": "Implementacustomerserviceprocess requires CRM_Customersmodule"
+          },
+          {
+            "id": "c2871",
+            "description": "Improveclientsknowledge requires CRM_Customersmodule"
+          },
+          {
+            "id": "c2880",
+            "description": "Increasecustomersbase requires CRM_Customersmodule"
+          },
+          {
+            "id": "c2898",
+            "description": "Managecustomercases requires CRM_Customersmodule"
+          },
+          {
+            "id": "c29",
+            "description": "DecISIonAL --mandatory--> ImplementationModel"
+          },
+          {
+            "id": "c2901",
+            "description": "Managecustomerinformation requires CRM_Customersmodule"
+          },
+          {
+            "id": "c2913",
+            "description": "Measurecustomerssatisfaction requires CRM_Customersmodule"
+          },
+          {
+            "id": "c2985",
+            "description": "Recordcustomerserviceshistory requires CRM_Customersmodule"
+          },
+          {
+            "id": "c3027",
+            "description": "Campaignmanagement requires CRM_Marketingmodule"
+          },
+          {
+            "id": "c3051",
+            "description": "Customerssegmentationanddebugging requires CRM_Marketingmodule"
+          },
+          {
+            "id": "c3087",
+            "description": "Easemarketingandadvertisingtasks requires CRM_Marketingmodule"
+          },
+          {
+            "id": "c31",
+            "description": "ImplementationModel --alternative--> ['BigBang', 'Implementationbyphases', 'Implementationbyprocesses']"
+          },
+          {
+            "id": "c3156",
+            "description": "Managedataandlists requires CRM_Marketingmodule"
+          },
+          {
+            "id": "c3159",
+            "description": "Managepotentialcustomersandresponses requires CRM_Marketingmodule"
+          },
+          {
+            "id": "c3162",
+            "description": "Marketinganalysis requires CRM_Marketingmodule"
+          },
+          {
+            "id": "c3198",
+            "description": "Planningandbudgetingformarketing requires CRM_Marketingmodule"
+          },
+          {
+            "id": "c33",
+            "description": "DecISIonAL --mandatory--> MaintenanceModel"
+          },
+          {
+            "id": "c3363",
+            "description": "Implementanewsalesprocess requires CRM_Salesmodule"
+          },
+          {
+            "id": "c3375",
+            "description": "Improvecustomersretention requires CRM_Salesmodule"
+          },
+          {
+            "id": "c3384",
+            "description": "Increasesalesclosurerates requires CRM_Salesmodule"
+          },
+          {
+            "id": "c3492",
+            "description": "Reducesalescycles requires CRM_Salesmodule"
+          },
+          {
+            "id": "c35",
+            "description": "MaintenanceModel --alternative--> ['Providercontract', 'Specializedprovidercontract', 'Internalmaintenance', 'Nomaintenance']"
+          },
+          {
+            "id": "c3569",
+            "description": "Campaignmanagement requires ERP_Marketingandsalesmodule"
+          },
+          {
+            "id": "c37",
+            "description": "DecISIonAL --mandatory--> EvaluationApproach"
+          },
+          {
+            "id": "c3815",
+            "description": "Capacityneedsplanning requires ERP_Productionmodule"
+          },
+          {
+            "id": "c39",
+            "description": "EvaluationApproach --alternative--> ['RFP_Requestforproposal', 'Externalconsultancy', 'Internalevaluation']"
+          },
+          {
+            "id": "c4",
+            "description": "BusinessDrivers --or--> ['Customerssegmentationanddebugging', 'Planningandbudgetingformarketing', 'Managedataandlists', 'Marketinganalysis', 'Campaignmanagement', 'Easemarketingandadvertisingtasks', 'Managepotentialcustomersandresponses', 'Reducesalescycles', 'Increasesalesclosurerates', 'Improvecustomersretention', 'Implementanewsalesprocess', 'Managecustomerinformation', 'Managecustomercases', 'Recordcustomerserviceshistory', 'Increasecustomersbase', 'Implementacustomerserviceprocess', 'Improveclientsknowledge', 'Measurecustomerssatisfaction', 'Humanresourcescontrol', 'Newprocessesofhumanresources', 'Recruitment', 'Biodata_cv', 'Positionsanalysis_organizationalstructure', 'Payrollandsalariesmanagement', 'Performanceevaluation', 'Educationandtraning', 'Personalwellness_Benefits', 'Workplacehealth', 'Processesandorganizationchartmodeling', 'Newfinancialprocesses', 'Implementcontrolsoverfinancialprocesses', 'Accountmanagement', 'Accountspayablemanagement_Providers', 'Costingsystems', 'Fixedassetsfinancialmanagement', 'Bankreconciliationmanagement', 'Investmentcontrol', 'Financialobligationmanagement', 'Treasury', 'Analyticalaccounting', 'Budgetcontrolandmanagement', 'Capitalassetsmanagement', 'Stockmanagement', 'Storagemanagement', 'Purchasemanagement', 'Fixedassetsmanagement', 'Foreigntrade', 'Insurance', 'Productionordersmanagement', 'Purchaseordersmanagement', 'Capacityneedsplanning', 'Supplyplanning', 'Decreasedeliverytime', 'Integrationwithproviders', 'Providersmanagement', 'Rawmaterialsmanagement', 'Winerymanagement', 'Performcostscontrol', 'Orderanddeliverymanagement', 'Contactsmanagement', 'Modifyworkflowprocesses', 'Improveresponsiveness', 'Budgetmanagement', 'Createandconsolidatereports', 'Searchtrendsandrelations', 'Shareknowledge', 'Organizeserviceresources', 'Billingandreturn', 'Portfolio', 'Pricesanddiscountsmanagement', 'Promotionsmanagement', 'Feesandincentivesmanagement', 'Commercialvisitmanagement', 'Importsandexports', 'Servicecontractmanagement', 'Budgetcostsandtime', 'Automatebilling', 'Predictavailabilities', 'Costsandconsumptionstracking', 'Plancapacities', 'Planandmanagewineryandstoragecapacity', 'Merchandisetransportmanagement', 'Internationaltransportlogistics', 'Providerrelationsmanagement', 'Demandmanagement']"
+          },
+          {
+            "id": "c4046",
+            "description": "Capitalassetsmanagement requires ERP_Financialmodule"
+          },
+          {
+            "id": "c41",
+            "description": "DecISIonAL --mandatory--> TargetPlatform"
+          },
+          {
+            "id": "c413",
+            "description": "Accountspayablemanagement_Providers requires ERP_Financialmodule"
+          },
+          {
+            "id": "c4289",
+            "description": "Commercialvisitmanagement requires ERP_Marketingandsalesmodule"
+          },
+          {
+            "id": "c43",
+            "description": "TargetPlatform --alternative--> ['Systemsupportedonanexistingplatform', 'Systemsupportedonanewplatform']"
+          },
+          {
+            "id": "c45",
+            "description": "DecISIonAL --mandatory--> IntegrationApproach"
+          },
+          {
+            "id": "c4514",
+            "description": "Contactsmanagement requires ERP_Clientsmodule"
+          },
+          {
+            "id": "c47",
+            "description": "IntegrationApproach --alternative--> ['Middleware', 'Owndevelopment', 'Byprovider']"
+          },
+          {
+            "id": "c4748",
+            "description": "Costingsystems requires ERP_Financialmodule"
+          },
+          {
+            "id": "c49",
+            "description": "DecISIonAL --mandatory--> FinancingModel"
+          },
+          {
+            "id": "c4988",
+            "description": "Costsandconsumptionstracking requires ERP_Providersmanagementmodule"
+          },
+          {
+            "id": "c5",
+            "description": "DecISIonAL --mandatory--> EnterpiseInformationSystemandCapabilities"
+          },
+          {
+            "id": "c51",
+            "description": "FinancingModel --alternative--> ['Ownresources', 'Credit', 'Leasing']"
+          },
+          {
+            "id": "c5195",
+            "description": "Createandconsolidatereports requires ERP_BusinessIntelligencemodule"
+          },
+          {
+            "id": "c5651",
+            "description": "Decreasedeliverytime requires ERP_Productionmodule"
+          },
+          {
+            "id": "c6050",
+            "description": "Demandmanagement requires SupplyChainManagement_SCM"
+          },
+          {
+            "id": "c6105",
+            "description": "Fixedassetsmanagement requires ERP_Administrativemodule"
+          },
+          {
+            "id": "c6108",
+            "description": "Foreigntrade requires ERP_Administrativemodule"
+          },
+          {
+            "id": "c6141",
+            "description": "Insurance requires ERP_Administrativemodule"
+          },
+          {
+            "id": "c6231",
+            "description": "Purchasemanagement requires ERP_Administrativemodule"
+          },
+          {
+            "id": "c6258",
+            "description": "Stockmanagement requires ERP_Administrativemodule"
+          },
+          {
+            "id": "c6261",
+            "description": "Storagemanagement requires ERP_Administrativemodule"
+          },
+          {
+            "id": "c6459",
+            "description": "Searchtrendsandrelations requires ERP_BusinessIntelligencemodule"
+          },
+          {
+            "id": "c6465",
+            "description": "Shareknowledge requires ERP_BusinessIntelligencemodule"
+          },
+          {
+            "id": "c6720",
+            "description": "Financialobligationmanagement requires ERP_Financialmodule"
+          },
+          {
+            "id": "c6723",
+            "description": "Fixedassetsfinancialmanagement requires ERP_Financialmodule"
+          },
+          {
+            "id": "c6741",
+            "description": "Implementcontrolsoverfinancialprocesses requires ERP_Financialmodule"
+          },
+          {
+            "id": "c6771",
+            "description": "Investmentcontrol requires ERP_Financialmodule"
+          },
+          {
+            "id": "c6798",
+            "description": "Newfinancialprocesses requires ERP_Financialmodule"
+          },
+          {
+            "id": "c6891",
+            "description": "Treasury requires ERP_Financialmodule"
+          },
+          {
+            "id": "c6915",
+            "description": "Educationandtraning requires ERP_Humanresourcesmodule"
+          },
+          {
+            "id": "c692",
+            "description": "Analyticalaccounting requires ERP_Financialmodule"
+          },
+          {
+            "id": "c6933",
+            "description": "Humanresourcescontrol requires ERP_Humanresourcesmodule"
+          },
+          {
+            "id": "c7002",
+            "description": "Newprocessesofhumanresources requires ERP_Humanresourcesmodule"
+          },
+          {
+            "id": "c7011",
+            "description": "Payrollandsalariesmanagement requires ERP_Humanresourcesmodule"
+          },
+          {
+            "id": "c7029",
+            "description": "Positionsanalysis_organizationalstructure requires ERP_Humanresourcesmodule"
+          },
+          {
+            "id": "c7038",
+            "description": "Processesandorganizationchartmodeling requires ERP_Humanresourcesmodule"
+          },
+          {
+            "id": "c7065",
+            "description": "Recruitment requires ERP_Humanresourcesmodule"
+          },
+          {
+            "id": "c7098",
+            "description": "Workplacehealth requires ERP_Humanresourcesmodule"
+          },
+          {
+            "id": "c7116",
+            "description": "Feesandincentivesmanagement requires ERP_Marketingandsalesmodule"
+          },
+          {
+            "id": "c7143",
+            "description": "Importsandexports requires ERP_Marketingandsalesmodule"
+          },
+          {
+            "id": "c7176",
+            "description": "Managecustomerinformation requires ERP_Marketingandsalesmodule"
+          },
+          {
+            "id": "c7206",
+            "description": "Organizeserviceresources requires ERP_Marketingandsalesmodule"
+          },
+          {
+            "id": "c7224",
+            "description": "Portfolio requires ERP_Marketingandsalesmodule"
+          },
+          {
+            "id": "c7233",
+            "description": "Pricesanddiscountsmanagement requires ERP_Marketingandsalesmodule"
+          },
+          {
+            "id": "c7242",
+            "description": "Promotionsmanagement requires ERP_Marketingandsalesmodule"
+          },
+          {
+            "id": "c7260",
+            "description": "Recordcustomerserviceshistory requires ERP_Marketingandsalesmodule"
+          },
+          {
+            "id": "c7272",
+            "description": "Servicecontractmanagement requires ERP_Marketingandsalesmodule"
+          },
+          {
+            "id": "c7359",
+            "description": "Integrationwithproviders requires ERP_Productionmodule"
+          },
+          {
+            "id": "c7398",
+            "description": "Orderanddeliverymanagement requires ERP_Productionmodule"
+          },
+          {
+            "id": "c7407",
+            "description": "Performcostscontrol requires ERP_Productionmodule"
+          },
+          {
+            "id": "c7434",
+            "description": "Productionordersmanagement requires ERP_Productionmodule"
+          },
+          {
+            "id": "c7443",
+            "description": "Providersmanagement requires ERP_Productionmodule"
+          },
+          {
+            "id": "c7449",
+            "description": "Purchaseordersmanagement requires ERP_Productionmodule"
+          },
+          {
+            "id": "c7452",
+            "description": "Rawmaterialsmanagement requires ERP_Productionmodule"
+          },
+          {
+            "id": "c7482",
+            "description": "Supplyplanning requires ERP_Productionmodule"
+          },
+          {
+            "id": "c7488",
+            "description": "Winerymanagement requires ERP_Productionmodule"
+          },
+          {
+            "id": "c7605",
+            "description": "Plancapacities requires ERP_Providersmanagementmodule"
+          },
+          {
+            "id": "c7617",
+            "description": "Predictavailabilities requires ERP_Providersmanagementmodule"
+          },
+          {
+            "id": "c7728",
+            "description": "Improveresponsiveness requires ERP_Supplymanagementmodule"
+          },
+          {
+            "id": "c7770",
+            "description": "Modifyworkflowprocesses requires ERP_Supplymanagementmodule"
+          },
+          {
+            "id": "c8",
+            "description": "EnterpiseInformationSystemandCapabilities --or--> ['CustomerRelationshipManagement_CRM', 'EnterpriseResourcePlanning_ERP', 'SupplyChainManagement_SCM']"
+          },
+          {
+            "id": "c980",
+            "description": "Automatebilling requires ERP_Providersmanagementmodule"
+          }
+        ],
+        "fp": [],
+        "fn": []
+      },
+      "clause": {
+        "metrics": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "specificity": 1.0,
+          "true_positives": 286,
+          "true_negatives": 13762,
+          "false_positives": 0,
+          "false_negatives": 0
+        },
+        "tp": [
+          {
+            "id": "c1",
+            "description": "DecISIonAL --mandatory--> BusinessDrivers"
+          },
+          {
+            "id": "c10",
+            "description": "CustomerRelationshipManagement_CRM --or--> ['CRM_Marketingmodule', 'CRM_Salesmodule', 'CRM_Customersmodule']"
+          },
+          {
+            "id": "c10334",
+            "description": "Improveresponsiveness requires SupplyChainManagement_SCM"
+          },
+          {
+            "id": "c11009",
+            "description": "Internationaltransportlogistics requires SupplyChainManagement_SCM"
+          },
+          {
+            "id": "c11933",
+            "description": "Merchandisetransportmanagement requires SupplyChainManagement_SCM"
+          },
+          {
+            "id": "c12",
+            "description": "EnterpriseResourcePlanning_ERP --or--> ['ERP_Humanresourcesmodule', 'ERP_Financialmodule', 'ERP_Administrativemodule', 'ERP_Productionmodule', 'ERP_Clientsmodule', 'ERP_Supplymanagementmodule', 'ERP_BusinessIntelligencemodule', 'ERP_Marketingandsalesmodule', 'ERP_Providersmanagementmodule']"
+          },
+          {
+            "id": "c12035",
+            "description": "Modifyworkflowprocesses requires SupplyChainManagement_SCM"
+          },
+          {
+            "id": "c1241",
+            "description": "Bankreconciliationmanagement requires ERP_Financialmodule"
+          },
+          {
+            "id": "c12665",
+            "description": "Planandmanagewineryandstoragecapacity requires SupplyChainManagement_SCM"
+          },
+          {
+            "id": "c13",
+            "description": "DecISIonAL --mandatory--> ImplementationType"
+          },
+          {
+            "id": "c131",
+            "description": "Accountmanagement requires ERP_Financialmodule"
+          },
+          {
+            "id": "c13310",
+            "description": "Providerrelationsmanagement requires SupplyChainManagement_SCM"
+          },
+          {
+            "id": "c15",
+            "description": "ImplementationType --alternative--> ['Adquireanewsystem', 'Adaptanexistingsystem']"
+          },
+          {
+            "id": "c1517",
+            "description": "Billingandreturn requires ERP_Marketingandsalesmodule"
+          },
+          {
+            "id": "c17",
+            "description": "DecISIonAL --mandatory--> Outsourcing"
+          },
+          {
+            "id": "c1781",
+            "description": "Biodata_cv requires ERP_Humanresourcesmodule"
+          },
+          {
+            "id": "c19",
+            "description": "Outsourcing --alternative--> ['Outsourcecustomization', 'Outsourcemostofthedevelopmentandintegration', 'Outsourcethemanagementofacompletebusinessprocess', 'Outsourcetheimplementationprojectmanagement']"
+          },
+          {
+            "id": "c2042",
+            "description": "Budgetcontrolandmanagement requires ERP_Financialmodule"
+          },
+          {
+            "id": "c21",
+            "description": "DecISIonAL --mandatory--> SolutionType"
+          },
+          {
+            "id": "c23",
+            "description": "SolutionType --alternative--> ['Commercial', 'OpenSource']"
+          },
+          {
+            "id": "c2315",
+            "description": "Budgetcostsandtime requires ERP_Providersmanagementmodule"
+          },
+          {
+            "id": "c25",
+            "description": "DecISIonAL --mandatory--> DeploymentModel"
+          },
+          {
+            "id": "c2555",
+            "description": "Budgetmanagement requires ERP_BusinessIntelligencemodule"
+          },
+          {
+            "id": "c27",
+            "description": "DeploymentModel --alternative--> ['Onpremise', 'SofwareasaService_SaaS', 'InfrastructureasaService_IaaS']"
+          },
+          {
+            "id": "c2859",
+            "description": "Implementacustomerserviceprocess requires CRM_Customersmodule"
+          },
+          {
+            "id": "c2871",
+            "description": "Improveclientsknowledge requires CRM_Customersmodule"
+          },
+          {
+            "id": "c2880",
+            "description": "Increasecustomersbase requires CRM_Customersmodule"
+          },
+          {
+            "id": "c2898",
+            "description": "Managecustomercases requires CRM_Customersmodule"
+          },
+          {
+            "id": "c29",
+            "description": "DecISIonAL --mandatory--> ImplementationModel"
+          },
+          {
+            "id": "c2901",
+            "description": "Managecustomerinformation requires CRM_Customersmodule"
+          },
+          {
+            "id": "c2913",
+            "description": "Measurecustomerssatisfaction requires CRM_Customersmodule"
+          },
+          {
+            "id": "c2985",
+            "description": "Recordcustomerserviceshistory requires CRM_Customersmodule"
+          },
+          {
+            "id": "c3027",
+            "description": "Campaignmanagement requires CRM_Marketingmodule"
+          },
+          {
+            "id": "c3051",
+            "description": "Customerssegmentationanddebugging requires CRM_Marketingmodule"
+          },
+          {
+            "id": "c3087",
+            "description": "Easemarketingandadvertisingtasks requires CRM_Marketingmodule"
+          },
+          {
+            "id": "c31",
+            "description": "ImplementationModel --alternative--> ['BigBang', 'Implementationbyphases', 'Implementationbyprocesses']"
+          },
+          {
+            "id": "c3156",
+            "description": "Managedataandlists requires CRM_Marketingmodule"
+          },
+          {
+            "id": "c3159",
+            "description": "Managepotentialcustomersandresponses requires CRM_Marketingmodule"
+          },
+          {
+            "id": "c3162",
+            "description": "Marketinganalysis requires CRM_Marketingmodule"
+          },
+          {
+            "id": "c3198",
+            "description": "Planningandbudgetingformarketing requires CRM_Marketingmodule"
+          },
+          {
+            "id": "c33",
+            "description": "DecISIonAL --mandatory--> MaintenanceModel"
+          },
+          {
+            "id": "c3363",
+            "description": "Implementanewsalesprocess requires CRM_Salesmodule"
+          },
+          {
+            "id": "c3375",
+            "description": "Improvecustomersretention requires CRM_Salesmodule"
+          },
+          {
+            "id": "c3384",
+            "description": "Increasesalesclosurerates requires CRM_Salesmodule"
+          },
+          {
+            "id": "c3492",
+            "description": "Reducesalescycles requires CRM_Salesmodule"
+          },
+          {
+            "id": "c35",
+            "description": "MaintenanceModel --alternative--> ['Providercontract', 'Specializedprovidercontract', 'Internalmaintenance', 'Nomaintenance']"
+          },
+          {
+            "id": "c3569",
+            "description": "Campaignmanagement requires ERP_Marketingandsalesmodule"
+          },
+          {
+            "id": "c37",
+            "description": "DecISIonAL --mandatory--> EvaluationApproach"
+          },
+          {
+            "id": "c3815",
+            "description": "Capacityneedsplanning requires ERP_Productionmodule"
+          },
+          {
+            "id": "c39",
+            "description": "EvaluationApproach --alternative--> ['RFP_Requestforproposal', 'Externalconsultancy', 'Internalevaluation']"
+          },
+          {
+            "id": "c4",
+            "description": "BusinessDrivers --or--> ['Customerssegmentationanddebugging', 'Planningandbudgetingformarketing', 'Managedataandlists', 'Marketinganalysis', 'Campaignmanagement', 'Easemarketingandadvertisingtasks', 'Managepotentialcustomersandresponses', 'Reducesalescycles', 'Increasesalesclosurerates', 'Improvecustomersretention', 'Implementanewsalesprocess', 'Managecustomerinformation', 'Managecustomercases', 'Recordcustomerserviceshistory', 'Increasecustomersbase', 'Implementacustomerserviceprocess', 'Improveclientsknowledge', 'Measurecustomerssatisfaction', 'Humanresourcescontrol', 'Newprocessesofhumanresources', 'Recruitment', 'Biodata_cv', 'Positionsanalysis_organizationalstructure', 'Payrollandsalariesmanagement', 'Performanceevaluation', 'Educationandtraning', 'Personalwellness_Benefits', 'Workplacehealth', 'Processesandorganizationchartmodeling', 'Newfinancialprocesses', 'Implementcontrolsoverfinancialprocesses', 'Accountmanagement', 'Accountspayablemanagement_Providers', 'Costingsystems', 'Fixedassetsfinancialmanagement', 'Bankreconciliationmanagement', 'Investmentcontrol', 'Financialobligationmanagement', 'Treasury', 'Analyticalaccounting', 'Budgetcontrolandmanagement', 'Capitalassetsmanagement', 'Stockmanagement', 'Storagemanagement', 'Purchasemanagement', 'Fixedassetsmanagement', 'Foreigntrade', 'Insurance', 'Productionordersmanagement', 'Purchaseordersmanagement', 'Capacityneedsplanning', 'Supplyplanning', 'Decreasedeliverytime', 'Integrationwithproviders', 'Providersmanagement', 'Rawmaterialsmanagement', 'Winerymanagement', 'Performcostscontrol', 'Orderanddeliverymanagement', 'Contactsmanagement', 'Modifyworkflowprocesses', 'Improveresponsiveness', 'Budgetmanagement', 'Createandconsolidatereports', 'Searchtrendsandrelations', 'Shareknowledge', 'Organizeserviceresources', 'Billingandreturn', 'Portfolio', 'Pricesanddiscountsmanagement', 'Promotionsmanagement', 'Feesandincentivesmanagement', 'Commercialvisitmanagement', 'Importsandexports', 'Servicecontractmanagement', 'Budgetcostsandtime', 'Automatebilling', 'Predictavailabilities', 'Costsandconsumptionstracking', 'Plancapacities', 'Planandmanagewineryandstoragecapacity', 'Merchandisetransportmanagement', 'Internationaltransportlogistics', 'Providerrelationsmanagement', 'Demandmanagement']"
+          },
+          {
+            "id": "c4046",
+            "description": "Capitalassetsmanagement requires ERP_Financialmodule"
+          },
+          {
+            "id": "c41",
+            "description": "DecISIonAL --mandatory--> TargetPlatform"
+          },
+          {
+            "id": "c413",
+            "description": "Accountspayablemanagement_Providers requires ERP_Financialmodule"
+          },
+          {
+            "id": "c4289",
+            "description": "Commercialvisitmanagement requires ERP_Marketingandsalesmodule"
+          },
+          {
+            "id": "c43",
+            "description": "TargetPlatform --alternative--> ['Systemsupportedonanexistingplatform', 'Systemsupportedonanewplatform']"
+          },
+          {
+            "id": "c45",
+            "description": "DecISIonAL --mandatory--> IntegrationApproach"
+          },
+          {
+            "id": "c4514",
+            "description": "Contactsmanagement requires ERP_Clientsmodule"
+          },
+          {
+            "id": "c47",
+            "description": "IntegrationApproach --alternative--> ['Middleware', 'Owndevelopment', 'Byprovider']"
+          },
+          {
+            "id": "c4748",
+            "description": "Costingsystems requires ERP_Financialmodule"
+          },
+          {
+            "id": "c49",
+            "description": "DecISIonAL --mandatory--> FinancingModel"
+          },
+          {
+            "id": "c4988",
+            "description": "Costsandconsumptionstracking requires ERP_Providersmanagementmodule"
+          },
+          {
+            "id": "c5",
+            "description": "DecISIonAL --mandatory--> EnterpiseInformationSystemandCapabilities"
+          },
+          {
+            "id": "c51",
+            "description": "FinancingModel --alternative--> ['Ownresources', 'Credit', 'Leasing']"
+          },
+          {
+            "id": "c5195",
+            "description": "Createandconsolidatereports requires ERP_BusinessIntelligencemodule"
+          },
+          {
+            "id": "c5651",
+            "description": "Decreasedeliverytime requires ERP_Productionmodule"
+          },
+          {
+            "id": "c6050",
+            "description": "Demandmanagement requires SupplyChainManagement_SCM"
+          },
+          {
+            "id": "c6105",
+            "description": "Fixedassetsmanagement requires ERP_Administrativemodule"
+          },
+          {
+            "id": "c6108",
+            "description": "Foreigntrade requires ERP_Administrativemodule"
+          },
+          {
+            "id": "c6141",
+            "description": "Insurance requires ERP_Administrativemodule"
+          },
+          {
+            "id": "c6231",
+            "description": "Purchasemanagement requires ERP_Administrativemodule"
+          },
+          {
+            "id": "c6258",
+            "description": "Stockmanagement requires ERP_Administrativemodule"
+          },
+          {
+            "id": "c6261",
+            "description": "Storagemanagement requires ERP_Administrativemodule"
+          },
+          {
+            "id": "c6459",
+            "description": "Searchtrendsandrelations requires ERP_BusinessIntelligencemodule"
+          },
+          {
+            "id": "c6465",
+            "description": "Shareknowledge requires ERP_BusinessIntelligencemodule"
+          },
+          {
+            "id": "c6720",
+            "description": "Financialobligationmanagement requires ERP_Financialmodule"
+          },
+          {
+            "id": "c6723",
+            "description": "Fixedassetsfinancialmanagement requires ERP_Financialmodule"
+          },
+          {
+            "id": "c6741",
+            "description": "Implementcontrolsoverfinancialprocesses requires ERP_Financialmodule"
+          },
+          {
+            "id": "c6771",
+            "description": "Investmentcontrol requires ERP_Financialmodule"
+          },
+          {
+            "id": "c6798",
+            "description": "Newfinancialprocesses requires ERP_Financialmodule"
+          },
+          {
+            "id": "c6891",
+            "description": "Treasury requires ERP_Financialmodule"
+          },
+          {
+            "id": "c6915",
+            "description": "Educationandtraning requires ERP_Humanresourcesmodule"
+          },
+          {
+            "id": "c692",
+            "description": "Analyticalaccounting requires ERP_Financialmodule"
+          },
+          {
+            "id": "c6933",
+            "description": "Humanresourcescontrol requires ERP_Humanresourcesmodule"
+          },
+          {
+            "id": "c7002",
+            "description": "Newprocessesofhumanresources requires ERP_Humanresourcesmodule"
+          },
+          {
+            "id": "c7011",
+            "description": "Payrollandsalariesmanagement requires ERP_Humanresourcesmodule"
+          },
+          {
+            "id": "c7029",
+            "description": "Positionsanalysis_organizationalstructure requires ERP_Humanresourcesmodule"
+          },
+          {
+            "id": "c7038",
+            "description": "Processesandorganizationchartmodeling requires ERP_Humanresourcesmodule"
+          },
+          {
+            "id": "c7065",
+            "description": "Recruitment requires ERP_Humanresourcesmodule"
+          },
+          {
+            "id": "c7098",
+            "description": "Workplacehealth requires ERP_Humanresourcesmodule"
+          },
+          {
+            "id": "c7116",
+            "description": "Feesandincentivesmanagement requires ERP_Marketingandsalesmodule"
+          },
+          {
+            "id": "c7143",
+            "description": "Importsandexports requires ERP_Marketingandsalesmodule"
+          },
+          {
+            "id": "c7176",
+            "description": "Managecustomerinformation requires ERP_Marketingandsalesmodule"
+          },
+          {
+            "id": "c7206",
+            "description": "Organizeserviceresources requires ERP_Marketingandsalesmodule"
+          },
+          {
+            "id": "c7224",
+            "description": "Portfolio requires ERP_Marketingandsalesmodule"
+          },
+          {
+            "id": "c7233",
+            "description": "Pricesanddiscountsmanagement requires ERP_Marketingandsalesmodule"
+          },
+          {
+            "id": "c7242",
+            "description": "Promotionsmanagement requires ERP_Marketingandsalesmodule"
+          },
+          {
+            "id": "c7260",
+            "description": "Recordcustomerserviceshistory requires ERP_Marketingandsalesmodule"
+          },
+          {
+            "id": "c7272",
+            "description": "Servicecontractmanagement requires ERP_Marketingandsalesmodule"
+          },
+          {
+            "id": "c7359",
+            "description": "Integrationwithproviders requires ERP_Productionmodule"
+          },
+          {
+            "id": "c7398",
+            "description": "Orderanddeliverymanagement requires ERP_Productionmodule"
+          },
+          {
+            "id": "c7407",
+            "description": "Performcostscontrol requires ERP_Productionmodule"
+          },
+          {
+            "id": "c7434",
+            "description": "Productionordersmanagement requires ERP_Productionmodule"
+          },
+          {
+            "id": "c7443",
+            "description": "Providersmanagement requires ERP_Productionmodule"
+          },
+          {
+            "id": "c7449",
+            "description": "Purchaseordersmanagement requires ERP_Productionmodule"
+          },
+          {
+            "id": "c7452",
+            "description": "Rawmaterialsmanagement requires ERP_Productionmodule"
+          },
+          {
+            "id": "c7482",
+            "description": "Supplyplanning requires ERP_Productionmodule"
+          },
+          {
+            "id": "c7488",
+            "description": "Winerymanagement requires ERP_Productionmodule"
+          },
+          {
+            "id": "c7605",
+            "description": "Plancapacities requires ERP_Providersmanagementmodule"
+          },
+          {
+            "id": "c7617",
+            "description": "Predictavailabilities requires ERP_Providersmanagementmodule"
+          },
+          {
+            "id": "c7728",
+            "description": "Improveresponsiveness requires ERP_Supplymanagementmodule"
+          },
+          {
+            "id": "c7770",
+            "description": "Modifyworkflowprocesses requires ERP_Supplymanagementmodule"
+          },
+          {
+            "id": "c8",
+            "description": "EnterpiseInformationSystemandCapabilities --or--> ['CustomerRelationshipManagement_CRM', 'EnterpriseResourcePlanning_ERP', 'SupplyChainManagement_SCM']"
+          },
+          {
+            "id": "c980",
+            "description": "Automatebilling requires ERP_Providersmanagementmodule"
+          }
+        ],
+        "fp": [],
+        "fn": []
+      },
+      "semantic": {
+        "metrics": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "specificity": 0.0,
+          "true_positives": 286,
+          "true_negatives": 0,
+          "false_positives": 0,
+          "false_negatives": 0
+        },
+        "tp": [],
+        "fp": [],
+        "fn": [],
+        "standard_precision": {
+          "n_kb_checked": 285,
+          "n_kb_entailed": 285,
+          "n_ct_checked": 286,
+          "n_ct_entailed": 286,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "precision_formula": "std",
+        "scorer_commit": "769add1b379276d4707659e503a4228753c59cd3"
+      }
+    }
   },
   "folds": [
     {
@@ -1111,7 +2085,982 @@
         "quacq_findc_max_depth": 1,
         "quacq_learned_not_entailed": 0
       },
-      "evaluation": null
+      "evaluation": {
+        "description": {
+          "metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "specificity": 0.0,
+            "true_positives": 114,
+            "true_negatives": 0,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "tp": [
+            {
+              "id": "c10",
+              "description": "CustomerRelationshipManagement_CRM --or--> ['CRM_Marketingmodule', 'CRM_Salesmodule', 'CRM_Customersmodule']"
+            },
+            {
+              "id": "c1",
+              "description": "DecISIonAL --mandatory--> BusinessDrivers"
+            },
+            {
+              "id": "c2555",
+              "description": "Budgetmanagement requires ERP_BusinessIntelligencemodule"
+            },
+            {
+              "id": "c6258",
+              "description": "Stockmanagement requires ERP_Administrativemodule"
+            },
+            {
+              "id": "c7728",
+              "description": "Improveresponsiveness requires ERP_Supplymanagementmodule"
+            },
+            {
+              "id": "c2913",
+              "description": "Measurecustomerssatisfaction requires CRM_Customersmodule"
+            },
+            {
+              "id": "c6933",
+              "description": "Humanresourcescontrol requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c11009",
+              "description": "Internationaltransportlogistics requires SupplyChainManagement_SCM"
+            },
+            {
+              "id": "c6465",
+              "description": "Shareknowledge requires ERP_BusinessIntelligencemodule"
+            },
+            {
+              "id": "c10334",
+              "description": "Improveresponsiveness requires SupplyChainManagement_SCM"
+            },
+            {
+              "id": "c13310",
+              "description": "Providerrelationsmanagement requires SupplyChainManagement_SCM"
+            },
+            {
+              "id": "c3159",
+              "description": "Managepotentialcustomersandresponses requires CRM_Marketingmodule"
+            },
+            {
+              "id": "c7770",
+              "description": "Modifyworkflowprocesses requires ERP_Supplymanagementmodule"
+            },
+            {
+              "id": "c31",
+              "description": "ImplementationModel --alternative--> ['BigBang', 'Implementationbyphases', 'Implementationbyprocesses']"
+            },
+            {
+              "id": "c15",
+              "description": "ImplementationType --alternative--> ['Adquireanewsystem', 'Adaptanexistingsystem']"
+            },
+            {
+              "id": "c43",
+              "description": "TargetPlatform --alternative--> ['Systemsupportedonanexistingplatform', 'Systemsupportedonanewplatform']"
+            },
+            {
+              "id": "c1517",
+              "description": "Billingandreturn requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c7224",
+              "description": "Portfolio requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c6108",
+              "description": "Foreigntrade requires ERP_Administrativemodule"
+            },
+            {
+              "id": "c6231",
+              "description": "Purchasemanagement requires ERP_Administrativemodule"
+            },
+            {
+              "id": "c3363",
+              "description": "Implementanewsalesprocess requires CRM_Salesmodule"
+            },
+            {
+              "id": "c13",
+              "description": "DecISIonAL --mandatory--> ImplementationType"
+            },
+            {
+              "id": "c49",
+              "description": "DecISIonAL --mandatory--> FinancingModel"
+            },
+            {
+              "id": "c25",
+              "description": "DecISIonAL --mandatory--> DeploymentModel"
+            },
+            {
+              "id": "c37",
+              "description": "DecISIonAL --mandatory--> EvaluationApproach"
+            },
+            {
+              "id": "c51",
+              "description": "FinancingModel --alternative--> ['Ownresources', 'Credit', 'Leasing']"
+            },
+            {
+              "id": "c6105",
+              "description": "Fixedassetsmanagement requires ERP_Administrativemodule"
+            },
+            {
+              "id": "c6050",
+              "description": "Demandmanagement requires SupplyChainManagement_SCM"
+            },
+            {
+              "id": "c3569",
+              "description": "Campaignmanagement requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c7233",
+              "description": "Pricesanddiscountsmanagement requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c3375",
+              "description": "Improvecustomersretention requires CRM_Salesmodule"
+            },
+            {
+              "id": "c3384",
+              "description": "Increasesalesclosurerates requires CRM_Salesmodule"
+            },
+            {
+              "id": "c29",
+              "description": "DecISIonAL --mandatory--> ImplementationModel"
+            },
+            {
+              "id": "c1781",
+              "description": "Biodata_cv requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c7098",
+              "description": "Workplacehealth requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c7002",
+              "description": "Newprocessesofhumanresources requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c47",
+              "description": "IntegrationApproach --alternative--> ['Middleware', 'Owndevelopment', 'Byprovider']"
+            },
+            {
+              "id": "c7038",
+              "description": "Processesandorganizationchartmodeling requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c3051",
+              "description": "Customerssegmentationanddebugging requires CRM_Marketingmodule"
+            },
+            {
+              "id": "c6915",
+              "description": "Educationandtraning requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c131",
+              "description": "Accountmanagement requires ERP_Financialmodule"
+            },
+            {
+              "id": "c692",
+              "description": "Analyticalaccounting requires ERP_Financialmodule"
+            },
+            {
+              "id": "c2859",
+              "description": "Implementacustomerserviceprocess requires CRM_Customersmodule"
+            },
+            {
+              "id": "c2898",
+              "description": "Managecustomercases requires CRM_Customersmodule"
+            },
+            {
+              "id": "c980",
+              "description": "Automatebilling requires ERP_Providersmanagementmodule"
+            },
+            {
+              "id": "c6741",
+              "description": "Implementcontrolsoverfinancialprocesses requires ERP_Financialmodule"
+            },
+            {
+              "id": "c3027",
+              "description": "Campaignmanagement requires CRM_Marketingmodule"
+            },
+            {
+              "id": "c4",
+              "description": "BusinessDrivers --or--> ['Customerssegmentationanddebugging', 'Planningandbudgetingformarketing', 'Managedataandlists', 'Marketinganalysis', 'Campaignmanagement', 'Easemarketingandadvertisingtasks', 'Managepotentialcustomersandresponses', 'Reducesalescycles', 'Increasesalesclosurerates', 'Improvecustomersretention', 'Implementanewsalesprocess', 'Managecustomerinformation', 'Managecustomercases', 'Recordcustomerserviceshistory', 'Increasecustomersbase', 'Implementacustomerserviceprocess', 'Improveclientsknowledge', 'Measurecustomerssatisfaction', 'Humanresourcescontrol', 'Newprocessesofhumanresources', 'Recruitment', 'Biodata_cv', 'Positionsanalysis_organizationalstructure', 'Payrollandsalariesmanagement', 'Performanceevaluation', 'Educationandtraning', 'Personalwellness_Benefits', 'Workplacehealth', 'Processesandorganizationchartmodeling', 'Newfinancialprocesses', 'Implementcontrolsoverfinancialprocesses', 'Accountmanagement', 'Accountspayablemanagement_Providers', 'Costingsystems', 'Fixedassetsfinancialmanagement', 'Bankreconciliationmanagement', 'Investmentcontrol', 'Financialobligationmanagement', 'Treasury', 'Analyticalaccounting', 'Budgetcontrolandmanagement', 'Capitalassetsmanagement', 'Stockmanagement', 'Storagemanagement', 'Purchasemanagement', 'Fixedassetsmanagement', 'Foreigntrade', 'Insurance', 'Productionordersmanagement', 'Purchaseordersmanagement', 'Capacityneedsplanning', 'Supplyplanning', 'Decreasedeliverytime', 'Integrationwithproviders', 'Providersmanagement', 'Rawmaterialsmanagement', 'Winerymanagement', 'Performcostscontrol', 'Orderanddeliverymanagement', 'Contactsmanagement', 'Modifyworkflowprocesses', 'Improveresponsiveness', 'Budgetmanagement', 'Createandconsolidatereports', 'Searchtrendsandrelations', 'Shareknowledge', 'Organizeserviceresources', 'Billingandreturn', 'Portfolio', 'Pricesanddiscountsmanagement', 'Promotionsmanagement', 'Feesandincentivesmanagement', 'Commercialvisitmanagement', 'Importsandexports', 'Servicecontractmanagement', 'Budgetcostsandtime', 'Automatebilling', 'Predictavailabilities', 'Costsandconsumptionstracking', 'Plancapacities', 'Planandmanagewineryandstoragecapacity', 'Merchandisetransportmanagement', 'Internationaltransportlogistics', 'Providerrelationsmanagement', 'Demandmanagement']"
+            },
+            {
+              "id": "c7398",
+              "description": "Orderanddeliverymanagement requires ERP_Productionmodule"
+            },
+            {
+              "id": "c7488",
+              "description": "Winerymanagement requires ERP_Productionmodule"
+            },
+            {
+              "id": "c4748",
+              "description": "Costingsystems requires ERP_Financialmodule"
+            },
+            {
+              "id": "c23",
+              "description": "SolutionType --alternative--> ['Commercial', 'OpenSource']"
+            },
+            {
+              "id": "c6771",
+              "description": "Investmentcontrol requires ERP_Financialmodule"
+            },
+            {
+              "id": "c7011",
+              "description": "Payrollandsalariesmanagement requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c3156",
+              "description": "Managedataandlists requires CRM_Marketingmodule"
+            },
+            {
+              "id": "c12665",
+              "description": "Planandmanagewineryandstoragecapacity requires SupplyChainManagement_SCM"
+            },
+            {
+              "id": "c3198",
+              "description": "Planningandbudgetingformarketing requires CRM_Marketingmodule"
+            },
+            {
+              "id": "c7449",
+              "description": "Purchaseordersmanagement requires ERP_Productionmodule"
+            },
+            {
+              "id": "c21",
+              "description": "DecISIonAL --mandatory--> SolutionType"
+            },
+            {
+              "id": "c33",
+              "description": "DecISIonAL --mandatory--> MaintenanceModel"
+            },
+            {
+              "id": "c39",
+              "description": "EvaluationApproach --alternative--> ['RFP_Requestforproposal', 'Externalconsultancy', 'Internalevaluation']"
+            },
+            {
+              "id": "c12035",
+              "description": "Modifyworkflowprocesses requires SupplyChainManagement_SCM"
+            },
+            {
+              "id": "c7176",
+              "description": "Managecustomerinformation requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c7242",
+              "description": "Promotionsmanagement requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c3815",
+              "description": "Capacityneedsplanning requires ERP_Productionmodule"
+            },
+            {
+              "id": "c2315",
+              "description": "Budgetcostsandtime requires ERP_Providersmanagementmodule"
+            },
+            {
+              "id": "c7617",
+              "description": "Predictavailabilities requires ERP_Providersmanagementmodule"
+            },
+            {
+              "id": "c2901",
+              "description": "Managecustomerinformation requires CRM_Customersmodule"
+            },
+            {
+              "id": "c7443",
+              "description": "Providersmanagement requires ERP_Productionmodule"
+            },
+            {
+              "id": "c41",
+              "description": "DecISIonAL --mandatory--> TargetPlatform"
+            },
+            {
+              "id": "c27",
+              "description": "DeploymentModel --alternative--> ['Onpremise', 'SofwareasaService_SaaS', 'InfrastructureasaService_IaaS']"
+            },
+            {
+              "id": "c2880",
+              "description": "Increasecustomersbase requires CRM_Customersmodule"
+            },
+            {
+              "id": "c7605",
+              "description": "Plancapacities requires ERP_Providersmanagementmodule"
+            },
+            {
+              "id": "c3087",
+              "description": "Easemarketingandadvertisingtasks requires CRM_Marketingmodule"
+            },
+            {
+              "id": "c2042",
+              "description": "Budgetcontrolandmanagement requires ERP_Financialmodule"
+            },
+            {
+              "id": "c6798",
+              "description": "Newfinancialprocesses requires ERP_Financialmodule"
+            },
+            {
+              "id": "c6720",
+              "description": "Financialobligationmanagement requires ERP_Financialmodule"
+            },
+            {
+              "id": "c8",
+              "description": "EnterpiseInformationSystemandCapabilities --or--> ['CustomerRelationshipManagement_CRM', 'EnterpriseResourcePlanning_ERP', 'SupplyChainManagement_SCM']"
+            },
+            {
+              "id": "c5",
+              "description": "DecISIonAL --mandatory--> EnterpiseInformationSystemandCapabilities"
+            },
+            {
+              "id": "c35",
+              "description": "MaintenanceModel --alternative--> ['Providercontract', 'Specializedprovidercontract', 'Internalmaintenance', 'Nomaintenance']"
+            },
+            {
+              "id": "c6141",
+              "description": "Insurance requires ERP_Administrativemodule"
+            },
+            {
+              "id": "c7116",
+              "description": "Feesandincentivesmanagement requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c6891",
+              "description": "Treasury requires ERP_Financialmodule"
+            },
+            {
+              "id": "c7065",
+              "description": "Recruitment requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c5195",
+              "description": "Createandconsolidatereports requires ERP_BusinessIntelligencemodule"
+            },
+            {
+              "id": "c12",
+              "description": "EnterpriseResourcePlanning_ERP --or--> ['ERP_Humanresourcesmodule', 'ERP_Financialmodule', 'ERP_Administrativemodule', 'ERP_Productionmodule', 'ERP_Clientsmodule', 'ERP_Supplymanagementmodule', 'ERP_BusinessIntelligencemodule', 'ERP_Marketingandsalesmodule', 'ERP_Providersmanagementmodule']"
+            },
+            {
+              "id": "c413",
+              "description": "Accountspayablemanagement_Providers requires ERP_Financialmodule"
+            },
+            {
+              "id": "c7359",
+              "description": "Integrationwithproviders requires ERP_Productionmodule"
+            },
+            {
+              "id": "c4289",
+              "description": "Commercialvisitmanagement requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c7206",
+              "description": "Organizeserviceresources requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c1241",
+              "description": "Bankreconciliationmanagement requires ERP_Financialmodule"
+            },
+            {
+              "id": "c7143",
+              "description": "Importsandexports requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c19",
+              "description": "Outsourcing --alternative--> ['Outsourcecustomization', 'Outsourcemostofthedevelopmentandintegration', 'Outsourcethemanagementofacompletebusinessprocess', 'Outsourcetheimplementationprojectmanagement']"
+            },
+            {
+              "id": "c7434",
+              "description": "Productionordersmanagement requires ERP_Productionmodule"
+            },
+            {
+              "id": "c4988",
+              "description": "Costsandconsumptionstracking requires ERP_Providersmanagementmodule"
+            },
+            {
+              "id": "c7407",
+              "description": "Performcostscontrol requires ERP_Productionmodule"
+            },
+            {
+              "id": "c4514",
+              "description": "Contactsmanagement requires ERP_Clientsmodule"
+            },
+            {
+              "id": "c6459",
+              "description": "Searchtrendsandrelations requires ERP_BusinessIntelligencemodule"
+            },
+            {
+              "id": "c3162",
+              "description": "Marketinganalysis requires CRM_Marketingmodule"
+            },
+            {
+              "id": "c17",
+              "description": "DecISIonAL --mandatory--> Outsourcing"
+            },
+            {
+              "id": "c2871",
+              "description": "Improveclientsknowledge requires CRM_Customersmodule"
+            },
+            {
+              "id": "c6723",
+              "description": "Fixedassetsfinancialmanagement requires ERP_Financialmodule"
+            },
+            {
+              "id": "c6261",
+              "description": "Storagemanagement requires ERP_Administrativemodule"
+            },
+            {
+              "id": "c5651",
+              "description": "Decreasedeliverytime requires ERP_Productionmodule"
+            },
+            {
+              "id": "c45",
+              "description": "DecISIonAL --mandatory--> IntegrationApproach"
+            },
+            {
+              "id": "c11933",
+              "description": "Merchandisetransportmanagement requires SupplyChainManagement_SCM"
+            },
+            {
+              "id": "c7482",
+              "description": "Supplyplanning requires ERP_Productionmodule"
+            },
+            {
+              "id": "c7029",
+              "description": "Positionsanalysis_organizationalstructure requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c7452",
+              "description": "Rawmaterialsmanagement requires ERP_Productionmodule"
+            },
+            {
+              "id": "c7272",
+              "description": "Servicecontractmanagement requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c4046",
+              "description": "Capitalassetsmanagement requires ERP_Financialmodule"
+            },
+            {
+              "id": "c7260",
+              "description": "Recordcustomerserviceshistory requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c2985",
+              "description": "Recordcustomerserviceshistory requires CRM_Customersmodule"
+            },
+            {
+              "id": "c3492",
+              "description": "Reducesalescycles requires CRM_Salesmodule"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        "clause": {
+          "metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "specificity": 1.0,
+            "true_positives": 286,
+            "true_negatives": 13762,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "tp": [
+            {
+              "id": "c10",
+              "description": "CustomerRelationshipManagement_CRM --or--> ['CRM_Marketingmodule', 'CRM_Salesmodule', 'CRM_Customersmodule']"
+            },
+            {
+              "id": "c1",
+              "description": "DecISIonAL --mandatory--> BusinessDrivers"
+            },
+            {
+              "id": "c2555",
+              "description": "Budgetmanagement requires ERP_BusinessIntelligencemodule"
+            },
+            {
+              "id": "c6258",
+              "description": "Stockmanagement requires ERP_Administrativemodule"
+            },
+            {
+              "id": "c7728",
+              "description": "Improveresponsiveness requires ERP_Supplymanagementmodule"
+            },
+            {
+              "id": "c2913",
+              "description": "Measurecustomerssatisfaction requires CRM_Customersmodule"
+            },
+            {
+              "id": "c6933",
+              "description": "Humanresourcescontrol requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c11009",
+              "description": "Internationaltransportlogistics requires SupplyChainManagement_SCM"
+            },
+            {
+              "id": "c6465",
+              "description": "Shareknowledge requires ERP_BusinessIntelligencemodule"
+            },
+            {
+              "id": "c10334",
+              "description": "Improveresponsiveness requires SupplyChainManagement_SCM"
+            },
+            {
+              "id": "c13310",
+              "description": "Providerrelationsmanagement requires SupplyChainManagement_SCM"
+            },
+            {
+              "id": "c3159",
+              "description": "Managepotentialcustomersandresponses requires CRM_Marketingmodule"
+            },
+            {
+              "id": "c7770",
+              "description": "Modifyworkflowprocesses requires ERP_Supplymanagementmodule"
+            },
+            {
+              "id": "c31",
+              "description": "ImplementationModel --alternative--> ['BigBang', 'Implementationbyphases', 'Implementationbyprocesses']"
+            },
+            {
+              "id": "c15",
+              "description": "ImplementationType --alternative--> ['Adquireanewsystem', 'Adaptanexistingsystem']"
+            },
+            {
+              "id": "c43",
+              "description": "TargetPlatform --alternative--> ['Systemsupportedonanexistingplatform', 'Systemsupportedonanewplatform']"
+            },
+            {
+              "id": "c1517",
+              "description": "Billingandreturn requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c7224",
+              "description": "Portfolio requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c6108",
+              "description": "Foreigntrade requires ERP_Administrativemodule"
+            },
+            {
+              "id": "c6231",
+              "description": "Purchasemanagement requires ERP_Administrativemodule"
+            },
+            {
+              "id": "c3363",
+              "description": "Implementanewsalesprocess requires CRM_Salesmodule"
+            },
+            {
+              "id": "c13",
+              "description": "DecISIonAL --mandatory--> ImplementationType"
+            },
+            {
+              "id": "c49",
+              "description": "DecISIonAL --mandatory--> FinancingModel"
+            },
+            {
+              "id": "c25",
+              "description": "DecISIonAL --mandatory--> DeploymentModel"
+            },
+            {
+              "id": "c37",
+              "description": "DecISIonAL --mandatory--> EvaluationApproach"
+            },
+            {
+              "id": "c51",
+              "description": "FinancingModel --alternative--> ['Ownresources', 'Credit', 'Leasing']"
+            },
+            {
+              "id": "c6105",
+              "description": "Fixedassetsmanagement requires ERP_Administrativemodule"
+            },
+            {
+              "id": "c6050",
+              "description": "Demandmanagement requires SupplyChainManagement_SCM"
+            },
+            {
+              "id": "c3569",
+              "description": "Campaignmanagement requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c7233",
+              "description": "Pricesanddiscountsmanagement requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c3375",
+              "description": "Improvecustomersretention requires CRM_Salesmodule"
+            },
+            {
+              "id": "c3384",
+              "description": "Increasesalesclosurerates requires CRM_Salesmodule"
+            },
+            {
+              "id": "c29",
+              "description": "DecISIonAL --mandatory--> ImplementationModel"
+            },
+            {
+              "id": "c1781",
+              "description": "Biodata_cv requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c7098",
+              "description": "Workplacehealth requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c7002",
+              "description": "Newprocessesofhumanresources requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c47",
+              "description": "IntegrationApproach --alternative--> ['Middleware', 'Owndevelopment', 'Byprovider']"
+            },
+            {
+              "id": "c7038",
+              "description": "Processesandorganizationchartmodeling requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c3051",
+              "description": "Customerssegmentationanddebugging requires CRM_Marketingmodule"
+            },
+            {
+              "id": "c6915",
+              "description": "Educationandtraning requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c131",
+              "description": "Accountmanagement requires ERP_Financialmodule"
+            },
+            {
+              "id": "c692",
+              "description": "Analyticalaccounting requires ERP_Financialmodule"
+            },
+            {
+              "id": "c2859",
+              "description": "Implementacustomerserviceprocess requires CRM_Customersmodule"
+            },
+            {
+              "id": "c2898",
+              "description": "Managecustomercases requires CRM_Customersmodule"
+            },
+            {
+              "id": "c980",
+              "description": "Automatebilling requires ERP_Providersmanagementmodule"
+            },
+            {
+              "id": "c6741",
+              "description": "Implementcontrolsoverfinancialprocesses requires ERP_Financialmodule"
+            },
+            {
+              "id": "c3027",
+              "description": "Campaignmanagement requires CRM_Marketingmodule"
+            },
+            {
+              "id": "c4",
+              "description": "BusinessDrivers --or--> ['Customerssegmentationanddebugging', 'Planningandbudgetingformarketing', 'Managedataandlists', 'Marketinganalysis', 'Campaignmanagement', 'Easemarketingandadvertisingtasks', 'Managepotentialcustomersandresponses', 'Reducesalescycles', 'Increasesalesclosurerates', 'Improvecustomersretention', 'Implementanewsalesprocess', 'Managecustomerinformation', 'Managecustomercases', 'Recordcustomerserviceshistory', 'Increasecustomersbase', 'Implementacustomerserviceprocess', 'Improveclientsknowledge', 'Measurecustomerssatisfaction', 'Humanresourcescontrol', 'Newprocessesofhumanresources', 'Recruitment', 'Biodata_cv', 'Positionsanalysis_organizationalstructure', 'Payrollandsalariesmanagement', 'Performanceevaluation', 'Educationandtraning', 'Personalwellness_Benefits', 'Workplacehealth', 'Processesandorganizationchartmodeling', 'Newfinancialprocesses', 'Implementcontrolsoverfinancialprocesses', 'Accountmanagement', 'Accountspayablemanagement_Providers', 'Costingsystems', 'Fixedassetsfinancialmanagement', 'Bankreconciliationmanagement', 'Investmentcontrol', 'Financialobligationmanagement', 'Treasury', 'Analyticalaccounting', 'Budgetcontrolandmanagement', 'Capitalassetsmanagement', 'Stockmanagement', 'Storagemanagement', 'Purchasemanagement', 'Fixedassetsmanagement', 'Foreigntrade', 'Insurance', 'Productionordersmanagement', 'Purchaseordersmanagement', 'Capacityneedsplanning', 'Supplyplanning', 'Decreasedeliverytime', 'Integrationwithproviders', 'Providersmanagement', 'Rawmaterialsmanagement', 'Winerymanagement', 'Performcostscontrol', 'Orderanddeliverymanagement', 'Contactsmanagement', 'Modifyworkflowprocesses', 'Improveresponsiveness', 'Budgetmanagement', 'Createandconsolidatereports', 'Searchtrendsandrelations', 'Shareknowledge', 'Organizeserviceresources', 'Billingandreturn', 'Portfolio', 'Pricesanddiscountsmanagement', 'Promotionsmanagement', 'Feesandincentivesmanagement', 'Commercialvisitmanagement', 'Importsandexports', 'Servicecontractmanagement', 'Budgetcostsandtime', 'Automatebilling', 'Predictavailabilities', 'Costsandconsumptionstracking', 'Plancapacities', 'Planandmanagewineryandstoragecapacity', 'Merchandisetransportmanagement', 'Internationaltransportlogistics', 'Providerrelationsmanagement', 'Demandmanagement']"
+            },
+            {
+              "id": "c7398",
+              "description": "Orderanddeliverymanagement requires ERP_Productionmodule"
+            },
+            {
+              "id": "c7488",
+              "description": "Winerymanagement requires ERP_Productionmodule"
+            },
+            {
+              "id": "c4748",
+              "description": "Costingsystems requires ERP_Financialmodule"
+            },
+            {
+              "id": "c23",
+              "description": "SolutionType --alternative--> ['Commercial', 'OpenSource']"
+            },
+            {
+              "id": "c6771",
+              "description": "Investmentcontrol requires ERP_Financialmodule"
+            },
+            {
+              "id": "c7011",
+              "description": "Payrollandsalariesmanagement requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c3156",
+              "description": "Managedataandlists requires CRM_Marketingmodule"
+            },
+            {
+              "id": "c12665",
+              "description": "Planandmanagewineryandstoragecapacity requires SupplyChainManagement_SCM"
+            },
+            {
+              "id": "c3198",
+              "description": "Planningandbudgetingformarketing requires CRM_Marketingmodule"
+            },
+            {
+              "id": "c7449",
+              "description": "Purchaseordersmanagement requires ERP_Productionmodule"
+            },
+            {
+              "id": "c21",
+              "description": "DecISIonAL --mandatory--> SolutionType"
+            },
+            {
+              "id": "c33",
+              "description": "DecISIonAL --mandatory--> MaintenanceModel"
+            },
+            {
+              "id": "c39",
+              "description": "EvaluationApproach --alternative--> ['RFP_Requestforproposal', 'Externalconsultancy', 'Internalevaluation']"
+            },
+            {
+              "id": "c12035",
+              "description": "Modifyworkflowprocesses requires SupplyChainManagement_SCM"
+            },
+            {
+              "id": "c7176",
+              "description": "Managecustomerinformation requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c7242",
+              "description": "Promotionsmanagement requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c3815",
+              "description": "Capacityneedsplanning requires ERP_Productionmodule"
+            },
+            {
+              "id": "c2315",
+              "description": "Budgetcostsandtime requires ERP_Providersmanagementmodule"
+            },
+            {
+              "id": "c7617",
+              "description": "Predictavailabilities requires ERP_Providersmanagementmodule"
+            },
+            {
+              "id": "c2901",
+              "description": "Managecustomerinformation requires CRM_Customersmodule"
+            },
+            {
+              "id": "c7443",
+              "description": "Providersmanagement requires ERP_Productionmodule"
+            },
+            {
+              "id": "c41",
+              "description": "DecISIonAL --mandatory--> TargetPlatform"
+            },
+            {
+              "id": "c27",
+              "description": "DeploymentModel --alternative--> ['Onpremise', 'SofwareasaService_SaaS', 'InfrastructureasaService_IaaS']"
+            },
+            {
+              "id": "c2880",
+              "description": "Increasecustomersbase requires CRM_Customersmodule"
+            },
+            {
+              "id": "c7605",
+              "description": "Plancapacities requires ERP_Providersmanagementmodule"
+            },
+            {
+              "id": "c3087",
+              "description": "Easemarketingandadvertisingtasks requires CRM_Marketingmodule"
+            },
+            {
+              "id": "c2042",
+              "description": "Budgetcontrolandmanagement requires ERP_Financialmodule"
+            },
+            {
+              "id": "c6798",
+              "description": "Newfinancialprocesses requires ERP_Financialmodule"
+            },
+            {
+              "id": "c6720",
+              "description": "Financialobligationmanagement requires ERP_Financialmodule"
+            },
+            {
+              "id": "c8",
+              "description": "EnterpiseInformationSystemandCapabilities --or--> ['CustomerRelationshipManagement_CRM', 'EnterpriseResourcePlanning_ERP', 'SupplyChainManagement_SCM']"
+            },
+            {
+              "id": "c5",
+              "description": "DecISIonAL --mandatory--> EnterpiseInformationSystemandCapabilities"
+            },
+            {
+              "id": "c35",
+              "description": "MaintenanceModel --alternative--> ['Providercontract', 'Specializedprovidercontract', 'Internalmaintenance', 'Nomaintenance']"
+            },
+            {
+              "id": "c6141",
+              "description": "Insurance requires ERP_Administrativemodule"
+            },
+            {
+              "id": "c7116",
+              "description": "Feesandincentivesmanagement requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c6891",
+              "description": "Treasury requires ERP_Financialmodule"
+            },
+            {
+              "id": "c7065",
+              "description": "Recruitment requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c5195",
+              "description": "Createandconsolidatereports requires ERP_BusinessIntelligencemodule"
+            },
+            {
+              "id": "c12",
+              "description": "EnterpriseResourcePlanning_ERP --or--> ['ERP_Humanresourcesmodule', 'ERP_Financialmodule', 'ERP_Administrativemodule', 'ERP_Productionmodule', 'ERP_Clientsmodule', 'ERP_Supplymanagementmodule', 'ERP_BusinessIntelligencemodule', 'ERP_Marketingandsalesmodule', 'ERP_Providersmanagementmodule']"
+            },
+            {
+              "id": "c413",
+              "description": "Accountspayablemanagement_Providers requires ERP_Financialmodule"
+            },
+            {
+              "id": "c7359",
+              "description": "Integrationwithproviders requires ERP_Productionmodule"
+            },
+            {
+              "id": "c4289",
+              "description": "Commercialvisitmanagement requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c7206",
+              "description": "Organizeserviceresources requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c1241",
+              "description": "Bankreconciliationmanagement requires ERP_Financialmodule"
+            },
+            {
+              "id": "c7143",
+              "description": "Importsandexports requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c19",
+              "description": "Outsourcing --alternative--> ['Outsourcecustomization', 'Outsourcemostofthedevelopmentandintegration', 'Outsourcethemanagementofacompletebusinessprocess', 'Outsourcetheimplementationprojectmanagement']"
+            },
+            {
+              "id": "c7434",
+              "description": "Productionordersmanagement requires ERP_Productionmodule"
+            },
+            {
+              "id": "c4988",
+              "description": "Costsandconsumptionstracking requires ERP_Providersmanagementmodule"
+            },
+            {
+              "id": "c7407",
+              "description": "Performcostscontrol requires ERP_Productionmodule"
+            },
+            {
+              "id": "c4514",
+              "description": "Contactsmanagement requires ERP_Clientsmodule"
+            },
+            {
+              "id": "c6459",
+              "description": "Searchtrendsandrelations requires ERP_BusinessIntelligencemodule"
+            },
+            {
+              "id": "c3162",
+              "description": "Marketinganalysis requires CRM_Marketingmodule"
+            },
+            {
+              "id": "c17",
+              "description": "DecISIonAL --mandatory--> Outsourcing"
+            },
+            {
+              "id": "c2871",
+              "description": "Improveclientsknowledge requires CRM_Customersmodule"
+            },
+            {
+              "id": "c6723",
+              "description": "Fixedassetsfinancialmanagement requires ERP_Financialmodule"
+            },
+            {
+              "id": "c6261",
+              "description": "Storagemanagement requires ERP_Administrativemodule"
+            },
+            {
+              "id": "c5651",
+              "description": "Decreasedeliverytime requires ERP_Productionmodule"
+            },
+            {
+              "id": "c45",
+              "description": "DecISIonAL --mandatory--> IntegrationApproach"
+            },
+            {
+              "id": "c11933",
+              "description": "Merchandisetransportmanagement requires SupplyChainManagement_SCM"
+            },
+            {
+              "id": "c7482",
+              "description": "Supplyplanning requires ERP_Productionmodule"
+            },
+            {
+              "id": "c7029",
+              "description": "Positionsanalysis_organizationalstructure requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c7452",
+              "description": "Rawmaterialsmanagement requires ERP_Productionmodule"
+            },
+            {
+              "id": "c7272",
+              "description": "Servicecontractmanagement requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c4046",
+              "description": "Capitalassetsmanagement requires ERP_Financialmodule"
+            },
+            {
+              "id": "c7260",
+              "description": "Recordcustomerserviceshistory requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c2985",
+              "description": "Recordcustomerserviceshistory requires CRM_Customersmodule"
+            },
+            {
+              "id": "c3492",
+              "description": "Reducesalescycles requires CRM_Salesmodule"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        "semantic": {
+          "metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "specificity": 0.0,
+            "true_positives": 286,
+            "true_negatives": 0,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "tp": [],
+          "fp": [],
+          "fn": [],
+          "standard_precision": {
+            "n_kb_checked": 285,
+            "n_kb_entailed": 285,
+            "n_ct_checked": 286,
+            "n_ct_entailed": 286,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "precision_formula": "std",
+          "scorer_commit": "769add1b379276d4707659e503a4228753c59cd3"
+        },
+        "exact_equiv": true
+      }
     },
     {
       "fold_index": 1,
@@ -1748,7 +3697,982 @@
         "quacq_findc_max_depth": 1,
         "quacq_learned_not_entailed": 0
       },
-      "evaluation": null
+      "evaluation": {
+        "description": {
+          "metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "specificity": 0.0,
+            "true_positives": 114,
+            "true_negatives": 0,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "tp": [
+            {
+              "id": "c1",
+              "description": "DecISIonAL --mandatory--> BusinessDrivers"
+            },
+            {
+              "id": "c15",
+              "description": "ImplementationType --alternative--> ['Adquireanewsystem', 'Adaptanexistingsystem']"
+            },
+            {
+              "id": "c6258",
+              "description": "Stockmanagement requires ERP_Administrativemodule"
+            },
+            {
+              "id": "c39",
+              "description": "EvaluationApproach --alternative--> ['RFP_Requestforproposal', 'Externalconsultancy', 'Internalevaluation']"
+            },
+            {
+              "id": "c4289",
+              "description": "Commercialvisitmanagement requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c2880",
+              "description": "Increasecustomersbase requires CRM_Customersmodule"
+            },
+            {
+              "id": "c6771",
+              "description": "Investmentcontrol requires ERP_Financialmodule"
+            },
+            {
+              "id": "c2315",
+              "description": "Budgetcostsandtime requires ERP_Providersmanagementmodule"
+            },
+            {
+              "id": "c3198",
+              "description": "Planningandbudgetingformarketing requires CRM_Marketingmodule"
+            },
+            {
+              "id": "c5195",
+              "description": "Createandconsolidatereports requires ERP_BusinessIntelligencemodule"
+            },
+            {
+              "id": "c4514",
+              "description": "Contactsmanagement requires ERP_Clientsmodule"
+            },
+            {
+              "id": "c7449",
+              "description": "Purchaseordersmanagement requires ERP_Productionmodule"
+            },
+            {
+              "id": "c7770",
+              "description": "Modifyworkflowprocesses requires ERP_Supplymanagementmodule"
+            },
+            {
+              "id": "c3384",
+              "description": "Increasesalesclosurerates requires CRM_Salesmodule"
+            },
+            {
+              "id": "c4",
+              "description": "BusinessDrivers --or--> ['Customerssegmentationanddebugging', 'Planningandbudgetingformarketing', 'Managedataandlists', 'Marketinganalysis', 'Campaignmanagement', 'Easemarketingandadvertisingtasks', 'Managepotentialcustomersandresponses', 'Reducesalescycles', 'Increasesalesclosurerates', 'Improvecustomersretention', 'Implementanewsalesprocess', 'Managecustomerinformation', 'Managecustomercases', 'Recordcustomerserviceshistory', 'Increasecustomersbase', 'Implementacustomerserviceprocess', 'Improveclientsknowledge', 'Measurecustomerssatisfaction', 'Humanresourcescontrol', 'Newprocessesofhumanresources', 'Recruitment', 'Biodata_cv', 'Positionsanalysis_organizationalstructure', 'Payrollandsalariesmanagement', 'Performanceevaluation', 'Educationandtraning', 'Personalwellness_Benefits', 'Workplacehealth', 'Processesandorganizationchartmodeling', 'Newfinancialprocesses', 'Implementcontrolsoverfinancialprocesses', 'Accountmanagement', 'Accountspayablemanagement_Providers', 'Costingsystems', 'Fixedassetsfinancialmanagement', 'Bankreconciliationmanagement', 'Investmentcontrol', 'Financialobligationmanagement', 'Treasury', 'Analyticalaccounting', 'Budgetcontrolandmanagement', 'Capitalassetsmanagement', 'Stockmanagement', 'Storagemanagement', 'Purchasemanagement', 'Fixedassetsmanagement', 'Foreigntrade', 'Insurance', 'Productionordersmanagement', 'Purchaseordersmanagement', 'Capacityneedsplanning', 'Supplyplanning', 'Decreasedeliverytime', 'Integrationwithproviders', 'Providersmanagement', 'Rawmaterialsmanagement', 'Winerymanagement', 'Performcostscontrol', 'Orderanddeliverymanagement', 'Contactsmanagement', 'Modifyworkflowprocesses', 'Improveresponsiveness', 'Budgetmanagement', 'Createandconsolidatereports', 'Searchtrendsandrelations', 'Shareknowledge', 'Organizeserviceresources', 'Billingandreturn', 'Portfolio', 'Pricesanddiscountsmanagement', 'Promotionsmanagement', 'Feesandincentivesmanagement', 'Commercialvisitmanagement', 'Importsandexports', 'Servicecontractmanagement', 'Budgetcostsandtime', 'Automatebilling', 'Predictavailabilities', 'Costsandconsumptionstracking', 'Plancapacities', 'Planandmanagewineryandstoragecapacity', 'Merchandisetransportmanagement', 'Internationaltransportlogistics', 'Providerrelationsmanagement', 'Demandmanagement']"
+            },
+            {
+              "id": "c6105",
+              "description": "Fixedassetsmanagement requires ERP_Administrativemodule"
+            },
+            {
+              "id": "c6459",
+              "description": "Searchtrendsandrelations requires ERP_BusinessIntelligencemodule"
+            },
+            {
+              "id": "c6465",
+              "description": "Shareknowledge requires ERP_BusinessIntelligencemodule"
+            },
+            {
+              "id": "c131",
+              "description": "Accountmanagement requires ERP_Financialmodule"
+            },
+            {
+              "id": "c4748",
+              "description": "Costingsystems requires ERP_Financialmodule"
+            },
+            {
+              "id": "c31",
+              "description": "ImplementationModel --alternative--> ['BigBang', 'Implementationbyphases', 'Implementationbyprocesses']"
+            },
+            {
+              "id": "c29",
+              "description": "DecISIonAL --mandatory--> ImplementationModel"
+            },
+            {
+              "id": "c45",
+              "description": "DecISIonAL --mandatory--> IntegrationApproach"
+            },
+            {
+              "id": "c17",
+              "description": "DecISIonAL --mandatory--> Outsourcing"
+            },
+            {
+              "id": "c19",
+              "description": "Outsourcing --alternative--> ['Outsourcecustomization', 'Outsourcemostofthedevelopmentandintegration', 'Outsourcethemanagementofacompletebusinessprocess', 'Outsourcetheimplementationprojectmanagement']"
+            },
+            {
+              "id": "c2555",
+              "description": "Budgetmanagement requires ERP_BusinessIntelligencemodule"
+            },
+            {
+              "id": "c3569",
+              "description": "Campaignmanagement requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c7176",
+              "description": "Managecustomerinformation requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c5651",
+              "description": "Decreasedeliverytime requires ERP_Productionmodule"
+            },
+            {
+              "id": "c7398",
+              "description": "Orderanddeliverymanagement requires ERP_Productionmodule"
+            },
+            {
+              "id": "c3815",
+              "description": "Capacityneedsplanning requires ERP_Productionmodule"
+            },
+            {
+              "id": "c51",
+              "description": "FinancingModel --alternative--> ['Ownresources', 'Credit', 'Leasing']"
+            },
+            {
+              "id": "c1781",
+              "description": "Biodata_cv requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c6915",
+              "description": "Educationandtraning requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c3027",
+              "description": "Campaignmanagement requires CRM_Marketingmodule"
+            },
+            {
+              "id": "c7605",
+              "description": "Plancapacities requires ERP_Providersmanagementmodule"
+            },
+            {
+              "id": "c7617",
+              "description": "Predictavailabilities requires ERP_Providersmanagementmodule"
+            },
+            {
+              "id": "c3159",
+              "description": "Managepotentialcustomersandresponses requires CRM_Marketingmodule"
+            },
+            {
+              "id": "c47",
+              "description": "IntegrationApproach --alternative--> ['Middleware', 'Owndevelopment', 'Byprovider']"
+            },
+            {
+              "id": "c4988",
+              "description": "Costsandconsumptionstracking requires ERP_Providersmanagementmodule"
+            },
+            {
+              "id": "c6050",
+              "description": "Demandmanagement requires SupplyChainManagement_SCM"
+            },
+            {
+              "id": "c7407",
+              "description": "Performcostscontrol requires ERP_Productionmodule"
+            },
+            {
+              "id": "c7434",
+              "description": "Productionordersmanagement requires ERP_Productionmodule"
+            },
+            {
+              "id": "c12665",
+              "description": "Planandmanagewineryandstoragecapacity requires SupplyChainManagement_SCM"
+            },
+            {
+              "id": "c13310",
+              "description": "Providerrelationsmanagement requires SupplyChainManagement_SCM"
+            },
+            {
+              "id": "c7011",
+              "description": "Payrollandsalariesmanagement requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c7116",
+              "description": "Feesandincentivesmanagement requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c7002",
+              "description": "Newprocessesofhumanresources requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c3363",
+              "description": "Implementanewsalesprocess requires CRM_Salesmodule"
+            },
+            {
+              "id": "c7224",
+              "description": "Portfolio requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c7272",
+              "description": "Servicecontractmanagement requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c3492",
+              "description": "Reducesalescycles requires CRM_Salesmodule"
+            },
+            {
+              "id": "c7098",
+              "description": "Workplacehealth requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c27",
+              "description": "DeploymentModel --alternative--> ['Onpremise', 'SofwareasaService_SaaS', 'InfrastructureasaService_IaaS']"
+            },
+            {
+              "id": "c43",
+              "description": "TargetPlatform --alternative--> ['Systemsupportedonanexistingplatform', 'Systemsupportedonanewplatform']"
+            },
+            {
+              "id": "c41",
+              "description": "DecISIonAL --mandatory--> TargetPlatform"
+            },
+            {
+              "id": "c23",
+              "description": "SolutionType --alternative--> ['Commercial', 'OpenSource']"
+            },
+            {
+              "id": "c413",
+              "description": "Accountspayablemanagement_Providers requires ERP_Financialmodule"
+            },
+            {
+              "id": "c1241",
+              "description": "Bankreconciliationmanagement requires ERP_Financialmodule"
+            },
+            {
+              "id": "c692",
+              "description": "Analyticalaccounting requires ERP_Financialmodule"
+            },
+            {
+              "id": "c6720",
+              "description": "Financialobligationmanagement requires ERP_Financialmodule"
+            },
+            {
+              "id": "c7443",
+              "description": "Providersmanagement requires ERP_Productionmodule"
+            },
+            {
+              "id": "c7488",
+              "description": "Winerymanagement requires ERP_Productionmodule"
+            },
+            {
+              "id": "c6108",
+              "description": "Foreigntrade requires ERP_Administrativemodule"
+            },
+            {
+              "id": "c7038",
+              "description": "Processesandorganizationchartmodeling requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c6723",
+              "description": "Fixedassetsfinancialmanagement requires ERP_Financialmodule"
+            },
+            {
+              "id": "c21",
+              "description": "DecISIonAL --mandatory--> SolutionType"
+            },
+            {
+              "id": "c25",
+              "description": "DecISIonAL --mandatory--> DeploymentModel"
+            },
+            {
+              "id": "c37",
+              "description": "DecISIonAL --mandatory--> EvaluationApproach"
+            },
+            {
+              "id": "c3087",
+              "description": "Easemarketingandadvertisingtasks requires CRM_Marketingmodule"
+            },
+            {
+              "id": "c3156",
+              "description": "Managedataandlists requires CRM_Marketingmodule"
+            },
+            {
+              "id": "c7143",
+              "description": "Importsandexports requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c1517",
+              "description": "Billingandreturn requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c2871",
+              "description": "Improveclientsknowledge requires CRM_Customersmodule"
+            },
+            {
+              "id": "c2985",
+              "description": "Recordcustomerserviceshistory requires CRM_Customersmodule"
+            },
+            {
+              "id": "c7065",
+              "description": "Recruitment requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c8",
+              "description": "EnterpiseInformationSystemandCapabilities --or--> ['CustomerRelationshipManagement_CRM', 'EnterpriseResourcePlanning_ERP', 'SupplyChainManagement_SCM']"
+            },
+            {
+              "id": "c5",
+              "description": "DecISIonAL --mandatory--> EnterpiseInformationSystemandCapabilities"
+            },
+            {
+              "id": "c7206",
+              "description": "Organizeserviceresources requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c2901",
+              "description": "Managecustomerinformation requires CRM_Customersmodule"
+            },
+            {
+              "id": "c10",
+              "description": "CustomerRelationshipManagement_CRM --or--> ['CRM_Marketingmodule', 'CRM_Salesmodule', 'CRM_Customersmodule']"
+            },
+            {
+              "id": "c6231",
+              "description": "Purchasemanagement requires ERP_Administrativemodule"
+            },
+            {
+              "id": "c35",
+              "description": "MaintenanceModel --alternative--> ['Providercontract', 'Specializedprovidercontract', 'Internalmaintenance', 'Nomaintenance']"
+            },
+            {
+              "id": "c6798",
+              "description": "Newfinancialprocesses requires ERP_Financialmodule"
+            },
+            {
+              "id": "c7242",
+              "description": "Promotionsmanagement requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c2859",
+              "description": "Implementacustomerserviceprocess requires CRM_Customersmodule"
+            },
+            {
+              "id": "c13",
+              "description": "DecISIonAL --mandatory--> ImplementationType"
+            },
+            {
+              "id": "c6261",
+              "description": "Storagemanagement requires ERP_Administrativemodule"
+            },
+            {
+              "id": "c3375",
+              "description": "Improvecustomersretention requires CRM_Salesmodule"
+            },
+            {
+              "id": "c11009",
+              "description": "Internationaltransportlogistics requires SupplyChainManagement_SCM"
+            },
+            {
+              "id": "c33",
+              "description": "DecISIonAL --mandatory--> MaintenanceModel"
+            },
+            {
+              "id": "c3051",
+              "description": "Customerssegmentationanddebugging requires CRM_Marketingmodule"
+            },
+            {
+              "id": "c2042",
+              "description": "Budgetcontrolandmanagement requires ERP_Financialmodule"
+            },
+            {
+              "id": "c6741",
+              "description": "Implementcontrolsoverfinancialprocesses requires ERP_Financialmodule"
+            },
+            {
+              "id": "c3162",
+              "description": "Marketinganalysis requires CRM_Marketingmodule"
+            },
+            {
+              "id": "c4046",
+              "description": "Capitalassetsmanagement requires ERP_Financialmodule"
+            },
+            {
+              "id": "c6933",
+              "description": "Humanresourcescontrol requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c7029",
+              "description": "Positionsanalysis_organizationalstructure requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c980",
+              "description": "Automatebilling requires ERP_Providersmanagementmodule"
+            },
+            {
+              "id": "c6891",
+              "description": "Treasury requires ERP_Financialmodule"
+            },
+            {
+              "id": "c10334",
+              "description": "Improveresponsiveness requires SupplyChainManagement_SCM"
+            },
+            {
+              "id": "c49",
+              "description": "DecISIonAL --mandatory--> FinancingModel"
+            },
+            {
+              "id": "c7233",
+              "description": "Pricesanddiscountsmanagement requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c7728",
+              "description": "Improveresponsiveness requires ERP_Supplymanagementmodule"
+            },
+            {
+              "id": "c2913",
+              "description": "Measurecustomerssatisfaction requires CRM_Customersmodule"
+            },
+            {
+              "id": "c6141",
+              "description": "Insurance requires ERP_Administrativemodule"
+            },
+            {
+              "id": "c7359",
+              "description": "Integrationwithproviders requires ERP_Productionmodule"
+            },
+            {
+              "id": "c7452",
+              "description": "Rawmaterialsmanagement requires ERP_Productionmodule"
+            },
+            {
+              "id": "c11933",
+              "description": "Merchandisetransportmanagement requires SupplyChainManagement_SCM"
+            },
+            {
+              "id": "c2898",
+              "description": "Managecustomercases requires CRM_Customersmodule"
+            },
+            {
+              "id": "c7260",
+              "description": "Recordcustomerserviceshistory requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c12035",
+              "description": "Modifyworkflowprocesses requires SupplyChainManagement_SCM"
+            },
+            {
+              "id": "c12",
+              "description": "EnterpriseResourcePlanning_ERP --or--> ['ERP_Humanresourcesmodule', 'ERP_Financialmodule', 'ERP_Administrativemodule', 'ERP_Productionmodule', 'ERP_Clientsmodule', 'ERP_Supplymanagementmodule', 'ERP_BusinessIntelligencemodule', 'ERP_Marketingandsalesmodule', 'ERP_Providersmanagementmodule']"
+            },
+            {
+              "id": "c7482",
+              "description": "Supplyplanning requires ERP_Productionmodule"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        "clause": {
+          "metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "specificity": 1.0,
+            "true_positives": 286,
+            "true_negatives": 13762,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "tp": [
+            {
+              "id": "c1",
+              "description": "DecISIonAL --mandatory--> BusinessDrivers"
+            },
+            {
+              "id": "c15",
+              "description": "ImplementationType --alternative--> ['Adquireanewsystem', 'Adaptanexistingsystem']"
+            },
+            {
+              "id": "c6258",
+              "description": "Stockmanagement requires ERP_Administrativemodule"
+            },
+            {
+              "id": "c39",
+              "description": "EvaluationApproach --alternative--> ['RFP_Requestforproposal', 'Externalconsultancy', 'Internalevaluation']"
+            },
+            {
+              "id": "c4289",
+              "description": "Commercialvisitmanagement requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c2880",
+              "description": "Increasecustomersbase requires CRM_Customersmodule"
+            },
+            {
+              "id": "c6771",
+              "description": "Investmentcontrol requires ERP_Financialmodule"
+            },
+            {
+              "id": "c2315",
+              "description": "Budgetcostsandtime requires ERP_Providersmanagementmodule"
+            },
+            {
+              "id": "c3198",
+              "description": "Planningandbudgetingformarketing requires CRM_Marketingmodule"
+            },
+            {
+              "id": "c5195",
+              "description": "Createandconsolidatereports requires ERP_BusinessIntelligencemodule"
+            },
+            {
+              "id": "c4514",
+              "description": "Contactsmanagement requires ERP_Clientsmodule"
+            },
+            {
+              "id": "c7449",
+              "description": "Purchaseordersmanagement requires ERP_Productionmodule"
+            },
+            {
+              "id": "c7770",
+              "description": "Modifyworkflowprocesses requires ERP_Supplymanagementmodule"
+            },
+            {
+              "id": "c3384",
+              "description": "Increasesalesclosurerates requires CRM_Salesmodule"
+            },
+            {
+              "id": "c4",
+              "description": "BusinessDrivers --or--> ['Customerssegmentationanddebugging', 'Planningandbudgetingformarketing', 'Managedataandlists', 'Marketinganalysis', 'Campaignmanagement', 'Easemarketingandadvertisingtasks', 'Managepotentialcustomersandresponses', 'Reducesalescycles', 'Increasesalesclosurerates', 'Improvecustomersretention', 'Implementanewsalesprocess', 'Managecustomerinformation', 'Managecustomercases', 'Recordcustomerserviceshistory', 'Increasecustomersbase', 'Implementacustomerserviceprocess', 'Improveclientsknowledge', 'Measurecustomerssatisfaction', 'Humanresourcescontrol', 'Newprocessesofhumanresources', 'Recruitment', 'Biodata_cv', 'Positionsanalysis_organizationalstructure', 'Payrollandsalariesmanagement', 'Performanceevaluation', 'Educationandtraning', 'Personalwellness_Benefits', 'Workplacehealth', 'Processesandorganizationchartmodeling', 'Newfinancialprocesses', 'Implementcontrolsoverfinancialprocesses', 'Accountmanagement', 'Accountspayablemanagement_Providers', 'Costingsystems', 'Fixedassetsfinancialmanagement', 'Bankreconciliationmanagement', 'Investmentcontrol', 'Financialobligationmanagement', 'Treasury', 'Analyticalaccounting', 'Budgetcontrolandmanagement', 'Capitalassetsmanagement', 'Stockmanagement', 'Storagemanagement', 'Purchasemanagement', 'Fixedassetsmanagement', 'Foreigntrade', 'Insurance', 'Productionordersmanagement', 'Purchaseordersmanagement', 'Capacityneedsplanning', 'Supplyplanning', 'Decreasedeliverytime', 'Integrationwithproviders', 'Providersmanagement', 'Rawmaterialsmanagement', 'Winerymanagement', 'Performcostscontrol', 'Orderanddeliverymanagement', 'Contactsmanagement', 'Modifyworkflowprocesses', 'Improveresponsiveness', 'Budgetmanagement', 'Createandconsolidatereports', 'Searchtrendsandrelations', 'Shareknowledge', 'Organizeserviceresources', 'Billingandreturn', 'Portfolio', 'Pricesanddiscountsmanagement', 'Promotionsmanagement', 'Feesandincentivesmanagement', 'Commercialvisitmanagement', 'Importsandexports', 'Servicecontractmanagement', 'Budgetcostsandtime', 'Automatebilling', 'Predictavailabilities', 'Costsandconsumptionstracking', 'Plancapacities', 'Planandmanagewineryandstoragecapacity', 'Merchandisetransportmanagement', 'Internationaltransportlogistics', 'Providerrelationsmanagement', 'Demandmanagement']"
+            },
+            {
+              "id": "c6105",
+              "description": "Fixedassetsmanagement requires ERP_Administrativemodule"
+            },
+            {
+              "id": "c6459",
+              "description": "Searchtrendsandrelations requires ERP_BusinessIntelligencemodule"
+            },
+            {
+              "id": "c6465",
+              "description": "Shareknowledge requires ERP_BusinessIntelligencemodule"
+            },
+            {
+              "id": "c131",
+              "description": "Accountmanagement requires ERP_Financialmodule"
+            },
+            {
+              "id": "c4748",
+              "description": "Costingsystems requires ERP_Financialmodule"
+            },
+            {
+              "id": "c31",
+              "description": "ImplementationModel --alternative--> ['BigBang', 'Implementationbyphases', 'Implementationbyprocesses']"
+            },
+            {
+              "id": "c29",
+              "description": "DecISIonAL --mandatory--> ImplementationModel"
+            },
+            {
+              "id": "c45",
+              "description": "DecISIonAL --mandatory--> IntegrationApproach"
+            },
+            {
+              "id": "c17",
+              "description": "DecISIonAL --mandatory--> Outsourcing"
+            },
+            {
+              "id": "c19",
+              "description": "Outsourcing --alternative--> ['Outsourcecustomization', 'Outsourcemostofthedevelopmentandintegration', 'Outsourcethemanagementofacompletebusinessprocess', 'Outsourcetheimplementationprojectmanagement']"
+            },
+            {
+              "id": "c2555",
+              "description": "Budgetmanagement requires ERP_BusinessIntelligencemodule"
+            },
+            {
+              "id": "c3569",
+              "description": "Campaignmanagement requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c7176",
+              "description": "Managecustomerinformation requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c5651",
+              "description": "Decreasedeliverytime requires ERP_Productionmodule"
+            },
+            {
+              "id": "c7398",
+              "description": "Orderanddeliverymanagement requires ERP_Productionmodule"
+            },
+            {
+              "id": "c3815",
+              "description": "Capacityneedsplanning requires ERP_Productionmodule"
+            },
+            {
+              "id": "c51",
+              "description": "FinancingModel --alternative--> ['Ownresources', 'Credit', 'Leasing']"
+            },
+            {
+              "id": "c1781",
+              "description": "Biodata_cv requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c6915",
+              "description": "Educationandtraning requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c3027",
+              "description": "Campaignmanagement requires CRM_Marketingmodule"
+            },
+            {
+              "id": "c7605",
+              "description": "Plancapacities requires ERP_Providersmanagementmodule"
+            },
+            {
+              "id": "c7617",
+              "description": "Predictavailabilities requires ERP_Providersmanagementmodule"
+            },
+            {
+              "id": "c3159",
+              "description": "Managepotentialcustomersandresponses requires CRM_Marketingmodule"
+            },
+            {
+              "id": "c47",
+              "description": "IntegrationApproach --alternative--> ['Middleware', 'Owndevelopment', 'Byprovider']"
+            },
+            {
+              "id": "c4988",
+              "description": "Costsandconsumptionstracking requires ERP_Providersmanagementmodule"
+            },
+            {
+              "id": "c6050",
+              "description": "Demandmanagement requires SupplyChainManagement_SCM"
+            },
+            {
+              "id": "c7407",
+              "description": "Performcostscontrol requires ERP_Productionmodule"
+            },
+            {
+              "id": "c7434",
+              "description": "Productionordersmanagement requires ERP_Productionmodule"
+            },
+            {
+              "id": "c12665",
+              "description": "Planandmanagewineryandstoragecapacity requires SupplyChainManagement_SCM"
+            },
+            {
+              "id": "c13310",
+              "description": "Providerrelationsmanagement requires SupplyChainManagement_SCM"
+            },
+            {
+              "id": "c7011",
+              "description": "Payrollandsalariesmanagement requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c7116",
+              "description": "Feesandincentivesmanagement requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c7002",
+              "description": "Newprocessesofhumanresources requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c3363",
+              "description": "Implementanewsalesprocess requires CRM_Salesmodule"
+            },
+            {
+              "id": "c7224",
+              "description": "Portfolio requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c7272",
+              "description": "Servicecontractmanagement requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c3492",
+              "description": "Reducesalescycles requires CRM_Salesmodule"
+            },
+            {
+              "id": "c7098",
+              "description": "Workplacehealth requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c27",
+              "description": "DeploymentModel --alternative--> ['Onpremise', 'SofwareasaService_SaaS', 'InfrastructureasaService_IaaS']"
+            },
+            {
+              "id": "c43",
+              "description": "TargetPlatform --alternative--> ['Systemsupportedonanexistingplatform', 'Systemsupportedonanewplatform']"
+            },
+            {
+              "id": "c41",
+              "description": "DecISIonAL --mandatory--> TargetPlatform"
+            },
+            {
+              "id": "c23",
+              "description": "SolutionType --alternative--> ['Commercial', 'OpenSource']"
+            },
+            {
+              "id": "c413",
+              "description": "Accountspayablemanagement_Providers requires ERP_Financialmodule"
+            },
+            {
+              "id": "c1241",
+              "description": "Bankreconciliationmanagement requires ERP_Financialmodule"
+            },
+            {
+              "id": "c692",
+              "description": "Analyticalaccounting requires ERP_Financialmodule"
+            },
+            {
+              "id": "c6720",
+              "description": "Financialobligationmanagement requires ERP_Financialmodule"
+            },
+            {
+              "id": "c7443",
+              "description": "Providersmanagement requires ERP_Productionmodule"
+            },
+            {
+              "id": "c7488",
+              "description": "Winerymanagement requires ERP_Productionmodule"
+            },
+            {
+              "id": "c6108",
+              "description": "Foreigntrade requires ERP_Administrativemodule"
+            },
+            {
+              "id": "c7038",
+              "description": "Processesandorganizationchartmodeling requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c6723",
+              "description": "Fixedassetsfinancialmanagement requires ERP_Financialmodule"
+            },
+            {
+              "id": "c21",
+              "description": "DecISIonAL --mandatory--> SolutionType"
+            },
+            {
+              "id": "c25",
+              "description": "DecISIonAL --mandatory--> DeploymentModel"
+            },
+            {
+              "id": "c37",
+              "description": "DecISIonAL --mandatory--> EvaluationApproach"
+            },
+            {
+              "id": "c3087",
+              "description": "Easemarketingandadvertisingtasks requires CRM_Marketingmodule"
+            },
+            {
+              "id": "c3156",
+              "description": "Managedataandlists requires CRM_Marketingmodule"
+            },
+            {
+              "id": "c7143",
+              "description": "Importsandexports requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c1517",
+              "description": "Billingandreturn requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c2871",
+              "description": "Improveclientsknowledge requires CRM_Customersmodule"
+            },
+            {
+              "id": "c2985",
+              "description": "Recordcustomerserviceshistory requires CRM_Customersmodule"
+            },
+            {
+              "id": "c7065",
+              "description": "Recruitment requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c8",
+              "description": "EnterpiseInformationSystemandCapabilities --or--> ['CustomerRelationshipManagement_CRM', 'EnterpriseResourcePlanning_ERP', 'SupplyChainManagement_SCM']"
+            },
+            {
+              "id": "c5",
+              "description": "DecISIonAL --mandatory--> EnterpiseInformationSystemandCapabilities"
+            },
+            {
+              "id": "c7206",
+              "description": "Organizeserviceresources requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c2901",
+              "description": "Managecustomerinformation requires CRM_Customersmodule"
+            },
+            {
+              "id": "c10",
+              "description": "CustomerRelationshipManagement_CRM --or--> ['CRM_Marketingmodule', 'CRM_Salesmodule', 'CRM_Customersmodule']"
+            },
+            {
+              "id": "c6231",
+              "description": "Purchasemanagement requires ERP_Administrativemodule"
+            },
+            {
+              "id": "c35",
+              "description": "MaintenanceModel --alternative--> ['Providercontract', 'Specializedprovidercontract', 'Internalmaintenance', 'Nomaintenance']"
+            },
+            {
+              "id": "c6798",
+              "description": "Newfinancialprocesses requires ERP_Financialmodule"
+            },
+            {
+              "id": "c7242",
+              "description": "Promotionsmanagement requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c2859",
+              "description": "Implementacustomerserviceprocess requires CRM_Customersmodule"
+            },
+            {
+              "id": "c13",
+              "description": "DecISIonAL --mandatory--> ImplementationType"
+            },
+            {
+              "id": "c6261",
+              "description": "Storagemanagement requires ERP_Administrativemodule"
+            },
+            {
+              "id": "c3375",
+              "description": "Improvecustomersretention requires CRM_Salesmodule"
+            },
+            {
+              "id": "c11009",
+              "description": "Internationaltransportlogistics requires SupplyChainManagement_SCM"
+            },
+            {
+              "id": "c33",
+              "description": "DecISIonAL --mandatory--> MaintenanceModel"
+            },
+            {
+              "id": "c3051",
+              "description": "Customerssegmentationanddebugging requires CRM_Marketingmodule"
+            },
+            {
+              "id": "c2042",
+              "description": "Budgetcontrolandmanagement requires ERP_Financialmodule"
+            },
+            {
+              "id": "c6741",
+              "description": "Implementcontrolsoverfinancialprocesses requires ERP_Financialmodule"
+            },
+            {
+              "id": "c3162",
+              "description": "Marketinganalysis requires CRM_Marketingmodule"
+            },
+            {
+              "id": "c4046",
+              "description": "Capitalassetsmanagement requires ERP_Financialmodule"
+            },
+            {
+              "id": "c6933",
+              "description": "Humanresourcescontrol requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c7029",
+              "description": "Positionsanalysis_organizationalstructure requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c980",
+              "description": "Automatebilling requires ERP_Providersmanagementmodule"
+            },
+            {
+              "id": "c6891",
+              "description": "Treasury requires ERP_Financialmodule"
+            },
+            {
+              "id": "c10334",
+              "description": "Improveresponsiveness requires SupplyChainManagement_SCM"
+            },
+            {
+              "id": "c49",
+              "description": "DecISIonAL --mandatory--> FinancingModel"
+            },
+            {
+              "id": "c7233",
+              "description": "Pricesanddiscountsmanagement requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c7728",
+              "description": "Improveresponsiveness requires ERP_Supplymanagementmodule"
+            },
+            {
+              "id": "c2913",
+              "description": "Measurecustomerssatisfaction requires CRM_Customersmodule"
+            },
+            {
+              "id": "c6141",
+              "description": "Insurance requires ERP_Administrativemodule"
+            },
+            {
+              "id": "c7359",
+              "description": "Integrationwithproviders requires ERP_Productionmodule"
+            },
+            {
+              "id": "c7452",
+              "description": "Rawmaterialsmanagement requires ERP_Productionmodule"
+            },
+            {
+              "id": "c11933",
+              "description": "Merchandisetransportmanagement requires SupplyChainManagement_SCM"
+            },
+            {
+              "id": "c2898",
+              "description": "Managecustomercases requires CRM_Customersmodule"
+            },
+            {
+              "id": "c7260",
+              "description": "Recordcustomerserviceshistory requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c12035",
+              "description": "Modifyworkflowprocesses requires SupplyChainManagement_SCM"
+            },
+            {
+              "id": "c12",
+              "description": "EnterpriseResourcePlanning_ERP --or--> ['ERP_Humanresourcesmodule', 'ERP_Financialmodule', 'ERP_Administrativemodule', 'ERP_Productionmodule', 'ERP_Clientsmodule', 'ERP_Supplymanagementmodule', 'ERP_BusinessIntelligencemodule', 'ERP_Marketingandsalesmodule', 'ERP_Providersmanagementmodule']"
+            },
+            {
+              "id": "c7482",
+              "description": "Supplyplanning requires ERP_Productionmodule"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        "semantic": {
+          "metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "specificity": 0.0,
+            "true_positives": 286,
+            "true_negatives": 0,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "tp": [],
+          "fp": [],
+          "fn": [],
+          "standard_precision": {
+            "n_kb_checked": 285,
+            "n_kb_entailed": 285,
+            "n_ct_checked": 286,
+            "n_ct_entailed": 286,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "precision_formula": "std",
+          "scorer_commit": "769add1b379276d4707659e503a4228753c59cd3"
+        },
+        "exact_equiv": true
+      }
     },
     {
       "fold_index": 2,
@@ -2385,7 +5309,982 @@
         "quacq_findc_max_depth": 1,
         "quacq_learned_not_entailed": 0
       },
-      "evaluation": null
+      "evaluation": {
+        "description": {
+          "metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "specificity": 0.0,
+            "true_positives": 114,
+            "true_negatives": 0,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "tp": [
+            {
+              "id": "c10",
+              "description": "CustomerRelationshipManagement_CRM --or--> ['CRM_Marketingmodule', 'CRM_Salesmodule', 'CRM_Customersmodule']"
+            },
+            {
+              "id": "c1",
+              "description": "DecISIonAL --mandatory--> BusinessDrivers"
+            },
+            {
+              "id": "c15",
+              "description": "ImplementationType --alternative--> ['Adquireanewsystem', 'Adaptanexistingsystem']"
+            },
+            {
+              "id": "c7359",
+              "description": "Integrationwithproviders requires ERP_Productionmodule"
+            },
+            {
+              "id": "c13310",
+              "description": "Providerrelationsmanagement requires SupplyChainManagement_SCM"
+            },
+            {
+              "id": "c7728",
+              "description": "Improveresponsiveness requires ERP_Supplymanagementmodule"
+            },
+            {
+              "id": "c6741",
+              "description": "Implementcontrolsoverfinancialprocesses requires ERP_Financialmodule"
+            },
+            {
+              "id": "c7065",
+              "description": "Recruitment requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c2555",
+              "description": "Budgetmanagement requires ERP_BusinessIntelligencemodule"
+            },
+            {
+              "id": "c2913",
+              "description": "Measurecustomerssatisfaction requires CRM_Customersmodule"
+            },
+            {
+              "id": "c2315",
+              "description": "Budgetcostsandtime requires ERP_Providersmanagementmodule"
+            },
+            {
+              "id": "c7482",
+              "description": "Supplyplanning requires ERP_Productionmodule"
+            },
+            {
+              "id": "c3363",
+              "description": "Implementanewsalesprocess requires CRM_Salesmodule"
+            },
+            {
+              "id": "c1517",
+              "description": "Billingandreturn requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c7233",
+              "description": "Pricesanddiscountsmanagement requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c43",
+              "description": "TargetPlatform --alternative--> ['Systemsupportedonanexistingplatform', 'Systemsupportedonanewplatform']"
+            },
+            {
+              "id": "c29",
+              "description": "DecISIonAL --mandatory--> ImplementationModel"
+            },
+            {
+              "id": "c31",
+              "description": "ImplementationModel --alternative--> ['BigBang', 'Implementationbyphases', 'Implementationbyprocesses']"
+            },
+            {
+              "id": "c131",
+              "description": "Accountmanagement requires ERP_Financialmodule"
+            },
+            {
+              "id": "c6771",
+              "description": "Investmentcontrol requires ERP_Financialmodule"
+            },
+            {
+              "id": "c6798",
+              "description": "Newfinancialprocesses requires ERP_Financialmodule"
+            },
+            {
+              "id": "c12035",
+              "description": "Modifyworkflowprocesses requires SupplyChainManagement_SCM"
+            },
+            {
+              "id": "c3569",
+              "description": "Campaignmanagement requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c7176",
+              "description": "Managecustomerinformation requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c6915",
+              "description": "Educationandtraning requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c7002",
+              "description": "Newprocessesofhumanresources requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c3815",
+              "description": "Capacityneedsplanning requires ERP_Productionmodule"
+            },
+            {
+              "id": "c7488",
+              "description": "Winerymanagement requires ERP_Productionmodule"
+            },
+            {
+              "id": "c7449",
+              "description": "Purchaseordersmanagement requires ERP_Productionmodule"
+            },
+            {
+              "id": "c27",
+              "description": "DeploymentModel --alternative--> ['Onpremise', 'SofwareasaService_SaaS', 'InfrastructureasaService_IaaS']"
+            },
+            {
+              "id": "c23",
+              "description": "SolutionType --alternative--> ['Commercial', 'OpenSource']"
+            },
+            {
+              "id": "c21",
+              "description": "DecISIonAL --mandatory--> SolutionType"
+            },
+            {
+              "id": "c1781",
+              "description": "Biodata_cv requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c47",
+              "description": "IntegrationApproach --alternative--> ['Middleware', 'Owndevelopment', 'Byprovider']"
+            },
+            {
+              "id": "c413",
+              "description": "Accountspayablemanagement_Providers requires ERP_Financialmodule"
+            },
+            {
+              "id": "c4046",
+              "description": "Capitalassetsmanagement requires ERP_Financialmodule"
+            },
+            {
+              "id": "c692",
+              "description": "Analyticalaccounting requires ERP_Financialmodule"
+            },
+            {
+              "id": "c5651",
+              "description": "Decreasedeliverytime requires ERP_Productionmodule"
+            },
+            {
+              "id": "c7434",
+              "description": "Productionordersmanagement requires ERP_Productionmodule"
+            },
+            {
+              "id": "c7407",
+              "description": "Performcostscontrol requires ERP_Productionmodule"
+            },
+            {
+              "id": "c4289",
+              "description": "Commercialvisitmanagement requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c7272",
+              "description": "Servicecontractmanagement requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c7398",
+              "description": "Orderanddeliverymanagement requires ERP_Productionmodule"
+            },
+            {
+              "id": "c39",
+              "description": "EvaluationApproach --alternative--> ['RFP_Requestforproposal', 'Externalconsultancy', 'Internalevaluation']"
+            },
+            {
+              "id": "c37",
+              "description": "DecISIonAL --mandatory--> EvaluationApproach"
+            },
+            {
+              "id": "c49",
+              "description": "DecISIonAL --mandatory--> FinancingModel"
+            },
+            {
+              "id": "c17",
+              "description": "DecISIonAL --mandatory--> Outsourcing"
+            },
+            {
+              "id": "c19",
+              "description": "Outsourcing --alternative--> ['Outsourcecustomization', 'Outsourcemostofthedevelopmentandintegration', 'Outsourcethemanagementofacompletebusinessprocess', 'Outsourcetheimplementationprojectmanagement']"
+            },
+            {
+              "id": "c7098",
+              "description": "Workplacehealth requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c7452",
+              "description": "Rawmaterialsmanagement requires ERP_Productionmodule"
+            },
+            {
+              "id": "c2859",
+              "description": "Implementacustomerserviceprocess requires CRM_Customersmodule"
+            },
+            {
+              "id": "c2898",
+              "description": "Managecustomercases requires CRM_Customersmodule"
+            },
+            {
+              "id": "c35",
+              "description": "MaintenanceModel --alternative--> ['Providercontract', 'Specializedprovidercontract', 'Internalmaintenance', 'Nomaintenance']"
+            },
+            {
+              "id": "c3027",
+              "description": "Campaignmanagement requires CRM_Marketingmodule"
+            },
+            {
+              "id": "c3159",
+              "description": "Managepotentialcustomersandresponses requires CRM_Marketingmodule"
+            },
+            {
+              "id": "c6050",
+              "description": "Demandmanagement requires SupplyChainManagement_SCM"
+            },
+            {
+              "id": "c10334",
+              "description": "Improveresponsiveness requires SupplyChainManagement_SCM"
+            },
+            {
+              "id": "c5195",
+              "description": "Createandconsolidatereports requires ERP_BusinessIntelligencemodule"
+            },
+            {
+              "id": "c6465",
+              "description": "Shareknowledge requires ERP_BusinessIntelligencemodule"
+            },
+            {
+              "id": "c7011",
+              "description": "Payrollandsalariesmanagement requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c5",
+              "description": "DecISIonAL --mandatory--> EnterpiseInformationSystemandCapabilities"
+            },
+            {
+              "id": "c12",
+              "description": "EnterpriseResourcePlanning_ERP --or--> ['ERP_Humanresourcesmodule', 'ERP_Financialmodule', 'ERP_Administrativemodule', 'ERP_Productionmodule', 'ERP_Clientsmodule', 'ERP_Supplymanagementmodule', 'ERP_BusinessIntelligencemodule', 'ERP_Marketingandsalesmodule', 'ERP_Providersmanagementmodule']"
+            },
+            {
+              "id": "c4514",
+              "description": "Contactsmanagement requires ERP_Clientsmodule"
+            },
+            {
+              "id": "c2042",
+              "description": "Budgetcontrolandmanagement requires ERP_Financialmodule"
+            },
+            {
+              "id": "c980",
+              "description": "Automatebilling requires ERP_Providersmanagementmodule"
+            },
+            {
+              "id": "c8",
+              "description": "EnterpiseInformationSystemandCapabilities --or--> ['CustomerRelationshipManagement_CRM', 'EnterpriseResourcePlanning_ERP', 'SupplyChainManagement_SCM']"
+            },
+            {
+              "id": "c7116",
+              "description": "Feesandincentivesmanagement requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c6891",
+              "description": "Treasury requires ERP_Financialmodule"
+            },
+            {
+              "id": "c7617",
+              "description": "Predictavailabilities requires ERP_Providersmanagementmodule"
+            },
+            {
+              "id": "c2880",
+              "description": "Increasecustomersbase requires CRM_Customersmodule"
+            },
+            {
+              "id": "c3198",
+              "description": "Planningandbudgetingformarketing requires CRM_Marketingmodule"
+            },
+            {
+              "id": "c2985",
+              "description": "Recordcustomerserviceshistory requires CRM_Customersmodule"
+            },
+            {
+              "id": "c7224",
+              "description": "Portfolio requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c11933",
+              "description": "Merchandisetransportmanagement requires SupplyChainManagement_SCM"
+            },
+            {
+              "id": "c3384",
+              "description": "Increasesalesclosurerates requires CRM_Salesmodule"
+            },
+            {
+              "id": "c3492",
+              "description": "Reducesalescycles requires CRM_Salesmodule"
+            },
+            {
+              "id": "c25",
+              "description": "DecISIonAL --mandatory--> DeploymentModel"
+            },
+            {
+              "id": "c51",
+              "description": "FinancingModel --alternative--> ['Ownresources', 'Credit', 'Leasing']"
+            },
+            {
+              "id": "c4988",
+              "description": "Costsandconsumptionstracking requires ERP_Providersmanagementmodule"
+            },
+            {
+              "id": "c41",
+              "description": "DecISIonAL --mandatory--> TargetPlatform"
+            },
+            {
+              "id": "c6108",
+              "description": "Foreigntrade requires ERP_Administrativemodule"
+            },
+            {
+              "id": "c6141",
+              "description": "Insurance requires ERP_Administrativemodule"
+            },
+            {
+              "id": "c1241",
+              "description": "Bankreconciliationmanagement requires ERP_Financialmodule"
+            },
+            {
+              "id": "c6720",
+              "description": "Financialobligationmanagement requires ERP_Financialmodule"
+            },
+            {
+              "id": "c13",
+              "description": "DecISIonAL --mandatory--> ImplementationType"
+            },
+            {
+              "id": "c11009",
+              "description": "Internationaltransportlogistics requires SupplyChainManagement_SCM"
+            },
+            {
+              "id": "c12665",
+              "description": "Planandmanagewineryandstoragecapacity requires SupplyChainManagement_SCM"
+            },
+            {
+              "id": "c2901",
+              "description": "Managecustomerinformation requires CRM_Customersmodule"
+            },
+            {
+              "id": "c6231",
+              "description": "Purchasemanagement requires ERP_Administrativemodule"
+            },
+            {
+              "id": "c6261",
+              "description": "Storagemanagement requires ERP_Administrativemodule"
+            },
+            {
+              "id": "c3087",
+              "description": "Easemarketingandadvertisingtasks requires CRM_Marketingmodule"
+            },
+            {
+              "id": "c3162",
+              "description": "Marketinganalysis requires CRM_Marketingmodule"
+            },
+            {
+              "id": "c6459",
+              "description": "Searchtrendsandrelations requires ERP_BusinessIntelligencemodule"
+            },
+            {
+              "id": "c3051",
+              "description": "Customerssegmentationanddebugging requires CRM_Marketingmodule"
+            },
+            {
+              "id": "c4748",
+              "description": "Costingsystems requires ERP_Financialmodule"
+            },
+            {
+              "id": "c33",
+              "description": "DecISIonAL --mandatory--> MaintenanceModel"
+            },
+            {
+              "id": "c7029",
+              "description": "Positionsanalysis_organizationalstructure requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c7038",
+              "description": "Processesandorganizationchartmodeling requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c45",
+              "description": "DecISIonAL --mandatory--> IntegrationApproach"
+            },
+            {
+              "id": "c7770",
+              "description": "Modifyworkflowprocesses requires ERP_Supplymanagementmodule"
+            },
+            {
+              "id": "c7206",
+              "description": "Organizeserviceresources requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c7242",
+              "description": "Promotionsmanagement requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c6258",
+              "description": "Stockmanagement requires ERP_Administrativemodule"
+            },
+            {
+              "id": "c6933",
+              "description": "Humanresourcescontrol requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c4",
+              "description": "BusinessDrivers --or--> ['Customerssegmentationanddebugging', 'Planningandbudgetingformarketing', 'Managedataandlists', 'Marketinganalysis', 'Campaignmanagement', 'Easemarketingandadvertisingtasks', 'Managepotentialcustomersandresponses', 'Reducesalescycles', 'Increasesalesclosurerates', 'Improvecustomersretention', 'Implementanewsalesprocess', 'Managecustomerinformation', 'Managecustomercases', 'Recordcustomerserviceshistory', 'Increasecustomersbase', 'Implementacustomerserviceprocess', 'Improveclientsknowledge', 'Measurecustomerssatisfaction', 'Humanresourcescontrol', 'Newprocessesofhumanresources', 'Recruitment', 'Biodata_cv', 'Positionsanalysis_organizationalstructure', 'Payrollandsalariesmanagement', 'Performanceevaluation', 'Educationandtraning', 'Personalwellness_Benefits', 'Workplacehealth', 'Processesandorganizationchartmodeling', 'Newfinancialprocesses', 'Implementcontrolsoverfinancialprocesses', 'Accountmanagement', 'Accountspayablemanagement_Providers', 'Costingsystems', 'Fixedassetsfinancialmanagement', 'Bankreconciliationmanagement', 'Investmentcontrol', 'Financialobligationmanagement', 'Treasury', 'Analyticalaccounting', 'Budgetcontrolandmanagement', 'Capitalassetsmanagement', 'Stockmanagement', 'Storagemanagement', 'Purchasemanagement', 'Fixedassetsmanagement', 'Foreigntrade', 'Insurance', 'Productionordersmanagement', 'Purchaseordersmanagement', 'Capacityneedsplanning', 'Supplyplanning', 'Decreasedeliverytime', 'Integrationwithproviders', 'Providersmanagement', 'Rawmaterialsmanagement', 'Winerymanagement', 'Performcostscontrol', 'Orderanddeliverymanagement', 'Contactsmanagement', 'Modifyworkflowprocesses', 'Improveresponsiveness', 'Budgetmanagement', 'Createandconsolidatereports', 'Searchtrendsandrelations', 'Shareknowledge', 'Organizeserviceresources', 'Billingandreturn', 'Portfolio', 'Pricesanddiscountsmanagement', 'Promotionsmanagement', 'Feesandincentivesmanagement', 'Commercialvisitmanagement', 'Importsandexports', 'Servicecontractmanagement', 'Budgetcostsandtime', 'Automatebilling', 'Predictavailabilities', 'Costsandconsumptionstracking', 'Plancapacities', 'Planandmanagewineryandstoragecapacity', 'Merchandisetransportmanagement', 'Internationaltransportlogistics', 'Providerrelationsmanagement', 'Demandmanagement']"
+            },
+            {
+              "id": "c7260",
+              "description": "Recordcustomerserviceshistory requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c7143",
+              "description": "Importsandexports requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c7605",
+              "description": "Plancapacities requires ERP_Providersmanagementmodule"
+            },
+            {
+              "id": "c6105",
+              "description": "Fixedassetsmanagement requires ERP_Administrativemodule"
+            },
+            {
+              "id": "c3156",
+              "description": "Managedataandlists requires CRM_Marketingmodule"
+            },
+            {
+              "id": "c3375",
+              "description": "Improvecustomersretention requires CRM_Salesmodule"
+            },
+            {
+              "id": "c6723",
+              "description": "Fixedassetsfinancialmanagement requires ERP_Financialmodule"
+            },
+            {
+              "id": "c7443",
+              "description": "Providersmanagement requires ERP_Productionmodule"
+            },
+            {
+              "id": "c2871",
+              "description": "Improveclientsknowledge requires CRM_Customersmodule"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        "clause": {
+          "metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "specificity": 1.0,
+            "true_positives": 286,
+            "true_negatives": 13762,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "tp": [
+            {
+              "id": "c10",
+              "description": "CustomerRelationshipManagement_CRM --or--> ['CRM_Marketingmodule', 'CRM_Salesmodule', 'CRM_Customersmodule']"
+            },
+            {
+              "id": "c1",
+              "description": "DecISIonAL --mandatory--> BusinessDrivers"
+            },
+            {
+              "id": "c15",
+              "description": "ImplementationType --alternative--> ['Adquireanewsystem', 'Adaptanexistingsystem']"
+            },
+            {
+              "id": "c7359",
+              "description": "Integrationwithproviders requires ERP_Productionmodule"
+            },
+            {
+              "id": "c13310",
+              "description": "Providerrelationsmanagement requires SupplyChainManagement_SCM"
+            },
+            {
+              "id": "c7728",
+              "description": "Improveresponsiveness requires ERP_Supplymanagementmodule"
+            },
+            {
+              "id": "c6741",
+              "description": "Implementcontrolsoverfinancialprocesses requires ERP_Financialmodule"
+            },
+            {
+              "id": "c7065",
+              "description": "Recruitment requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c2555",
+              "description": "Budgetmanagement requires ERP_BusinessIntelligencemodule"
+            },
+            {
+              "id": "c2913",
+              "description": "Measurecustomerssatisfaction requires CRM_Customersmodule"
+            },
+            {
+              "id": "c2315",
+              "description": "Budgetcostsandtime requires ERP_Providersmanagementmodule"
+            },
+            {
+              "id": "c7482",
+              "description": "Supplyplanning requires ERP_Productionmodule"
+            },
+            {
+              "id": "c3363",
+              "description": "Implementanewsalesprocess requires CRM_Salesmodule"
+            },
+            {
+              "id": "c1517",
+              "description": "Billingandreturn requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c7233",
+              "description": "Pricesanddiscountsmanagement requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c43",
+              "description": "TargetPlatform --alternative--> ['Systemsupportedonanexistingplatform', 'Systemsupportedonanewplatform']"
+            },
+            {
+              "id": "c29",
+              "description": "DecISIonAL --mandatory--> ImplementationModel"
+            },
+            {
+              "id": "c31",
+              "description": "ImplementationModel --alternative--> ['BigBang', 'Implementationbyphases', 'Implementationbyprocesses']"
+            },
+            {
+              "id": "c131",
+              "description": "Accountmanagement requires ERP_Financialmodule"
+            },
+            {
+              "id": "c6771",
+              "description": "Investmentcontrol requires ERP_Financialmodule"
+            },
+            {
+              "id": "c6798",
+              "description": "Newfinancialprocesses requires ERP_Financialmodule"
+            },
+            {
+              "id": "c12035",
+              "description": "Modifyworkflowprocesses requires SupplyChainManagement_SCM"
+            },
+            {
+              "id": "c3569",
+              "description": "Campaignmanagement requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c7176",
+              "description": "Managecustomerinformation requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c6915",
+              "description": "Educationandtraning requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c7002",
+              "description": "Newprocessesofhumanresources requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c3815",
+              "description": "Capacityneedsplanning requires ERP_Productionmodule"
+            },
+            {
+              "id": "c7488",
+              "description": "Winerymanagement requires ERP_Productionmodule"
+            },
+            {
+              "id": "c7449",
+              "description": "Purchaseordersmanagement requires ERP_Productionmodule"
+            },
+            {
+              "id": "c27",
+              "description": "DeploymentModel --alternative--> ['Onpremise', 'SofwareasaService_SaaS', 'InfrastructureasaService_IaaS']"
+            },
+            {
+              "id": "c23",
+              "description": "SolutionType --alternative--> ['Commercial', 'OpenSource']"
+            },
+            {
+              "id": "c21",
+              "description": "DecISIonAL --mandatory--> SolutionType"
+            },
+            {
+              "id": "c1781",
+              "description": "Biodata_cv requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c47",
+              "description": "IntegrationApproach --alternative--> ['Middleware', 'Owndevelopment', 'Byprovider']"
+            },
+            {
+              "id": "c413",
+              "description": "Accountspayablemanagement_Providers requires ERP_Financialmodule"
+            },
+            {
+              "id": "c4046",
+              "description": "Capitalassetsmanagement requires ERP_Financialmodule"
+            },
+            {
+              "id": "c692",
+              "description": "Analyticalaccounting requires ERP_Financialmodule"
+            },
+            {
+              "id": "c5651",
+              "description": "Decreasedeliverytime requires ERP_Productionmodule"
+            },
+            {
+              "id": "c7434",
+              "description": "Productionordersmanagement requires ERP_Productionmodule"
+            },
+            {
+              "id": "c7407",
+              "description": "Performcostscontrol requires ERP_Productionmodule"
+            },
+            {
+              "id": "c4289",
+              "description": "Commercialvisitmanagement requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c7272",
+              "description": "Servicecontractmanagement requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c7398",
+              "description": "Orderanddeliverymanagement requires ERP_Productionmodule"
+            },
+            {
+              "id": "c39",
+              "description": "EvaluationApproach --alternative--> ['RFP_Requestforproposal', 'Externalconsultancy', 'Internalevaluation']"
+            },
+            {
+              "id": "c37",
+              "description": "DecISIonAL --mandatory--> EvaluationApproach"
+            },
+            {
+              "id": "c49",
+              "description": "DecISIonAL --mandatory--> FinancingModel"
+            },
+            {
+              "id": "c17",
+              "description": "DecISIonAL --mandatory--> Outsourcing"
+            },
+            {
+              "id": "c19",
+              "description": "Outsourcing --alternative--> ['Outsourcecustomization', 'Outsourcemostofthedevelopmentandintegration', 'Outsourcethemanagementofacompletebusinessprocess', 'Outsourcetheimplementationprojectmanagement']"
+            },
+            {
+              "id": "c7098",
+              "description": "Workplacehealth requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c7452",
+              "description": "Rawmaterialsmanagement requires ERP_Productionmodule"
+            },
+            {
+              "id": "c2859",
+              "description": "Implementacustomerserviceprocess requires CRM_Customersmodule"
+            },
+            {
+              "id": "c2898",
+              "description": "Managecustomercases requires CRM_Customersmodule"
+            },
+            {
+              "id": "c35",
+              "description": "MaintenanceModel --alternative--> ['Providercontract', 'Specializedprovidercontract', 'Internalmaintenance', 'Nomaintenance']"
+            },
+            {
+              "id": "c3027",
+              "description": "Campaignmanagement requires CRM_Marketingmodule"
+            },
+            {
+              "id": "c3159",
+              "description": "Managepotentialcustomersandresponses requires CRM_Marketingmodule"
+            },
+            {
+              "id": "c6050",
+              "description": "Demandmanagement requires SupplyChainManagement_SCM"
+            },
+            {
+              "id": "c10334",
+              "description": "Improveresponsiveness requires SupplyChainManagement_SCM"
+            },
+            {
+              "id": "c5195",
+              "description": "Createandconsolidatereports requires ERP_BusinessIntelligencemodule"
+            },
+            {
+              "id": "c6465",
+              "description": "Shareknowledge requires ERP_BusinessIntelligencemodule"
+            },
+            {
+              "id": "c7011",
+              "description": "Payrollandsalariesmanagement requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c5",
+              "description": "DecISIonAL --mandatory--> EnterpiseInformationSystemandCapabilities"
+            },
+            {
+              "id": "c12",
+              "description": "EnterpriseResourcePlanning_ERP --or--> ['ERP_Humanresourcesmodule', 'ERP_Financialmodule', 'ERP_Administrativemodule', 'ERP_Productionmodule', 'ERP_Clientsmodule', 'ERP_Supplymanagementmodule', 'ERP_BusinessIntelligencemodule', 'ERP_Marketingandsalesmodule', 'ERP_Providersmanagementmodule']"
+            },
+            {
+              "id": "c4514",
+              "description": "Contactsmanagement requires ERP_Clientsmodule"
+            },
+            {
+              "id": "c2042",
+              "description": "Budgetcontrolandmanagement requires ERP_Financialmodule"
+            },
+            {
+              "id": "c980",
+              "description": "Automatebilling requires ERP_Providersmanagementmodule"
+            },
+            {
+              "id": "c8",
+              "description": "EnterpiseInformationSystemandCapabilities --or--> ['CustomerRelationshipManagement_CRM', 'EnterpriseResourcePlanning_ERP', 'SupplyChainManagement_SCM']"
+            },
+            {
+              "id": "c7116",
+              "description": "Feesandincentivesmanagement requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c6891",
+              "description": "Treasury requires ERP_Financialmodule"
+            },
+            {
+              "id": "c7617",
+              "description": "Predictavailabilities requires ERP_Providersmanagementmodule"
+            },
+            {
+              "id": "c2880",
+              "description": "Increasecustomersbase requires CRM_Customersmodule"
+            },
+            {
+              "id": "c3198",
+              "description": "Planningandbudgetingformarketing requires CRM_Marketingmodule"
+            },
+            {
+              "id": "c2985",
+              "description": "Recordcustomerserviceshistory requires CRM_Customersmodule"
+            },
+            {
+              "id": "c7224",
+              "description": "Portfolio requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c11933",
+              "description": "Merchandisetransportmanagement requires SupplyChainManagement_SCM"
+            },
+            {
+              "id": "c3384",
+              "description": "Increasesalesclosurerates requires CRM_Salesmodule"
+            },
+            {
+              "id": "c3492",
+              "description": "Reducesalescycles requires CRM_Salesmodule"
+            },
+            {
+              "id": "c25",
+              "description": "DecISIonAL --mandatory--> DeploymentModel"
+            },
+            {
+              "id": "c51",
+              "description": "FinancingModel --alternative--> ['Ownresources', 'Credit', 'Leasing']"
+            },
+            {
+              "id": "c4988",
+              "description": "Costsandconsumptionstracking requires ERP_Providersmanagementmodule"
+            },
+            {
+              "id": "c41",
+              "description": "DecISIonAL --mandatory--> TargetPlatform"
+            },
+            {
+              "id": "c6108",
+              "description": "Foreigntrade requires ERP_Administrativemodule"
+            },
+            {
+              "id": "c6141",
+              "description": "Insurance requires ERP_Administrativemodule"
+            },
+            {
+              "id": "c1241",
+              "description": "Bankreconciliationmanagement requires ERP_Financialmodule"
+            },
+            {
+              "id": "c6720",
+              "description": "Financialobligationmanagement requires ERP_Financialmodule"
+            },
+            {
+              "id": "c13",
+              "description": "DecISIonAL --mandatory--> ImplementationType"
+            },
+            {
+              "id": "c11009",
+              "description": "Internationaltransportlogistics requires SupplyChainManagement_SCM"
+            },
+            {
+              "id": "c12665",
+              "description": "Planandmanagewineryandstoragecapacity requires SupplyChainManagement_SCM"
+            },
+            {
+              "id": "c2901",
+              "description": "Managecustomerinformation requires CRM_Customersmodule"
+            },
+            {
+              "id": "c6231",
+              "description": "Purchasemanagement requires ERP_Administrativemodule"
+            },
+            {
+              "id": "c6261",
+              "description": "Storagemanagement requires ERP_Administrativemodule"
+            },
+            {
+              "id": "c3087",
+              "description": "Easemarketingandadvertisingtasks requires CRM_Marketingmodule"
+            },
+            {
+              "id": "c3162",
+              "description": "Marketinganalysis requires CRM_Marketingmodule"
+            },
+            {
+              "id": "c6459",
+              "description": "Searchtrendsandrelations requires ERP_BusinessIntelligencemodule"
+            },
+            {
+              "id": "c3051",
+              "description": "Customerssegmentationanddebugging requires CRM_Marketingmodule"
+            },
+            {
+              "id": "c4748",
+              "description": "Costingsystems requires ERP_Financialmodule"
+            },
+            {
+              "id": "c33",
+              "description": "DecISIonAL --mandatory--> MaintenanceModel"
+            },
+            {
+              "id": "c7029",
+              "description": "Positionsanalysis_organizationalstructure requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c7038",
+              "description": "Processesandorganizationchartmodeling requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c45",
+              "description": "DecISIonAL --mandatory--> IntegrationApproach"
+            },
+            {
+              "id": "c7770",
+              "description": "Modifyworkflowprocesses requires ERP_Supplymanagementmodule"
+            },
+            {
+              "id": "c7206",
+              "description": "Organizeserviceresources requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c7242",
+              "description": "Promotionsmanagement requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c6258",
+              "description": "Stockmanagement requires ERP_Administrativemodule"
+            },
+            {
+              "id": "c6933",
+              "description": "Humanresourcescontrol requires ERP_Humanresourcesmodule"
+            },
+            {
+              "id": "c4",
+              "description": "BusinessDrivers --or--> ['Customerssegmentationanddebugging', 'Planningandbudgetingformarketing', 'Managedataandlists', 'Marketinganalysis', 'Campaignmanagement', 'Easemarketingandadvertisingtasks', 'Managepotentialcustomersandresponses', 'Reducesalescycles', 'Increasesalesclosurerates', 'Improvecustomersretention', 'Implementanewsalesprocess', 'Managecustomerinformation', 'Managecustomercases', 'Recordcustomerserviceshistory', 'Increasecustomersbase', 'Implementacustomerserviceprocess', 'Improveclientsknowledge', 'Measurecustomerssatisfaction', 'Humanresourcescontrol', 'Newprocessesofhumanresources', 'Recruitment', 'Biodata_cv', 'Positionsanalysis_organizationalstructure', 'Payrollandsalariesmanagement', 'Performanceevaluation', 'Educationandtraning', 'Personalwellness_Benefits', 'Workplacehealth', 'Processesandorganizationchartmodeling', 'Newfinancialprocesses', 'Implementcontrolsoverfinancialprocesses', 'Accountmanagement', 'Accountspayablemanagement_Providers', 'Costingsystems', 'Fixedassetsfinancialmanagement', 'Bankreconciliationmanagement', 'Investmentcontrol', 'Financialobligationmanagement', 'Treasury', 'Analyticalaccounting', 'Budgetcontrolandmanagement', 'Capitalassetsmanagement', 'Stockmanagement', 'Storagemanagement', 'Purchasemanagement', 'Fixedassetsmanagement', 'Foreigntrade', 'Insurance', 'Productionordersmanagement', 'Purchaseordersmanagement', 'Capacityneedsplanning', 'Supplyplanning', 'Decreasedeliverytime', 'Integrationwithproviders', 'Providersmanagement', 'Rawmaterialsmanagement', 'Winerymanagement', 'Performcostscontrol', 'Orderanddeliverymanagement', 'Contactsmanagement', 'Modifyworkflowprocesses', 'Improveresponsiveness', 'Budgetmanagement', 'Createandconsolidatereports', 'Searchtrendsandrelations', 'Shareknowledge', 'Organizeserviceresources', 'Billingandreturn', 'Portfolio', 'Pricesanddiscountsmanagement', 'Promotionsmanagement', 'Feesandincentivesmanagement', 'Commercialvisitmanagement', 'Importsandexports', 'Servicecontractmanagement', 'Budgetcostsandtime', 'Automatebilling', 'Predictavailabilities', 'Costsandconsumptionstracking', 'Plancapacities', 'Planandmanagewineryandstoragecapacity', 'Merchandisetransportmanagement', 'Internationaltransportlogistics', 'Providerrelationsmanagement', 'Demandmanagement']"
+            },
+            {
+              "id": "c7260",
+              "description": "Recordcustomerserviceshistory requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c7143",
+              "description": "Importsandexports requires ERP_Marketingandsalesmodule"
+            },
+            {
+              "id": "c7605",
+              "description": "Plancapacities requires ERP_Providersmanagementmodule"
+            },
+            {
+              "id": "c6105",
+              "description": "Fixedassetsmanagement requires ERP_Administrativemodule"
+            },
+            {
+              "id": "c3156",
+              "description": "Managedataandlists requires CRM_Marketingmodule"
+            },
+            {
+              "id": "c3375",
+              "description": "Improvecustomersretention requires CRM_Salesmodule"
+            },
+            {
+              "id": "c6723",
+              "description": "Fixedassetsfinancialmanagement requires ERP_Financialmodule"
+            },
+            {
+              "id": "c7443",
+              "description": "Providersmanagement requires ERP_Productionmodule"
+            },
+            {
+              "id": "c2871",
+              "description": "Improveclientsknowledge requires CRM_Customersmodule"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        "semantic": {
+          "metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "specificity": 0.0,
+            "true_positives": 286,
+            "true_negatives": 0,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "tp": [],
+          "fp": [],
+          "fn": [],
+          "standard_precision": {
+            "n_kb_checked": 285,
+            "n_kb_entailed": 285,
+            "n_ct_checked": 286,
+            "n_ct_entailed": 286,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "precision_formula": "std",
+          "scorer_commit": "769add1b379276d4707659e503a4228753c59cd3"
+        },
+        "exact_equiv": true
+      }
     }
   ],
   "performance": {
@@ -2533,5 +6432,56 @@
       "max": 114
     }
   },
-  "summary": null
+  "summary": {
+    "description": {
+      "precision": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "f1_score": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "n_precision_defined": 3
+    },
+    "clause": {
+      "precision": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "f1_score": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "n_precision_defined": 3
+    },
+    "semantic": {
+      "precision": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "f1_score": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "n_precision_defined": 3
+    },
+    "exact_equiv": {
+      "attained": 3,
+      "scored": 3
+    },
+    "n_unusable": 0
+  }
 }
