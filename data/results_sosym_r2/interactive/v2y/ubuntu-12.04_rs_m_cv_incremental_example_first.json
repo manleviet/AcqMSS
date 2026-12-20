@@ -1,0 +1,1690 @@
+{
+  "n_folds": 3,
+  "fold_accuracies": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "mean_accuracy": 1.0,
+  "std_accuracy": 0.0,
+  "total_runtime_ms": 21662664.279833205,
+  "intersected_kb": {
+    "kb_constraints": [
+      {
+        "id": "c105",
+        "description": "BounceKeys --mandatory--> AcceptanceDelay2"
+      },
+      {
+        "id": "c125",
+        "description": "RepeatKeys --mandatory--> Delay1"
+      },
+      {
+        "id": "c127",
+        "description": "Delay1 --alternative--> ['Short3', 'Long3']"
+      },
+      {
+        "id": "c203",
+        "description": "IncreaseTextSize --mandatory--> Disabled6"
+      },
+      {
+        "id": "c2044",
+        "description": "Delay1 requires Delay"
+      },
+      {
+        "id": "c267",
+        "description": "MouseSettings --mandatory--> Mouse"
+      },
+      {
+        "id": "c269",
+        "description": "Mouse --mandatory--> Mouse_2"
+      },
+      {
+        "id": "c271",
+        "description": "Mouse_2 --alternative--> ['PointerSpeed1', 'DragAndDrop', 'DoubleClickTimeOut']"
+      },
+      {
+        "id": "c279",
+        "description": "Sensitivity1 --alternative--> ['Low3', 'High3']"
+      },
+      {
+        "id": "c3",
+        "description": "Appearance --mandatory--> Look"
+      },
+      {
+        "id": "c315",
+        "description": "PointerSpeed2 --mandatory--> Acceleration2"
+      },
+      {
+        "id": "c319",
+        "description": "PointerSpeed2 --mandatory--> Sensitivity2"
+      },
+      {
+        "id": "c5152",
+        "description": "Displays2 requires Displays"
+      },
+      {
+        "id": "c55",
+        "description": "Displays1 --mandatory--> LauncherPlacement"
+      },
+      {
+        "id": "c57",
+        "description": "LauncherPlacement --alternative--> ['AllDisplays', 'Laptop']"
+      },
+      {
+        "id": "c67",
+        "description": "Displays2 --mandatory--> Contrast"
+      }
+    ],
+    "bg_clauses": [
+      [
+        1
+      ]
+    ],
+    "n_kb": 16,
+    "evaluation": null
+  },
+  "folds": [
+    {
+      "fold_index": 0,
+      "accuracy": 1.0,
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "specificity": 1.0,
+        "true_positives": 6,
+        "true_negatives": 1,
+        "false_positives": 0,
+        "false_negatives": 0
+      },
+      "performance": {
+        "runtime_ms": 21871416.37579212,
+        "consistency_checks": 1537,
+        "memory_peak_mb": 182.0100679397583,
+        "quacq_runtime_ms": 21871058.514458127,
+        "query_generation_runtime_ms": 16078.197869239375,
+        "findscope_runtime_ms": 119193884.48941824,
+        "findc_runtime_ms": 6624136.758417357,
+        "dis_gen_runtime_ms": 1496.8395428732038,
+        "reduce_runtime_ms": 489.81220787391067,
+        "solver_time_ms": 3079595.8650000324,
+        "is_consistent_calls": 4382969,
+        "is_consistent_test_cases_calls": 0,
+        "quacq_calls": 1,
+        "query_generation_calls": 72,
+        "query_generation_consistency_checks": 14024,
+        "prune_calls": 682,
+        "prune_is_consistent_calls": 4368318,
+        "findscope_calls": 1903,
+        "findc_calls": 86,
+        "findc_consistency_checks": 645,
+        "dis_gen_calls": 88,
+        "dis_gen_consistency_checks": 88,
+        "reduce_calls": 1,
+        "redundancy_consistency_checks": 55,
+        "profiler": {
+          "query_generation_consistency_checks": 14024,
+          "solver_time": {
+            "count": 4383130,
+            "total": 3079.5958650000325,
+            "mean": 0.0007026019910429379,
+            "min": 1.1000000085914508e-05,
+            "max": 0.003969000001234235,
+            "median": 0.0007080000000314612,
+            "stddev": 6.166708237383309e-05
+          },
+          "solver_time_accum": 3079.5958650000325,
+          "is_consistent_calls": 4382969,
+          "query_generation_runtime": {
+            "count": 72,
+            "total": 16.078197869239375,
+            "mean": 0.22330830373943578,
+            "min": 0.0015334170311689377,
+            "max": 7.806757083162665,
+            "median": 0.02230222907382995,
+            "stddev": 1.079718125114565
+          },
+          "query_generation_calls": 72,
+          "paper_consistency_checks": 1537,
+          "prune_is_consistent_calls": 4368318,
+          "quacq_prune_complete_pruned": 4090,
+          "prune_calls": 682,
+          "findscope_calls": 1903,
+          "findscope_runtime": {
+            "count": 1903,
+            "total": 119193.88448941824,
+            "mean": 62.634726478937594,
+            "min": 4.707835614681244e-06,
+            "max": 1799.5677890840452,
+            "median": 24.079553415998816,
+            "stddev": 109.4122019879305
+          },
+          "quacq_prune_partial_pruned": 646,
+          "findc_consistency_checks": 645,
+          "findc_calls": 86,
+          "findc_runtime": {
+            "count": 86,
+            "total": 6624.136758417357,
+            "mean": 77.0248460281088,
+            "min": 0.01486200001090765,
+            "max": 686.9455958330072,
+            "median": 0.0672254585660994,
+            "stddev": 138.31283675796672
+          },
+          "quacq_learned_additions": 49,
+          "quacq_findc_collapse": 9,
+          "quacq_findc_no_candidate": 9,
+          "quacq_collapse_fallbacks": 9,
+          "dis_gen_consistency_checks": 88,
+          "dis_gen_calls": 88,
+          "dis_gen_runtime": {
+            "count": 88,
+            "total": 1.4968395428732038,
+            "mean": 0.01700954025992277,
+            "min": 0.00672266585752368,
+            "max": 0.030533415963873267,
+            "median": 0.013364521088078618,
+            "stddev": 0.006833454527991673
+          },
+          "quacq_findc_max_depth": 3,
+          "quacq_findc_pick_any": 12,
+          "quacq_findc_inner_learned": 6,
+          "redundancy_consistency_checks": 55,
+          "reduce_calls": 1,
+          "reduce_runtime": {
+            "count": 1,
+            "total": 0.48981220787391067,
+            "mean": 0.48981220787391067,
+            "min": 0.48981220787391067,
+            "max": 0.48981220787391067
+          },
+          "quacq_calls": 1,
+          "quacq_runtime": {
+            "count": 1,
+            "total": 21871.058514458127,
+            "mean": 21871.058514458127,
+            "min": 21871.058514458127,
+            "max": 21871.058514458127
+          },
+          "quacq_total_time": {
+            "count": 1,
+            "total": 21871.41637579212,
+            "mean": 21871.41637579212,
+            "min": 21871.41637579212,
+            "max": 21871.41637579212
+          }
+        }
+      },
+      "kb_constraints": [
+        {
+          "id": "c6997",
+          "description": "High1 requires High"
+        },
+        {
+          "id": "c258",
+          "description": "HoverClick --optional--> Delay2"
+        },
+        {
+          "id": "c5695",
+          "description": "Fast3 requires Fast"
+        },
+        {
+          "id": "c57",
+          "description": "LauncherPlacement --alternative--> ['AllDisplays', 'Laptop']"
+        },
+        {
+          "id": "c25",
+          "description": "RevealSensitivity --alternative--> ['Low1', 'High1']"
+        },
+        {
+          "id": "c17",
+          "description": "Appearance --mandatory--> Behavoir"
+        },
+        {
+          "id": "c291",
+          "description": "General1 --mandatory--> General1_1"
+        },
+        {
+          "id": "c267",
+          "description": "MouseSettings --mandatory--> Mouse"
+        },
+        {
+          "id": "c271",
+          "description": "Mouse_2 --alternative--> ['PointerSpeed1', 'DragAndDrop', 'DoubleClickTimeOut']"
+        },
+        {
+          "id": "c23",
+          "description": "Behavoir --mandatory--> RevealSensitivity"
+        },
+        {
+          "id": "c3",
+          "description": "Appearance --mandatory--> Look"
+        },
+        {
+          "id": "c5",
+          "description": "Look --mandatory--> Background"
+        },
+        {
+          "id": "c269",
+          "description": "Mouse --mandatory--> Mouse_2"
+        },
+        {
+          "id": "c315",
+          "description": "PointerSpeed2 --mandatory--> Acceleration2"
+        },
+        {
+          "id": "c273",
+          "description": "PointerSpeed1 --mandatory--> Acceleration1"
+        },
+        {
+          "id": "c8938",
+          "description": "Low3 requires Low"
+        },
+        {
+          "id": "c266",
+          "description": "PointingAndClicking --optional--> MouseSettings"
+        },
+        {
+          "id": "c279",
+          "description": "Sensitivity1 --alternative--> ['Low3', 'High3']"
+        },
+        {
+          "id": "c203",
+          "description": "IncreaseTextSize --mandatory--> Disabled6"
+        },
+        {
+          "id": "c5692",
+          "description": "Fast2 requires Fast"
+        },
+        {
+          "id": "c277",
+          "description": "PointerSpeed1 --mandatory--> Sensitivity1"
+        },
+        {
+          "id": "c322",
+          "description": "Sensitivity2 --or--> ['High4', 'Low4']"
+        },
+        {
+          "id": "c7622",
+          "description": "High4 excludes Low4"
+        },
+        {
+          "id": "c8128",
+          "description": "Long6 requires Long"
+        },
+        {
+          "id": "c319",
+          "description": "PointerSpeed2 --mandatory--> Sensitivity2"
+        },
+        {
+          "id": "c259",
+          "description": "Delay2 --alternative--> ['Long5', 'Short5']"
+        },
+        {
+          "id": "c276",
+          "description": "Acceleration1 --or--> ['Slow3', 'Fast3']"
+        },
+        {
+          "id": "c6323",
+          "description": "Fast3 excludes Slow3"
+        },
+        {
+          "id": "c2731",
+          "description": "Disabled3 requires Disabled"
+        },
+        {
+          "id": "c303",
+          "description": "Scrolling_1 --alternative--> ['Disabled1', 'TwoFingerScrolling', 'AdgeScrolling']"
+        },
+        {
+          "id": "c185",
+          "description": "Typing3 --alternative--> ['AlternativeCharactersKey', 'ComposeKey', 'SwitchToPreviousSource', 'SwitchToNextSource']"
+        },
+        {
+          "id": "c187",
+          "description": "AlternativeCharactersKey --mandatory--> Disabled4"
+        },
+        {
+          "id": "c201",
+          "description": "HighContrastOnOrOff --mandatory--> Disabled8"
+        },
+        {
+          "id": "c125",
+          "description": "RepeatKeys --mandatory--> Delay1"
+        },
+        {
+          "id": "c134",
+          "description": "RepeatKeys --optional--> KeyPressesRepeatWhenKeyIsHeldDown"
+        },
+        {
+          "id": "c2044",
+          "description": "Delay1 requires Delay"
+        },
+        {
+          "id": "c7720",
+          "description": "Large2 requires Large"
+        },
+        {
+          "id": "c364",
+          "description": "Acceleration1 requires Acceleration"
+        },
+        {
+          "id": "c127",
+          "description": "Delay1 --alternative--> ['Short3', 'Long3']"
+        },
+        {
+          "id": "c223",
+          "description": "CloseWindow --mandatory--> Alt_F4"
+        },
+        {
+          "id": "c217",
+          "description": "Windows --alternative--> ['MoveWindow', 'ActivateTheWindowMenu', 'CloseWindow', 'MaximiseWindow', 'ToggleFullscreenMode', 'ResizeWindow', 'RaiseWindowAboveOtherWindows', 'ToggleShadedState', 'ToggleMaximisationState', 'LowerWindowBelowOtherWindows', 'MinimizeWindow', 'RestoreWindow']"
+        },
+        {
+          "id": "c139",
+          "description": "AllowDifferentLayoutsForIndividualWindows --alternative--> ['NewWindowsUseTheDefaultLayout', 'NewWindowsUseThePreviousWindowsLayout']"
+        },
+        {
+          "id": "c55",
+          "description": "Displays1 --mandatory--> LauncherPlacement"
+        },
+        {
+          "id": "c253",
+          "description": "AcceptanceDelay3 --alternative--> ['Short4', 'Long4']"
+        },
+        {
+          "id": "c97",
+          "description": "AcceptanceDelay1 --alternative--> ['Short1', 'Long1']"
+        },
+        {
+          "id": "c1102",
+          "description": "AcceptanceDelay1 requires AcceptanceDelay"
+        },
+        {
+          "id": "c67",
+          "description": "Displays2 --mandatory--> Contrast"
+        },
+        {
+          "id": "c5152",
+          "description": "Displays2 requires Displays"
+        },
+        {
+          "id": "c108",
+          "description": "AcceptanceDelay2 --or--> ['Long2', 'Short2']"
+        },
+        {
+          "id": "c8414",
+          "description": "Long2 excludes Short2"
+        },
+        {
+          "id": "c49",
+          "description": "Displays1 --mandatory--> Resolution"
+        },
+        {
+          "id": "c53",
+          "description": "Displays1 --mandatory--> Rotation"
+        },
+        {
+          "id": "c51",
+          "description": "Resolution --alternative--> ['Counterclockwise', '_180Degres', 'Clockwise', 'Normal1']"
+        },
+        {
+          "id": "c105",
+          "description": "BounceKeys --mandatory--> AcceptanceDelay2"
+        },
+        {
+          "id": "c2749",
+          "description": "Disabled9 requires Disabled"
+        }
+      ],
+      "ne_constraints": [],
+      "ne_clauses": [],
+      "bg_clauses": [
+        [
+          1
+        ]
+      ],
+      "redundant_constraints": [],
+      "redundant_ne_constraints": [],
+      "statistics": {
+        "n_bias": 10820,
+        "n_mss": null,
+        "n_kb": 55,
+        "n_ne": 0
+      },
+      "train_size": {
+        "positive": 11,
+        "negative": 0
+      },
+      "test_size": {
+        "positive": 6,
+        "negative": 1
+      },
+      "n_queries": 1537,
+      "convergence_reason": "timeout",
+      "consistent_with_root": true,
+      "quacq_variant": "v2y",
+      "first_collapse_kb": [
+        "c6997",
+        "c258"
+      ],
+      "first_collapse_n_queries": 65,
+      "fallback_clauses": [
+        [
+          -261,
+          103,
+          202
+        ],
+        [
+          -248,
+          50,
+          63
+        ],
+        [
+          -264,
+          226,
+          238
+        ],
+        [
+          -254,
+          84,
+          91,
+          105,
+          200,
+          203,
+          224
+        ],
+        [
+          -249,
+          25,
+          65,
+          218,
+          247
+        ],
+        [
+          -266,
+          214,
+          242
+        ],
+        [
+          -252,
+          82,
+          90,
+          198
+        ],
+        [
+          -267,
+          217,
+          245
+        ],
+        [
+          -260,
+          234,
+          188,
+          191,
+          123,
+          149,
+          148,
+          166,
+          163,
+          161,
+          162,
+          186
+        ]
+      ],
+      "quacq_diagnostics": {
+        "quacq_bandaid_drops": 0,
+        "quacq_findc_unconfirmed": 0,
+        "quacq_findc_pick_any": 12,
+        "quacq_findc_no_candidate": 9,
+        "quacq_findc_no_candidate_superset": 0,
+        "quacq_learned_additions": 49,
+        "quacq_findc_collapse": 9,
+        "quacq_findc_no_rejecting": 0,
+        "quacq_collapse_fallbacks": 9,
+        "quacq_findc_unresolved": 0,
+        "quacq_findc_inner_learned": 6,
+        "quacq_findc_inner_collapse": 0,
+        "quacq_empty_scope_appends": 0,
+        "quacq_prune_partial_pruned": 646,
+        "quacq_prune_complete_pruned": 4090,
+        "quacq_findc_depth_limit": 0,
+        "quacq_findc_max_depth": 3,
+        "quacq_learned_not_entailed": 0
+      },
+      "evaluation": null
+    },
+    {
+      "fold_index": 1,
+      "accuracy": 1.0,
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "specificity": 0.0,
+        "true_positives": 6,
+        "true_negatives": 0,
+        "false_positives": 0,
+        "false_negatives": 0
+      },
+      "performance": {
+        "runtime_ms": 21762340.778958984,
+        "consistency_checks": 1638,
+        "memory_peak_mb": 179.57159900665283,
+        "quacq_runtime_ms": 21761982.91770881,
+        "query_generation_runtime_ms": 6499.301788164303,
+        "findscope_runtime_ms": 123713570.84745774,
+        "findc_runtime_ms": 4763443.857209291,
+        "dis_gen_runtime_ms": 1715.8969612792134,
+        "reduce_runtime_ms": 722.5892909336835,
+        "solver_time_ms": 3207218.8210005993,
+        "is_consistent_calls": 4306543,
+        "is_consistent_test_cases_calls": 0,
+        "quacq_calls": 1,
+        "query_generation_calls": 79,
+        "query_generation_consistency_checks": 4751,
+        "prune_calls": 713,
+        "prune_is_consistent_calls": 4301197,
+        "findscope_calls": 2043,
+        "findc_calls": 90,
+        "findc_consistency_checks": 594,
+        "dis_gen_calls": 118,
+        "dis_gen_consistency_checks": 118,
+        "reduce_calls": 1,
+        "redundancy_consistency_checks": 69,
+        "profiler": {
+          "query_generation_consistency_checks": 4751,
+          "solver_time": {
+            "count": 4306729,
+            "total": 3207.2188210005993,
+            "mean": 0.0007446994740093002,
+            "min": 1.4999999621068127e-05,
+            "max": 0.0068400000000110595,
+            "median": 0.0007489999989047647,
+            "stddev": 9.999326548188275e-05
+          },
+          "solver_time_accum": 3207.2188210005993,
+          "is_consistent_calls": 4306543,
+          "query_generation_runtime": {
+            "count": 79,
+            "total": 6.499301788164303,
+            "mean": 0.08226964288815573,
+            "min": 0.0016404169145971537,
+            "max": 3.479465000098571,
+            "median": 0.022335166111588478,
+            "stddev": 0.40286190539580935
+          },
+          "query_generation_calls": 79,
+          "paper_consistency_checks": 1638,
+          "prune_is_consistent_calls": 4301197,
+          "quacq_prune_complete_pruned": 4373,
+          "prune_calls": 713,
+          "findscope_calls": 2043,
+          "findscope_runtime": {
+            "count": 2043,
+            "total": 123713.57084745774,
+            "mean": 60.554856019313625,
+            "min": 4.875008016824722e-06,
+            "max": 1477.6602370410692,
+            "median": 21.521758707938716,
+            "stddev": 106.30984548913408
+          },
+          "quacq_prune_partial_pruned": 1146,
+          "findc_consistency_checks": 594,
+          "findc_calls": 90,
+          "findc_runtime": {
+            "count": 90,
+            "total": 4763.443857209291,
+            "mean": 52.92715396899212,
+            "min": 0.01578937517479062,
+            "max": 361.8431000409182,
+            "median": 0.047551416559144855,
+            "stddev": 85.68587090180702
+          },
+          "quacq_learned_additions": 57,
+          "dis_gen_consistency_checks": 118,
+          "dis_gen_calls": 118,
+          "dis_gen_runtime": {
+            "count": 118,
+            "total": 1.7158969612792134,
+            "mean": 0.01454149967185774,
+            "min": 0.005920875119045377,
+            "max": 0.05828745802864432,
+            "median": 0.01205693744122982,
+            "stddev": 0.007391684330004924
+          },
+          "quacq_findc_max_depth": 3,
+          "quacq_findc_pick_any": 18,
+          "quacq_findc_collapse": 9,
+          "quacq_findc_no_candidate": 9,
+          "quacq_collapse_fallbacks": 9,
+          "quacq_findc_inner_learned": 12,
+          "redundancy_consistency_checks": 69,
+          "reduce_calls": 1,
+          "reduce_runtime": {
+            "count": 1,
+            "total": 0.7225892909336835,
+            "mean": 0.7225892909336835,
+            "min": 0.7225892909336835,
+            "max": 0.7225892909336835
+          },
+          "quacq_calls": 1,
+          "quacq_runtime": {
+            "count": 1,
+            "total": 21761.98291770881,
+            "mean": 21761.98291770881,
+            "min": 21761.98291770881,
+            "max": 21761.98291770881
+          },
+          "quacq_total_time": {
+            "count": 1,
+            "total": 21762.340778958984,
+            "mean": 21762.340778958984,
+            "min": 21762.340778958984,
+            "max": 21762.340778958984
+          }
+        }
+      },
+      "kb_constraints": [
+        {
+          "id": "c9691",
+          "description": "Sensitivity2 requires Sensitivity"
+        },
+        {
+          "id": "c321",
+          "description": "Sensitivity2 --alternative--> ['High4', 'Low4']"
+        },
+        {
+          "id": "c319",
+          "description": "PointerSpeed2 --mandatory--> Sensitivity2"
+        },
+        {
+          "id": "c315",
+          "description": "PointerSpeed2 --mandatory--> Acceleration2"
+        },
+        {
+          "id": "c127",
+          "description": "Delay1 --alternative--> ['Short3', 'Long3']"
+        },
+        {
+          "id": "c105",
+          "description": "BounceKeys --mandatory--> AcceptanceDelay2"
+        },
+        {
+          "id": "c1105",
+          "description": "AcceptanceDelay2 requires AcceptanceDelay"
+        },
+        {
+          "id": "c2044",
+          "description": "Delay1 requires Delay"
+        },
+        {
+          "id": "c271",
+          "description": "Mouse_2 --alternative--> ['PointerSpeed1', 'DragAndDrop', 'DoubleClickTimeOut']"
+        },
+        {
+          "id": "c5692",
+          "description": "Fast2 requires Fast"
+        },
+        {
+          "id": "c125",
+          "description": "RepeatKeys --mandatory--> Delay1"
+        },
+        {
+          "id": "c67",
+          "description": "Displays2 --mandatory--> Contrast"
+        },
+        {
+          "id": "c69",
+          "description": "Contrast --alternative--> ['Low2', 'High2', 'HighInverse', 'Normal2']"
+        },
+        {
+          "id": "c2722",
+          "description": "Disabled10 requires Disabled"
+        },
+        {
+          "id": "c5152",
+          "description": "Displays2 requires Displays"
+        },
+        {
+          "id": "c266",
+          "description": "PointingAndClicking --optional--> MouseSettings"
+        },
+        {
+          "id": "c279",
+          "description": "Sensitivity1 --alternative--> ['Low3', 'High3']"
+        },
+        {
+          "id": "c17",
+          "description": "Appearance --mandatory--> Behavoir"
+        },
+        {
+          "id": "c13",
+          "description": "Look --mandatory--> LauncherIconSize"
+        },
+        {
+          "id": "c3",
+          "description": "Appearance --mandatory--> Look"
+        },
+        {
+          "id": "c26",
+          "description": "RevealSensitivity --or--> ['Low1', 'High1']"
+        },
+        {
+          "id": "c7190",
+          "description": "High1 excludes Low1"
+        },
+        {
+          "id": "c364",
+          "description": "Acceleration1 requires Acceleration"
+        },
+        {
+          "id": "c6532",
+          "description": "General2 requires General"
+        },
+        {
+          "id": "c203",
+          "description": "IncreaseTextSize --mandatory--> Disabled6"
+        },
+        {
+          "id": "c23",
+          "description": "Behavoir --mandatory--> RevealSensitivity"
+        },
+        {
+          "id": "c221",
+          "description": "ActivateTheWindowMenu --mandatory--> Alt_Space"
+        },
+        {
+          "id": "c189",
+          "description": "ComposeKey --mandatory--> Disabled3"
+        },
+        {
+          "id": "c107",
+          "description": "AcceptanceDelay2 --alternative--> ['Long2', 'Short2']"
+        },
+        {
+          "id": "c269",
+          "description": "Mouse --mandatory--> Mouse_2"
+        },
+        {
+          "id": "c267",
+          "description": "MouseSettings --mandatory--> Mouse"
+        },
+        {
+          "id": "c117",
+          "description": "Typing2_1 --alternative--> ['CursorBlinking', 'RepeatKeys']"
+        },
+        {
+          "id": "c199",
+          "description": "DecreaseTextSize --mandatory--> Disabled7"
+        },
+        {
+          "id": "c65",
+          "description": "Seeing --mandatory--> Displays2"
+        },
+        {
+          "id": "c129",
+          "description": "RepeatKeys --mandatory--> Speed1"
+        },
+        {
+          "id": "c98",
+          "description": "AcceptanceDelay1 --or--> ['Short1', 'Long1']"
+        },
+        {
+          "id": "c8291",
+          "description": "Long1 excludes Short1"
+        },
+        {
+          "id": "c187",
+          "description": "AlternativeCharactersKey --mandatory--> Disabled4"
+        },
+        {
+          "id": "c55",
+          "description": "Displays1 --mandatory--> LauncherPlacement"
+        },
+        {
+          "id": "c185",
+          "description": "Typing3 --alternative--> ['AlternativeCharactersKey', 'ComposeKey', 'SwitchToPreviousSource', 'SwitchToNextSource']"
+        },
+        {
+          "id": "c367",
+          "description": "Acceleration2 requires Acceleration"
+        },
+        {
+          "id": "c2734",
+          "description": "Disabled4 requires Disabled"
+        },
+        {
+          "id": "c237",
+          "description": "LowerWindowBelowOtherWindows --mandatory--> Disabled11"
+        },
+        {
+          "id": "c225",
+          "description": "MaximiseWindow --mandatory--> Ctrl_Super_Up"
+        },
+        {
+          "id": "c123",
+          "description": "Speed2 --alternative--> ['Fast2', 'Slow2']"
+        },
+        {
+          "id": "c8651",
+          "description": "Long4 excludes Short4"
+        },
+        {
+          "id": "c254",
+          "description": "AcceptanceDelay3 --or--> ['Short4', 'Long4']"
+        },
+        {
+          "id": "c201",
+          "description": "HighContrastOnOrOff --mandatory--> Disabled8"
+        },
+        {
+          "id": "c7006",
+          "description": "High4 requires High"
+        },
+        {
+          "id": "c7717",
+          "description": "Large1 requires Large"
+        },
+        {
+          "id": "c10372",
+          "description": "Slow4 requires Slow"
+        },
+        {
+          "id": "c5",
+          "description": "Look --mandatory--> Background"
+        },
+        {
+          "id": "c6997",
+          "description": "High1 requires High"
+        },
+        {
+          "id": "c256",
+          "description": "PointingAndClicking --optional--> HoverClick"
+        },
+        {
+          "id": "c258",
+          "description": "HoverClick --optional--> Delay2"
+        },
+        {
+          "id": "c197",
+          "description": "UniversalAccess2 --alternative--> ['DecreaseTextSize', 'HighContrastOnOrOff', 'IncreaseTextSize', 'ZoomIn', 'ZoomOut', 'TurnOnScreenKeyboardOnOrOff', 'TurnZoomOnOrOff', 'TurnScreenReaderOnOrOff']"
+        },
+        {
+          "id": "c2740",
+          "description": "Disabled6 requires Disabled"
+        },
+        {
+          "id": "c1108",
+          "description": "AcceptanceDelay3 requires AcceptanceDelay"
+        },
+        {
+          "id": "c51",
+          "description": "Resolution --alternative--> ['Counterclockwise', '_180Degres', 'Clockwise', 'Normal1']"
+        },
+        {
+          "id": "c57",
+          "description": "LauncherPlacement --alternative--> ['AllDisplays', 'Laptop']"
+        },
+        {
+          "id": "c277",
+          "description": "PointerSpeed1 --mandatory--> Sensitivity1"
+        },
+        {
+          "id": "c8125",
+          "description": "Long5 requires Long"
+        }
+      ],
+      "ne_constraints": [],
+      "ne_clauses": [],
+      "bg_clauses": [
+        [
+          1
+        ]
+      ],
+      "redundant_constraints": [],
+      "redundant_ne_constraints": [],
+      "statistics": {
+        "n_bias": 10820,
+        "n_mss": null,
+        "n_kb": 62,
+        "n_ne": 0
+      },
+      "train_size": {
+        "positive": 11,
+        "negative": 1
+      },
+      "test_size": {
+        "positive": 6,
+        "negative": 0
+      },
+      "n_queries": 1638,
+      "convergence_reason": "timeout",
+      "consistent_with_root": true,
+      "quacq_variant": "v2y",
+      "first_collapse_kb": [
+        "c9691",
+        "c321",
+        "c319",
+        "c315"
+      ],
+      "first_collapse_n_queries": 125,
+      "fallback_clauses": [
+        [
+          -266,
+          214,
+          242
+        ],
+        [
+          -248,
+          50,
+          63
+        ],
+        [
+          -251,
+          26,
+          66,
+          219,
+          246
+        ],
+        [
+          -249,
+          25,
+          65,
+          218,
+          247
+        ],
+        [
+          -250,
+          55,
+          68
+        ],
+        [
+          -252,
+          82,
+          90,
+          198
+        ],
+        [
+          -254,
+          84,
+          91,
+          105,
+          200,
+          203,
+          224
+        ],
+        [
+          -261,
+          103,
+          202
+        ],
+        [
+          -260,
+          234,
+          188,
+          191,
+          123,
+          149,
+          148,
+          166,
+          163,
+          161,
+          162,
+          186
+        ]
+      ],
+      "quacq_diagnostics": {
+        "quacq_bandaid_drops": 0,
+        "quacq_findc_unconfirmed": 0,
+        "quacq_findc_pick_any": 18,
+        "quacq_findc_no_candidate": 9,
+        "quacq_findc_no_candidate_superset": 0,
+        "quacq_learned_additions": 57,
+        "quacq_findc_collapse": 9,
+        "quacq_findc_no_rejecting": 0,
+        "quacq_collapse_fallbacks": 9,
+        "quacq_findc_unresolved": 0,
+        "quacq_findc_inner_learned": 12,
+        "quacq_findc_inner_collapse": 0,
+        "quacq_empty_scope_appends": 0,
+        "quacq_prune_partial_pruned": 1146,
+        "quacq_prune_complete_pruned": 4373,
+        "quacq_findc_depth_limit": 0,
+        "quacq_findc_max_depth": 3,
+        "quacq_learned_not_entailed": 0
+      },
+      "evaluation": null
+    },
+    {
+      "fold_index": 2,
+      "accuracy": 1.0,
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "specificity": 0.0,
+        "true_positives": 5,
+        "true_negatives": 0,
+        "false_positives": 0,
+        "false_negatives": 0
+      },
+      "performance": {
+        "runtime_ms": 21660461.15695918,
+        "consistency_checks": 1539,
+        "memory_peak_mb": 178.96505451202393,
+        "quacq_runtime_ms": 21660062.36337498,
+        "query_generation_runtime_ms": 4206.82412176393,
+        "findscope_runtime_ms": 120172262.44300604,
+        "findc_runtime_ms": 4849608.360454906,
+        "dis_gen_runtime_ms": 1837.7430876716971,
+        "reduce_runtime_ms": 522.2892090678215,
+        "solver_time_ms": 3108473.2400006168,
+        "is_consistent_calls": 4270891,
+        "is_consistent_test_cases_calls": 0,
+        "quacq_calls": 1,
+        "query_generation_calls": 77,
+        "query_generation_consistency_checks": 2518,
+        "prune_calls": 664,
+        "prune_is_consistent_calls": 4267757,
+        "findscope_calls": 1927,
+        "findc_calls": 89,
+        "findc_consistency_checks": 622,
+        "dis_gen_calls": 117,
+        "dis_gen_consistency_checks": 117,
+        "reduce_calls": 1,
+        "redundancy_consistency_checks": 59,
+        "profiler": {
+          "query_generation_consistency_checks": 2518,
+          "solver_time": {
+            "count": 4271073,
+            "total": 3108.473240000617,
+            "mean": 0.0007277967948570808,
+            "min": 1.2999999967178155e-05,
+            "max": 0.007489000000020951,
+            "median": 0.0007310000000870787,
+            "stddev": 0.00013451870672243784
+          },
+          "solver_time_accum": 3108.473240000617,
+          "is_consistent_calls": 4270891,
+          "query_generation_runtime": {
+            "count": 77,
+            "total": 4.20682412176393,
+            "mean": 0.054634079503427656,
+            "min": 0.006117749959230423,
+            "max": 0.7801766660995781,
+            "median": 0.022735249949619174,
+            "stddev": 0.12035703819264434
+          },
+          "query_generation_calls": 77,
+          "paper_consistency_checks": 1539,
+          "prune_is_consistent_calls": 4267757,
+          "quacq_prune_complete_pruned": 3516,
+          "prune_calls": 664,
+          "findscope_calls": 1927,
+          "findscope_runtime": {
+            "count": 1927,
+            "total": 120172.26244300604,
+            "mean": 62.362357261549576,
+            "min": 4.667090252041817e-06,
+            "max": 1064.8103961250745,
+            "median": 21.70399941597134,
+            "stddev": 102.54564208287235
+          },
+          "quacq_prune_partial_pruned": 1486,
+          "findc_consistency_checks": 622,
+          "findc_calls": 89,
+          "findc_runtime": {
+            "count": 89,
+            "total": 4849.608360454906,
+            "mean": 54.489981578145006,
+            "min": 0.017296083038672805,
+            "max": 426.5272281670477,
+            "median": 0.07593495794571936,
+            "stddev": 90.65070489978038
+          },
+          "quacq_learned_additions": 52,
+          "quacq_findc_collapse": 10,
+          "quacq_findc_no_candidate": 10,
+          "quacq_collapse_fallbacks": 10,
+          "dis_gen_consistency_checks": 117,
+          "dis_gen_calls": 117,
+          "dis_gen_runtime": {
+            "count": 117,
+            "total": 1.8377430876716971,
+            "mean": 0.015707205877535872,
+            "min": 0.005801874911412597,
+            "max": 0.1224451248999685,
+            "median": 0.012970625190064311,
+            "stddev": 0.01181562259793099
+          },
+          "quacq_findc_max_depth": 3,
+          "quacq_findc_pick_any": 14,
+          "quacq_findc_inner_learned": 7,
+          "redundancy_consistency_checks": 59,
+          "reduce_calls": 1,
+          "reduce_runtime": {
+            "count": 1,
+            "total": 0.5222892090678215,
+            "mean": 0.5222892090678215,
+            "min": 0.5222892090678215,
+            "max": 0.5222892090678215
+          },
+          "quacq_calls": 1,
+          "quacq_runtime": {
+            "count": 1,
+            "total": 21660.06236337498,
+            "mean": 21660.06236337498,
+            "min": 21660.06236337498,
+            "max": 21660.06236337498
+          },
+          "quacq_total_time": {
+            "count": 1,
+            "total": 21660.46115695918,
+            "mean": 21660.46115695918,
+            "min": 21660.46115695918,
+            "max": 21660.46115695918
+          }
+        }
+      },
+      "kb_constraints": [
+        {
+          "id": "c5689",
+          "description": "Fast1 requires Fast"
+        },
+        {
+          "id": "c97",
+          "description": "AcceptanceDelay1 --alternative--> ['Short1', 'Long1']"
+        },
+        {
+          "id": "c1102",
+          "description": "AcceptanceDelay1 requires AcceptanceDelay"
+        },
+        {
+          "id": "c105",
+          "description": "BounceKeys --mandatory--> AcceptanceDelay2"
+        },
+        {
+          "id": "c5149",
+          "description": "Displays1 requires Displays"
+        },
+        {
+          "id": "c67",
+          "description": "Displays2 --mandatory--> Contrast"
+        },
+        {
+          "id": "c131",
+          "description": "Speed1 --alternative--> ['Fast1', 'Slow1']"
+        },
+        {
+          "id": "c2749",
+          "description": "Disabled9 requires Disabled"
+        },
+        {
+          "id": "c318",
+          "description": "Acceleration2 --or--> ['Slow4', 'Fast4']"
+        },
+        {
+          "id": "c6488",
+          "description": "Fast4 excludes Slow4"
+        },
+        {
+          "id": "c315",
+          "description": "PointerSpeed2 --mandatory--> Acceleration2"
+        },
+        {
+          "id": "c3",
+          "description": "Appearance --mandatory--> Look"
+        },
+        {
+          "id": "c273",
+          "description": "PointerSpeed1 --mandatory--> Acceleration1"
+        },
+        {
+          "id": "c267",
+          "description": "MouseSettings --mandatory--> Mouse"
+        },
+        {
+          "id": "c269",
+          "description": "Mouse --mandatory--> Mouse_2"
+        },
+        {
+          "id": "c271",
+          "description": "Mouse_2 --alternative--> ['PointerSpeed1', 'DragAndDrop', 'DoubleClickTimeOut']"
+        },
+        {
+          "id": "c10366",
+          "description": "Slow2 requires Slow"
+        },
+        {
+          "id": "c10591",
+          "description": "Small2 requires Small"
+        },
+        {
+          "id": "c7717",
+          "description": "Large1 requires Large"
+        },
+        {
+          "id": "c262",
+          "description": "HoverClick --optional--> MotionThreshold"
+        },
+        {
+          "id": "c9937",
+          "description": "Short6 requires Short"
+        },
+        {
+          "id": "c283",
+          "description": "Tbreshold --alternative--> ['Small2', 'Large2']"
+        },
+        {
+          "id": "c5698",
+          "description": "Fast4 requires Fast"
+        },
+        {
+          "id": "c8128",
+          "description": "Long6 requires Long"
+        },
+        {
+          "id": "c319",
+          "description": "PointerSpeed2 --mandatory--> Sensitivity2"
+        },
+        {
+          "id": "c321",
+          "description": "Sensitivity2 --alternative--> ['High4', 'Low4']"
+        },
+        {
+          "id": "c7006",
+          "description": "High4 requires High"
+        },
+        {
+          "id": "c263",
+          "description": "MotionThreshold --alternative--> ['Large1', 'Small1']"
+        },
+        {
+          "id": "c1105",
+          "description": "AcceptanceDelay2 requires AcceptanceDelay"
+        },
+        {
+          "id": "c227",
+          "description": "ToggleFullscreenMode --mandatory--> Disabled9"
+        },
+        {
+          "id": "c6532",
+          "description": "General2 requires General"
+        },
+        {
+          "id": "c279",
+          "description": "Sensitivity1 --alternative--> ['Low3', 'High3']"
+        },
+        {
+          "id": "c9922",
+          "description": "Short1 requires Short"
+        },
+        {
+          "id": "c142",
+          "description": "KeyboardSetting --optional--> Shortcuts"
+        },
+        {
+          "id": "c125",
+          "description": "RepeatKeys --mandatory--> Delay1"
+        },
+        {
+          "id": "c2044",
+          "description": "Delay1 requires Delay"
+        },
+        {
+          "id": "c2740",
+          "description": "Disabled6 requires Disabled"
+        },
+        {
+          "id": "c69",
+          "description": "Contrast --alternative--> ['Low2', 'High2', 'HighInverse', 'Normal2']"
+        },
+        {
+          "id": "c5152",
+          "description": "Displays2 requires Displays"
+        },
+        {
+          "id": "c8941",
+          "description": "Low4 requires Low"
+        },
+        {
+          "id": "c134",
+          "description": "RepeatKeys --optional--> KeyPressesRepeatWhenKeyIsHeldDown"
+        },
+        {
+          "id": "c127",
+          "description": "Delay1 --alternative--> ['Short3', 'Long3']"
+        },
+        {
+          "id": "c367",
+          "description": "Acceleration2 requires Acceleration"
+        },
+        {
+          "id": "c95",
+          "description": "SlowKeys --mandatory--> AcceptanceDelay1"
+        },
+        {
+          "id": "c285",
+          "description": "DoubleClickTimeOut --mandatory--> TimeOut"
+        },
+        {
+          "id": "c2728",
+          "description": "Disabled2 requires Disabled"
+        },
+        {
+          "id": "c55",
+          "description": "Displays1 --mandatory--> LauncherPlacement"
+        },
+        {
+          "id": "c203",
+          "description": "IncreaseTextSize --mandatory--> Disabled6"
+        },
+        {
+          "id": "c57",
+          "description": "LauncherPlacement --alternative--> ['AllDisplays', 'Laptop']"
+        },
+        {
+          "id": "c155",
+          "description": "MoveWindowToWorkspace --mandatory--> Disabled2"
+        },
+        {
+          "id": "c199",
+          "description": "DecreaseTextSize --mandatory--> Disabled7"
+        },
+        {
+          "id": "c301",
+          "description": "Scrolling --mandatory--> Scrolling_1"
+        },
+        {
+          "id": "c49",
+          "description": "Displays1 --mandatory--> Resolution"
+        },
+        {
+          "id": "c53",
+          "description": "Displays1 --mandatory--> Rotation"
+        },
+        {
+          "id": "c108",
+          "description": "AcceptanceDelay2 --or--> ['Long2', 'Short2']"
+        },
+        {
+          "id": "c8414",
+          "description": "Long2 excludes Short2"
+        }
+      ],
+      "ne_constraints": [],
+      "ne_clauses": [],
+      "bg_clauses": [
+        [
+          1
+        ]
+      ],
+      "redundant_constraints": [],
+      "redundant_ne_constraints": [],
+      "statistics": {
+        "n_bias": 10820,
+        "n_mss": null,
+        "n_kb": 56,
+        "n_ne": 0
+      },
+      "train_size": {
+        "positive": 12,
+        "negative": 1
+      },
+      "test_size": {
+        "positive": 5,
+        "negative": 0
+      },
+      "n_queries": 1539,
+      "convergence_reason": "timeout",
+      "consistent_with_root": true,
+      "quacq_variant": "v2y",
+      "first_collapse_kb": [
+        "c5689"
+      ],
+      "first_collapse_n_queries": 49,
+      "fallback_clauses": [
+        [
+          -254,
+          84,
+          91,
+          105,
+          200,
+          203,
+          224
+        ],
+        [
+          -258,
+          107,
+          101,
+          216,
+          244
+        ],
+        [
+          -266,
+          214,
+          242
+        ],
+        [
+          -249,
+          25,
+          65,
+          218,
+          247
+        ],
+        [
+          -248,
+          50,
+          63
+        ],
+        [
+          -267,
+          217,
+          245
+        ],
+        [
+          -260,
+          234,
+          188,
+          191,
+          123,
+          149,
+          148,
+          166,
+          163,
+          161,
+          162,
+          186
+        ],
+        [
+          -261,
+          103,
+          202
+        ],
+        [
+          -251,
+          26,
+          66,
+          219,
+          246
+        ],
+        [
+          -250,
+          55,
+          68
+        ]
+      ],
+      "quacq_diagnostics": {
+        "quacq_bandaid_drops": 0,
+        "quacq_findc_unconfirmed": 0,
+        "quacq_findc_pick_any": 14,
+        "quacq_findc_no_candidate": 10,
+        "quacq_findc_no_candidate_superset": 0,
+        "quacq_learned_additions": 52,
+        "quacq_findc_collapse": 10,
+        "quacq_findc_no_rejecting": 0,
+        "quacq_collapse_fallbacks": 10,
+        "quacq_findc_unresolved": 0,
+        "quacq_findc_inner_learned": 7,
+        "quacq_findc_inner_collapse": 0,
+        "quacq_empty_scope_appends": 0,
+        "quacq_prune_partial_pruned": 1486,
+        "quacq_prune_complete_pruned": 3516,
+        "quacq_findc_depth_limit": 0,
+        "quacq_findc_max_depth": 3,
+        "quacq_learned_not_entailed": 0
+      },
+      "evaluation": null
+    }
+  ],
+  "performance": {
+    "n_runs": 3,
+    "runtime": {
+      "mean_ms": 21764739.43723676,
+      "std_ms": 105498.06282280044,
+      "min_ms": 21660461.15695918,
+      "max_ms": 21871416.37579212
+    },
+    "consistency_checks": {
+      "mean": 1571.3333333333333,
+      "std": 57.74368652357878,
+      "min": 1537,
+      "max": 1638
+    },
+    "memory": {
+      "mean_mb": 180.18224048614502,
+      "max_mb": 182.0100679397583
+    },
+    "quacq_runtime": {
+      "mean_ms": 21764367.931847304,
+      "std_ms": 105518.29302214085,
+      "min_ms": 21660062.36337498,
+      "max_ms": 21871058.514458127
+    },
+    "query_gen_runtime": {
+      "mean_ms": 8928.107926389202,
+      "std_ms": 6297.356834884896,
+      "min_ms": 4206.82412176393,
+      "max_ms": 16078.197869239375
+    },
+    "findscope_runtime": {
+      "mean_ms": 121026572.59329401,
+      "std_ms": 2377872.067295857,
+      "min_ms": 119193884.48941824,
+      "max_ms": 123713570.84745774
+    },
+    "findc_runtime": {
+      "mean_ms": 5412396.325360518,
+      "std_ms": 1050281.980343123,
+      "min_ms": 4763443.857209291,
+      "max_ms": 6624136.758417357
+    },
+    "dis_gen_runtime": {
+      "mean_ms": 1683.4931972747047,
+      "std_ms": 172.7463737833287,
+      "min_ms": 1496.8395428732038,
+      "max_ms": 1837.7430876716971
+    },
+    "reduce_runtime": {
+      "mean_ms": 578.2302359584719,
+      "std_ms": 126.06879656219238,
+      "min_ms": 489.81220787391067,
+      "max_ms": 722.5892909336835
+    },
+    "solver_time": {
+      "mean_ms": 3131762.6420004163,
+      "std_ms": 66923.10444616161,
+      "min_ms": 3079595.8650000324,
+      "max_ms": 3207218.8210005993
+    },
+    "is_consistent_calls": {
+      "mean": 4320134.333333333,
+      "std": 57261.791600798984,
+      "min": 4270891,
+      "max": 4382969
+    },
+    "is_consistent_test_cases_calls": {
+      "mean": 0,
+      "std": 0.0,
+      "min": 0,
+      "max": 0
+    },
+    "quacq_calls": {
+      "mean": 1,
+      "std": 0.0,
+      "min": 1,
+      "max": 1
+    },
+    "query_gen_calls": {
+      "mean": 76,
+      "std": 3.605551275463989,
+      "min": 72,
+      "max": 79
+    },
+    "query_gen_checks": {
+      "mean": 7097.666666666667,
+      "std": 6101.404947496382,
+      "min": 2518,
+      "max": 14024
+    },
+    "prune_calls": {
+      "mean": 686.3333333333334,
+      "std": 24.78574859336174,
+      "min": 664,
+      "max": 713
+    },
+    "prune_ic_calls": {
+      "mean": 4312424,
+      "std": 51211.94027763447,
+      "min": 4267757,
+      "max": 4368318
+    },
+    "findscope_calls": {
+      "mean": 1957.6666666666667,
+      "std": 74.86877408728778,
+      "min": 1903,
+      "max": 2043
+    },
+    "findc_calls": {
+      "mean": 88.33333333333333,
+      "std": 2.0816659994661326,
+      "min": 86,
+      "max": 90
+    },
+    "findc_checks": {
+      "mean": 620.3333333333334,
+      "std": 25.540817005987364,
+      "min": 594,
+      "max": 645
+    },
+    "dis_gen_calls": {
+      "mean": 107.66666666666667,
+      "std": 17.039170558842745,
+      "min": 88,
+      "max": 118
+    },
+    "dis_gen_checks": {
+      "mean": 107.66666666666667,
+      "std": 17.039170558842745,
+      "min": 88,
+      "max": 118
+    },
+    "reduce_calls": {
+      "mean": 1,
+      "std": 0.0,
+      "min": 1,
+      "max": 1
+    },
+    "redundancy_consistency_checks": {
+      "mean": 61,
+      "std": 7.211102550927978,
+      "min": 55,
+      "max": 69
+    }
+  },
+  "summary": null
+}
