@@ -5,8 +5,10 @@
 The sweep (``quacq_sweep``) starts a fold only if its whole 6 h timeout, plus the 20 min a fold's
 process may run past it (``launch_window.OVERRUN``), fits in the window, so up to 6 h 20 min stay
 idle at the end. This runs there, as long as one fits, the next example_only fold
-of KB7, else of KB6, in the sweep's order within the KB. A fold fits if the time left is at least
-1.5 times the longest example_only fold measured so far on its KB, or 2 h if there is none yet.
+of KB7, else of KB6, in the sweep's order within the KB: v2y first, then, once neither KB has a
+v2y example_only fold left, v2 on each example_only cell in which a v2y fold collapsed, the cells
+the sweep's v2 part would run. A fold fits if the time left is at least 1.5 times the longest
+example_only fold of either variant measured so far on its KB, or 2 h if there is none yet.
 example_first folds are left to the sweep.
 
 It starts only if the sweep log ends with the sweep's own stop for lack of time (``SWEEP stopped
@@ -38,14 +40,14 @@ from pathlib import Path
 from typing import List, Optional, Sequence, Tuple
 
 from apps.sosym_r2.interactive_units import (
-    BY_LABEL, KB, N_FOLDS, ROOT, TIMEOUT_S, Cell, cells)
+    BY_LABEL, KB, N_FOLDS, ROOT, TIMEOUT_S, VARIANTS, Cell, cells)
 from apps.sosym_r2.launch_window import OVERRUN
 from apps.sosym_r2.quacq_sweep import EXIT_WINDOW, Stop, Sweep
 from apps.sosym_r2.run_untimed import (
     GRACE_S, POLL_S, STOP_SIGNALS, Interrupted, interrupted, stop_group, wait_until)
 
 FILL_KBS = (BY_LABEL['KB7'], BY_LABEL['KB6'])
-MODE, VARIANT = 'example_only', 'v2y'
+MODE = 'example_only'
 MARGIN = 1.5
 UNMEASURED = timedelta(hours=2)
 MAX_CUTS = 2
@@ -58,13 +60,17 @@ def _records(path: Path) -> List[dict]:
         if path.exists() else []
 
 
-def fill_cells(kb: KB) -> List[Cell]:
-    return [cell for cell in cells(kb, VARIANT) if cell.mode == MODE]
+def fill_cells(kb: KB, variant: str, root: Path) -> List[Cell]:
+    """The KB's example_only cells of a variant: every one for v2y; for v2, as in the sweep, those
+    in which a v2y fold collapsed."""
+    v2y = [cell for cell in cells(kb, 'v2y') if cell.mode == MODE]
+    if variant == 'v2y':
+        return v2y
+    return [Cell(kb, cell.strategy, MODE, variant) for cell in v2y if cell.collapsed(root)]
 
 
-def next_fold(kb: KB, root: Path) -> Optional[Tuple[Cell, int]]:
-    """The first example_only fold of the KB that has no result."""
-    for cell in fill_cells(kb):
+def first_missing(cells_: Sequence[Cell], root: Path) -> Optional[Tuple[Cell, int]]:
+    for cell in cells_:
         if not cell.cv_file(root).exists():
             for fold in range(N_FOLDS):
                 if cell.fold(fold, root) is None:
@@ -72,9 +78,19 @@ def next_fold(kb: KB, root: Path) -> Optional[Tuple[Cell, int]]:
     return None
 
 
+def next_fold(kb: KB, root: Path, kbs: Sequence[KB] = FILL_KBS) -> Optional[Tuple[Cell, int]]:
+    """The KB's first example_only fold without a result: of v2y, else of v2 once none of the
+    KBs has a v2y one left."""
+    if (pick := first_missing(fill_cells(kb, 'v2y', root), root)) is not None:
+        return pick
+    if any(first_missing(fill_cells(other, 'v2y', root), root) for other in kbs):
+        return None
+    return first_missing(fill_cells(kb, 'v2', root), root)
+
+
 def needed(kb: KB, root: Path) -> timedelta:
     """The time that must be left to start an example_only fold of the KB."""
-    ids = {cell.id for cell in fill_cells(kb)}
+    ids = {cell.id for variant in VARIANTS for cell in cells(kb, variant) if cell.mode == MODE}
     walls = [run['wall_s'] for run in _records(root / 'runs.jsonl')
              if run['cell'] in ids and run['returncode'] == 0]
     return MARGIN * timedelta(seconds=max(walls)) if walls else UNMEASURED
@@ -135,7 +151,7 @@ class TailFill(Sweep):
     """The sweep's way to run, record and check a fold, with a deadline instead of the 6 h check."""
 
     def __init__(self, root: Path, deadline: datetime, log) -> None:
-        super().__init__(root, datetime.max, log, variants=(VARIANT,))
+        super().__init__(root, datetime.max, log, variants=VARIANTS)
         self.deadline = deadline
         self.cut = False
 

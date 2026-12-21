@@ -2,6 +2,7 @@
 import io
 import json
 from datetime import datetime, timedelta
+from typing import Optional
 
 import pytest
 
@@ -14,26 +15,28 @@ from tests.resource_paths import REPO_ROOT
 KB6, KB7 = BY_LABEL['KB6'], BY_LABEL['KB7']
 HOUR = timedelta(hours=1)
 RESULT = {'n_queries': 100, 'convergence_reason': 'pool_exhausted',
-          'statistics': {'n_kb': 2}, 'accuracy': 1.0}
+          'statistics': {'n_kb': 2}, 'accuracy': 1.0,
+          'quacq_diagnostics': {'quacq_collapse_fallbacks': 0}}
+COLLAPSED = {**RESULT, 'quacq_diagnostics': {'quacq_collapse_fallbacks': 1}}
 OUT_OF_TIME = '2026-12-14 02:10:00 SWEEP stopped (4): x fold 0 may not finish before ...\n'
 
 
-def cell(kb, strategy, mode='example_only'):
-    return Cell(kb, strategy, mode, 'v2y')
+def cell(kb, strategy, mode='example_only', variant='v2y'):
+    return Cell(kb, strategy, mode, variant)
 
 
 @pytest.fixture(autouse=True)
 def root(tmp_path, monkeypatch):
     monkeypatch.chdir(REPO_ROOT)
     monkeypatch.setattr(quacq_sweep, 'flags', lambda kb, fold: {})
-    for name in ('logs', 'configs', 'phases', 'v2y/partials'):
+    for name in ('logs', 'configs', 'phases', 'v2y/partials', 'v2/partials'):
         (tmp_path / name).mkdir(parents=True)
     return tmp_path
 
 
-def finish(root, c, *folds):
+def finish(root, c, *folds, result: Optional[dict] = None):
     for fold in folds:
-        c.partial(fold, root).write_text(json.dumps({'fold': RESULT}))
+        c.partial(fold, root).write_text(json.dumps({'fold': result or RESULT}))
 
 
 def ran(root, c, wall_s, returncode=0):
@@ -91,6 +94,59 @@ def test_example_first_is_never_chosen(root):
     assert len(chosen) == 2 * 6 * 3
     assert {c.mode for c, _ in chosen} == {'example_only'}
     assert [c.kb.label for c, _ in chosen] == ['KB7'] * 18 + ['KB6'] * 18
+
+
+def finish_v2y_example_only(root, collapsed=()):
+    """Every v2y example_only fold of KB7 and KB6; fold 0 collapses in each cell named as
+    (kb, strategy, mode), which for example_first is that cell's only fold."""
+    for kb in (KB7, KB6):
+        for strategy in kb.strategies:
+            finish(root, cell(kb, strategy), 1, 2)
+            finish(root, cell(kb, strategy), 0, result=COLLAPSED
+                   if (kb, strategy, 'example_only') in collapsed else RESULT)
+    for kb, strategy, mode in collapsed:
+        if mode == 'example_first':
+            finish(root, cell(kb, strategy, mode), 0, result=COLLAPSED)
+
+
+def test_v2_comes_only_after_every_v2y_example_only_fold_of_both_kbs(root):
+    finish_v2y_example_only(root, collapsed=[(KB6, 'rs_2n', 'example_only')])
+    cell(KB7, 'ff').partial(2, root).unlink()
+    assert next_fold(KB6, root) is None                 # KB7 still has a v2y fold
+    assert choose(5 * HOUR, root) == (cell(KB7, 'ff'), 2)
+    finish(root, cell(KB7, 'ff'), 2)
+    assert next_fold(KB6, root) == (cell(KB6, 'rs_2n', variant='v2'), 0)
+
+
+def test_v2_runs_the_collapsed_example_only_cells_in_the_sweeps_order(root):
+    finish_v2y_example_only(root, collapsed=[(KB6, 'ff', 'example_only'),
+                                             (KB6, 'rs_1n', 'example_only'),
+                                             (KB6, 'rs_3n', 'example_first')])
+    tail = FakeTail(root, datetime.now() + 5 * HOUR, io.StringIO())
+    assert tail.fill() == 6
+    runs = [json.loads(line)['cell'] for line in (root / 'runs.jsonl').read_text().splitlines()]
+    assert runs == [cell(KB6, 'rs_1n', variant='v2').id] * 3 + [cell(KB6, 'ff', variant='v2').id] * 3
+    assert cell(KB6, 'ff', variant='v2').fold(2, root) == RESULT
+    assert (root / 'configs' / f'{cell(KB6, "rs_1n", variant="v2").id}.toml').exists()
+    assert next_fold(KB6, root) is None and next_fold(KB7, root) is None
+
+
+def test_a_v2_fold_is_measured_with_the_v2y_folds_of_its_kb(root):
+    ran(root, cell(KB6, 'rs_3n'), 2400)
+    ran(root, cell(KB6, 'rs_1n', variant='v2'), 3000)
+    ran(root, cell(KB6, 'rs_2n', 'example_first', variant='v2'), 9000)
+    assert needed(KB6, root) == timedelta(seconds=4500)
+
+
+def test_a_v2_fold_cut_twice_in_a_row_leaves_its_kb_to_the_sweep(root):
+    finish_v2y_example_only(root, collapsed=[(KB6, 'rs_1n', 'example_only')])
+    first = cell(KB6, 'rs_1n', variant='v2')
+    for _ in range(2):
+        discarded(root, first, 0, 'cut at the deadline x')
+    assert choose(5 * HOUR, root) is None
+    tail = FakeTail(root, datetime.now() + 5 * HOUR, io.StringIO())
+    assert tail.fill() == 0
+    assert f'TAIL leaves KB6 to the sweep: {first.id} fold 0' in tail.log.getvalue()
 
 
 def discarded(root, c, fold, reason):
