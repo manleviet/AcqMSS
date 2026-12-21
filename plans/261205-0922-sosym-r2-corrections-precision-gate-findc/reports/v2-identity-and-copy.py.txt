@@ -1,0 +1,102 @@
+"""v2 versus v2y on folds without a fallback, and the copy of KB5 2cov folds 0 and 1 into v2.
+
+    PYTHONPATH=. uv run --no-sync python <this> check <scratch dir>   # runs one fold in both variants
+    PYTHONPATH=. uv run --no-sync python <this> copy <check file>      # writes the two v2 partials
+
+v2 and v2y differ only in QuAcq.fallback_on_scope, read at one place: the branch taken when FindC
+returns no constraint (a collapse or a depth-limit hit). A fold with no fallback clause never
+reads it. ``check`` runs KB3 2cov example_first fold 1 (no fallback clause in v2y) in both
+variants and compares every field of the two results except performance, profiler data and the
+variant name. ``copy`` refuses unless the check passed and the source folds have no fallback.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import subprocess
+import sys
+from datetime import datetime
+from pathlib import Path
+
+from apps.sosym_r2.interactive_units import BY_LABEL, ROOT, Cell
+
+PROBE = (BY_LABEL['KB3'], '2cov', 'example_first', 1)
+COPIES = [(BY_LABEL['KB5'], '2cov', 'example_first', fold) for fold in (0, 1)]
+IGNORED = {'performance', 'quacq_variant', 'profiler_data'}
+PROVENANCE = 'copied from v2y: no collapse, variants coincide'
+CHECK_FILE = 'v2_identity_check.json'
+
+
+def run(scratch: Path, variant: str) -> dict:
+    kb, strategy, mode, fold = PROBE
+    cell = Cell(kb, strategy, mode, variant)
+    (scratch / 'configs').mkdir(parents=True, exist_ok=True)
+    (scratch / variant / 'partials').mkdir(parents=True, exist_ok=True)
+    config = cell.config_path(scratch)
+    config.write_text(cell.config_text())
+    subprocess.run([sys.executable, '-u', '-m', 'apps.run_cv', str(config), '-o', str(scratch / variant),
+                    '--no-algorithm-subdir', '--folds', str(fold)], check=True)
+    result = cell.fold(fold, scratch)
+    assert result is not None and result['quacq_variant'] == variant, result and result['quacq_variant']
+    return result
+
+
+def differences(a: dict, b: dict) -> list:
+    return sorted(k for k in set(a) | set(b) - IGNORED if k not in IGNORED and a.get(k) != b.get(k))
+
+
+def check(scratch: Path) -> int:
+    kb, strategy, mode, fold = PROBE
+    committed = Cell(kb, strategy, mode, 'v2y').fold(fold)
+    v2y, v2 = run(scratch, 'v2y'), run(scratch, 'v2')
+    report = {
+        'probe': f'{kb.label} {strategy} {mode} fold {fold}',
+        'when': datetime.now().astimezone().isoformat(timespec='seconds'),
+        'commit': subprocess.run(['git', 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip(),
+        'fallback_clauses': [len(v2y['fallback_clauses']), len(v2['fallback_clauses'])],
+        'n_queries': [v2y['n_queries'], v2['n_queries']],
+        'v2_vs_v2y': differences(v2, v2y),
+        'v2y_vs_committed_v2y': differences(v2y, committed),
+    }
+    report['identical'] = (not report['v2_vs_v2y'] and report['fallback_clauses'] == [0, 0])
+    (scratch / CHECK_FILE).write_text(json.dumps(report, indent=1) + '\n')
+    print(json.dumps(report, indent=1))
+    return 0 if report['identical'] else 1
+
+
+def copy(check_file: Path) -> int:
+    report = json.loads(check_file.read_text())
+    if not report['identical']:
+        raise SystemExit(f'the check did not pass: {report}')
+    lines = []
+    for kb, strategy, mode, fold in COPIES:
+        source, target = Cell(kb, strategy, mode, 'v2y'), Cell(kb, strategy, mode, 'v2')
+        src = source.partial(fold, ROOT)
+        payload = json.loads(src.read_text())
+        diag = payload['fold']['quacq_diagnostics']
+        if payload['fold']['fallback_clauses'] or diag['quacq_collapse_fallbacks'] \
+                or diag.get('quacq_findc_depth_limit'):
+            raise SystemExit(f'{src} has a fallback: it must run')
+        dst = target.partial(fold, ROOT)
+        if dst.exists():
+            raise SystemExit(f'{dst} exists')
+        payload['fold']['quacq_variant'] = 'v2'      # load_partials refuses another variant's fold
+        payload['provenance'] = PROVENANCE
+        payload['copied_from'] = str(src.relative_to(ROOT))
+        payload['copied_from_sha256'] = hashlib.sha256(src.read_bytes()).hexdigest()
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_text(json.dumps(payload, indent=2) + '\n')
+        lines.append({'cell': target.id, 'fold': fold, 'provenance': PROVENANCE,
+                      'copied_from': payload['copied_from'],
+                      'copied_from_sha256': payload['copied_from_sha256'],
+                      'identity_check': report})
+        print(f'{src.name} -> {dst}')
+    with (ROOT / 'v2' / 'copied_folds.jsonl').open('a') as fh:
+        fh.writelines(json.dumps(line) + '\n' for line in lines)
+    return 0
+
+
+if __name__ == '__main__':
+    if sys.argv[1] == 'check':
+        sys.exit(check(Path(sys.argv[2])))
+    sys.exit(copy(Path(sys.argv[2])))
