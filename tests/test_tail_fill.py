@@ -134,7 +134,8 @@ def test_it_starts_only_after_a_sweep_that_ran_out_of_time():
     assert why_not('', window, now)
     assert why_not(OUT_OF_TIME, None, now)
     assert why_not(OUT_OF_TIME, window, datetime(2026, 12, 14, 7, 55))
-    assert why_not(OUT_OF_TIME, window, datetime(2026, 12, 14, 1, 55))      # a 6 h fold fits
+    assert why_not(OUT_OF_TIME, window, datetime(2026, 12, 14, 1, 35))      # the sweep's last start
+    assert why_not(OUT_OF_TIME, window, datetime(2026, 12, 14, 1, 36)) is None
 
 
 # --- running the folds ---

@@ -2,8 +2,9 @@
 
     PYTHONPATH=. python -m apps.sosym_r2.tail_fill
 
-The sweep (``quacq_sweep``) starts a fold only if its whole 6 h timeout fits in the window, so
-up to 6 h stay idle at the end. This runs there, as long as one fits, the next example_only fold
+The sweep (``quacq_sweep``) starts a fold only if its whole 6 h timeout, plus the 20 min a fold's
+process may run past it (``launch_window.OVERRUN``), fits in the window, so up to 6 h 20 min stay
+idle at the end. This runs there, as long as one fits, the next example_only fold
 of KB7, else of KB6, in the sweep's order within the KB. A fold fits if the time left is at least
 1.5 times the longest example_only fold measured so far on its KB, or 2 h if there is none yet.
 example_first folds are left to the sweep.
@@ -38,6 +39,7 @@ from typing import List, Optional, Sequence, Tuple
 
 from apps.sosym_r2.interactive_units import (
     BY_LABEL, KB, N_FOLDS, ROOT, TIMEOUT_S, Cell, cells)
+from apps.sosym_r2.launch_window import OVERRUN
 from apps.sosym_r2.quacq_sweep import EXIT_WINDOW, Stop, Sweep
 from apps.sosym_r2.run_untimed import (
     GRACE_S, POLL_S, STOP_SIGNALS, Interrupted, interrupted, stop_group, wait_until)
@@ -108,7 +110,7 @@ def why_not(log_text: str, window: Optional[dict], now: datetime) -> Optional[st
     left = window_end(window) - now
     if left <= timedelta(0):
         return f'the window closed at {window["until"]}'
-    if left >= timedelta(seconds=TIMEOUT_S):
+    if left >= timedelta(seconds=TIMEOUT_S) + OVERRUN:
         return f'{left} left: the sweep itself can still start a fold'
     return None
 
