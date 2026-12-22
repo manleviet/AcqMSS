@@ -46,6 +46,32 @@ result does not depend on timing.
 The fresh v2y fold also matches the committed v2y partial on every compared field, so the run
 is deterministic.
 
+## Later evidence from the sweep
+
+- **KB6 rs_1n example_only fold 0, v2, run by the tail filler on 22 Dec.** This fold does not
+  collapse. It matches its v2y fold on every field except performance: 140 queries,
+  accuracy 0.978. This is a second case, after the probe, where the two variants coincide when
+  no fallback clause is added.
+- **KB5 rs_1n example_first fold 0, v2, run in the office window on 22 Dec.** The two variants
+  stay identical up to the first collapse, then part:
+
+| | v2 | v2y |
+|---|---|---|
+| Wall time | 21854 s, timeout | 21706 s, timeout |
+| Queries | 3291 | 3498 |
+| Query of the first collapse | 674 | 674 |
+| Collapses = fallback clauses | 58 | 6 |
+| Depth-limit hits | 0 | 0 |
+| \|KB\| | 29 | 115 |
+| Accuracy | 1.0 | 1.0 |
+| Learned not entailed, unsound items | 0, 0 | 0, 0 |
+
+The first collapse comes at the same query in both variants, as the code predicts: the two
+variants take the same steps until the first fallback. After it, v2 negates the whole query,
+which gives a weaker clause than v2y's scope-restricted one. v2 then collapses 58 times against
+6, and in the same 6 h it learns 29 constraints against 115. All 58 fallback clauses of v2 are
+entailed by the target: the sweep's per-fold solver check flagged no unsound item.
+
 ## Where the provenance lives
 
 - In the v2 partials (gitignored): `fold.quacq_variant = 'v2'`, `provenance`, `copied_from` and
