@@ -25,7 +25,1300 @@
       ]
     ],
     "n_kb": 2,
-    "evaluation": null
+    "evaluation": {
+      "description": {
+        "metrics": {
+          "accuracy": 0.007547169811320755,
+          "precision": 1.0,
+          "recall": 0.007547169811320755,
+          "f1_score": 0.0149812734082397,
+          "specificity": 0.0,
+          "true_positives": 2,
+          "true_negatives": 0,
+          "false_positives": 0,
+          "false_negatives": 263
+        },
+        "tp": [
+          {
+            "id": "c1102",
+            "description": "AcceptanceDelay1 requires AcceptanceDelay"
+          },
+          {
+            "id": "c364",
+            "description": "Acceleration1 requires Acceleration"
+          }
+        ],
+        "fp": [],
+        "fn": [
+          {
+            "id": null,
+            "description": "(Constraint 10) OR[OR[NOT[Large][]][Large1]][Large2]"
+          },
+          {
+            "id": null,
+            "description": "(Constraint 11) OR[OR[OR[OR[NOT[Low][]][Low1]][Low2]][Low3]][Low4]"
+          },
+          {
+            "id": null,
+            "description": "(Constraint 2) OR[OR[NOT[General][]][General1]][General2]"
+          },
+          {
+            "id": null,
+            "description": "(Constraint 22) OR[OR[NOT[Delay][]][Delay1]][Delay2]"
+          },
+          {
+            "id": null,
+            "description": "(Constraint 30) OR[OR[NOT[Acceleration][]][Acceleration1]][Acceleration2]"
+          },
+          {
+            "id": null,
+            "description": "(Constraint 35) OR[OR[NOT[Displays][]][Displays1]][Displays2]"
+          },
+          {
+            "id": null,
+            "description": "(Constraint 40) OR[OR[OR[OR[OR[OR[NOT[Long][]][Long1]][Long2]][Long3]][Long4]][Long5]][Long6]"
+          },
+          {
+            "id": null,
+            "description": "(Constraint 46) OR[OR[OR[OR[OR[OR[OR[OR[OR[OR[OR[NOT[Disabled][]][Disabled1]][Disabled2]][Disabled3]][Disabled4]][Disabled5]][Disabled6]][Disabled7]][Disabled8]][Disabled9]][Disabled10]][Disabled11]"
+          },
+          {
+            "id": null,
+            "description": "(Constraint 56) OR[OR[NOT[Sensitivity][]][Sensitivity1]][Sensitivity2]"
+          },
+          {
+            "id": null,
+            "description": "(Constraint 57) OR[OR[OR[OR[NOT[Slow][]][Slow1]][Slow2]][Slow3]][Slow4]"
+          },
+          {
+            "id": null,
+            "description": "(Constraint 63) OR[OR[OR[OR[NOT[High][]][High1]][High2]][High3]][High4]"
+          },
+          {
+            "id": null,
+            "description": "(Constraint 66) OR[OR[NOT[Speed][]][Speed1]][Speed2]"
+          },
+          {
+            "id": null,
+            "description": "(Constraint 67) OR[OR[NOT[Small][]][Small1]][Small2]"
+          },
+          {
+            "id": null,
+            "description": "(Constraint 69) OR[OR[OR[NOT[AcceptanceDelay][]][AcceptanceDelay1]][AcceptanceDelay2]][AcceptanceDelay3]"
+          },
+          {
+            "id": null,
+            "description": "(Constraint 70) OR[OR[NOT[Normal][]][Normal1]][Normal2]"
+          },
+          {
+            "id": null,
+            "description": "(Constraint 76) OR[OR[OR[NOT[Typing][]][Typing1]][Typing2]][Typing3]"
+          },
+          {
+            "id": null,
+            "description": "(Constraint 77) OR[OR[NOT[UniversalAccess][]][UniversalAccess1]][UniversalAccess2]"
+          },
+          {
+            "id": null,
+            "description": "(Constraint 80) OR[OR[OR[OR[OR[OR[NOT[Short][]][Short1]][Short2]][Short3]][Short4]][Short5]][Short6]"
+          },
+          {
+            "id": null,
+            "description": "(Constraint 83) OR[OR[OR[OR[NOT[Fast][]][Fast1]][Fast2]][Fast3]][Fast4]"
+          },
+          {
+            "id": null,
+            "description": "Acceleration1 --alternative--> ['Slow3', 'Fast3']"
+          },
+          {
+            "id": null,
+            "description": "Acceleration2 --alternative--> ['Slow4', 'Fast4']"
+          },
+          {
+            "id": null,
+            "description": "Acceleration2 requires Acceleration"
+          },
+          {
+            "id": null,
+            "description": "AcceptanceDelay1 --alternative--> ['Short1', 'Long1']"
+          },
+          {
+            "id": null,
+            "description": "AcceptanceDelay2 --alternative--> ['Long2', 'Short2']"
+          },
+          {
+            "id": null,
+            "description": "AcceptanceDelay2 requires AcceptanceDelay"
+          },
+          {
+            "id": null,
+            "description": "AcceptanceDelay3 --alternative--> ['Short4', 'Long4']"
+          },
+          {
+            "id": null,
+            "description": "AcceptanceDelay3 requires AcceptanceDelay"
+          },
+          {
+            "id": null,
+            "description": "Accessibility --optional--> Acceleration"
+          },
+          {
+            "id": null,
+            "description": "Accessibility --optional--> AcceptanceDelay"
+          },
+          {
+            "id": null,
+            "description": "Accessibility --optional--> Appearance"
+          },
+          {
+            "id": null,
+            "description": "Accessibility --optional--> BrightnessAndLock"
+          },
+          {
+            "id": null,
+            "description": "Accessibility --optional--> Delay"
+          },
+          {
+            "id": null,
+            "description": "Accessibility --optional--> Disabled"
+          },
+          {
+            "id": null,
+            "description": "Accessibility --optional--> Displays"
+          },
+          {
+            "id": null,
+            "description": "Accessibility --optional--> Displays1"
+          },
+          {
+            "id": null,
+            "description": "Accessibility --optional--> Fast"
+          },
+          {
+            "id": null,
+            "description": "Accessibility --optional--> General"
+          },
+          {
+            "id": null,
+            "description": "Accessibility --optional--> High"
+          },
+          {
+            "id": null,
+            "description": "Accessibility --optional--> Large"
+          },
+          {
+            "id": null,
+            "description": "Accessibility --optional--> Long"
+          },
+          {
+            "id": null,
+            "description": "Accessibility --optional--> Low"
+          },
+          {
+            "id": null,
+            "description": "Accessibility --optional--> Normal"
+          },
+          {
+            "id": null,
+            "description": "Accessibility --optional--> PointerSpeed"
+          },
+          {
+            "id": null,
+            "description": "Accessibility --optional--> Sensitivity"
+          },
+          {
+            "id": null,
+            "description": "Accessibility --optional--> Short"
+          },
+          {
+            "id": null,
+            "description": "Accessibility --optional--> Slow"
+          },
+          {
+            "id": null,
+            "description": "Accessibility --optional--> Small"
+          },
+          {
+            "id": null,
+            "description": "Accessibility --optional--> Speed"
+          },
+          {
+            "id": null,
+            "description": "Accessibility --optional--> Typing"
+          },
+          {
+            "id": null,
+            "description": "Accessibility --optional--> UniversalAccess"
+          },
+          {
+            "id": null,
+            "description": "Accessibility --optional--> UniversalAccess1"
+          },
+          {
+            "id": null,
+            "description": "ActivateTheWindowMenu --mandatory--> Alt_Space"
+          },
+          {
+            "id": null,
+            "description": "AllowDifferentLayoutsForIndividualWindows --alternative--> ['NewWindowsUseTheDefaultLayout', 'NewWindowsUseThePreviousWindowsLayout']"
+          },
+          {
+            "id": null,
+            "description": "AlternativeCharactersKey --mandatory--> Disabled4"
+          },
+          {
+            "id": null,
+            "description": "Appearance --mandatory--> Behavoir"
+          },
+          {
+            "id": null,
+            "description": "Appearance --mandatory--> Look"
+          },
+          {
+            "id": null,
+            "description": "Background --alternative--> ['DelicatePetals1920x1280', 'MorningDew1920x1280', 'Ubuntu1920x1280', 'PrecisePagolin1920x1280', 'TwillightFrost1920x1280', 'EarlyBlossom1920x1280']"
+          },
+          {
+            "id": null,
+            "description": "BeepWhenAKeysIs --or--> ['Accepted', 'Pressed', 'Rejected']"
+          },
+          {
+            "id": null,
+            "description": "Behavoir --mandatory--> RevealLocation"
+          },
+          {
+            "id": null,
+            "description": "Behavoir --mandatory--> RevealSensitivity"
+          },
+          {
+            "id": null,
+            "description": "Behavoir --optional--> AutoHideTheLauncher"
+          },
+          {
+            "id": null,
+            "description": "BounceKeys --mandatory--> AcceptanceDelay2"
+          },
+          {
+            "id": null,
+            "description": "BounceKeys --optional--> BeepWhenAKeyIsRejected"
+          },
+          {
+            "id": null,
+            "description": "Brightness --mandatory--> TurnScreenOffWhenInactiveFor"
+          },
+          {
+            "id": null,
+            "description": "Brightness --optional--> DimSceenToSavePower"
+          },
+          {
+            "id": null,
+            "description": "BrightnessAndLock --mandatory--> Brightness"
+          },
+          {
+            "id": null,
+            "description": "BrightnessAndLock --optional--> Lock"
+          },
+          {
+            "id": null,
+            "description": "BrightnessAndLock --optional--> RequireMyPasswordWhenWakingFromSuspend"
+          },
+          {
+            "id": null,
+            "description": "CloseWindow --mandatory--> Alt_F4"
+          },
+          {
+            "id": null,
+            "description": "ComposeKey --mandatory--> Disabled3"
+          },
+          {
+            "id": null,
+            "description": "Contrast --alternative--> ['Low2', 'High2', 'HighInverse', 'Normal2']"
+          },
+          {
+            "id": null,
+            "description": "CopyAScreenhotOfAnAreaToClipboard --mandatory--> Shift_Ctrl_Print"
+          },
+          {
+            "id": null,
+            "description": "CopyAScreenshotOfAwindowToClipboard --mandatory--> Ctrl_Alt_Print"
+          },
+          {
+            "id": null,
+            "description": "CopyAScreenshotToClipboard --mandatory--> Ctrl_Print"
+          },
+          {
+            "id": null,
+            "description": "CursorBlinking --optional--> CursorBlinksInTextFields"
+          },
+          {
+            "id": null,
+            "description": "CursorBlinking --optional--> Speed2"
+          },
+          {
+            "id": null,
+            "description": "DecreaseTextSize --mandatory--> Disabled7"
+          },
+          {
+            "id": null,
+            "description": "Delay1 --alternative--> ['Short3', 'Long3']"
+          },
+          {
+            "id": null,
+            "description": "Delay1 requires Delay"
+          },
+          {
+            "id": null,
+            "description": "Delay2 --alternative--> ['Long5', 'Short5']"
+          },
+          {
+            "id": null,
+            "description": "Delay2 requires Delay"
+          },
+          {
+            "id": null,
+            "description": "Disabled1 requires Disabled"
+          },
+          {
+            "id": null,
+            "description": "Disabled10 requires Disabled"
+          },
+          {
+            "id": null,
+            "description": "Disabled11 requires Disabled"
+          },
+          {
+            "id": null,
+            "description": "Disabled2 requires Disabled"
+          },
+          {
+            "id": null,
+            "description": "Disabled3 requires Disabled"
+          },
+          {
+            "id": null,
+            "description": "Disabled4 requires Disabled"
+          },
+          {
+            "id": null,
+            "description": "Disabled5 requires Disabled"
+          },
+          {
+            "id": null,
+            "description": "Disabled6 requires Disabled"
+          },
+          {
+            "id": null,
+            "description": "Disabled7 requires Disabled"
+          },
+          {
+            "id": null,
+            "description": "Disabled8 requires Disabled"
+          },
+          {
+            "id": null,
+            "description": "Disabled9 requires Disabled"
+          },
+          {
+            "id": null,
+            "description": "Displays1 --mandatory--> LauncherPlacement"
+          },
+          {
+            "id": null,
+            "description": "Displays1 --mandatory--> Resolution"
+          },
+          {
+            "id": null,
+            "description": "Displays1 --mandatory--> Rotation"
+          },
+          {
+            "id": null,
+            "description": "Displays1 --optional--> StickyEdges"
+          },
+          {
+            "id": null,
+            "description": "Displays1 requires Displays"
+          },
+          {
+            "id": null,
+            "description": "Displays2 --mandatory--> Contrast"
+          },
+          {
+            "id": null,
+            "description": "Displays2 --mandatory--> TextSize"
+          },
+          {
+            "id": null,
+            "description": "Displays2 requires Displays"
+          },
+          {
+            "id": null,
+            "description": "DoubleClickTimeOut --mandatory--> TimeOut"
+          },
+          {
+            "id": null,
+            "description": "DragAndDrop --mandatory--> Tbreshold"
+          },
+          {
+            "id": null,
+            "description": "Fast1 requires Fast"
+          },
+          {
+            "id": null,
+            "description": "Fast2 requires Fast"
+          },
+          {
+            "id": null,
+            "description": "Fast3 requires Fast"
+          },
+          {
+            "id": null,
+            "description": "Fast4 requires Fast"
+          },
+          {
+            "id": null,
+            "description": "General1 --mandatory--> General1_1"
+          },
+          {
+            "id": null,
+            "description": "General1 --optional--> ShowPositionOfPointerWhenTheControlKeyIsPressed"
+          },
+          {
+            "id": null,
+            "description": "General1 requires General"
+          },
+          {
+            "id": null,
+            "description": "General1_1 --alternative--> ['RightHanded', 'LeftHanded']"
+          },
+          {
+            "id": null,
+            "description": "General2 --optional--> DisableTouchpadWhileTyping"
+          },
+          {
+            "id": null,
+            "description": "General2 --optional--> EnableMouseClicksWithTouchpad"
+          },
+          {
+            "id": null,
+            "description": "General2 requires General"
+          },
+          {
+            "id": null,
+            "description": "Hearing --mandatory--> UseAVisualIndicationWhenAnAlertSoundOccurs"
+          },
+          {
+            "id": null,
+            "description": "Hearing --optional--> VisualAlerts"
+          },
+          {
+            "id": null,
+            "description": "High1 requires High"
+          },
+          {
+            "id": null,
+            "description": "High2 requires High"
+          },
+          {
+            "id": null,
+            "description": "High3 requires High"
+          },
+          {
+            "id": null,
+            "description": "High4 requires High"
+          },
+          {
+            "id": null,
+            "description": "HighContrastOnOrOff --mandatory--> Disabled8"
+          },
+          {
+            "id": null,
+            "description": "HoverClick --optional--> Delay2"
+          },
+          {
+            "id": null,
+            "description": "HoverClick --optional--> MotionThreshold"
+          },
+          {
+            "id": null,
+            "description": "IncreaseTextSize --mandatory--> Disabled6"
+          },
+          {
+            "id": null,
+            "description": "KeyToShowTheHUD --mandatory--> Alt_T"
+          },
+          {
+            "id": null,
+            "description": "KeyboardSetting --mandatory--> Typing2"
+          },
+          {
+            "id": null,
+            "description": "KeyboardSetting --optional--> Shortcuts"
+          },
+          {
+            "id": null,
+            "description": "Large1 requires Large"
+          },
+          {
+            "id": null,
+            "description": "Large2 requires Large"
+          },
+          {
+            "id": null,
+            "description": "LauncherIconSize --alternative--> ['_48', '_64', '_32']"
+          },
+          {
+            "id": null,
+            "description": "LauncherPlacement --alternative--> ['AllDisplays', 'Laptop']"
+          },
+          {
+            "id": null,
+            "description": "LauncherTerminal --mandatory--> Ctrl_Alt_T"
+          },
+          {
+            "id": null,
+            "description": "Launchers --alternative--> ['KeyToShowTheHUD', 'LauncherTerminal']"
+          },
+          {
+            "id": null,
+            "description": "LayoutSettings --alternative--> ['AllowDifferentLayoutsForIndividualWindows', 'UseTheSameLayoutForAllWindows']"
+          },
+          {
+            "id": null,
+            "description": "Lock --mandatory--> LockScreenAfter"
+          },
+          {
+            "id": null,
+            "description": "LockScreen --mandatory--> Ctrl_Alt_L"
+          },
+          {
+            "id": null,
+            "description": "LockScreenAfter --alternative--> ['_1Minute_', '_5Minutes_', '_2Minutes_', '_30Minutes_', 'ScreenTurnsOff', '_30Seconds', '_10Minutes_', '_1Hour_']"
+          },
+          {
+            "id": null,
+            "description": "LogOut --mandatory--> Ctr_Alt_Delete"
+          },
+          {
+            "id": null,
+            "description": "Long1 requires Long"
+          },
+          {
+            "id": null,
+            "description": "Long2 requires Long"
+          },
+          {
+            "id": null,
+            "description": "Long3 requires Long"
+          },
+          {
+            "id": null,
+            "description": "Long4 requires Long"
+          },
+          {
+            "id": null,
+            "description": "Long5 requires Long"
+          },
+          {
+            "id": null,
+            "description": "Long6 requires Long"
+          },
+          {
+            "id": null,
+            "description": "Look --mandatory--> Background"
+          },
+          {
+            "id": null,
+            "description": "Look --mandatory--> LauncherIconSize"
+          },
+          {
+            "id": null,
+            "description": "Look --mandatory--> Theme"
+          },
+          {
+            "id": null,
+            "description": "Low1 requires Low"
+          },
+          {
+            "id": null,
+            "description": "Low2 requires Low"
+          },
+          {
+            "id": null,
+            "description": "Low3 requires Low"
+          },
+          {
+            "id": null,
+            "description": "Low4 requires Low"
+          },
+          {
+            "id": null,
+            "description": "LowerWindowBelowOtherWindows --mandatory--> Disabled11"
+          },
+          {
+            "id": null,
+            "description": "MaximiseWindow --mandatory--> Ctrl_Super_Up"
+          },
+          {
+            "id": null,
+            "description": "MinimizeWindow --mandatory--> Ctrl_Alt_0"
+          },
+          {
+            "id": null,
+            "description": "MotionThreshold --alternative--> ['Large1', 'Small1']"
+          },
+          {
+            "id": null,
+            "description": "Mouse --mandatory--> Mouse_2"
+          },
+          {
+            "id": null,
+            "description": "Mouse --optional--> General1"
+          },
+          {
+            "id": null,
+            "description": "MouseSettings --mandatory--> Mouse"
+          },
+          {
+            "id": null,
+            "description": "MouseSettings --mandatory--> Touchpad"
+          },
+          {
+            "id": null,
+            "description": "Mouse_2 --alternative--> ['PointerSpeed1', 'DragAndDrop', 'DoubleClickTimeOut']"
+          },
+          {
+            "id": null,
+            "description": "MoveWindow --mandatory--> Alt_F7"
+          },
+          {
+            "id": null,
+            "description": "MoveWindowToWorkspace --mandatory--> Disabled2"
+          },
+          {
+            "id": null,
+            "description": "Navigation --mandatory--> MoveWindowToWorkspace"
+          },
+          {
+            "id": null,
+            "description": "Normal1 requires Normal"
+          },
+          {
+            "id": null,
+            "description": "Normal2 requires Normal"
+          },
+          {
+            "id": null,
+            "description": "PointerSpeed1 --mandatory--> Acceleration1"
+          },
+          {
+            "id": null,
+            "description": "PointerSpeed1 --mandatory--> Sensitivity1"
+          },
+          {
+            "id": null,
+            "description": "PointerSpeed2 --mandatory--> Acceleration2"
+          },
+          {
+            "id": null,
+            "description": "PointerSpeed2 --mandatory--> Sensitivity2"
+          },
+          {
+            "id": null,
+            "description": "PointingAndClicking --optional--> HoverClick"
+          },
+          {
+            "id": null,
+            "description": "PointingAndClicking --optional--> MouseKeys"
+          },
+          {
+            "id": null,
+            "description": "PointingAndClicking --optional--> MouseSettings"
+          },
+          {
+            "id": null,
+            "description": "PointingAndClicking --optional--> SimulatedSecondaryCLick"
+          },
+          {
+            "id": null,
+            "description": "RaiseWindowAboveOtherWindows --mandatory--> Disabled10"
+          },
+          {
+            "id": null,
+            "description": "RepeatKeys --mandatory--> Delay1"
+          },
+          {
+            "id": null,
+            "description": "RepeatKeys --mandatory--> Speed1"
+          },
+          {
+            "id": null,
+            "description": "RepeatKeys --optional--> KeyPressesRepeatWhenKeyIsHeldDown"
+          },
+          {
+            "id": null,
+            "description": "ResizeWindow --mandatory--> Alt_F8"
+          },
+          {
+            "id": null,
+            "description": "Resolution --alternative--> ['Counterclockwise', '_180Degres', 'Clockwise', 'Normal1']"
+          },
+          {
+            "id": null,
+            "description": "RestoreWindow --mandatory--> Ctrl_Super_Down"
+          },
+          {
+            "id": null,
+            "description": "RevealLocation --alternative--> ['Left', 'TopLeftCorner']"
+          },
+          {
+            "id": null,
+            "description": "RevealSensitivity --alternative--> ['Low1', 'High1']"
+          },
+          {
+            "id": null,
+            "description": "Screenshots --alternative--> ['TakeAScreenshotOfAWindow', 'CopyAScreenshotToClipboard', 'TakeAScreenshot', 'TakeAScreenshotOfAnArea', 'CopyAScreenhotOfAnAreaToClipboard', 'CopyAScreenshotOfAwindowToClipboard']"
+          },
+          {
+            "id": null,
+            "description": "Scrolling --mandatory--> Scrolling_1"
+          },
+          {
+            "id": null,
+            "description": "Scrolling --optional--> EnableHorizontalScrolling"
+          },
+          {
+            "id": null,
+            "description": "Scrolling_1 --alternative--> ['Disabled1', 'TwoFingerScrolling', 'AdgeScrolling']"
+          },
+          {
+            "id": null,
+            "description": "Seeing --mandatory--> Displays2"
+          },
+          {
+            "id": null,
+            "description": "Seeing --optional--> BeepWhenCapsAndNumLockAreUsed"
+          },
+          {
+            "id": null,
+            "description": "Seeing --optional--> ScreenReader"
+          },
+          {
+            "id": null,
+            "description": "Sensitivity1 --alternative--> ['Low3', 'High3']"
+          },
+          {
+            "id": null,
+            "description": "Sensitivity1 requires Sensitivity"
+          },
+          {
+            "id": null,
+            "description": "Sensitivity2 --alternative--> ['High4', 'Low4']"
+          },
+          {
+            "id": null,
+            "description": "Sensitivity2 requires Sensitivity"
+          },
+          {
+            "id": null,
+            "description": "Short1 requires Short"
+          },
+          {
+            "id": null,
+            "description": "Short2 requires Short"
+          },
+          {
+            "id": null,
+            "description": "Short3 requires Short"
+          },
+          {
+            "id": null,
+            "description": "Short4 requires Short"
+          },
+          {
+            "id": null,
+            "description": "Short5 requires Short"
+          },
+          {
+            "id": null,
+            "description": "Short6 requires Short"
+          },
+          {
+            "id": null,
+            "description": "Shortcuts --optional--> CustomShortcuts"
+          },
+          {
+            "id": null,
+            "description": "Shortcuts --optional--> Launchers"
+          },
+          {
+            "id": null,
+            "description": "Shortcuts --optional--> Navigation"
+          },
+          {
+            "id": null,
+            "description": "Shortcuts --optional--> Screenshots"
+          },
+          {
+            "id": null,
+            "description": "Shortcuts --optional--> SoundAndMedia"
+          },
+          {
+            "id": null,
+            "description": "Shortcuts --optional--> System"
+          },
+          {
+            "id": null,
+            "description": "Shortcuts --optional--> Typing3"
+          },
+          {
+            "id": null,
+            "description": "Shortcuts --optional--> UniversalAccess2"
+          },
+          {
+            "id": null,
+            "description": "Shortcuts --optional--> Windows"
+          },
+          {
+            "id": null,
+            "description": "SimulatedSecondaryCLick --optional--> AcceptanceDelay3"
+          },
+          {
+            "id": null,
+            "description": "Slow1 requires Slow"
+          },
+          {
+            "id": null,
+            "description": "Slow2 requires Slow"
+          },
+          {
+            "id": null,
+            "description": "Slow3 requires Slow"
+          },
+          {
+            "id": null,
+            "description": "Slow4 requires Slow"
+          },
+          {
+            "id": null,
+            "description": "SlowKeys --mandatory--> AcceptanceDelay1"
+          },
+          {
+            "id": null,
+            "description": "SlowKeys --optional--> BeepWhenAKeysIs"
+          },
+          {
+            "id": null,
+            "description": "Small1 requires Small"
+          },
+          {
+            "id": null,
+            "description": "Small2 requires Small"
+          },
+          {
+            "id": null,
+            "description": "Speed1 --alternative--> ['Fast1', 'Slow1']"
+          },
+          {
+            "id": null,
+            "description": "Speed1 requires Speed"
+          },
+          {
+            "id": null,
+            "description": "Speed2 --alternative--> ['Fast2', 'Slow2']"
+          },
+          {
+            "id": null,
+            "description": "Speed2 requires Speed"
+          },
+          {
+            "id": null,
+            "description": "SwitchToNextSource --mandatory--> Super_Space"
+          },
+          {
+            "id": null,
+            "description": "SwitchToPreviousSource --mandatory--> Shift_Super_Space"
+          },
+          {
+            "id": null,
+            "description": "System --alternative--> ['LogOut', 'LockScreen']"
+          },
+          {
+            "id": null,
+            "description": "TakeAScreenshot --mandatory--> Print"
+          },
+          {
+            "id": null,
+            "description": "TakeAScreenshotOfAWindow --mandatory--> Alt_Print"
+          },
+          {
+            "id": null,
+            "description": "TakeAScreenshotOfAnArea --mandatory--> Shift_Print"
+          },
+          {
+            "id": null,
+            "description": "Tbreshold --alternative--> ['Small2', 'Large2']"
+          },
+          {
+            "id": null,
+            "description": "Theme --alternative--> ['HighContrastInverse', 'AmbianceDefault', 'Radiance', 'HighContrast']"
+          },
+          {
+            "id": null,
+            "description": "TimeOut --alternative--> ['Long6', 'Short6']"
+          },
+          {
+            "id": null,
+            "description": "ToggleFullscreenMode --mandatory--> Disabled9"
+          },
+          {
+            "id": null,
+            "description": "ToggleMaximisationState --mandatory--> Ctrl_Alt_5"
+          },
+          {
+            "id": null,
+            "description": "ToggleShadedState --mandatory--> Ctrl_Alt_S"
+          },
+          {
+            "id": null,
+            "description": "Touchpad --mandatory--> Scrolling"
+          },
+          {
+            "id": null,
+            "description": "Touchpad --optional--> General2"
+          },
+          {
+            "id": null,
+            "description": "Touchpad --optional--> PointerSpeed2"
+          },
+          {
+            "id": null,
+            "description": "TurnOnScreenKeyboardOnOrOff --mandatory--> Disabled5"
+          },
+          {
+            "id": null,
+            "description": "TurnScreenOffWhenInactiveFor --alternative--> ['_1Hour', '_10Minutes', '_1Minute', '_3Minutes', '_2Minutes', 'Never', '_30Minutes']"
+          },
+          {
+            "id": null,
+            "description": "TurnScreenReaderOnOrOff --mandatory--> Alt_Super_plusS"
+          },
+          {
+            "id": null,
+            "description": "TurnZoomOnOrOff --mandatory--> Alt_Super_plus8"
+          },
+          {
+            "id": null,
+            "description": "Typing1 --optional--> BounceKeys"
+          },
+          {
+            "id": null,
+            "description": "Typing1 --optional--> KeyboardSetting"
+          },
+          {
+            "id": null,
+            "description": "Typing1 --optional--> SlowKeys"
+          },
+          {
+            "id": null,
+            "description": "Typing1 --optional--> StickyKeys"
+          },
+          {
+            "id": null,
+            "description": "Typing1 --optional--> TurnOnAccessibilityFeaturesFromTheKeyboard"
+          },
+          {
+            "id": null,
+            "description": "Typing1 --optional--> TypingAssistant"
+          },
+          {
+            "id": null,
+            "description": "Typing1 requires Typing"
+          },
+          {
+            "id": null,
+            "description": "Typing2 --mandatory--> Typing2_1"
+          },
+          {
+            "id": null,
+            "description": "Typing2 --optional--> LayoutSettings"
+          },
+          {
+            "id": null,
+            "description": "Typing2 requires Typing"
+          },
+          {
+            "id": null,
+            "description": "Typing2_1 --alternative--> ['CursorBlinking', 'RepeatKeys']"
+          },
+          {
+            "id": null,
+            "description": "Typing3 --alternative--> ['AlternativeCharactersKey', 'ComposeKey', 'SwitchToPreviousSource', 'SwitchToNextSource']"
+          },
+          {
+            "id": null,
+            "description": "Typing3 requires Typing"
+          },
+          {
+            "id": null,
+            "description": "UniversalAccess1 --optional--> Hearing"
+          },
+          {
+            "id": null,
+            "description": "UniversalAccess1 --optional--> PointingAndClicking"
+          },
+          {
+            "id": null,
+            "description": "UniversalAccess1 --optional--> Seeing"
+          },
+          {
+            "id": null,
+            "description": "UniversalAccess1 --optional--> Typing1"
+          },
+          {
+            "id": null,
+            "description": "UniversalAccess1 requires UniversalAccess"
+          },
+          {
+            "id": null,
+            "description": "UniversalAccess2 --alternative--> ['DecreaseTextSize', 'HighContrastOnOrOff', 'IncreaseTextSize', 'ZoomIn', 'ZoomOut', 'TurnOnScreenKeyboardOnOrOff', 'TurnZoomOnOrOff', 'TurnScreenReaderOnOrOff']"
+          },
+          {
+            "id": null,
+            "description": "UniversalAccess2 requires UniversalAccess"
+          },
+          {
+            "id": null,
+            "description": "UseAVisualIndicationWhenAnAlertSoundOccurs --alternative--> ['FlashTheWindowTitle', 'FlashTheEntireScreen']"
+          },
+          {
+            "id": null,
+            "description": "Windows --alternative--> ['MoveWindow', 'ActivateTheWindowMenu', 'CloseWindow', 'MaximiseWindow', 'ToggleFullscreenMode', 'ResizeWindow', 'RaiseWindowAboveOtherWindows', 'ToggleShadedState', 'ToggleMaximisationState', 'LowerWindowBelowOtherWindows', 'MinimizeWindow', 'RestoreWindow']"
+          },
+          {
+            "id": null,
+            "description": "ZoomIn --mandatory--> Alt_Super_plusEqual"
+          },
+          {
+            "id": null,
+            "description": "ZoomOut --mandatory--> Alt_Super_plusMinus"
+          }
+        ]
+      },
+      "clause": {
+        "metrics": {
+          "accuracy": 0.9381971932349766,
+          "precision": 1.0,
+          "recall": 0.004347826086956522,
+          "f1_score": 0.008658008658008658,
+          "specificity": 1.0,
+          "true_positives": 3,
+          "true_negatives": 10426,
+          "false_positives": 0,
+          "false_negatives": 687
+        },
+        "tp": [
+          {
+            "id": "c1102",
+            "description": "AcceptanceDelay1 requires AcceptanceDelay"
+          },
+          {
+            "id": "c364",
+            "description": "Acceleration1 requires Acceleration"
+          }
+        ],
+        "fp": [],
+        "fn": [
+          {
+            "id": null,
+            "description": "[-267, 1]"
+          },
+          {
+            "id": null,
+            "description": "[-267, 217, 245]"
+          },
+          {
+            "id": null,
+            "description": "[-266, 1]"
+          },
+          {
+            "id": null,
+            "description": "[-266, 214, 242]"
+          },
+          {
+            "id": null,
+            "description": "[-265, 1]"
+          },
+          {
+            "id": null,
+            "description": "[-264, 1]"
+          },
+          {
+            "id": null,
+            "description": "[-264, 226, 238]"
+          },
+          {
+            "id": null,
+            "description": "[-263, 1]"
+          },
+          {
+            "id": null,
+            "description": "[-263, 206, 222]"
+          },
+          {
+            "id": null,
+            "description": "[-262, 1]"
+          },
+          {
+            "id": null,
+            "description": "[-262, 207, 221]"
+          },
+          {
+            "id": null,
+            "description": "[-261, 1]"
+          },
+          {
+            "id": null,
+            "description": "[-261, 103, 202]"
+          },
+          {
+            "id": null,
+            "description": "[-260, 1]"
+          },
+          {
+            "id": null,
+            "description": "[-260, 123, 148, 149, 161, 162, 163, 166, 186, 188, 191, 234]"
+          },
+          {
+            "id": null,
+            "description": "[-259, 1]"
+          },
+          {
+            "id": null,
+            "description": "[-259, 61, 152]"
+          },
+          {
+            "id": null,
+            "description": "[-258, 1]"
+          },
+          {
+            "id": null,
+            "description": "[-258, 101, 107, 216, 244]"
+          },
+          {
+            "id": null,
+            "description": "[-257, 1]"
+          }
+        ]
+      },
+      "semantic": {
+        "metrics": {
+          "accuracy": 0.0391304347826087,
+          "precision": 1.0,
+          "recall": 0.0391304347826087,
+          "f1_score": 0.07531380753138076,
+          "specificity": 0.0,
+          "true_positives": 27,
+          "true_negatives": 0,
+          "false_positives": 0,
+          "false_negatives": 663
+        },
+        "tp": [],
+        "fp": [],
+        "fn": [
+          {
+            "id": null,
+            "description": "[-2, 3]"
+          },
+          {
+            "id": null,
+            "description": "[-3, 2]"
+          },
+          {
+            "id": null,
+            "description": "[-3, 4]"
+          },
+          {
+            "id": null,
+            "description": "[-4, 3]"
+          },
+          {
+            "id": null,
+            "description": "[-4, 5, 6, 7, 8, 9, 10]"
+          },
+          {
+            "id": null,
+            "description": "[-6, -5]"
+          },
+          {
+            "id": null,
+            "description": "[-7, -5]"
+          },
+          {
+            "id": null,
+            "description": "[-8, -5]"
+          },
+          {
+            "id": null,
+            "description": "[-9, -5]"
+          },
+          {
+            "id": null,
+            "description": "[-10, -5]"
+          },
+          {
+            "id": null,
+            "description": "[-5, 4]"
+          },
+          {
+            "id": null,
+            "description": "[-7, -6]"
+          },
+          {
+            "id": null,
+            "description": "[-8, -6]"
+          },
+          {
+            "id": null,
+            "description": "[-9, -6]"
+          },
+          {
+            "id": null,
+            "description": "[-10, -6]"
+          },
+          {
+            "id": null,
+            "description": "[-6, 4]"
+          },
+          {
+            "id": null,
+            "description": "[-8, -7]"
+          },
+          {
+            "id": null,
+            "description": "[-9, -7]"
+          },
+          {
+            "id": null,
+            "description": "[-10, -7]"
+          },
+          {
+            "id": null,
+            "description": "[-7, 4]"
+          }
+        ],
+        "standard_precision": {
+          "n_kb_checked": 2,
+          "n_kb_entailed": 2,
+          "n_ct_checked": 690,
+          "n_ct_entailed": 27,
+          "precision": 1.0,
+          "recall": 0.0391304347826087,
+          "f1": 0.07531380753138076
+        },
+        "precision_formula": "std",
+        "scorer_commit": "494cd5900418667c989949aba69f93f2ca7343f7"
+      }
+    }
   },
   "folds": [
     {
@@ -207,7 +1500,1305 @@
         "quacq_findc_max_depth": 0,
         "quacq_learned_not_entailed": 0
       },
-      "evaluation": null
+      "evaluation": {
+        "description": {
+          "metrics": {
+            "accuracy": 0.011320754716981131,
+            "precision": 1.0,
+            "recall": 0.011320754716981131,
+            "f1_score": 0.022388059701492536,
+            "specificity": 0.0,
+            "true_positives": 3,
+            "true_negatives": 0,
+            "false_positives": 0,
+            "false_negatives": 262
+          },
+          "tp": [
+            {
+              "id": "c1105",
+              "description": "AcceptanceDelay2 requires AcceptanceDelay"
+            },
+            {
+              "id": "c1102",
+              "description": "AcceptanceDelay1 requires AcceptanceDelay"
+            },
+            {
+              "id": "c364",
+              "description": "Acceleration1 requires Acceleration"
+            }
+          ],
+          "fp": [],
+          "fn": [
+            {
+              "id": null,
+              "description": "(Constraint 10) OR[OR[NOT[Large][]][Large1]][Large2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 11) OR[OR[OR[OR[NOT[Low][]][Low1]][Low2]][Low3]][Low4]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 2) OR[OR[NOT[General][]][General1]][General2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 22) OR[OR[NOT[Delay][]][Delay1]][Delay2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 30) OR[OR[NOT[Acceleration][]][Acceleration1]][Acceleration2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 35) OR[OR[NOT[Displays][]][Displays1]][Displays2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 40) OR[OR[OR[OR[OR[OR[NOT[Long][]][Long1]][Long2]][Long3]][Long4]][Long5]][Long6]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 46) OR[OR[OR[OR[OR[OR[OR[OR[OR[OR[OR[NOT[Disabled][]][Disabled1]][Disabled2]][Disabled3]][Disabled4]][Disabled5]][Disabled6]][Disabled7]][Disabled8]][Disabled9]][Disabled10]][Disabled11]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 56) OR[OR[NOT[Sensitivity][]][Sensitivity1]][Sensitivity2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 57) OR[OR[OR[OR[NOT[Slow][]][Slow1]][Slow2]][Slow3]][Slow4]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 63) OR[OR[OR[OR[NOT[High][]][High1]][High2]][High3]][High4]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 66) OR[OR[NOT[Speed][]][Speed1]][Speed2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 67) OR[OR[NOT[Small][]][Small1]][Small2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 69) OR[OR[OR[NOT[AcceptanceDelay][]][AcceptanceDelay1]][AcceptanceDelay2]][AcceptanceDelay3]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 70) OR[OR[NOT[Normal][]][Normal1]][Normal2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 76) OR[OR[OR[NOT[Typing][]][Typing1]][Typing2]][Typing3]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 77) OR[OR[NOT[UniversalAccess][]][UniversalAccess1]][UniversalAccess2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 80) OR[OR[OR[OR[OR[OR[NOT[Short][]][Short1]][Short2]][Short3]][Short4]][Short5]][Short6]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 83) OR[OR[OR[OR[NOT[Fast][]][Fast1]][Fast2]][Fast3]][Fast4]"
+            },
+            {
+              "id": null,
+              "description": "Acceleration1 --alternative--> ['Slow3', 'Fast3']"
+            },
+            {
+              "id": null,
+              "description": "Acceleration2 --alternative--> ['Slow4', 'Fast4']"
+            },
+            {
+              "id": null,
+              "description": "Acceleration2 requires Acceleration"
+            },
+            {
+              "id": null,
+              "description": "AcceptanceDelay1 --alternative--> ['Short1', 'Long1']"
+            },
+            {
+              "id": null,
+              "description": "AcceptanceDelay2 --alternative--> ['Long2', 'Short2']"
+            },
+            {
+              "id": null,
+              "description": "AcceptanceDelay3 --alternative--> ['Short4', 'Long4']"
+            },
+            {
+              "id": null,
+              "description": "AcceptanceDelay3 requires AcceptanceDelay"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Acceleration"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> AcceptanceDelay"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Appearance"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> BrightnessAndLock"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Delay"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Disabled"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Displays"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Displays1"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Fast"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> General"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> High"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Large"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Long"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Low"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Normal"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> PointerSpeed"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Sensitivity"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Short"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Slow"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Small"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Speed"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Typing"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> UniversalAccess"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> UniversalAccess1"
+            },
+            {
+              "id": null,
+              "description": "ActivateTheWindowMenu --mandatory--> Alt_Space"
+            },
+            {
+              "id": null,
+              "description": "AllowDifferentLayoutsForIndividualWindows --alternative--> ['NewWindowsUseTheDefaultLayout', 'NewWindowsUseThePreviousWindowsLayout']"
+            },
+            {
+              "id": null,
+              "description": "AlternativeCharactersKey --mandatory--> Disabled4"
+            },
+            {
+              "id": null,
+              "description": "Appearance --mandatory--> Behavoir"
+            },
+            {
+              "id": null,
+              "description": "Appearance --mandatory--> Look"
+            },
+            {
+              "id": null,
+              "description": "Background --alternative--> ['DelicatePetals1920x1280', 'MorningDew1920x1280', 'Ubuntu1920x1280', 'PrecisePagolin1920x1280', 'TwillightFrost1920x1280', 'EarlyBlossom1920x1280']"
+            },
+            {
+              "id": null,
+              "description": "BeepWhenAKeysIs --or--> ['Accepted', 'Pressed', 'Rejected']"
+            },
+            {
+              "id": null,
+              "description": "Behavoir --mandatory--> RevealLocation"
+            },
+            {
+              "id": null,
+              "description": "Behavoir --mandatory--> RevealSensitivity"
+            },
+            {
+              "id": null,
+              "description": "Behavoir --optional--> AutoHideTheLauncher"
+            },
+            {
+              "id": null,
+              "description": "BounceKeys --mandatory--> AcceptanceDelay2"
+            },
+            {
+              "id": null,
+              "description": "BounceKeys --optional--> BeepWhenAKeyIsRejected"
+            },
+            {
+              "id": null,
+              "description": "Brightness --mandatory--> TurnScreenOffWhenInactiveFor"
+            },
+            {
+              "id": null,
+              "description": "Brightness --optional--> DimSceenToSavePower"
+            },
+            {
+              "id": null,
+              "description": "BrightnessAndLock --mandatory--> Brightness"
+            },
+            {
+              "id": null,
+              "description": "BrightnessAndLock --optional--> Lock"
+            },
+            {
+              "id": null,
+              "description": "BrightnessAndLock --optional--> RequireMyPasswordWhenWakingFromSuspend"
+            },
+            {
+              "id": null,
+              "description": "CloseWindow --mandatory--> Alt_F4"
+            },
+            {
+              "id": null,
+              "description": "ComposeKey --mandatory--> Disabled3"
+            },
+            {
+              "id": null,
+              "description": "Contrast --alternative--> ['Low2', 'High2', 'HighInverse', 'Normal2']"
+            },
+            {
+              "id": null,
+              "description": "CopyAScreenhotOfAnAreaToClipboard --mandatory--> Shift_Ctrl_Print"
+            },
+            {
+              "id": null,
+              "description": "CopyAScreenshotOfAwindowToClipboard --mandatory--> Ctrl_Alt_Print"
+            },
+            {
+              "id": null,
+              "description": "CopyAScreenshotToClipboard --mandatory--> Ctrl_Print"
+            },
+            {
+              "id": null,
+              "description": "CursorBlinking --optional--> CursorBlinksInTextFields"
+            },
+            {
+              "id": null,
+              "description": "CursorBlinking --optional--> Speed2"
+            },
+            {
+              "id": null,
+              "description": "DecreaseTextSize --mandatory--> Disabled7"
+            },
+            {
+              "id": null,
+              "description": "Delay1 --alternative--> ['Short3', 'Long3']"
+            },
+            {
+              "id": null,
+              "description": "Delay1 requires Delay"
+            },
+            {
+              "id": null,
+              "description": "Delay2 --alternative--> ['Long5', 'Short5']"
+            },
+            {
+              "id": null,
+              "description": "Delay2 requires Delay"
+            },
+            {
+              "id": null,
+              "description": "Disabled1 requires Disabled"
+            },
+            {
+              "id": null,
+              "description": "Disabled10 requires Disabled"
+            },
+            {
+              "id": null,
+              "description": "Disabled11 requires Disabled"
+            },
+            {
+              "id": null,
+              "description": "Disabled2 requires Disabled"
+            },
+            {
+              "id": null,
+              "description": "Disabled3 requires Disabled"
+            },
+            {
+              "id": null,
+              "description": "Disabled4 requires Disabled"
+            },
+            {
+              "id": null,
+              "description": "Disabled5 requires Disabled"
+            },
+            {
+              "id": null,
+              "description": "Disabled6 requires Disabled"
+            },
+            {
+              "id": null,
+              "description": "Disabled7 requires Disabled"
+            },
+            {
+              "id": null,
+              "description": "Disabled8 requires Disabled"
+            },
+            {
+              "id": null,
+              "description": "Disabled9 requires Disabled"
+            },
+            {
+              "id": null,
+              "description": "Displays1 --mandatory--> LauncherPlacement"
+            },
+            {
+              "id": null,
+              "description": "Displays1 --mandatory--> Resolution"
+            },
+            {
+              "id": null,
+              "description": "Displays1 --mandatory--> Rotation"
+            },
+            {
+              "id": null,
+              "description": "Displays1 --optional--> StickyEdges"
+            },
+            {
+              "id": null,
+              "description": "Displays1 requires Displays"
+            },
+            {
+              "id": null,
+              "description": "Displays2 --mandatory--> Contrast"
+            },
+            {
+              "id": null,
+              "description": "Displays2 --mandatory--> TextSize"
+            },
+            {
+              "id": null,
+              "description": "Displays2 requires Displays"
+            },
+            {
+              "id": null,
+              "description": "DoubleClickTimeOut --mandatory--> TimeOut"
+            },
+            {
+              "id": null,
+              "description": "DragAndDrop --mandatory--> Tbreshold"
+            },
+            {
+              "id": null,
+              "description": "Fast1 requires Fast"
+            },
+            {
+              "id": null,
+              "description": "Fast2 requires Fast"
+            },
+            {
+              "id": null,
+              "description": "Fast3 requires Fast"
+            },
+            {
+              "id": null,
+              "description": "Fast4 requires Fast"
+            },
+            {
+              "id": null,
+              "description": "General1 --mandatory--> General1_1"
+            },
+            {
+              "id": null,
+              "description": "General1 --optional--> ShowPositionOfPointerWhenTheControlKeyIsPressed"
+            },
+            {
+              "id": null,
+              "description": "General1 requires General"
+            },
+            {
+              "id": null,
+              "description": "General1_1 --alternative--> ['RightHanded', 'LeftHanded']"
+            },
+            {
+              "id": null,
+              "description": "General2 --optional--> DisableTouchpadWhileTyping"
+            },
+            {
+              "id": null,
+              "description": "General2 --optional--> EnableMouseClicksWithTouchpad"
+            },
+            {
+              "id": null,
+              "description": "General2 requires General"
+            },
+            {
+              "id": null,
+              "description": "Hearing --mandatory--> UseAVisualIndicationWhenAnAlertSoundOccurs"
+            },
+            {
+              "id": null,
+              "description": "Hearing --optional--> VisualAlerts"
+            },
+            {
+              "id": null,
+              "description": "High1 requires High"
+            },
+            {
+              "id": null,
+              "description": "High2 requires High"
+            },
+            {
+              "id": null,
+              "description": "High3 requires High"
+            },
+            {
+              "id": null,
+              "description": "High4 requires High"
+            },
+            {
+              "id": null,
+              "description": "HighContrastOnOrOff --mandatory--> Disabled8"
+            },
+            {
+              "id": null,
+              "description": "HoverClick --optional--> Delay2"
+            },
+            {
+              "id": null,
+              "description": "HoverClick --optional--> MotionThreshold"
+            },
+            {
+              "id": null,
+              "description": "IncreaseTextSize --mandatory--> Disabled6"
+            },
+            {
+              "id": null,
+              "description": "KeyToShowTheHUD --mandatory--> Alt_T"
+            },
+            {
+              "id": null,
+              "description": "KeyboardSetting --mandatory--> Typing2"
+            },
+            {
+              "id": null,
+              "description": "KeyboardSetting --optional--> Shortcuts"
+            },
+            {
+              "id": null,
+              "description": "Large1 requires Large"
+            },
+            {
+              "id": null,
+              "description": "Large2 requires Large"
+            },
+            {
+              "id": null,
+              "description": "LauncherIconSize --alternative--> ['_48', '_64', '_32']"
+            },
+            {
+              "id": null,
+              "description": "LauncherPlacement --alternative--> ['AllDisplays', 'Laptop']"
+            },
+            {
+              "id": null,
+              "description": "LauncherTerminal --mandatory--> Ctrl_Alt_T"
+            },
+            {
+              "id": null,
+              "description": "Launchers --alternative--> ['KeyToShowTheHUD', 'LauncherTerminal']"
+            },
+            {
+              "id": null,
+              "description": "LayoutSettings --alternative--> ['AllowDifferentLayoutsForIndividualWindows', 'UseTheSameLayoutForAllWindows']"
+            },
+            {
+              "id": null,
+              "description": "Lock --mandatory--> LockScreenAfter"
+            },
+            {
+              "id": null,
+              "description": "LockScreen --mandatory--> Ctrl_Alt_L"
+            },
+            {
+              "id": null,
+              "description": "LockScreenAfter --alternative--> ['_1Minute_', '_5Minutes_', '_2Minutes_', '_30Minutes_', 'ScreenTurnsOff', '_30Seconds', '_10Minutes_', '_1Hour_']"
+            },
+            {
+              "id": null,
+              "description": "LogOut --mandatory--> Ctr_Alt_Delete"
+            },
+            {
+              "id": null,
+              "description": "Long1 requires Long"
+            },
+            {
+              "id": null,
+              "description": "Long2 requires Long"
+            },
+            {
+              "id": null,
+              "description": "Long3 requires Long"
+            },
+            {
+              "id": null,
+              "description": "Long4 requires Long"
+            },
+            {
+              "id": null,
+              "description": "Long5 requires Long"
+            },
+            {
+              "id": null,
+              "description": "Long6 requires Long"
+            },
+            {
+              "id": null,
+              "description": "Look --mandatory--> Background"
+            },
+            {
+              "id": null,
+              "description": "Look --mandatory--> LauncherIconSize"
+            },
+            {
+              "id": null,
+              "description": "Look --mandatory--> Theme"
+            },
+            {
+              "id": null,
+              "description": "Low1 requires Low"
+            },
+            {
+              "id": null,
+              "description": "Low2 requires Low"
+            },
+            {
+              "id": null,
+              "description": "Low3 requires Low"
+            },
+            {
+              "id": null,
+              "description": "Low4 requires Low"
+            },
+            {
+              "id": null,
+              "description": "LowerWindowBelowOtherWindows --mandatory--> Disabled11"
+            },
+            {
+              "id": null,
+              "description": "MaximiseWindow --mandatory--> Ctrl_Super_Up"
+            },
+            {
+              "id": null,
+              "description": "MinimizeWindow --mandatory--> Ctrl_Alt_0"
+            },
+            {
+              "id": null,
+              "description": "MotionThreshold --alternative--> ['Large1', 'Small1']"
+            },
+            {
+              "id": null,
+              "description": "Mouse --mandatory--> Mouse_2"
+            },
+            {
+              "id": null,
+              "description": "Mouse --optional--> General1"
+            },
+            {
+              "id": null,
+              "description": "MouseSettings --mandatory--> Mouse"
+            },
+            {
+              "id": null,
+              "description": "MouseSettings --mandatory--> Touchpad"
+            },
+            {
+              "id": null,
+              "description": "Mouse_2 --alternative--> ['PointerSpeed1', 'DragAndDrop', 'DoubleClickTimeOut']"
+            },
+            {
+              "id": null,
+              "description": "MoveWindow --mandatory--> Alt_F7"
+            },
+            {
+              "id": null,
+              "description": "MoveWindowToWorkspace --mandatory--> Disabled2"
+            },
+            {
+              "id": null,
+              "description": "Navigation --mandatory--> MoveWindowToWorkspace"
+            },
+            {
+              "id": null,
+              "description": "Normal1 requires Normal"
+            },
+            {
+              "id": null,
+              "description": "Normal2 requires Normal"
+            },
+            {
+              "id": null,
+              "description": "PointerSpeed1 --mandatory--> Acceleration1"
+            },
+            {
+              "id": null,
+              "description": "PointerSpeed1 --mandatory--> Sensitivity1"
+            },
+            {
+              "id": null,
+              "description": "PointerSpeed2 --mandatory--> Acceleration2"
+            },
+            {
+              "id": null,
+              "description": "PointerSpeed2 --mandatory--> Sensitivity2"
+            },
+            {
+              "id": null,
+              "description": "PointingAndClicking --optional--> HoverClick"
+            },
+            {
+              "id": null,
+              "description": "PointingAndClicking --optional--> MouseKeys"
+            },
+            {
+              "id": null,
+              "description": "PointingAndClicking --optional--> MouseSettings"
+            },
+            {
+              "id": null,
+              "description": "PointingAndClicking --optional--> SimulatedSecondaryCLick"
+            },
+            {
+              "id": null,
+              "description": "RaiseWindowAboveOtherWindows --mandatory--> Disabled10"
+            },
+            {
+              "id": null,
+              "description": "RepeatKeys --mandatory--> Delay1"
+            },
+            {
+              "id": null,
+              "description": "RepeatKeys --mandatory--> Speed1"
+            },
+            {
+              "id": null,
+              "description": "RepeatKeys --optional--> KeyPressesRepeatWhenKeyIsHeldDown"
+            },
+            {
+              "id": null,
+              "description": "ResizeWindow --mandatory--> Alt_F8"
+            },
+            {
+              "id": null,
+              "description": "Resolution --alternative--> ['Counterclockwise', '_180Degres', 'Clockwise', 'Normal1']"
+            },
+            {
+              "id": null,
+              "description": "RestoreWindow --mandatory--> Ctrl_Super_Down"
+            },
+            {
+              "id": null,
+              "description": "RevealLocation --alternative--> ['Left', 'TopLeftCorner']"
+            },
+            {
+              "id": null,
+              "description": "RevealSensitivity --alternative--> ['Low1', 'High1']"
+            },
+            {
+              "id": null,
+              "description": "Screenshots --alternative--> ['TakeAScreenshotOfAWindow', 'CopyAScreenshotToClipboard', 'TakeAScreenshot', 'TakeAScreenshotOfAnArea', 'CopyAScreenhotOfAnAreaToClipboard', 'CopyAScreenshotOfAwindowToClipboard']"
+            },
+            {
+              "id": null,
+              "description": "Scrolling --mandatory--> Scrolling_1"
+            },
+            {
+              "id": null,
+              "description": "Scrolling --optional--> EnableHorizontalScrolling"
+            },
+            {
+              "id": null,
+              "description": "Scrolling_1 --alternative--> ['Disabled1', 'TwoFingerScrolling', 'AdgeScrolling']"
+            },
+            {
+              "id": null,
+              "description": "Seeing --mandatory--> Displays2"
+            },
+            {
+              "id": null,
+              "description": "Seeing --optional--> BeepWhenCapsAndNumLockAreUsed"
+            },
+            {
+              "id": null,
+              "description": "Seeing --optional--> ScreenReader"
+            },
+            {
+              "id": null,
+              "description": "Sensitivity1 --alternative--> ['Low3', 'High3']"
+            },
+            {
+              "id": null,
+              "description": "Sensitivity1 requires Sensitivity"
+            },
+            {
+              "id": null,
+              "description": "Sensitivity2 --alternative--> ['High4', 'Low4']"
+            },
+            {
+              "id": null,
+              "description": "Sensitivity2 requires Sensitivity"
+            },
+            {
+              "id": null,
+              "description": "Short1 requires Short"
+            },
+            {
+              "id": null,
+              "description": "Short2 requires Short"
+            },
+            {
+              "id": null,
+              "description": "Short3 requires Short"
+            },
+            {
+              "id": null,
+              "description": "Short4 requires Short"
+            },
+            {
+              "id": null,
+              "description": "Short5 requires Short"
+            },
+            {
+              "id": null,
+              "description": "Short6 requires Short"
+            },
+            {
+              "id": null,
+              "description": "Shortcuts --optional--> CustomShortcuts"
+            },
+            {
+              "id": null,
+              "description": "Shortcuts --optional--> Launchers"
+            },
+            {
+              "id": null,
+              "description": "Shortcuts --optional--> Navigation"
+            },
+            {
+              "id": null,
+              "description": "Shortcuts --optional--> Screenshots"
+            },
+            {
+              "id": null,
+              "description": "Shortcuts --optional--> SoundAndMedia"
+            },
+            {
+              "id": null,
+              "description": "Shortcuts --optional--> System"
+            },
+            {
+              "id": null,
+              "description": "Shortcuts --optional--> Typing3"
+            },
+            {
+              "id": null,
+              "description": "Shortcuts --optional--> UniversalAccess2"
+            },
+            {
+              "id": null,
+              "description": "Shortcuts --optional--> Windows"
+            },
+            {
+              "id": null,
+              "description": "SimulatedSecondaryCLick --optional--> AcceptanceDelay3"
+            },
+            {
+              "id": null,
+              "description": "Slow1 requires Slow"
+            },
+            {
+              "id": null,
+              "description": "Slow2 requires Slow"
+            },
+            {
+              "id": null,
+              "description": "Slow3 requires Slow"
+            },
+            {
+              "id": null,
+              "description": "Slow4 requires Slow"
+            },
+            {
+              "id": null,
+              "description": "SlowKeys --mandatory--> AcceptanceDelay1"
+            },
+            {
+              "id": null,
+              "description": "SlowKeys --optional--> BeepWhenAKeysIs"
+            },
+            {
+              "id": null,
+              "description": "Small1 requires Small"
+            },
+            {
+              "id": null,
+              "description": "Small2 requires Small"
+            },
+            {
+              "id": null,
+              "description": "Speed1 --alternative--> ['Fast1', 'Slow1']"
+            },
+            {
+              "id": null,
+              "description": "Speed1 requires Speed"
+            },
+            {
+              "id": null,
+              "description": "Speed2 --alternative--> ['Fast2', 'Slow2']"
+            },
+            {
+              "id": null,
+              "description": "Speed2 requires Speed"
+            },
+            {
+              "id": null,
+              "description": "SwitchToNextSource --mandatory--> Super_Space"
+            },
+            {
+              "id": null,
+              "description": "SwitchToPreviousSource --mandatory--> Shift_Super_Space"
+            },
+            {
+              "id": null,
+              "description": "System --alternative--> ['LogOut', 'LockScreen']"
+            },
+            {
+              "id": null,
+              "description": "TakeAScreenshot --mandatory--> Print"
+            },
+            {
+              "id": null,
+              "description": "TakeAScreenshotOfAWindow --mandatory--> Alt_Print"
+            },
+            {
+              "id": null,
+              "description": "TakeAScreenshotOfAnArea --mandatory--> Shift_Print"
+            },
+            {
+              "id": null,
+              "description": "Tbreshold --alternative--> ['Small2', 'Large2']"
+            },
+            {
+              "id": null,
+              "description": "Theme --alternative--> ['HighContrastInverse', 'AmbianceDefault', 'Radiance', 'HighContrast']"
+            },
+            {
+              "id": null,
+              "description": "TimeOut --alternative--> ['Long6', 'Short6']"
+            },
+            {
+              "id": null,
+              "description": "ToggleFullscreenMode --mandatory--> Disabled9"
+            },
+            {
+              "id": null,
+              "description": "ToggleMaximisationState --mandatory--> Ctrl_Alt_5"
+            },
+            {
+              "id": null,
+              "description": "ToggleShadedState --mandatory--> Ctrl_Alt_S"
+            },
+            {
+              "id": null,
+              "description": "Touchpad --mandatory--> Scrolling"
+            },
+            {
+              "id": null,
+              "description": "Touchpad --optional--> General2"
+            },
+            {
+              "id": null,
+              "description": "Touchpad --optional--> PointerSpeed2"
+            },
+            {
+              "id": null,
+              "description": "TurnOnScreenKeyboardOnOrOff --mandatory--> Disabled5"
+            },
+            {
+              "id": null,
+              "description": "TurnScreenOffWhenInactiveFor --alternative--> ['_1Hour', '_10Minutes', '_1Minute', '_3Minutes', '_2Minutes', 'Never', '_30Minutes']"
+            },
+            {
+              "id": null,
+              "description": "TurnScreenReaderOnOrOff --mandatory--> Alt_Super_plusS"
+            },
+            {
+              "id": null,
+              "description": "TurnZoomOnOrOff --mandatory--> Alt_Super_plus8"
+            },
+            {
+              "id": null,
+              "description": "Typing1 --optional--> BounceKeys"
+            },
+            {
+              "id": null,
+              "description": "Typing1 --optional--> KeyboardSetting"
+            },
+            {
+              "id": null,
+              "description": "Typing1 --optional--> SlowKeys"
+            },
+            {
+              "id": null,
+              "description": "Typing1 --optional--> StickyKeys"
+            },
+            {
+              "id": null,
+              "description": "Typing1 --optional--> TurnOnAccessibilityFeaturesFromTheKeyboard"
+            },
+            {
+              "id": null,
+              "description": "Typing1 --optional--> TypingAssistant"
+            },
+            {
+              "id": null,
+              "description": "Typing1 requires Typing"
+            },
+            {
+              "id": null,
+              "description": "Typing2 --mandatory--> Typing2_1"
+            },
+            {
+              "id": null,
+              "description": "Typing2 --optional--> LayoutSettings"
+            },
+            {
+              "id": null,
+              "description": "Typing2 requires Typing"
+            },
+            {
+              "id": null,
+              "description": "Typing2_1 --alternative--> ['CursorBlinking', 'RepeatKeys']"
+            },
+            {
+              "id": null,
+              "description": "Typing3 --alternative--> ['AlternativeCharactersKey', 'ComposeKey', 'SwitchToPreviousSource', 'SwitchToNextSource']"
+            },
+            {
+              "id": null,
+              "description": "Typing3 requires Typing"
+            },
+            {
+              "id": null,
+              "description": "UniversalAccess1 --optional--> Hearing"
+            },
+            {
+              "id": null,
+              "description": "UniversalAccess1 --optional--> PointingAndClicking"
+            },
+            {
+              "id": null,
+              "description": "UniversalAccess1 --optional--> Seeing"
+            },
+            {
+              "id": null,
+              "description": "UniversalAccess1 --optional--> Typing1"
+            },
+            {
+              "id": null,
+              "description": "UniversalAccess1 requires UniversalAccess"
+            },
+            {
+              "id": null,
+              "description": "UniversalAccess2 --alternative--> ['DecreaseTextSize', 'HighContrastOnOrOff', 'IncreaseTextSize', 'ZoomIn', 'ZoomOut', 'TurnOnScreenKeyboardOnOrOff', 'TurnZoomOnOrOff', 'TurnScreenReaderOnOrOff']"
+            },
+            {
+              "id": null,
+              "description": "UniversalAccess2 requires UniversalAccess"
+            },
+            {
+              "id": null,
+              "description": "UseAVisualIndicationWhenAnAlertSoundOccurs --alternative--> ['FlashTheWindowTitle', 'FlashTheEntireScreen']"
+            },
+            {
+              "id": null,
+              "description": "Windows --alternative--> ['MoveWindow', 'ActivateTheWindowMenu', 'CloseWindow', 'MaximiseWindow', 'ToggleFullscreenMode', 'ResizeWindow', 'RaiseWindowAboveOtherWindows', 'ToggleShadedState', 'ToggleMaximisationState', 'LowerWindowBelowOtherWindows', 'MinimizeWindow', 'RestoreWindow']"
+            },
+            {
+              "id": null,
+              "description": "ZoomIn --mandatory--> Alt_Super_plusEqual"
+            },
+            {
+              "id": null,
+              "description": "ZoomOut --mandatory--> Alt_Super_plusMinus"
+            }
+          ]
+        },
+        "clause": {
+          "metrics": {
+            "accuracy": 0.9382871536523929,
+            "precision": 1.0,
+            "recall": 0.005797101449275362,
+            "f1_score": 0.011527377521613834,
+            "specificity": 1.0,
+            "true_positives": 4,
+            "true_negatives": 10426,
+            "false_positives": 0,
+            "false_negatives": 686
+          },
+          "tp": [
+            {
+              "id": "c1105",
+              "description": "AcceptanceDelay2 requires AcceptanceDelay"
+            },
+            {
+              "id": "c1102",
+              "description": "AcceptanceDelay1 requires AcceptanceDelay"
+            },
+            {
+              "id": "c364",
+              "description": "Acceleration1 requires Acceleration"
+            }
+          ],
+          "fp": [],
+          "fn": [
+            {
+              "id": null,
+              "description": "[-267, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-267, 217, 245]"
+            },
+            {
+              "id": null,
+              "description": "[-266, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-266, 214, 242]"
+            },
+            {
+              "id": null,
+              "description": "[-265, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-264, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-264, 226, 238]"
+            },
+            {
+              "id": null,
+              "description": "[-263, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-263, 206, 222]"
+            },
+            {
+              "id": null,
+              "description": "[-262, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-262, 207, 221]"
+            },
+            {
+              "id": null,
+              "description": "[-261, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-261, 103, 202]"
+            },
+            {
+              "id": null,
+              "description": "[-260, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-260, 123, 148, 149, 161, 162, 163, 166, 186, 188, 191, 234]"
+            },
+            {
+              "id": null,
+              "description": "[-259, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-259, 61, 152]"
+            },
+            {
+              "id": null,
+              "description": "[-258, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-258, 101, 107, 216, 244]"
+            },
+            {
+              "id": null,
+              "description": "[-257, 1]"
+            }
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "accuracy": 0.04057971014492753,
+            "precision": 1.0,
+            "recall": 0.04057971014492753,
+            "f1_score": 0.07799442896935933,
+            "specificity": 0.0,
+            "true_positives": 28,
+            "true_negatives": 0,
+            "false_positives": 0,
+            "false_negatives": 662
+          },
+          "tp": [],
+          "fp": [],
+          "fn": [
+            {
+              "id": null,
+              "description": "[-2, 3]"
+            },
+            {
+              "id": null,
+              "description": "[-3, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-3, 4]"
+            },
+            {
+              "id": null,
+              "description": "[-4, 3]"
+            },
+            {
+              "id": null,
+              "description": "[-4, 5, 6, 7, 8, 9, 10]"
+            },
+            {
+              "id": null,
+              "description": "[-6, -5]"
+            },
+            {
+              "id": null,
+              "description": "[-7, -5]"
+            },
+            {
+              "id": null,
+              "description": "[-8, -5]"
+            },
+            {
+              "id": null,
+              "description": "[-9, -5]"
+            },
+            {
+              "id": null,
+              "description": "[-10, -5]"
+            },
+            {
+              "id": null,
+              "description": "[-5, 4]"
+            },
+            {
+              "id": null,
+              "description": "[-7, -6]"
+            },
+            {
+              "id": null,
+              "description": "[-8, -6]"
+            },
+            {
+              "id": null,
+              "description": "[-9, -6]"
+            },
+            {
+              "id": null,
+              "description": "[-10, -6]"
+            },
+            {
+              "id": null,
+              "description": "[-6, 4]"
+            },
+            {
+              "id": null,
+              "description": "[-8, -7]"
+            },
+            {
+              "id": null,
+              "description": "[-9, -7]"
+            },
+            {
+              "id": null,
+              "description": "[-10, -7]"
+            },
+            {
+              "id": null,
+              "description": "[-7, 4]"
+            }
+          ],
+          "standard_precision": {
+            "n_kb_checked": 3,
+            "n_kb_entailed": 3,
+            "n_ct_checked": 690,
+            "n_ct_entailed": 28,
+            "precision": 1.0,
+            "recall": 0.04057971014492753,
+            "f1": 0.07799442896935933
+          },
+          "precision_formula": "std",
+          "scorer_commit": "494cd5900418667c989949aba69f93f2ca7343f7"
+        },
+        "exact_equiv": false
+      }
     },
     {
       "fold_index": 1,
@@ -404,7 +2995,1309 @@
         "quacq_findc_max_depth": 0,
         "quacq_learned_not_entailed": 0
       },
-      "evaluation": null
+      "evaluation": {
+        "description": {
+          "metrics": {
+            "accuracy": 0.01509433962264151,
+            "precision": 1.0,
+            "recall": 0.01509433962264151,
+            "f1_score": 0.02973977695167286,
+            "specificity": 0.0,
+            "true_positives": 4,
+            "true_negatives": 0,
+            "false_positives": 0,
+            "false_negatives": 261
+          },
+          "tp": [
+            {
+              "id": "c1102",
+              "description": "AcceptanceDelay1 requires AcceptanceDelay"
+            },
+            {
+              "id": "c364",
+              "description": "Acceleration1 requires Acceleration"
+            },
+            {
+              "id": "c1105",
+              "description": "AcceptanceDelay2 requires AcceptanceDelay"
+            },
+            {
+              "id": "c1108",
+              "description": "AcceptanceDelay3 requires AcceptanceDelay"
+            }
+          ],
+          "fp": [],
+          "fn": [
+            {
+              "id": null,
+              "description": "(Constraint 10) OR[OR[NOT[Large][]][Large1]][Large2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 11) OR[OR[OR[OR[NOT[Low][]][Low1]][Low2]][Low3]][Low4]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 2) OR[OR[NOT[General][]][General1]][General2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 22) OR[OR[NOT[Delay][]][Delay1]][Delay2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 30) OR[OR[NOT[Acceleration][]][Acceleration1]][Acceleration2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 35) OR[OR[NOT[Displays][]][Displays1]][Displays2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 40) OR[OR[OR[OR[OR[OR[NOT[Long][]][Long1]][Long2]][Long3]][Long4]][Long5]][Long6]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 46) OR[OR[OR[OR[OR[OR[OR[OR[OR[OR[OR[NOT[Disabled][]][Disabled1]][Disabled2]][Disabled3]][Disabled4]][Disabled5]][Disabled6]][Disabled7]][Disabled8]][Disabled9]][Disabled10]][Disabled11]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 56) OR[OR[NOT[Sensitivity][]][Sensitivity1]][Sensitivity2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 57) OR[OR[OR[OR[NOT[Slow][]][Slow1]][Slow2]][Slow3]][Slow4]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 63) OR[OR[OR[OR[NOT[High][]][High1]][High2]][High3]][High4]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 66) OR[OR[NOT[Speed][]][Speed1]][Speed2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 67) OR[OR[NOT[Small][]][Small1]][Small2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 69) OR[OR[OR[NOT[AcceptanceDelay][]][AcceptanceDelay1]][AcceptanceDelay2]][AcceptanceDelay3]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 70) OR[OR[NOT[Normal][]][Normal1]][Normal2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 76) OR[OR[OR[NOT[Typing][]][Typing1]][Typing2]][Typing3]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 77) OR[OR[NOT[UniversalAccess][]][UniversalAccess1]][UniversalAccess2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 80) OR[OR[OR[OR[OR[OR[NOT[Short][]][Short1]][Short2]][Short3]][Short4]][Short5]][Short6]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 83) OR[OR[OR[OR[NOT[Fast][]][Fast1]][Fast2]][Fast3]][Fast4]"
+            },
+            {
+              "id": null,
+              "description": "Acceleration1 --alternative--> ['Slow3', 'Fast3']"
+            },
+            {
+              "id": null,
+              "description": "Acceleration2 --alternative--> ['Slow4', 'Fast4']"
+            },
+            {
+              "id": null,
+              "description": "Acceleration2 requires Acceleration"
+            },
+            {
+              "id": null,
+              "description": "AcceptanceDelay1 --alternative--> ['Short1', 'Long1']"
+            },
+            {
+              "id": null,
+              "description": "AcceptanceDelay2 --alternative--> ['Long2', 'Short2']"
+            },
+            {
+              "id": null,
+              "description": "AcceptanceDelay3 --alternative--> ['Short4', 'Long4']"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Acceleration"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> AcceptanceDelay"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Appearance"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> BrightnessAndLock"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Delay"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Disabled"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Displays"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Displays1"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Fast"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> General"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> High"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Large"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Long"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Low"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Normal"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> PointerSpeed"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Sensitivity"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Short"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Slow"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Small"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Speed"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Typing"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> UniversalAccess"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> UniversalAccess1"
+            },
+            {
+              "id": null,
+              "description": "ActivateTheWindowMenu --mandatory--> Alt_Space"
+            },
+            {
+              "id": null,
+              "description": "AllowDifferentLayoutsForIndividualWindows --alternative--> ['NewWindowsUseTheDefaultLayout', 'NewWindowsUseThePreviousWindowsLayout']"
+            },
+            {
+              "id": null,
+              "description": "AlternativeCharactersKey --mandatory--> Disabled4"
+            },
+            {
+              "id": null,
+              "description": "Appearance --mandatory--> Behavoir"
+            },
+            {
+              "id": null,
+              "description": "Appearance --mandatory--> Look"
+            },
+            {
+              "id": null,
+              "description": "Background --alternative--> ['DelicatePetals1920x1280', 'MorningDew1920x1280', 'Ubuntu1920x1280', 'PrecisePagolin1920x1280', 'TwillightFrost1920x1280', 'EarlyBlossom1920x1280']"
+            },
+            {
+              "id": null,
+              "description": "BeepWhenAKeysIs --or--> ['Accepted', 'Pressed', 'Rejected']"
+            },
+            {
+              "id": null,
+              "description": "Behavoir --mandatory--> RevealLocation"
+            },
+            {
+              "id": null,
+              "description": "Behavoir --mandatory--> RevealSensitivity"
+            },
+            {
+              "id": null,
+              "description": "Behavoir --optional--> AutoHideTheLauncher"
+            },
+            {
+              "id": null,
+              "description": "BounceKeys --mandatory--> AcceptanceDelay2"
+            },
+            {
+              "id": null,
+              "description": "BounceKeys --optional--> BeepWhenAKeyIsRejected"
+            },
+            {
+              "id": null,
+              "description": "Brightness --mandatory--> TurnScreenOffWhenInactiveFor"
+            },
+            {
+              "id": null,
+              "description": "Brightness --optional--> DimSceenToSavePower"
+            },
+            {
+              "id": null,
+              "description": "BrightnessAndLock --mandatory--> Brightness"
+            },
+            {
+              "id": null,
+              "description": "BrightnessAndLock --optional--> Lock"
+            },
+            {
+              "id": null,
+              "description": "BrightnessAndLock --optional--> RequireMyPasswordWhenWakingFromSuspend"
+            },
+            {
+              "id": null,
+              "description": "CloseWindow --mandatory--> Alt_F4"
+            },
+            {
+              "id": null,
+              "description": "ComposeKey --mandatory--> Disabled3"
+            },
+            {
+              "id": null,
+              "description": "Contrast --alternative--> ['Low2', 'High2', 'HighInverse', 'Normal2']"
+            },
+            {
+              "id": null,
+              "description": "CopyAScreenhotOfAnAreaToClipboard --mandatory--> Shift_Ctrl_Print"
+            },
+            {
+              "id": null,
+              "description": "CopyAScreenshotOfAwindowToClipboard --mandatory--> Ctrl_Alt_Print"
+            },
+            {
+              "id": null,
+              "description": "CopyAScreenshotToClipboard --mandatory--> Ctrl_Print"
+            },
+            {
+              "id": null,
+              "description": "CursorBlinking --optional--> CursorBlinksInTextFields"
+            },
+            {
+              "id": null,
+              "description": "CursorBlinking --optional--> Speed2"
+            },
+            {
+              "id": null,
+              "description": "DecreaseTextSize --mandatory--> Disabled7"
+            },
+            {
+              "id": null,
+              "description": "Delay1 --alternative--> ['Short3', 'Long3']"
+            },
+            {
+              "id": null,
+              "description": "Delay1 requires Delay"
+            },
+            {
+              "id": null,
+              "description": "Delay2 --alternative--> ['Long5', 'Short5']"
+            },
+            {
+              "id": null,
+              "description": "Delay2 requires Delay"
+            },
+            {
+              "id": null,
+              "description": "Disabled1 requires Disabled"
+            },
+            {
+              "id": null,
+              "description": "Disabled10 requires Disabled"
+            },
+            {
+              "id": null,
+              "description": "Disabled11 requires Disabled"
+            },
+            {
+              "id": null,
+              "description": "Disabled2 requires Disabled"
+            },
+            {
+              "id": null,
+              "description": "Disabled3 requires Disabled"
+            },
+            {
+              "id": null,
+              "description": "Disabled4 requires Disabled"
+            },
+            {
+              "id": null,
+              "description": "Disabled5 requires Disabled"
+            },
+            {
+              "id": null,
+              "description": "Disabled6 requires Disabled"
+            },
+            {
+              "id": null,
+              "description": "Disabled7 requires Disabled"
+            },
+            {
+              "id": null,
+              "description": "Disabled8 requires Disabled"
+            },
+            {
+              "id": null,
+              "description": "Disabled9 requires Disabled"
+            },
+            {
+              "id": null,
+              "description": "Displays1 --mandatory--> LauncherPlacement"
+            },
+            {
+              "id": null,
+              "description": "Displays1 --mandatory--> Resolution"
+            },
+            {
+              "id": null,
+              "description": "Displays1 --mandatory--> Rotation"
+            },
+            {
+              "id": null,
+              "description": "Displays1 --optional--> StickyEdges"
+            },
+            {
+              "id": null,
+              "description": "Displays1 requires Displays"
+            },
+            {
+              "id": null,
+              "description": "Displays2 --mandatory--> Contrast"
+            },
+            {
+              "id": null,
+              "description": "Displays2 --mandatory--> TextSize"
+            },
+            {
+              "id": null,
+              "description": "Displays2 requires Displays"
+            },
+            {
+              "id": null,
+              "description": "DoubleClickTimeOut --mandatory--> TimeOut"
+            },
+            {
+              "id": null,
+              "description": "DragAndDrop --mandatory--> Tbreshold"
+            },
+            {
+              "id": null,
+              "description": "Fast1 requires Fast"
+            },
+            {
+              "id": null,
+              "description": "Fast2 requires Fast"
+            },
+            {
+              "id": null,
+              "description": "Fast3 requires Fast"
+            },
+            {
+              "id": null,
+              "description": "Fast4 requires Fast"
+            },
+            {
+              "id": null,
+              "description": "General1 --mandatory--> General1_1"
+            },
+            {
+              "id": null,
+              "description": "General1 --optional--> ShowPositionOfPointerWhenTheControlKeyIsPressed"
+            },
+            {
+              "id": null,
+              "description": "General1 requires General"
+            },
+            {
+              "id": null,
+              "description": "General1_1 --alternative--> ['RightHanded', 'LeftHanded']"
+            },
+            {
+              "id": null,
+              "description": "General2 --optional--> DisableTouchpadWhileTyping"
+            },
+            {
+              "id": null,
+              "description": "General2 --optional--> EnableMouseClicksWithTouchpad"
+            },
+            {
+              "id": null,
+              "description": "General2 requires General"
+            },
+            {
+              "id": null,
+              "description": "Hearing --mandatory--> UseAVisualIndicationWhenAnAlertSoundOccurs"
+            },
+            {
+              "id": null,
+              "description": "Hearing --optional--> VisualAlerts"
+            },
+            {
+              "id": null,
+              "description": "High1 requires High"
+            },
+            {
+              "id": null,
+              "description": "High2 requires High"
+            },
+            {
+              "id": null,
+              "description": "High3 requires High"
+            },
+            {
+              "id": null,
+              "description": "High4 requires High"
+            },
+            {
+              "id": null,
+              "description": "HighContrastOnOrOff --mandatory--> Disabled8"
+            },
+            {
+              "id": null,
+              "description": "HoverClick --optional--> Delay2"
+            },
+            {
+              "id": null,
+              "description": "HoverClick --optional--> MotionThreshold"
+            },
+            {
+              "id": null,
+              "description": "IncreaseTextSize --mandatory--> Disabled6"
+            },
+            {
+              "id": null,
+              "description": "KeyToShowTheHUD --mandatory--> Alt_T"
+            },
+            {
+              "id": null,
+              "description": "KeyboardSetting --mandatory--> Typing2"
+            },
+            {
+              "id": null,
+              "description": "KeyboardSetting --optional--> Shortcuts"
+            },
+            {
+              "id": null,
+              "description": "Large1 requires Large"
+            },
+            {
+              "id": null,
+              "description": "Large2 requires Large"
+            },
+            {
+              "id": null,
+              "description": "LauncherIconSize --alternative--> ['_48', '_64', '_32']"
+            },
+            {
+              "id": null,
+              "description": "LauncherPlacement --alternative--> ['AllDisplays', 'Laptop']"
+            },
+            {
+              "id": null,
+              "description": "LauncherTerminal --mandatory--> Ctrl_Alt_T"
+            },
+            {
+              "id": null,
+              "description": "Launchers --alternative--> ['KeyToShowTheHUD', 'LauncherTerminal']"
+            },
+            {
+              "id": null,
+              "description": "LayoutSettings --alternative--> ['AllowDifferentLayoutsForIndividualWindows', 'UseTheSameLayoutForAllWindows']"
+            },
+            {
+              "id": null,
+              "description": "Lock --mandatory--> LockScreenAfter"
+            },
+            {
+              "id": null,
+              "description": "LockScreen --mandatory--> Ctrl_Alt_L"
+            },
+            {
+              "id": null,
+              "description": "LockScreenAfter --alternative--> ['_1Minute_', '_5Minutes_', '_2Minutes_', '_30Minutes_', 'ScreenTurnsOff', '_30Seconds', '_10Minutes_', '_1Hour_']"
+            },
+            {
+              "id": null,
+              "description": "LogOut --mandatory--> Ctr_Alt_Delete"
+            },
+            {
+              "id": null,
+              "description": "Long1 requires Long"
+            },
+            {
+              "id": null,
+              "description": "Long2 requires Long"
+            },
+            {
+              "id": null,
+              "description": "Long3 requires Long"
+            },
+            {
+              "id": null,
+              "description": "Long4 requires Long"
+            },
+            {
+              "id": null,
+              "description": "Long5 requires Long"
+            },
+            {
+              "id": null,
+              "description": "Long6 requires Long"
+            },
+            {
+              "id": null,
+              "description": "Look --mandatory--> Background"
+            },
+            {
+              "id": null,
+              "description": "Look --mandatory--> LauncherIconSize"
+            },
+            {
+              "id": null,
+              "description": "Look --mandatory--> Theme"
+            },
+            {
+              "id": null,
+              "description": "Low1 requires Low"
+            },
+            {
+              "id": null,
+              "description": "Low2 requires Low"
+            },
+            {
+              "id": null,
+              "description": "Low3 requires Low"
+            },
+            {
+              "id": null,
+              "description": "Low4 requires Low"
+            },
+            {
+              "id": null,
+              "description": "LowerWindowBelowOtherWindows --mandatory--> Disabled11"
+            },
+            {
+              "id": null,
+              "description": "MaximiseWindow --mandatory--> Ctrl_Super_Up"
+            },
+            {
+              "id": null,
+              "description": "MinimizeWindow --mandatory--> Ctrl_Alt_0"
+            },
+            {
+              "id": null,
+              "description": "MotionThreshold --alternative--> ['Large1', 'Small1']"
+            },
+            {
+              "id": null,
+              "description": "Mouse --mandatory--> Mouse_2"
+            },
+            {
+              "id": null,
+              "description": "Mouse --optional--> General1"
+            },
+            {
+              "id": null,
+              "description": "MouseSettings --mandatory--> Mouse"
+            },
+            {
+              "id": null,
+              "description": "MouseSettings --mandatory--> Touchpad"
+            },
+            {
+              "id": null,
+              "description": "Mouse_2 --alternative--> ['PointerSpeed1', 'DragAndDrop', 'DoubleClickTimeOut']"
+            },
+            {
+              "id": null,
+              "description": "MoveWindow --mandatory--> Alt_F7"
+            },
+            {
+              "id": null,
+              "description": "MoveWindowToWorkspace --mandatory--> Disabled2"
+            },
+            {
+              "id": null,
+              "description": "Navigation --mandatory--> MoveWindowToWorkspace"
+            },
+            {
+              "id": null,
+              "description": "Normal1 requires Normal"
+            },
+            {
+              "id": null,
+              "description": "Normal2 requires Normal"
+            },
+            {
+              "id": null,
+              "description": "PointerSpeed1 --mandatory--> Acceleration1"
+            },
+            {
+              "id": null,
+              "description": "PointerSpeed1 --mandatory--> Sensitivity1"
+            },
+            {
+              "id": null,
+              "description": "PointerSpeed2 --mandatory--> Acceleration2"
+            },
+            {
+              "id": null,
+              "description": "PointerSpeed2 --mandatory--> Sensitivity2"
+            },
+            {
+              "id": null,
+              "description": "PointingAndClicking --optional--> HoverClick"
+            },
+            {
+              "id": null,
+              "description": "PointingAndClicking --optional--> MouseKeys"
+            },
+            {
+              "id": null,
+              "description": "PointingAndClicking --optional--> MouseSettings"
+            },
+            {
+              "id": null,
+              "description": "PointingAndClicking --optional--> SimulatedSecondaryCLick"
+            },
+            {
+              "id": null,
+              "description": "RaiseWindowAboveOtherWindows --mandatory--> Disabled10"
+            },
+            {
+              "id": null,
+              "description": "RepeatKeys --mandatory--> Delay1"
+            },
+            {
+              "id": null,
+              "description": "RepeatKeys --mandatory--> Speed1"
+            },
+            {
+              "id": null,
+              "description": "RepeatKeys --optional--> KeyPressesRepeatWhenKeyIsHeldDown"
+            },
+            {
+              "id": null,
+              "description": "ResizeWindow --mandatory--> Alt_F8"
+            },
+            {
+              "id": null,
+              "description": "Resolution --alternative--> ['Counterclockwise', '_180Degres', 'Clockwise', 'Normal1']"
+            },
+            {
+              "id": null,
+              "description": "RestoreWindow --mandatory--> Ctrl_Super_Down"
+            },
+            {
+              "id": null,
+              "description": "RevealLocation --alternative--> ['Left', 'TopLeftCorner']"
+            },
+            {
+              "id": null,
+              "description": "RevealSensitivity --alternative--> ['Low1', 'High1']"
+            },
+            {
+              "id": null,
+              "description": "Screenshots --alternative--> ['TakeAScreenshotOfAWindow', 'CopyAScreenshotToClipboard', 'TakeAScreenshot', 'TakeAScreenshotOfAnArea', 'CopyAScreenhotOfAnAreaToClipboard', 'CopyAScreenshotOfAwindowToClipboard']"
+            },
+            {
+              "id": null,
+              "description": "Scrolling --mandatory--> Scrolling_1"
+            },
+            {
+              "id": null,
+              "description": "Scrolling --optional--> EnableHorizontalScrolling"
+            },
+            {
+              "id": null,
+              "description": "Scrolling_1 --alternative--> ['Disabled1', 'TwoFingerScrolling', 'AdgeScrolling']"
+            },
+            {
+              "id": null,
+              "description": "Seeing --mandatory--> Displays2"
+            },
+            {
+              "id": null,
+              "description": "Seeing --optional--> BeepWhenCapsAndNumLockAreUsed"
+            },
+            {
+              "id": null,
+              "description": "Seeing --optional--> ScreenReader"
+            },
+            {
+              "id": null,
+              "description": "Sensitivity1 --alternative--> ['Low3', 'High3']"
+            },
+            {
+              "id": null,
+              "description": "Sensitivity1 requires Sensitivity"
+            },
+            {
+              "id": null,
+              "description": "Sensitivity2 --alternative--> ['High4', 'Low4']"
+            },
+            {
+              "id": null,
+              "description": "Sensitivity2 requires Sensitivity"
+            },
+            {
+              "id": null,
+              "description": "Short1 requires Short"
+            },
+            {
+              "id": null,
+              "description": "Short2 requires Short"
+            },
+            {
+              "id": null,
+              "description": "Short3 requires Short"
+            },
+            {
+              "id": null,
+              "description": "Short4 requires Short"
+            },
+            {
+              "id": null,
+              "description": "Short5 requires Short"
+            },
+            {
+              "id": null,
+              "description": "Short6 requires Short"
+            },
+            {
+              "id": null,
+              "description": "Shortcuts --optional--> CustomShortcuts"
+            },
+            {
+              "id": null,
+              "description": "Shortcuts --optional--> Launchers"
+            },
+            {
+              "id": null,
+              "description": "Shortcuts --optional--> Navigation"
+            },
+            {
+              "id": null,
+              "description": "Shortcuts --optional--> Screenshots"
+            },
+            {
+              "id": null,
+              "description": "Shortcuts --optional--> SoundAndMedia"
+            },
+            {
+              "id": null,
+              "description": "Shortcuts --optional--> System"
+            },
+            {
+              "id": null,
+              "description": "Shortcuts --optional--> Typing3"
+            },
+            {
+              "id": null,
+              "description": "Shortcuts --optional--> UniversalAccess2"
+            },
+            {
+              "id": null,
+              "description": "Shortcuts --optional--> Windows"
+            },
+            {
+              "id": null,
+              "description": "SimulatedSecondaryCLick --optional--> AcceptanceDelay3"
+            },
+            {
+              "id": null,
+              "description": "Slow1 requires Slow"
+            },
+            {
+              "id": null,
+              "description": "Slow2 requires Slow"
+            },
+            {
+              "id": null,
+              "description": "Slow3 requires Slow"
+            },
+            {
+              "id": null,
+              "description": "Slow4 requires Slow"
+            },
+            {
+              "id": null,
+              "description": "SlowKeys --mandatory--> AcceptanceDelay1"
+            },
+            {
+              "id": null,
+              "description": "SlowKeys --optional--> BeepWhenAKeysIs"
+            },
+            {
+              "id": null,
+              "description": "Small1 requires Small"
+            },
+            {
+              "id": null,
+              "description": "Small2 requires Small"
+            },
+            {
+              "id": null,
+              "description": "Speed1 --alternative--> ['Fast1', 'Slow1']"
+            },
+            {
+              "id": null,
+              "description": "Speed1 requires Speed"
+            },
+            {
+              "id": null,
+              "description": "Speed2 --alternative--> ['Fast2', 'Slow2']"
+            },
+            {
+              "id": null,
+              "description": "Speed2 requires Speed"
+            },
+            {
+              "id": null,
+              "description": "SwitchToNextSource --mandatory--> Super_Space"
+            },
+            {
+              "id": null,
+              "description": "SwitchToPreviousSource --mandatory--> Shift_Super_Space"
+            },
+            {
+              "id": null,
+              "description": "System --alternative--> ['LogOut', 'LockScreen']"
+            },
+            {
+              "id": null,
+              "description": "TakeAScreenshot --mandatory--> Print"
+            },
+            {
+              "id": null,
+              "description": "TakeAScreenshotOfAWindow --mandatory--> Alt_Print"
+            },
+            {
+              "id": null,
+              "description": "TakeAScreenshotOfAnArea --mandatory--> Shift_Print"
+            },
+            {
+              "id": null,
+              "description": "Tbreshold --alternative--> ['Small2', 'Large2']"
+            },
+            {
+              "id": null,
+              "description": "Theme --alternative--> ['HighContrastInverse', 'AmbianceDefault', 'Radiance', 'HighContrast']"
+            },
+            {
+              "id": null,
+              "description": "TimeOut --alternative--> ['Long6', 'Short6']"
+            },
+            {
+              "id": null,
+              "description": "ToggleFullscreenMode --mandatory--> Disabled9"
+            },
+            {
+              "id": null,
+              "description": "ToggleMaximisationState --mandatory--> Ctrl_Alt_5"
+            },
+            {
+              "id": null,
+              "description": "ToggleShadedState --mandatory--> Ctrl_Alt_S"
+            },
+            {
+              "id": null,
+              "description": "Touchpad --mandatory--> Scrolling"
+            },
+            {
+              "id": null,
+              "description": "Touchpad --optional--> General2"
+            },
+            {
+              "id": null,
+              "description": "Touchpad --optional--> PointerSpeed2"
+            },
+            {
+              "id": null,
+              "description": "TurnOnScreenKeyboardOnOrOff --mandatory--> Disabled5"
+            },
+            {
+              "id": null,
+              "description": "TurnScreenOffWhenInactiveFor --alternative--> ['_1Hour', '_10Minutes', '_1Minute', '_3Minutes', '_2Minutes', 'Never', '_30Minutes']"
+            },
+            {
+              "id": null,
+              "description": "TurnScreenReaderOnOrOff --mandatory--> Alt_Super_plusS"
+            },
+            {
+              "id": null,
+              "description": "TurnZoomOnOrOff --mandatory--> Alt_Super_plus8"
+            },
+            {
+              "id": null,
+              "description": "Typing1 --optional--> BounceKeys"
+            },
+            {
+              "id": null,
+              "description": "Typing1 --optional--> KeyboardSetting"
+            },
+            {
+              "id": null,
+              "description": "Typing1 --optional--> SlowKeys"
+            },
+            {
+              "id": null,
+              "description": "Typing1 --optional--> StickyKeys"
+            },
+            {
+              "id": null,
+              "description": "Typing1 --optional--> TurnOnAccessibilityFeaturesFromTheKeyboard"
+            },
+            {
+              "id": null,
+              "description": "Typing1 --optional--> TypingAssistant"
+            },
+            {
+              "id": null,
+              "description": "Typing1 requires Typing"
+            },
+            {
+              "id": null,
+              "description": "Typing2 --mandatory--> Typing2_1"
+            },
+            {
+              "id": null,
+              "description": "Typing2 --optional--> LayoutSettings"
+            },
+            {
+              "id": null,
+              "description": "Typing2 requires Typing"
+            },
+            {
+              "id": null,
+              "description": "Typing2_1 --alternative--> ['CursorBlinking', 'RepeatKeys']"
+            },
+            {
+              "id": null,
+              "description": "Typing3 --alternative--> ['AlternativeCharactersKey', 'ComposeKey', 'SwitchToPreviousSource', 'SwitchToNextSource']"
+            },
+            {
+              "id": null,
+              "description": "Typing3 requires Typing"
+            },
+            {
+              "id": null,
+              "description": "UniversalAccess1 --optional--> Hearing"
+            },
+            {
+              "id": null,
+              "description": "UniversalAccess1 --optional--> PointingAndClicking"
+            },
+            {
+              "id": null,
+              "description": "UniversalAccess1 --optional--> Seeing"
+            },
+            {
+              "id": null,
+              "description": "UniversalAccess1 --optional--> Typing1"
+            },
+            {
+              "id": null,
+              "description": "UniversalAccess1 requires UniversalAccess"
+            },
+            {
+              "id": null,
+              "description": "UniversalAccess2 --alternative--> ['DecreaseTextSize', 'HighContrastOnOrOff', 'IncreaseTextSize', 'ZoomIn', 'ZoomOut', 'TurnOnScreenKeyboardOnOrOff', 'TurnZoomOnOrOff', 'TurnScreenReaderOnOrOff']"
+            },
+            {
+              "id": null,
+              "description": "UniversalAccess2 requires UniversalAccess"
+            },
+            {
+              "id": null,
+              "description": "UseAVisualIndicationWhenAnAlertSoundOccurs --alternative--> ['FlashTheWindowTitle', 'FlashTheEntireScreen']"
+            },
+            {
+              "id": null,
+              "description": "Windows --alternative--> ['MoveWindow', 'ActivateTheWindowMenu', 'CloseWindow', 'MaximiseWindow', 'ToggleFullscreenMode', 'ResizeWindow', 'RaiseWindowAboveOtherWindows', 'ToggleShadedState', 'ToggleMaximisationState', 'LowerWindowBelowOtherWindows', 'MinimizeWindow', 'RestoreWindow']"
+            },
+            {
+              "id": null,
+              "description": "ZoomIn --mandatory--> Alt_Super_plusEqual"
+            },
+            {
+              "id": null,
+              "description": "ZoomOut --mandatory--> Alt_Super_plusMinus"
+            }
+          ]
+        },
+        "clause": {
+          "metrics": {
+            "accuracy": 0.9383771140698093,
+            "precision": 1.0,
+            "recall": 0.007246376811594203,
+            "f1_score": 0.014388489208633093,
+            "specificity": 1.0,
+            "true_positives": 5,
+            "true_negatives": 10426,
+            "false_positives": 0,
+            "false_negatives": 685
+          },
+          "tp": [
+            {
+              "id": "c1102",
+              "description": "AcceptanceDelay1 requires AcceptanceDelay"
+            },
+            {
+              "id": "c364",
+              "description": "Acceleration1 requires Acceleration"
+            },
+            {
+              "id": "c1105",
+              "description": "AcceptanceDelay2 requires AcceptanceDelay"
+            },
+            {
+              "id": "c1108",
+              "description": "AcceptanceDelay3 requires AcceptanceDelay"
+            }
+          ],
+          "fp": [],
+          "fn": [
+            {
+              "id": null,
+              "description": "[-267, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-267, 217, 245]"
+            },
+            {
+              "id": null,
+              "description": "[-266, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-266, 214, 242]"
+            },
+            {
+              "id": null,
+              "description": "[-265, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-264, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-264, 226, 238]"
+            },
+            {
+              "id": null,
+              "description": "[-263, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-263, 206, 222]"
+            },
+            {
+              "id": null,
+              "description": "[-262, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-262, 207, 221]"
+            },
+            {
+              "id": null,
+              "description": "[-261, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-261, 103, 202]"
+            },
+            {
+              "id": null,
+              "description": "[-260, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-260, 123, 148, 149, 161, 162, 163, 166, 186, 188, 191, 234]"
+            },
+            {
+              "id": null,
+              "description": "[-259, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-259, 61, 152]"
+            },
+            {
+              "id": null,
+              "description": "[-258, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-258, 101, 107, 216, 244]"
+            },
+            {
+              "id": null,
+              "description": "[-257, 1]"
+            }
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "accuracy": 0.042028985507246375,
+            "precision": 1.0,
+            "recall": 0.042028985507246375,
+            "f1_score": 0.08066759388038942,
+            "specificity": 0.0,
+            "true_positives": 29,
+            "true_negatives": 0,
+            "false_positives": 0,
+            "false_negatives": 661
+          },
+          "tp": [],
+          "fp": [],
+          "fn": [
+            {
+              "id": null,
+              "description": "[-2, 3]"
+            },
+            {
+              "id": null,
+              "description": "[-3, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-3, 4]"
+            },
+            {
+              "id": null,
+              "description": "[-4, 3]"
+            },
+            {
+              "id": null,
+              "description": "[-4, 5, 6, 7, 8, 9, 10]"
+            },
+            {
+              "id": null,
+              "description": "[-6, -5]"
+            },
+            {
+              "id": null,
+              "description": "[-7, -5]"
+            },
+            {
+              "id": null,
+              "description": "[-8, -5]"
+            },
+            {
+              "id": null,
+              "description": "[-9, -5]"
+            },
+            {
+              "id": null,
+              "description": "[-10, -5]"
+            },
+            {
+              "id": null,
+              "description": "[-5, 4]"
+            },
+            {
+              "id": null,
+              "description": "[-7, -6]"
+            },
+            {
+              "id": null,
+              "description": "[-8, -6]"
+            },
+            {
+              "id": null,
+              "description": "[-9, -6]"
+            },
+            {
+              "id": null,
+              "description": "[-10, -6]"
+            },
+            {
+              "id": null,
+              "description": "[-6, 4]"
+            },
+            {
+              "id": null,
+              "description": "[-8, -7]"
+            },
+            {
+              "id": null,
+              "description": "[-9, -7]"
+            },
+            {
+              "id": null,
+              "description": "[-10, -7]"
+            },
+            {
+              "id": null,
+              "description": "[-7, 4]"
+            }
+          ],
+          "standard_precision": {
+            "n_kb_checked": 4,
+            "n_kb_entailed": 4,
+            "n_ct_checked": 690,
+            "n_ct_entailed": 29,
+            "precision": 1.0,
+            "recall": 0.042028985507246375,
+            "f1": 0.08066759388038942
+          },
+          "precision_formula": "std",
+          "scorer_commit": "494cd5900418667c989949aba69f93f2ca7343f7"
+        },
+        "exact_equiv": false
+      }
     },
     {
       "fold_index": 2,
@@ -596,7 +4489,1305 @@
         "quacq_findc_max_depth": 0,
         "quacq_learned_not_entailed": 0
       },
-      "evaluation": null
+      "evaluation": {
+        "description": {
+          "metrics": {
+            "accuracy": 0.011320754716981131,
+            "precision": 1.0,
+            "recall": 0.011320754716981131,
+            "f1_score": 0.022388059701492536,
+            "specificity": 0.0,
+            "true_positives": 3,
+            "true_negatives": 0,
+            "false_positives": 0,
+            "false_negatives": 262
+          },
+          "tp": [
+            {
+              "id": "c1108",
+              "description": "AcceptanceDelay3 requires AcceptanceDelay"
+            },
+            {
+              "id": "c364",
+              "description": "Acceleration1 requires Acceleration"
+            },
+            {
+              "id": "c1102",
+              "description": "AcceptanceDelay1 requires AcceptanceDelay"
+            }
+          ],
+          "fp": [],
+          "fn": [
+            {
+              "id": null,
+              "description": "(Constraint 10) OR[OR[NOT[Large][]][Large1]][Large2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 11) OR[OR[OR[OR[NOT[Low][]][Low1]][Low2]][Low3]][Low4]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 2) OR[OR[NOT[General][]][General1]][General2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 22) OR[OR[NOT[Delay][]][Delay1]][Delay2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 30) OR[OR[NOT[Acceleration][]][Acceleration1]][Acceleration2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 35) OR[OR[NOT[Displays][]][Displays1]][Displays2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 40) OR[OR[OR[OR[OR[OR[NOT[Long][]][Long1]][Long2]][Long3]][Long4]][Long5]][Long6]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 46) OR[OR[OR[OR[OR[OR[OR[OR[OR[OR[OR[NOT[Disabled][]][Disabled1]][Disabled2]][Disabled3]][Disabled4]][Disabled5]][Disabled6]][Disabled7]][Disabled8]][Disabled9]][Disabled10]][Disabled11]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 56) OR[OR[NOT[Sensitivity][]][Sensitivity1]][Sensitivity2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 57) OR[OR[OR[OR[NOT[Slow][]][Slow1]][Slow2]][Slow3]][Slow4]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 63) OR[OR[OR[OR[NOT[High][]][High1]][High2]][High3]][High4]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 66) OR[OR[NOT[Speed][]][Speed1]][Speed2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 67) OR[OR[NOT[Small][]][Small1]][Small2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 69) OR[OR[OR[NOT[AcceptanceDelay][]][AcceptanceDelay1]][AcceptanceDelay2]][AcceptanceDelay3]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 70) OR[OR[NOT[Normal][]][Normal1]][Normal2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 76) OR[OR[OR[NOT[Typing][]][Typing1]][Typing2]][Typing3]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 77) OR[OR[NOT[UniversalAccess][]][UniversalAccess1]][UniversalAccess2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 80) OR[OR[OR[OR[OR[OR[NOT[Short][]][Short1]][Short2]][Short3]][Short4]][Short5]][Short6]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 83) OR[OR[OR[OR[NOT[Fast][]][Fast1]][Fast2]][Fast3]][Fast4]"
+            },
+            {
+              "id": null,
+              "description": "Acceleration1 --alternative--> ['Slow3', 'Fast3']"
+            },
+            {
+              "id": null,
+              "description": "Acceleration2 --alternative--> ['Slow4', 'Fast4']"
+            },
+            {
+              "id": null,
+              "description": "Acceleration2 requires Acceleration"
+            },
+            {
+              "id": null,
+              "description": "AcceptanceDelay1 --alternative--> ['Short1', 'Long1']"
+            },
+            {
+              "id": null,
+              "description": "AcceptanceDelay2 --alternative--> ['Long2', 'Short2']"
+            },
+            {
+              "id": null,
+              "description": "AcceptanceDelay2 requires AcceptanceDelay"
+            },
+            {
+              "id": null,
+              "description": "AcceptanceDelay3 --alternative--> ['Short4', 'Long4']"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Acceleration"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> AcceptanceDelay"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Appearance"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> BrightnessAndLock"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Delay"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Disabled"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Displays"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Displays1"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Fast"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> General"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> High"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Large"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Long"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Low"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Normal"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> PointerSpeed"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Sensitivity"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Short"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Slow"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Small"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Speed"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Typing"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> UniversalAccess"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> UniversalAccess1"
+            },
+            {
+              "id": null,
+              "description": "ActivateTheWindowMenu --mandatory--> Alt_Space"
+            },
+            {
+              "id": null,
+              "description": "AllowDifferentLayoutsForIndividualWindows --alternative--> ['NewWindowsUseTheDefaultLayout', 'NewWindowsUseThePreviousWindowsLayout']"
+            },
+            {
+              "id": null,
+              "description": "AlternativeCharactersKey --mandatory--> Disabled4"
+            },
+            {
+              "id": null,
+              "description": "Appearance --mandatory--> Behavoir"
+            },
+            {
+              "id": null,
+              "description": "Appearance --mandatory--> Look"
+            },
+            {
+              "id": null,
+              "description": "Background --alternative--> ['DelicatePetals1920x1280', 'MorningDew1920x1280', 'Ubuntu1920x1280', 'PrecisePagolin1920x1280', 'TwillightFrost1920x1280', 'EarlyBlossom1920x1280']"
+            },
+            {
+              "id": null,
+              "description": "BeepWhenAKeysIs --or--> ['Accepted', 'Pressed', 'Rejected']"
+            },
+            {
+              "id": null,
+              "description": "Behavoir --mandatory--> RevealLocation"
+            },
+            {
+              "id": null,
+              "description": "Behavoir --mandatory--> RevealSensitivity"
+            },
+            {
+              "id": null,
+              "description": "Behavoir --optional--> AutoHideTheLauncher"
+            },
+            {
+              "id": null,
+              "description": "BounceKeys --mandatory--> AcceptanceDelay2"
+            },
+            {
+              "id": null,
+              "description": "BounceKeys --optional--> BeepWhenAKeyIsRejected"
+            },
+            {
+              "id": null,
+              "description": "Brightness --mandatory--> TurnScreenOffWhenInactiveFor"
+            },
+            {
+              "id": null,
+              "description": "Brightness --optional--> DimSceenToSavePower"
+            },
+            {
+              "id": null,
+              "description": "BrightnessAndLock --mandatory--> Brightness"
+            },
+            {
+              "id": null,
+              "description": "BrightnessAndLock --optional--> Lock"
+            },
+            {
+              "id": null,
+              "description": "BrightnessAndLock --optional--> RequireMyPasswordWhenWakingFromSuspend"
+            },
+            {
+              "id": null,
+              "description": "CloseWindow --mandatory--> Alt_F4"
+            },
+            {
+              "id": null,
+              "description": "ComposeKey --mandatory--> Disabled3"
+            },
+            {
+              "id": null,
+              "description": "Contrast --alternative--> ['Low2', 'High2', 'HighInverse', 'Normal2']"
+            },
+            {
+              "id": null,
+              "description": "CopyAScreenhotOfAnAreaToClipboard --mandatory--> Shift_Ctrl_Print"
+            },
+            {
+              "id": null,
+              "description": "CopyAScreenshotOfAwindowToClipboard --mandatory--> Ctrl_Alt_Print"
+            },
+            {
+              "id": null,
+              "description": "CopyAScreenshotToClipboard --mandatory--> Ctrl_Print"
+            },
+            {
+              "id": null,
+              "description": "CursorBlinking --optional--> CursorBlinksInTextFields"
+            },
+            {
+              "id": null,
+              "description": "CursorBlinking --optional--> Speed2"
+            },
+            {
+              "id": null,
+              "description": "DecreaseTextSize --mandatory--> Disabled7"
+            },
+            {
+              "id": null,
+              "description": "Delay1 --alternative--> ['Short3', 'Long3']"
+            },
+            {
+              "id": null,
+              "description": "Delay1 requires Delay"
+            },
+            {
+              "id": null,
+              "description": "Delay2 --alternative--> ['Long5', 'Short5']"
+            },
+            {
+              "id": null,
+              "description": "Delay2 requires Delay"
+            },
+            {
+              "id": null,
+              "description": "Disabled1 requires Disabled"
+            },
+            {
+              "id": null,
+              "description": "Disabled10 requires Disabled"
+            },
+            {
+              "id": null,
+              "description": "Disabled11 requires Disabled"
+            },
+            {
+              "id": null,
+              "description": "Disabled2 requires Disabled"
+            },
+            {
+              "id": null,
+              "description": "Disabled3 requires Disabled"
+            },
+            {
+              "id": null,
+              "description": "Disabled4 requires Disabled"
+            },
+            {
+              "id": null,
+              "description": "Disabled5 requires Disabled"
+            },
+            {
+              "id": null,
+              "description": "Disabled6 requires Disabled"
+            },
+            {
+              "id": null,
+              "description": "Disabled7 requires Disabled"
+            },
+            {
+              "id": null,
+              "description": "Disabled8 requires Disabled"
+            },
+            {
+              "id": null,
+              "description": "Disabled9 requires Disabled"
+            },
+            {
+              "id": null,
+              "description": "Displays1 --mandatory--> LauncherPlacement"
+            },
+            {
+              "id": null,
+              "description": "Displays1 --mandatory--> Resolution"
+            },
+            {
+              "id": null,
+              "description": "Displays1 --mandatory--> Rotation"
+            },
+            {
+              "id": null,
+              "description": "Displays1 --optional--> StickyEdges"
+            },
+            {
+              "id": null,
+              "description": "Displays1 requires Displays"
+            },
+            {
+              "id": null,
+              "description": "Displays2 --mandatory--> Contrast"
+            },
+            {
+              "id": null,
+              "description": "Displays2 --mandatory--> TextSize"
+            },
+            {
+              "id": null,
+              "description": "Displays2 requires Displays"
+            },
+            {
+              "id": null,
+              "description": "DoubleClickTimeOut --mandatory--> TimeOut"
+            },
+            {
+              "id": null,
+              "description": "DragAndDrop --mandatory--> Tbreshold"
+            },
+            {
+              "id": null,
+              "description": "Fast1 requires Fast"
+            },
+            {
+              "id": null,
+              "description": "Fast2 requires Fast"
+            },
+            {
+              "id": null,
+              "description": "Fast3 requires Fast"
+            },
+            {
+              "id": null,
+              "description": "Fast4 requires Fast"
+            },
+            {
+              "id": null,
+              "description": "General1 --mandatory--> General1_1"
+            },
+            {
+              "id": null,
+              "description": "General1 --optional--> ShowPositionOfPointerWhenTheControlKeyIsPressed"
+            },
+            {
+              "id": null,
+              "description": "General1 requires General"
+            },
+            {
+              "id": null,
+              "description": "General1_1 --alternative--> ['RightHanded', 'LeftHanded']"
+            },
+            {
+              "id": null,
+              "description": "General2 --optional--> DisableTouchpadWhileTyping"
+            },
+            {
+              "id": null,
+              "description": "General2 --optional--> EnableMouseClicksWithTouchpad"
+            },
+            {
+              "id": null,
+              "description": "General2 requires General"
+            },
+            {
+              "id": null,
+              "description": "Hearing --mandatory--> UseAVisualIndicationWhenAnAlertSoundOccurs"
+            },
+            {
+              "id": null,
+              "description": "Hearing --optional--> VisualAlerts"
+            },
+            {
+              "id": null,
+              "description": "High1 requires High"
+            },
+            {
+              "id": null,
+              "description": "High2 requires High"
+            },
+            {
+              "id": null,
+              "description": "High3 requires High"
+            },
+            {
+              "id": null,
+              "description": "High4 requires High"
+            },
+            {
+              "id": null,
+              "description": "HighContrastOnOrOff --mandatory--> Disabled8"
+            },
+            {
+              "id": null,
+              "description": "HoverClick --optional--> Delay2"
+            },
+            {
+              "id": null,
+              "description": "HoverClick --optional--> MotionThreshold"
+            },
+            {
+              "id": null,
+              "description": "IncreaseTextSize --mandatory--> Disabled6"
+            },
+            {
+              "id": null,
+              "description": "KeyToShowTheHUD --mandatory--> Alt_T"
+            },
+            {
+              "id": null,
+              "description": "KeyboardSetting --mandatory--> Typing2"
+            },
+            {
+              "id": null,
+              "description": "KeyboardSetting --optional--> Shortcuts"
+            },
+            {
+              "id": null,
+              "description": "Large1 requires Large"
+            },
+            {
+              "id": null,
+              "description": "Large2 requires Large"
+            },
+            {
+              "id": null,
+              "description": "LauncherIconSize --alternative--> ['_48', '_64', '_32']"
+            },
+            {
+              "id": null,
+              "description": "LauncherPlacement --alternative--> ['AllDisplays', 'Laptop']"
+            },
+            {
+              "id": null,
+              "description": "LauncherTerminal --mandatory--> Ctrl_Alt_T"
+            },
+            {
+              "id": null,
+              "description": "Launchers --alternative--> ['KeyToShowTheHUD', 'LauncherTerminal']"
+            },
+            {
+              "id": null,
+              "description": "LayoutSettings --alternative--> ['AllowDifferentLayoutsForIndividualWindows', 'UseTheSameLayoutForAllWindows']"
+            },
+            {
+              "id": null,
+              "description": "Lock --mandatory--> LockScreenAfter"
+            },
+            {
+              "id": null,
+              "description": "LockScreen --mandatory--> Ctrl_Alt_L"
+            },
+            {
+              "id": null,
+              "description": "LockScreenAfter --alternative--> ['_1Minute_', '_5Minutes_', '_2Minutes_', '_30Minutes_', 'ScreenTurnsOff', '_30Seconds', '_10Minutes_', '_1Hour_']"
+            },
+            {
+              "id": null,
+              "description": "LogOut --mandatory--> Ctr_Alt_Delete"
+            },
+            {
+              "id": null,
+              "description": "Long1 requires Long"
+            },
+            {
+              "id": null,
+              "description": "Long2 requires Long"
+            },
+            {
+              "id": null,
+              "description": "Long3 requires Long"
+            },
+            {
+              "id": null,
+              "description": "Long4 requires Long"
+            },
+            {
+              "id": null,
+              "description": "Long5 requires Long"
+            },
+            {
+              "id": null,
+              "description": "Long6 requires Long"
+            },
+            {
+              "id": null,
+              "description": "Look --mandatory--> Background"
+            },
+            {
+              "id": null,
+              "description": "Look --mandatory--> LauncherIconSize"
+            },
+            {
+              "id": null,
+              "description": "Look --mandatory--> Theme"
+            },
+            {
+              "id": null,
+              "description": "Low1 requires Low"
+            },
+            {
+              "id": null,
+              "description": "Low2 requires Low"
+            },
+            {
+              "id": null,
+              "description": "Low3 requires Low"
+            },
+            {
+              "id": null,
+              "description": "Low4 requires Low"
+            },
+            {
+              "id": null,
+              "description": "LowerWindowBelowOtherWindows --mandatory--> Disabled11"
+            },
+            {
+              "id": null,
+              "description": "MaximiseWindow --mandatory--> Ctrl_Super_Up"
+            },
+            {
+              "id": null,
+              "description": "MinimizeWindow --mandatory--> Ctrl_Alt_0"
+            },
+            {
+              "id": null,
+              "description": "MotionThreshold --alternative--> ['Large1', 'Small1']"
+            },
+            {
+              "id": null,
+              "description": "Mouse --mandatory--> Mouse_2"
+            },
+            {
+              "id": null,
+              "description": "Mouse --optional--> General1"
+            },
+            {
+              "id": null,
+              "description": "MouseSettings --mandatory--> Mouse"
+            },
+            {
+              "id": null,
+              "description": "MouseSettings --mandatory--> Touchpad"
+            },
+            {
+              "id": null,
+              "description": "Mouse_2 --alternative--> ['PointerSpeed1', 'DragAndDrop', 'DoubleClickTimeOut']"
+            },
+            {
+              "id": null,
+              "description": "MoveWindow --mandatory--> Alt_F7"
+            },
+            {
+              "id": null,
+              "description": "MoveWindowToWorkspace --mandatory--> Disabled2"
+            },
+            {
+              "id": null,
+              "description": "Navigation --mandatory--> MoveWindowToWorkspace"
+            },
+            {
+              "id": null,
+              "description": "Normal1 requires Normal"
+            },
+            {
+              "id": null,
+              "description": "Normal2 requires Normal"
+            },
+            {
+              "id": null,
+              "description": "PointerSpeed1 --mandatory--> Acceleration1"
+            },
+            {
+              "id": null,
+              "description": "PointerSpeed1 --mandatory--> Sensitivity1"
+            },
+            {
+              "id": null,
+              "description": "PointerSpeed2 --mandatory--> Acceleration2"
+            },
+            {
+              "id": null,
+              "description": "PointerSpeed2 --mandatory--> Sensitivity2"
+            },
+            {
+              "id": null,
+              "description": "PointingAndClicking --optional--> HoverClick"
+            },
+            {
+              "id": null,
+              "description": "PointingAndClicking --optional--> MouseKeys"
+            },
+            {
+              "id": null,
+              "description": "PointingAndClicking --optional--> MouseSettings"
+            },
+            {
+              "id": null,
+              "description": "PointingAndClicking --optional--> SimulatedSecondaryCLick"
+            },
+            {
+              "id": null,
+              "description": "RaiseWindowAboveOtherWindows --mandatory--> Disabled10"
+            },
+            {
+              "id": null,
+              "description": "RepeatKeys --mandatory--> Delay1"
+            },
+            {
+              "id": null,
+              "description": "RepeatKeys --mandatory--> Speed1"
+            },
+            {
+              "id": null,
+              "description": "RepeatKeys --optional--> KeyPressesRepeatWhenKeyIsHeldDown"
+            },
+            {
+              "id": null,
+              "description": "ResizeWindow --mandatory--> Alt_F8"
+            },
+            {
+              "id": null,
+              "description": "Resolution --alternative--> ['Counterclockwise', '_180Degres', 'Clockwise', 'Normal1']"
+            },
+            {
+              "id": null,
+              "description": "RestoreWindow --mandatory--> Ctrl_Super_Down"
+            },
+            {
+              "id": null,
+              "description": "RevealLocation --alternative--> ['Left', 'TopLeftCorner']"
+            },
+            {
+              "id": null,
+              "description": "RevealSensitivity --alternative--> ['Low1', 'High1']"
+            },
+            {
+              "id": null,
+              "description": "Screenshots --alternative--> ['TakeAScreenshotOfAWindow', 'CopyAScreenshotToClipboard', 'TakeAScreenshot', 'TakeAScreenshotOfAnArea', 'CopyAScreenhotOfAnAreaToClipboard', 'CopyAScreenshotOfAwindowToClipboard']"
+            },
+            {
+              "id": null,
+              "description": "Scrolling --mandatory--> Scrolling_1"
+            },
+            {
+              "id": null,
+              "description": "Scrolling --optional--> EnableHorizontalScrolling"
+            },
+            {
+              "id": null,
+              "description": "Scrolling_1 --alternative--> ['Disabled1', 'TwoFingerScrolling', 'AdgeScrolling']"
+            },
+            {
+              "id": null,
+              "description": "Seeing --mandatory--> Displays2"
+            },
+            {
+              "id": null,
+              "description": "Seeing --optional--> BeepWhenCapsAndNumLockAreUsed"
+            },
+            {
+              "id": null,
+              "description": "Seeing --optional--> ScreenReader"
+            },
+            {
+              "id": null,
+              "description": "Sensitivity1 --alternative--> ['Low3', 'High3']"
+            },
+            {
+              "id": null,
+              "description": "Sensitivity1 requires Sensitivity"
+            },
+            {
+              "id": null,
+              "description": "Sensitivity2 --alternative--> ['High4', 'Low4']"
+            },
+            {
+              "id": null,
+              "description": "Sensitivity2 requires Sensitivity"
+            },
+            {
+              "id": null,
+              "description": "Short1 requires Short"
+            },
+            {
+              "id": null,
+              "description": "Short2 requires Short"
+            },
+            {
+              "id": null,
+              "description": "Short3 requires Short"
+            },
+            {
+              "id": null,
+              "description": "Short4 requires Short"
+            },
+            {
+              "id": null,
+              "description": "Short5 requires Short"
+            },
+            {
+              "id": null,
+              "description": "Short6 requires Short"
+            },
+            {
+              "id": null,
+              "description": "Shortcuts --optional--> CustomShortcuts"
+            },
+            {
+              "id": null,
+              "description": "Shortcuts --optional--> Launchers"
+            },
+            {
+              "id": null,
+              "description": "Shortcuts --optional--> Navigation"
+            },
+            {
+              "id": null,
+              "description": "Shortcuts --optional--> Screenshots"
+            },
+            {
+              "id": null,
+              "description": "Shortcuts --optional--> SoundAndMedia"
+            },
+            {
+              "id": null,
+              "description": "Shortcuts --optional--> System"
+            },
+            {
+              "id": null,
+              "description": "Shortcuts --optional--> Typing3"
+            },
+            {
+              "id": null,
+              "description": "Shortcuts --optional--> UniversalAccess2"
+            },
+            {
+              "id": null,
+              "description": "Shortcuts --optional--> Windows"
+            },
+            {
+              "id": null,
+              "description": "SimulatedSecondaryCLick --optional--> AcceptanceDelay3"
+            },
+            {
+              "id": null,
+              "description": "Slow1 requires Slow"
+            },
+            {
+              "id": null,
+              "description": "Slow2 requires Slow"
+            },
+            {
+              "id": null,
+              "description": "Slow3 requires Slow"
+            },
+            {
+              "id": null,
+              "description": "Slow4 requires Slow"
+            },
+            {
+              "id": null,
+              "description": "SlowKeys --mandatory--> AcceptanceDelay1"
+            },
+            {
+              "id": null,
+              "description": "SlowKeys --optional--> BeepWhenAKeysIs"
+            },
+            {
+              "id": null,
+              "description": "Small1 requires Small"
+            },
+            {
+              "id": null,
+              "description": "Small2 requires Small"
+            },
+            {
+              "id": null,
+              "description": "Speed1 --alternative--> ['Fast1', 'Slow1']"
+            },
+            {
+              "id": null,
+              "description": "Speed1 requires Speed"
+            },
+            {
+              "id": null,
+              "description": "Speed2 --alternative--> ['Fast2', 'Slow2']"
+            },
+            {
+              "id": null,
+              "description": "Speed2 requires Speed"
+            },
+            {
+              "id": null,
+              "description": "SwitchToNextSource --mandatory--> Super_Space"
+            },
+            {
+              "id": null,
+              "description": "SwitchToPreviousSource --mandatory--> Shift_Super_Space"
+            },
+            {
+              "id": null,
+              "description": "System --alternative--> ['LogOut', 'LockScreen']"
+            },
+            {
+              "id": null,
+              "description": "TakeAScreenshot --mandatory--> Print"
+            },
+            {
+              "id": null,
+              "description": "TakeAScreenshotOfAWindow --mandatory--> Alt_Print"
+            },
+            {
+              "id": null,
+              "description": "TakeAScreenshotOfAnArea --mandatory--> Shift_Print"
+            },
+            {
+              "id": null,
+              "description": "Tbreshold --alternative--> ['Small2', 'Large2']"
+            },
+            {
+              "id": null,
+              "description": "Theme --alternative--> ['HighContrastInverse', 'AmbianceDefault', 'Radiance', 'HighContrast']"
+            },
+            {
+              "id": null,
+              "description": "TimeOut --alternative--> ['Long6', 'Short6']"
+            },
+            {
+              "id": null,
+              "description": "ToggleFullscreenMode --mandatory--> Disabled9"
+            },
+            {
+              "id": null,
+              "description": "ToggleMaximisationState --mandatory--> Ctrl_Alt_5"
+            },
+            {
+              "id": null,
+              "description": "ToggleShadedState --mandatory--> Ctrl_Alt_S"
+            },
+            {
+              "id": null,
+              "description": "Touchpad --mandatory--> Scrolling"
+            },
+            {
+              "id": null,
+              "description": "Touchpad --optional--> General2"
+            },
+            {
+              "id": null,
+              "description": "Touchpad --optional--> PointerSpeed2"
+            },
+            {
+              "id": null,
+              "description": "TurnOnScreenKeyboardOnOrOff --mandatory--> Disabled5"
+            },
+            {
+              "id": null,
+              "description": "TurnScreenOffWhenInactiveFor --alternative--> ['_1Hour', '_10Minutes', '_1Minute', '_3Minutes', '_2Minutes', 'Never', '_30Minutes']"
+            },
+            {
+              "id": null,
+              "description": "TurnScreenReaderOnOrOff --mandatory--> Alt_Super_plusS"
+            },
+            {
+              "id": null,
+              "description": "TurnZoomOnOrOff --mandatory--> Alt_Super_plus8"
+            },
+            {
+              "id": null,
+              "description": "Typing1 --optional--> BounceKeys"
+            },
+            {
+              "id": null,
+              "description": "Typing1 --optional--> KeyboardSetting"
+            },
+            {
+              "id": null,
+              "description": "Typing1 --optional--> SlowKeys"
+            },
+            {
+              "id": null,
+              "description": "Typing1 --optional--> StickyKeys"
+            },
+            {
+              "id": null,
+              "description": "Typing1 --optional--> TurnOnAccessibilityFeaturesFromTheKeyboard"
+            },
+            {
+              "id": null,
+              "description": "Typing1 --optional--> TypingAssistant"
+            },
+            {
+              "id": null,
+              "description": "Typing1 requires Typing"
+            },
+            {
+              "id": null,
+              "description": "Typing2 --mandatory--> Typing2_1"
+            },
+            {
+              "id": null,
+              "description": "Typing2 --optional--> LayoutSettings"
+            },
+            {
+              "id": null,
+              "description": "Typing2 requires Typing"
+            },
+            {
+              "id": null,
+              "description": "Typing2_1 --alternative--> ['CursorBlinking', 'RepeatKeys']"
+            },
+            {
+              "id": null,
+              "description": "Typing3 --alternative--> ['AlternativeCharactersKey', 'ComposeKey', 'SwitchToPreviousSource', 'SwitchToNextSource']"
+            },
+            {
+              "id": null,
+              "description": "Typing3 requires Typing"
+            },
+            {
+              "id": null,
+              "description": "UniversalAccess1 --optional--> Hearing"
+            },
+            {
+              "id": null,
+              "description": "UniversalAccess1 --optional--> PointingAndClicking"
+            },
+            {
+              "id": null,
+              "description": "UniversalAccess1 --optional--> Seeing"
+            },
+            {
+              "id": null,
+              "description": "UniversalAccess1 --optional--> Typing1"
+            },
+            {
+              "id": null,
+              "description": "UniversalAccess1 requires UniversalAccess"
+            },
+            {
+              "id": null,
+              "description": "UniversalAccess2 --alternative--> ['DecreaseTextSize', 'HighContrastOnOrOff', 'IncreaseTextSize', 'ZoomIn', 'ZoomOut', 'TurnOnScreenKeyboardOnOrOff', 'TurnZoomOnOrOff', 'TurnScreenReaderOnOrOff']"
+            },
+            {
+              "id": null,
+              "description": "UniversalAccess2 requires UniversalAccess"
+            },
+            {
+              "id": null,
+              "description": "UseAVisualIndicationWhenAnAlertSoundOccurs --alternative--> ['FlashTheWindowTitle', 'FlashTheEntireScreen']"
+            },
+            {
+              "id": null,
+              "description": "Windows --alternative--> ['MoveWindow', 'ActivateTheWindowMenu', 'CloseWindow', 'MaximiseWindow', 'ToggleFullscreenMode', 'ResizeWindow', 'RaiseWindowAboveOtherWindows', 'ToggleShadedState', 'ToggleMaximisationState', 'LowerWindowBelowOtherWindows', 'MinimizeWindow', 'RestoreWindow']"
+            },
+            {
+              "id": null,
+              "description": "ZoomIn --mandatory--> Alt_Super_plusEqual"
+            },
+            {
+              "id": null,
+              "description": "ZoomOut --mandatory--> Alt_Super_plusMinus"
+            }
+          ]
+        },
+        "clause": {
+          "metrics": {
+            "accuracy": 0.9382871536523929,
+            "precision": 1.0,
+            "recall": 0.005797101449275362,
+            "f1_score": 0.011527377521613834,
+            "specificity": 1.0,
+            "true_positives": 4,
+            "true_negatives": 10426,
+            "false_positives": 0,
+            "false_negatives": 686
+          },
+          "tp": [
+            {
+              "id": "c1108",
+              "description": "AcceptanceDelay3 requires AcceptanceDelay"
+            },
+            {
+              "id": "c364",
+              "description": "Acceleration1 requires Acceleration"
+            },
+            {
+              "id": "c1102",
+              "description": "AcceptanceDelay1 requires AcceptanceDelay"
+            }
+          ],
+          "fp": [],
+          "fn": [
+            {
+              "id": null,
+              "description": "[-267, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-267, 217, 245]"
+            },
+            {
+              "id": null,
+              "description": "[-266, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-266, 214, 242]"
+            },
+            {
+              "id": null,
+              "description": "[-265, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-264, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-264, 226, 238]"
+            },
+            {
+              "id": null,
+              "description": "[-263, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-263, 206, 222]"
+            },
+            {
+              "id": null,
+              "description": "[-262, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-262, 207, 221]"
+            },
+            {
+              "id": null,
+              "description": "[-261, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-261, 103, 202]"
+            },
+            {
+              "id": null,
+              "description": "[-260, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-260, 123, 148, 149, 161, 162, 163, 166, 186, 188, 191, 234]"
+            },
+            {
+              "id": null,
+              "description": "[-259, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-259, 61, 152]"
+            },
+            {
+              "id": null,
+              "description": "[-258, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-258, 101, 107, 216, 244]"
+            },
+            {
+              "id": null,
+              "description": "[-257, 1]"
+            }
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "accuracy": 0.04057971014492753,
+            "precision": 1.0,
+            "recall": 0.04057971014492753,
+            "f1_score": 0.07799442896935933,
+            "specificity": 0.0,
+            "true_positives": 28,
+            "true_negatives": 0,
+            "false_positives": 0,
+            "false_negatives": 662
+          },
+          "tp": [],
+          "fp": [],
+          "fn": [
+            {
+              "id": null,
+              "description": "[-2, 3]"
+            },
+            {
+              "id": null,
+              "description": "[-3, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-3, 4]"
+            },
+            {
+              "id": null,
+              "description": "[-4, 3]"
+            },
+            {
+              "id": null,
+              "description": "[-4, 5, 6, 7, 8, 9, 10]"
+            },
+            {
+              "id": null,
+              "description": "[-6, -5]"
+            },
+            {
+              "id": null,
+              "description": "[-7, -5]"
+            },
+            {
+              "id": null,
+              "description": "[-8, -5]"
+            },
+            {
+              "id": null,
+              "description": "[-9, -5]"
+            },
+            {
+              "id": null,
+              "description": "[-10, -5]"
+            },
+            {
+              "id": null,
+              "description": "[-5, 4]"
+            },
+            {
+              "id": null,
+              "description": "[-7, -6]"
+            },
+            {
+              "id": null,
+              "description": "[-8, -6]"
+            },
+            {
+              "id": null,
+              "description": "[-9, -6]"
+            },
+            {
+              "id": null,
+              "description": "[-10, -6]"
+            },
+            {
+              "id": null,
+              "description": "[-6, 4]"
+            },
+            {
+              "id": null,
+              "description": "[-8, -7]"
+            },
+            {
+              "id": null,
+              "description": "[-9, -7]"
+            },
+            {
+              "id": null,
+              "description": "[-10, -7]"
+            },
+            {
+              "id": null,
+              "description": "[-7, 4]"
+            }
+          ],
+          "standard_precision": {
+            "n_kb_checked": 3,
+            "n_kb_entailed": 3,
+            "n_ct_checked": 690,
+            "n_ct_entailed": 28,
+            "precision": 1.0,
+            "recall": 0.04057971014492753,
+            "f1": 0.07799442896935933
+          },
+          "precision_formula": "std",
+          "scorer_commit": "494cd5900418667c989949aba69f93f2ca7343f7"
+        },
+        "exact_equiv": false
+      }
     }
   ],
   "performance": {
@@ -744,5 +5935,56 @@
       "max": 4
     }
   },
-  "summary": null
+  "summary": {
+    "description": {
+      "precision": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "recall": {
+        "mean": 0.012579,
+        "std": 0.001779
+      },
+      "f1_score": {
+        "mean": 0.024839,
+        "std": 0.003466
+      },
+      "n_precision_defined": 3
+    },
+    "clause": {
+      "precision": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "recall": {
+        "mean": 0.00628,
+        "std": 0.000683
+      },
+      "f1_score": {
+        "mean": 0.012481,
+        "std": 0.001349
+      },
+      "n_precision_defined": 3
+    },
+    "semantic": {
+      "precision": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "recall": {
+        "mean": 0.041063,
+        "std": 0.000683
+      },
+      "f1_score": {
+        "mean": 0.078885,
+        "std": 0.00126
+      },
+      "n_precision_defined": 3
+    },
+    "exact_equiv": {
+      "attained": 0,
+      "scored": 3
+    },
+    "n_unusable": 0
+  }
 }
