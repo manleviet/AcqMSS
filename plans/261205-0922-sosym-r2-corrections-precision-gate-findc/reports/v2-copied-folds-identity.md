@@ -72,6 +72,16 @@ which gives a weaker clause than v2y's scope-restricted one. v2 then collapses 5
 6, and in the same 6 h it learns 29 constraints against 115. All 58 fallback clauses of v2 are
 entailed by the target: the sweep's per-fold solver check flagged no unsound item.
 
+Folds 1 and 2 of the same cell (home window, 22-23 Dec) show the same pattern:
+
+| Fold | First collapse (both) | Collapses v2 / v2y | \|KB\| v2 / v2y | Queries v2 / v2y |
+|---|---|---|---|---|
+| 0 | 674 | 58 / 6 | 29 / 115 | 3291 / 3498 |
+| 1 | 618 | 57 / 6 | 21 / 113 | 3137 / 3443 |
+| 2 | 1011 | 41 / 6 | 41 / 119 | 3287 / 3603 |
+
+All six folds are 6 h timeouts with accuracy 1.0, and every theory is sound (`soundness.csv`).
+
 ## Where the provenance lives
 
 - In the v2 partials (gitignored): `fold.quacq_variant = 'v2'`, `provenance`, `copied_from` and
