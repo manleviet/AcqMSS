@@ -237,6 +237,8 @@ KB5,rs_1n,1,example_first,v2,home,delivered,3137,timeout,timeout,57,0,1,0,21,57,
 KB5,rs_1n,1,example_first,v2,home,first_collapse,618,,,,,,,18,0,True,28,1.0000,1.0000,0.4789,0.6476,,
 KB5,rs_1n,2,example_first,v2,home,delivered,3287,timeout,timeout,41,0,2,0,41,41,True,28,1.0000,,,,,21729.7
 KB5,rs_1n,2,example_first,v2,home,first_collapse,1011,,,,,,,34,0,True,28,1.0000,1.0000,0.5091,0.6747,,
+KB5,rs_m,0,example_first,v2,office,delivered,2614,timeout,timeout,52,0,1,0,16,52,True,1,1.0000,,,,,21811.9
+KB5,rs_m,0,example_first,v2,office,first_collapse,225,,,,,,,7,0,True,1,1.0000,1.0000,0.4577,0.6280,,
 KB5,2cov,0,example_first,v2,,delivered,1938,timeout,timeout,0,0,1,1,70,0,True,7,1.0000,,,,,22188.0
 KB5,2cov,1,example_first,v2,,delivered,1998,timeout,timeout,0,0,1,0,70,0,True,7,1.0000,,,,,21829.1
 KB7,rs_1n,0,example_only,v2y,home,delivered,116,pool_exhausted,,0,0,0,0,3,0,True,5,1.0000,1.0000,0.0769,0.1429,False,1139.4
