@@ -149,12 +149,26 @@ Two reviewers (Assumption Destroyer, Failure Mode Analyst) gave 14 findings, 12 
   - The Phase 1 report names the ConMin files the fix would affect on re-scoring. <!-- Gate edit 3 -->
 
 ## Decisions of 2026-12-09 (Viet-Man)
-- **Scoring of QuAcq's fallback clauses**, applied at the one-pass re-score and not before:
-  - `sem_P`, `sem_R`, `sem_F1` and `exact_equiv` all score the **delivered theory, with its fallback clauses**.
+- **Scoring of QuAcq's fallback clauses. REPLACED on 2026-12-27, see below; never applied to P, R and F1.** It read:
+  - `sem_P`, `sem_R`, `sem_F1` and `exact_equiv` all score the **delivered theory, with its fallback clauses**, from the one-pass re-score on.
   - The first-collapse snapshot row stays the **bias-only** theory.
   - The unit table keeps `n_fallback_clauses` per fold.
   - Basis: [KB4 example-first, both scorings](./reports/kb4-fallback-scoring.md). There, v2 scores the same either way. For v2y the choice moves equivalence (18 of 18 with the clauses, 0 of 18 without) and recall (1.000 against 0.998).
 - **Phase 6** is approved as written (`fb63a5f`). Its three decisions are recorded in the phase file.
+
+## Decisions of 2026-12-27 (Viet-Man)
+**Scoring. This replaces the scoring decision of 2026-12-09.**
+- **Reason:** with the fallback clauses scored, QuAcq would get credit for clauses outside the bias, while ConGen's retained negative-example constraints (NE) stay out of its semantic scores.
+1. **Main tables:** semantic P, R and F1 score the **bias constraints only**, for QuAcq (v2, v2y and the first-collapse snapshot) and ConGen alike. `kb_comparator.py` already does this and the article states it for ConGen's NE, so the main scoring does not change.
+2. **Accuracy and `exact_equiv`** score the **delivered theory** for both, as now: QuAcq with its fallback clauses, ConGen with its retained NE.
+3. **Secondary scoring, run once, for checking only:** semantic P, R and F1 with QuAcq's fallback clauses **and** ConGen's retained NE included, on all seven KBs and on the same usable folds as the main scoring.
+   - It is a separate option with separate columns or files, and never overwrites a main value.
+   - Tests: with no extra clause it returns the main scores; one entailed and one non-entailed extra clause change P as expected.
+4. **Significance:** claims 1a and 1b are tested on both scorings and reported side by side. If a direction or a verdict differs, stop and report before the final tables are built.
+5. **Check:** v2y has fallback clauses only on KB4 (1 per example_first fold), KB5 (0 to 7 per example_first fold) and KB6 (5 to 19 per example_first fold, 0 to 2 per example_only fold). On KB1, KB2, KB3 and KB7 the secondary QuAcq scores must equal the main ones.
+- **Timing:** nothing under `conacq/` or `apps/` is edited before the last KB6 v2 fold is done, because the sweep starts a new process per fold and would pick the change up.
+
+**KB6 v2 scope:** all 18 example_first folds are kept.
 
 ## Open questions
 None open at the plan gate.

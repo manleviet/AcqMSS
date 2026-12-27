@@ -73,7 +73,11 @@ Re-run both iterative modes (example_only and example_first) with faithful FindC
   - `fallback_clauses`.
 - A run with no collapse stores `null`.
 - The snapshot is also scored, as its own row in the score file, so the paper can report the theory as it stood before the first fallback.
-- **Scoring at the one-pass re-score (Viet-Man, 2026-12-09):** `sem_P`, `sem_R`, `sem_F1` and `exact_equiv` score the delivered theory with its fallback clauses. The snapshot row stays bias-only. The unit table keeps `n_fallback_clauses` per fold. Not applied before that re-score.
+- **Scoring (Viet-Man, 2026-12-27; replaces the decision of 2026-12-09, which was never applied):**
+  - `sem_P`, `sem_R` and `sem_F1` score the bias constraints only, for the delivered row and the snapshot row, as they do now.
+  - Accuracy and `exact_equiv` score the delivered theory with its fallback clauses, as now.
+  - The unit table keeps `n_fallback_clauses` per fold.
+  - A secondary semantic scoring, with the fallback clauses included (and ConGen's retained negative-example constraints on its side), runs once after the last fold, for checking only, in separate columns or files. The full decision is in [plan.md](./plan.md), "Decisions of 2026-12-27".
 
 ## Soundness check
 - **Script:** new `apps/sosym_r2/quacq_soundness.py`. Its logic is that of `feat/conmin-r1:apps/conmin_r1/quacq_soundness_check.py` (`check()`): every learned clause must be entailed by Cτ ∪ root.
