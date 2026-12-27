@@ -177,9 +177,9 @@ Two reviewers (Assumption Destroyer, Failure Mode Analyst) gave 14 findings, 12 
 
 Steps, in order:
 1. Check soundness and the unit table; commit the last cell and the KB6 v2 scores.
-2. **One-pass re-score of the main values.** The stored scores carry about a dozen scorer commits (`466ce58` to `a592dec`). Everything the final tables read is scored again at one commit: ConGen on seven KBs, the iterative v2y and v2, and the side experiments that store scores. The rule has not changed, so every value must stay identical and only the stamp may differ. **If a value changes, stop and report before anything else.**
-   - The fold files are re-scored by `run_compare`; `units.csv` is rebuilt from them.
-   - The side experiments store scores but not every theory, so they are run again into a scratch folder and compared. On 2026-12-09 the rule learners took 1.6 min, the CABSC condition 4 min and order sensitivity 88 min.
+2. **One-pass re-score of the main values, before any code of the secondary scoring is committed.** The stored scores carry about a dozen scorer commits (`466ce58` to `a592dec`). ConGen on seven KBs and the iterative v2y and v2 are scored again at one commit with `run_compare`, and `units.csv` is rebuilt from them. The rule has not changed, so every value must stay identical and only the stamp may differ. **If a value changes, stop and report before anything else.**
+   - The side experiments (rule learners, CABSC condition, Reduce order) are **not** run again: their stored scores already come from today's scorer.
+   - At the re-score commit, confirm that `git diff 189a2d4..HEAD -- conacq apps/run_compare.py` is still empty and that `../explanation` is at its commit of 2026-12-09 (`8750e17`, clean tree). Record both in `data/results_sosym_r2/ARTIFACT-NOTES.md` as the provenance of the side experiments. If the diff is not empty, report before running anything long.
 3. Write the secondary scoring, tests first. **Commit code and tests before the run**, so that the output carries a clean commit.
 4. Run the secondary scoring once, into its own CSV file.
    - Identical clauses count once, compared as sets of literals.
