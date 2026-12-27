@@ -170,6 +170,26 @@ Two reviewers (Assumption Destroyer, Failure Mode Analyst) gave 14 findings, 12 
 
 **KB6 v2 scope:** all 18 example_first folds are kept.
 
+**Untimed work after the last fold (agreed 2026-12-27, evening).** It starts without a further message once all of these hold; if a fold is missing, it does not start:
+- `sweep.log` shows that the sweep has ended;
+- all 18 KB6 v2 example_first folds and the 15 KB6 v2 example_only folds exist;
+- no timed window is still needed.
+
+Steps, in order:
+1. Check soundness and the unit table; commit the last cell and the KB6 v2 scores.
+2. **One-pass re-score of the main values.** The stored scores carry about a dozen scorer commits (`466ce58` to `a592dec`). Everything the final tables read is scored again at one commit: ConGen on seven KBs, the iterative v2y and v2, and the side experiments that store scores. The rule has not changed, so every value must stay identical and only the stamp may differ. **If a value changes, stop and report before anything else.**
+   - The fold files are re-scored by `run_compare`; `units.csv` is rebuilt from them.
+   - The side experiments store scores but not every theory, so they are run again into a scratch folder and compared. On 2026-12-09 the rule learners took 1.6 min, the CABSC condition 4 min and order sensitivity 88 min.
+3. Write the secondary scoring, tests first. **Commit code and tests before the run**, so that the output carries a clean commit.
+4. Run the secondary scoring once, into its own CSV file.
+   - Identical clauses count once, compared as sets of literals.
+   - An extra clause that is already in the background (such as the root unit clause) is left out: it is given, not learned.
+   - The number of dropped clauses is reported per KB and algorithm. Stored today: 29 of ConGen's 69 retained NE clauses are the unit clause of feature 1 (KB1 4, KB4 14, KB5 11); no fold holds a duplicate among its extra clauses.
+5. Significance of 1a and 1b on both scorings, with the median and mean difference, n, and the raw and corrected p. For the Holm correction of the secondary scoring only 1a and 1b are replaced; the other claims keep their main values. If reject/retain changes after Holm or a median changes sign, stop and report.
+6. Final tables and the number checks, then the report.
+
+On 2026-12-29 the laptop leaves the office at about 16:25: finish the step or stop cleanly, and continue in the evening.
+
 ## Open questions
 None open at the plan gate.
 
