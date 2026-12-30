@@ -157,6 +157,8 @@ Two reviewers (Assumption Destroyer, Failure Mode Analyst) gave 14 findings, 12 
 - **Phase 6** is approved as written (`fb63a5f`). Its three decisions are recorded in the phase file.
 
 ## Decisions of 2026-12-27 (Viet-Man)
+**Done 2026-12-30:** steps 0 to 6, see `reports/final-scoring-and-tables-report.md`. Left: the separate `uv.lock` and install-instruction commit.
+
 **Scoring. This replaces the scoring decision of 2026-12-09.**
 - **Reason:** with the fallback clauses scored, QuAcq would get credit for clauses outside the bias, while ConGen's retained negative-example constraints (NE) stay out of its semantic scores.
 1. **Main tables:** semantic P, R and F1 score the **bias constraints only**, for QuAcq (v2, v2y and the first-collapse snapshot) and ConGen alike. `kb_comparator.py` already does this and the article states it for ConGen's NE, so the main scoring does not change.
