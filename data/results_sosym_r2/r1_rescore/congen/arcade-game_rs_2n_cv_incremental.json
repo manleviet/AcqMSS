@@ -1093,87 +1093,11 @@
         "fn": [
           {
             "id": null,
+            "description": "(Constraint 1) OR[PlayBrickles][NOT[Brickles][]]"
+          },
+          {
+            "id": null,
             "description": "(Constraint 3) OR[PlayPong][NOT[Pong][]]"
-          },
-          {
-            "id": null,
-            "description": "PlayGame_1 --or--> ['PlayBrickles', 'PlayPong', 'PlayBowling']"
-          },
-          {
-            "id": null,
-            "description": "Pucksupply requires Brickles"
-          },
-          {
-            "id": null,
-            "description": "Ceilingbrickles requires Brickles"
-          },
-          {
-            "id": null,
-            "description": "Menu --or--> ['Pong', 'Brickles', 'Bowling']"
-          },
-          {
-            "id": null,
-            "description": "ArcadeGame --mandatory--> UseCases"
-          },
-          {
-            "id": null,
-            "description": "Leftbrickles requires Brickles"
-          },
-          {
-            "id": null,
-            "description": "BrickPile requires Brickles"
-          },
-          {
-            "id": null,
-            "description": "RackofPins requires Bowling"
-          },
-          {
-            "id": null,
-            "description": "PongBoard requires Pong"
-          },
-          {
-            "id": null,
-            "description": "UseCases --optional--> SaveScore"
-          },
-          {
-            "id": null,
-            "description": "BowlingGameMenu requires Bowling"
-          },
-          {
-            "id": null,
-            "description": "Gutter requires Bowling"
-          },
-          {
-            "id": null,
-            "description": "BricklesBoard requires Brickles"
-          },
-          {
-            "id": null,
-            "description": "BowlingBall requires Bowling"
-          },
-          {
-            "id": null,
-            "description": "ScoreBoard requires Pong"
-          },
-          {
-            "id": null,
-            "description": "Ceilingpong requires Pong"
-          },
-          {
-            "id": null,
-            "description": "GameSprite --optional--> SpritePair"
-          },
-          {
-            "id": null,
-            "description": "Edge requires Bowling"
-          },
-          {
-            "id": null,
-            "description": "Floorpong requires Pong"
-          },
-          {
-            "id": null,
-            "description": "Rightpont requires Pong"
           },
           {
             "id": null,
@@ -1181,23 +1105,11 @@
           },
           {
             "id": null,
-            "description": "EndofAlley requires Bowling"
+            "description": "ArcadeGame --mandatory--> ClassDiagram"
           },
           {
             "id": null,
-            "description": "Leftpong requires Pong"
-          },
-          {
-            "id": null,
-            "description": "ClassDiagram --optional--> Pucksupply"
-          },
-          {
-            "id": null,
-            "description": "ClassDiagram --mandatory--> Menu"
-          },
-          {
-            "id": null,
-            "description": "PongGameMenu requires Pong"
+            "description": "ArcadeGame --mandatory--> UseCases"
           },
           {
             "id": null,
@@ -1205,19 +1117,7 @@
           },
           {
             "id": null,
-            "description": "DividingLine requires Pong"
-          },
-          {
-            "id": null,
-            "description": "ArcadeGame --mandatory--> ClassDiagram"
-          },
-          {
-            "id": null,
-            "description": "UseCases --optional--> CheckPreviousBestScore"
-          },
-          {
-            "id": null,
-            "description": "(Constraint 1) OR[PlayBrickles][NOT[Brickles][]]"
+            "description": "BowlingBall requires Bowling"
           },
           {
             "id": null,
@@ -1225,11 +1125,11 @@
           },
           {
             "id": null,
-            "description": "BowlingPin requires Bowling"
+            "description": "BowlingGameMenu requires Bowling"
           },
           {
             "id": null,
-            "description": "Paddle --or--> ['TopPaddle', 'BottomPaddle']"
+            "description": "BowlingPin requires Bowling"
           },
           {
             "id": null,
@@ -1237,7 +1137,91 @@
           },
           {
             "id": null,
+            "description": "BrickPile requires Brickles"
+          },
+          {
+            "id": null,
+            "description": "BricklesBoard requires Brickles"
+          },
+          {
+            "id": null,
             "description": "BricklesGameMenu requires Brickles"
+          },
+          {
+            "id": null,
+            "description": "Ceilingbrickles requires Brickles"
+          },
+          {
+            "id": null,
+            "description": "Ceilingpong requires Pong"
+          },
+          {
+            "id": null,
+            "description": "ClassDiagram --mandatory--> Menu"
+          },
+          {
+            "id": null,
+            "description": "ClassDiagram --optional--> Pucksupply"
+          },
+          {
+            "id": null,
+            "description": "DividingLine requires Pong"
+          },
+          {
+            "id": null,
+            "description": "Edge requires Bowling"
+          },
+          {
+            "id": null,
+            "description": "EndofAlley requires Bowling"
+          },
+          {
+            "id": null,
+            "description": "Floorpong requires Pong"
+          },
+          {
+            "id": null,
+            "description": "GameSprite --optional--> SpritePair"
+          },
+          {
+            "id": null,
+            "description": "Gutter requires Bowling"
+          },
+          {
+            "id": null,
+            "description": "Leftbrickles requires Brickles"
+          },
+          {
+            "id": null,
+            "description": "Leftpong requires Pong"
+          },
+          {
+            "id": null,
+            "description": "Menu --or--> ['Pong', 'Brickles', 'Bowling']"
+          },
+          {
+            "id": null,
+            "description": "Paddle --or--> ['TopPaddle', 'BottomPaddle']"
+          },
+          {
+            "id": null,
+            "description": "PlayGame_1 --or--> ['PlayBrickles', 'PlayPong', 'PlayBowling']"
+          },
+          {
+            "id": null,
+            "description": "PongBoard requires Pong"
+          },
+          {
+            "id": null,
+            "description": "PongGameMenu requires Pong"
+          },
+          {
+            "id": null,
+            "description": "Pucksupply requires Brickles"
+          },
+          {
+            "id": null,
+            "description": "RackofPins requires Bowling"
           },
           {
             "id": null,
@@ -1245,7 +1229,23 @@
           },
           {
             "id": null,
+            "description": "Rightpont requires Pong"
+          },
+          {
+            "id": null,
+            "description": "ScoreBoard requires Pong"
+          },
+          {
+            "id": null,
             "description": "TopPaddle requires Pong"
+          },
+          {
+            "id": null,
+            "description": "UseCases --optional--> CheckPreviousBestScore"
+          },
+          {
+            "id": null,
+            "description": "UseCases --optional--> SaveScore"
           }
         ]
       },
@@ -1796,31 +1796,7 @@
         "fn": [
           {
             "id": null,
-            "description": "[-13, 11]"
-          },
-          {
-            "id": null,
-            "description": "[-52, 59]"
-          },
-          {
-            "id": null,
-            "description": "[-63, 59]"
-          },
-          {
-            "id": null,
-            "description": "[-60, 58]"
-          },
-          {
-            "id": null,
-            "description": "[-1, 17]"
-          },
-          {
-            "id": null,
-            "description": "[-45, 61]"
-          },
-          {
-            "id": null,
-            "description": "[-47, 61]"
+            "description": "[-65, 61]"
           },
           {
             "id": null,
@@ -1828,43 +1804,7 @@
           },
           {
             "id": null,
-            "description": "[-42, 60]"
-          },
-          {
-            "id": null,
-            "description": "[-50, 59]"
-          },
-          {
-            "id": null,
-            "description": "[-53, 60]"
-          },
-          {
-            "id": null,
-            "description": "[-40, 60]"
-          },
-          {
-            "id": null,
-            "description": "[-17, 1]"
-          },
-          {
-            "id": null,
-            "description": "[-53, 17]"
-          },
-          {
-            "id": null,
-            "description": "[-35, 59]"
-          },
-          {
-            "id": null,
-            "description": "[-2, 1]"
-          },
-          {
-            "id": null,
-            "description": "[-30, 61]"
-          },
-          {
-            "id": null,
-            "description": "[-65, 61]"
+            "description": "[-63, 59]"
           },
           {
             "id": null,
@@ -1872,7 +1812,67 @@
           },
           {
             "id": null,
-            "description": "[-38, 60]"
+            "description": "[-60, 58]"
+          },
+          {
+            "id": null,
+            "description": "[-59, 58]"
+          },
+          {
+            "id": null,
+            "description": "[-58, 17]"
+          },
+          {
+            "id": null,
+            "description": "[-58, 59, 60, 61]"
+          },
+          {
+            "id": null,
+            "description": "[-57, 61]"
+          },
+          {
+            "id": null,
+            "description": "[-56, 60]"
+          },
+          {
+            "id": null,
+            "description": "[-55, 59]"
+          },
+          {
+            "id": null,
+            "description": "[-53, 17]"
+          },
+          {
+            "id": null,
+            "description": "[-53, 60]"
+          },
+          {
+            "id": null,
+            "description": "[-52, 59]"
+          },
+          {
+            "id": null,
+            "description": "[-51, 59]"
+          },
+          {
+            "id": null,
+            "description": "[-50, 59]"
+          },
+          {
+            "id": null,
+            "description": "[-49, 59]"
+          },
+          {
+            "id": null,
+            "description": "[-48, 61]"
+          },
+          {
+            "id": null,
+            "description": "[-47, 61]"
+          },
+          {
+            "id": null,
+            "description": "[-46, 61]"
           }
         ]
       },
@@ -2063,7 +2063,7 @@
           "f1": 0.5498871331828442
         },
         "precision_formula": "std",
-        "scorer_commit": "466ce58234abb56c4e74f365d23bd2755aa0a8e8"
+        "scorer_commit": "8d2910219c14f4ae32f34fcab5c2bcbc86934ee6"
       }
     }
   },
@@ -4283,59 +4283,11 @@
           "fn": [
             {
               "id": null,
+              "description": "(Constraint 1) OR[PlayBrickles][NOT[Brickles][]]"
+            },
+            {
+              "id": null,
               "description": "(Constraint 3) OR[PlayPong][NOT[Pong][]]"
-            },
-            {
-              "id": null,
-              "description": "Ceilingbrickles requires Brickles"
-            },
-            {
-              "id": null,
-              "description": "BrickPile requires Brickles"
-            },
-            {
-              "id": null,
-              "description": "RackofPins requires Bowling"
-            },
-            {
-              "id": null,
-              "description": "PongBoard requires Pong"
-            },
-            {
-              "id": null,
-              "description": "UseCases --optional--> SaveScore"
-            },
-            {
-              "id": null,
-              "description": "Gutter requires Bowling"
-            },
-            {
-              "id": null,
-              "description": "BowlingBall requires Bowling"
-            },
-            {
-              "id": null,
-              "description": "ScoreBoard requires Pong"
-            },
-            {
-              "id": null,
-              "description": "Ceilingpong requires Pong"
-            },
-            {
-              "id": null,
-              "description": "GameSprite --optional--> SpritePair"
-            },
-            {
-              "id": null,
-              "description": "Edge requires Bowling"
-            },
-            {
-              "id": null,
-              "description": "Floorpong requires Pong"
-            },
-            {
-              "id": null,
-              "description": "Rightpont requires Pong"
             },
             {
               "id": null,
@@ -4343,23 +4295,7 @@
             },
             {
               "id": null,
-              "description": "EndofAlley requires Bowling"
-            },
-            {
-              "id": null,
-              "description": "Leftpong requires Pong"
-            },
-            {
-              "id": null,
-              "description": "ClassDiagram --optional--> Pucksupply"
-            },
-            {
-              "id": null,
-              "description": "ClassDiagram --mandatory--> Menu"
-            },
-            {
-              "id": null,
-              "description": "PongGameMenu requires Pong"
+              "description": "ArcadeGame --mandatory--> ClassDiagram"
             },
             {
               "id": null,
@@ -4367,15 +4303,7 @@
             },
             {
               "id": null,
-              "description": "ArcadeGame --mandatory--> ClassDiagram"
-            },
-            {
-              "id": null,
-              "description": "UseCases --optional--> CheckPreviousBestScore"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 1) OR[PlayBrickles][NOT[Brickles][]]"
+              "description": "BowlingBall requires Bowling"
             },
             {
               "id": null,
@@ -4383,7 +4311,79 @@
             },
             {
               "id": null,
+              "description": "BrickPile requires Brickles"
+            },
+            {
+              "id": null,
+              "description": "Ceilingbrickles requires Brickles"
+            },
+            {
+              "id": null,
+              "description": "Ceilingpong requires Pong"
+            },
+            {
+              "id": null,
+              "description": "ClassDiagram --mandatory--> Menu"
+            },
+            {
+              "id": null,
+              "description": "ClassDiagram --optional--> Pucksupply"
+            },
+            {
+              "id": null,
+              "description": "Edge requires Bowling"
+            },
+            {
+              "id": null,
+              "description": "EndofAlley requires Bowling"
+            },
+            {
+              "id": null,
+              "description": "Floorpong requires Pong"
+            },
+            {
+              "id": null,
+              "description": "GameSprite --optional--> SpritePair"
+            },
+            {
+              "id": null,
+              "description": "Gutter requires Bowling"
+            },
+            {
+              "id": null,
+              "description": "Leftpong requires Pong"
+            },
+            {
+              "id": null,
+              "description": "PongBoard requires Pong"
+            },
+            {
+              "id": null,
+              "description": "PongGameMenu requires Pong"
+            },
+            {
+              "id": null,
+              "description": "RackofPins requires Bowling"
+            },
+            {
+              "id": null,
+              "description": "Rightpont requires Pong"
+            },
+            {
+              "id": null,
+              "description": "ScoreBoard requires Pong"
+            },
+            {
+              "id": null,
               "description": "TopPaddle requires Pong"
+            },
+            {
+              "id": null,
+              "description": "UseCases --optional--> CheckPreviousBestScore"
+            },
+            {
+              "id": null,
+              "description": "UseCases --optional--> SaveScore"
             }
           ]
         },
@@ -5350,31 +5350,7 @@
             },
             {
               "id": null,
-              "description": "[-1, 17]"
-            },
-            {
-              "id": null,
-              "description": "[-45, 61]"
-            },
-            {
-              "id": null,
-              "description": "[-47, 61]"
-            },
-            {
-              "id": null,
-              "description": "[-50, 59]"
-            },
-            {
-              "id": null,
-              "description": "[-42, 60]"
-            },
-            {
-              "id": null,
-              "description": "[-40, 60]"
-            },
-            {
-              "id": null,
-              "description": "[-17, 1]"
+              "description": "[-55, 59]"
             },
             {
               "id": null,
@@ -5382,35 +5358,11 @@
             },
             {
               "id": null,
-              "description": "[-35, 59]"
-            },
-            {
-              "id": null,
-              "description": "[-30, 61]"
-            },
-            {
-              "id": null,
-              "description": "[-3, 2]"
-            },
-            {
-              "id": null,
-              "description": "[-55, 59]"
-            },
-            {
-              "id": null,
-              "description": "[-33, 59]"
-            },
-            {
-              "id": null,
-              "description": "[-19, 18]"
-            },
-            {
-              "id": null,
               "description": "[-51, 59]"
             },
             {
               "id": null,
-              "description": "[-17, 58]"
+              "description": "[-50, 59]"
             },
             {
               "id": null,
@@ -5422,7 +5374,55 @@
             },
             {
               "id": null,
+              "description": "[-47, 61]"
+            },
+            {
+              "id": null,
+              "description": "[-46, 61]"
+            },
+            {
+              "id": null,
+              "description": "[-45, 61]"
+            },
+            {
+              "id": null,
+              "description": "[-42, 60]"
+            },
+            {
+              "id": null,
               "description": "[-41, 60]"
+            },
+            {
+              "id": null,
+              "description": "[-40, 60]"
+            },
+            {
+              "id": null,
+              "description": "[-36, 59]"
+            },
+            {
+              "id": null,
+              "description": "[-35, 59]"
+            },
+            {
+              "id": null,
+              "description": "[-33, 59]"
+            },
+            {
+              "id": null,
+              "description": "[-32, 59]"
+            },
+            {
+              "id": null,
+              "description": "[-30, 61]"
+            },
+            {
+              "id": null,
+              "description": "[-19, 18]"
+            },
+            {
+              "id": null,
+              "description": "[-17, 1]"
             }
           ]
         },
@@ -5532,7 +5532,7 @@
             "f1": 0.5721271393643031
           },
           "precision_formula": "std",
-          "scorer_commit": "466ce58234abb56c4e74f365d23bd2755aa0a8e8"
+          "scorer_commit": "8d2910219c14f4ae32f34fcab5c2bcbc86934ee6"
         },
         "exact_equiv": false
       }
@@ -7754,51 +7754,11 @@
           "fn": [
             {
               "id": null,
+              "description": "(Constraint 1) OR[PlayBrickles][NOT[Brickles][]]"
+            },
+            {
+              "id": null,
               "description": "(Constraint 3) OR[PlayPong][NOT[Pong][]]"
-            },
-            {
-              "id": null,
-              "description": "PlayGame_1 --or--> ['PlayBrickles', 'PlayPong', 'PlayBowling']"
-            },
-            {
-              "id": null,
-              "description": "Pucksupply requires Brickles"
-            },
-            {
-              "id": null,
-              "description": "Leftbrickles requires Brickles"
-            },
-            {
-              "id": null,
-              "description": "UseCases --optional--> SaveScore"
-            },
-            {
-              "id": null,
-              "description": "Gutter requires Bowling"
-            },
-            {
-              "id": null,
-              "description": "ScoreBoard requires Pong"
-            },
-            {
-              "id": null,
-              "description": "Ceilingpong requires Pong"
-            },
-            {
-              "id": null,
-              "description": "GameSprite --optional--> SpritePair"
-            },
-            {
-              "id": null,
-              "description": "Edge requires Bowling"
-            },
-            {
-              "id": null,
-              "description": "Floorpong requires Pong"
-            },
-            {
-              "id": null,
-              "description": "Rightpont requires Pong"
             },
             {
               "id": null,
@@ -7806,31 +7766,7 @@
             },
             {
               "id": null,
-              "description": "EndofAlley requires Bowling"
-            },
-            {
-              "id": null,
-              "description": "ClassDiagram --optional--> Pucksupply"
-            },
-            {
-              "id": null,
-              "description": "ClassDiagram --mandatory--> Menu"
-            },
-            {
-              "id": null,
               "description": "BottomPaddle requires Pong"
-            },
-            {
-              "id": null,
-              "description": "DividingLine requires Pong"
-            },
-            {
-              "id": null,
-              "description": "UseCases --optional--> CheckPreviousBestScore"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 1) OR[PlayBrickles][NOT[Brickles][]]"
             },
             {
               "id": null,
@@ -7842,11 +7778,59 @@
             },
             {
               "id": null,
+              "description": "Brick requires Brickles"
+            },
+            {
+              "id": null,
+              "description": "Ceilingpong requires Pong"
+            },
+            {
+              "id": null,
+              "description": "ClassDiagram --mandatory--> Menu"
+            },
+            {
+              "id": null,
+              "description": "ClassDiagram --optional--> Pucksupply"
+            },
+            {
+              "id": null,
+              "description": "DividingLine requires Pong"
+            },
+            {
+              "id": null,
+              "description": "Edge requires Bowling"
+            },
+            {
+              "id": null,
+              "description": "EndofAlley requires Bowling"
+            },
+            {
+              "id": null,
+              "description": "Floorpong requires Pong"
+            },
+            {
+              "id": null,
+              "description": "GameSprite --optional--> SpritePair"
+            },
+            {
+              "id": null,
+              "description": "Gutter requires Bowling"
+            },
+            {
+              "id": null,
+              "description": "Leftbrickles requires Brickles"
+            },
+            {
+              "id": null,
               "description": "Paddle --or--> ['TopPaddle', 'BottomPaddle']"
             },
             {
               "id": null,
-              "description": "Brick requires Brickles"
+              "description": "PlayGame_1 --or--> ['PlayBrickles', 'PlayPong', 'PlayBowling']"
+            },
+            {
+              "id": null,
+              "description": "Pucksupply requires Brickles"
             },
             {
               "id": null,
@@ -7854,7 +7838,23 @@
             },
             {
               "id": null,
+              "description": "Rightpont requires Pong"
+            },
+            {
+              "id": null,
+              "description": "ScoreBoard requires Pong"
+            },
+            {
+              "id": null,
               "description": "TopPaddle requires Pong"
+            },
+            {
+              "id": null,
+              "description": "UseCases --optional--> CheckPreviousBestScore"
+            },
+            {
+              "id": null,
+              "description": "UseCases --optional--> SaveScore"
             }
           ]
         },
@@ -8837,71 +8837,7 @@
           "fn": [
             {
               "id": null,
-              "description": "[-13, 11]"
-            },
-            {
-              "id": null,
-              "description": "[-52, 59]"
-            },
-            {
-              "id": null,
-              "description": "[-45, 61]"
-            },
-            {
-              "id": null,
-              "description": "[-47, 61]"
-            },
-            {
-              "id": null,
-              "description": "[-53, 60]"
-            },
-            {
-              "id": null,
-              "description": "[-50, 59]"
-            },
-            {
-              "id": null,
-              "description": "[-40, 60]"
-            },
-            {
-              "id": null,
-              "description": "[-53, 17]"
-            },
-            {
-              "id": null,
-              "description": "[-38, 60]"
-            },
-            {
-              "id": null,
-              "description": "[-3, 2]"
-            },
-            {
-              "id": null,
-              "description": "[-33, 59]"
-            },
-            {
-              "id": null,
-              "description": "[-14, 11]"
-            },
-            {
-              "id": null,
-              "description": "[-19, 18]"
-            },
-            {
-              "id": null,
-              "description": "[-51, 59]"
-            },
-            {
-              "id": null,
               "description": "[-58, 17]"
-            },
-            {
-              "id": null,
-              "description": "[-17, 58]"
-            },
-            {
-              "id": null,
-              "description": "[-49, 59]"
             },
             {
               "id": null,
@@ -8909,11 +8845,75 @@
             },
             {
               "id": null,
-              "description": "[-12, 11]"
+              "description": "[-53, 17]"
+            },
+            {
+              "id": null,
+              "description": "[-53, 60]"
+            },
+            {
+              "id": null,
+              "description": "[-52, 59]"
+            },
+            {
+              "id": null,
+              "description": "[-51, 59]"
+            },
+            {
+              "id": null,
+              "description": "[-50, 59]"
+            },
+            {
+              "id": null,
+              "description": "[-49, 59]"
+            },
+            {
+              "id": null,
+              "description": "[-47, 61]"
+            },
+            {
+              "id": null,
+              "description": "[-46, 61]"
+            },
+            {
+              "id": null,
+              "description": "[-45, 61]"
+            },
+            {
+              "id": null,
+              "description": "[-40, 60]"
+            },
+            {
+              "id": null,
+              "description": "[-38, 60]"
+            },
+            {
+              "id": null,
+              "description": "[-37, 60]"
             },
             {
               "id": null,
               "description": "[-36, 59]"
+            },
+            {
+              "id": null,
+              "description": "[-33, 59]"
+            },
+            {
+              "id": null,
+              "description": "[-32, 59]"
+            },
+            {
+              "id": null,
+              "description": "[-31, 61]"
+            },
+            {
+              "id": null,
+              "description": "[-19, 18]"
+            },
+            {
+              "id": null,
+              "description": "[-17, 58]"
             }
           ]
         },
@@ -9023,7 +9023,7 @@
             "f1": 0.5560975609756098
           },
           "precision_formula": "std",
-          "scorer_commit": "466ce58234abb56c4e74f365d23bd2755aa0a8e8"
+          "scorer_commit": "8d2910219c14f4ae32f34fcab5c2bcbc86934ee6"
         },
         "exact_equiv": false
       }
@@ -11325,63 +11325,11 @@
           "fn": [
             {
               "id": null,
+              "description": "(Constraint 1) OR[PlayBrickles][NOT[Brickles][]]"
+            },
+            {
+              "id": null,
               "description": "(Constraint 3) OR[PlayPong][NOT[Pong][]]"
-            },
-            {
-              "id": null,
-              "description": "PlayGame_1 --or--> ['PlayBrickles', 'PlayPong', 'PlayBowling']"
-            },
-            {
-              "id": null,
-              "description": "Pucksupply requires Brickles"
-            },
-            {
-              "id": null,
-              "description": "Menu --or--> ['Pong', 'Brickles', 'Bowling']"
-            },
-            {
-              "id": null,
-              "description": "ArcadeGame --mandatory--> UseCases"
-            },
-            {
-              "id": null,
-              "description": "Leftbrickles requires Brickles"
-            },
-            {
-              "id": null,
-              "description": "RackofPins requires Bowling"
-            },
-            {
-              "id": null,
-              "description": "PongBoard requires Pong"
-            },
-            {
-              "id": null,
-              "description": "UseCases --optional--> SaveScore"
-            },
-            {
-              "id": null,
-              "description": "BowlingGameMenu requires Bowling"
-            },
-            {
-              "id": null,
-              "description": "BricklesBoard requires Brickles"
-            },
-            {
-              "id": null,
-              "description": "Ceilingpong requires Pong"
-            },
-            {
-              "id": null,
-              "description": "GameSprite --optional--> SpritePair"
-            },
-            {
-              "id": null,
-              "description": "Floorpong requires Pong"
-            },
-            {
-              "id": null,
-              "description": "Rightpont requires Pong"
             },
             {
               "id": null,
@@ -11389,11 +11337,7 @@
             },
             {
               "id": null,
-              "description": "Leftpong requires Pong"
-            },
-            {
-              "id": null,
-              "description": "ClassDiagram --optional--> Pucksupply"
+              "description": "ArcadeGame --mandatory--> UseCases"
             },
             {
               "id": null,
@@ -11401,15 +11345,7 @@
             },
             {
               "id": null,
-              "description": "DividingLine requires Pong"
-            },
-            {
-              "id": null,
-              "description": "UseCases --optional--> CheckPreviousBestScore"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 1) OR[PlayBrickles][NOT[Brickles][]]"
+              "description": "BowlingGameMenu requires Bowling"
             },
             {
               "id": null,
@@ -11417,11 +11353,75 @@
             },
             {
               "id": null,
+              "description": "BricklesBoard requires Brickles"
+            },
+            {
+              "id": null,
               "description": "BricklesGameMenu requires Brickles"
             },
             {
               "id": null,
+              "description": "Ceilingpong requires Pong"
+            },
+            {
+              "id": null,
+              "description": "ClassDiagram --optional--> Pucksupply"
+            },
+            {
+              "id": null,
+              "description": "DividingLine requires Pong"
+            },
+            {
+              "id": null,
+              "description": "Floorpong requires Pong"
+            },
+            {
+              "id": null,
+              "description": "GameSprite --optional--> SpritePair"
+            },
+            {
+              "id": null,
+              "description": "Leftbrickles requires Brickles"
+            },
+            {
+              "id": null,
+              "description": "Leftpong requires Pong"
+            },
+            {
+              "id": null,
+              "description": "Menu --or--> ['Pong', 'Brickles', 'Bowling']"
+            },
+            {
+              "id": null,
+              "description": "PlayGame_1 --or--> ['PlayBrickles', 'PlayPong', 'PlayBowling']"
+            },
+            {
+              "id": null,
+              "description": "PongBoard requires Pong"
+            },
+            {
+              "id": null,
+              "description": "Pucksupply requires Brickles"
+            },
+            {
+              "id": null,
+              "description": "RackofPins requires Bowling"
+            },
+            {
+              "id": null,
+              "description": "Rightpont requires Pong"
+            },
+            {
+              "id": null,
               "description": "TopPaddle requires Pong"
+            },
+            {
+              "id": null,
+              "description": "UseCases --optional--> CheckPreviousBestScore"
+            },
+            {
+              "id": null,
+              "description": "UseCases --optional--> SaveScore"
             }
           ]
         },
@@ -12460,15 +12460,7 @@
           "fn": [
             {
               "id": null,
-              "description": "[-13, 11]"
-            },
-            {
-              "id": null,
-              "description": "[-52, 59]"
-            },
-            {
-              "id": null,
-              "description": "[-60, 58]"
+              "description": "[-65, 61]"
             },
             {
               "id": null,
@@ -12476,59 +12468,11 @@
             },
             {
               "id": null,
-              "description": "[-50, 59]"
-            },
-            {
-              "id": null,
-              "description": "[-53, 60]"
-            },
-            {
-              "id": null,
-              "description": "[-40, 60]"
-            },
-            {
-              "id": null,
-              "description": "[-53, 17]"
-            },
-            {
-              "id": null,
-              "description": "[-35, 59]"
-            },
-            {
-              "id": null,
-              "description": "[-65, 61]"
-            },
-            {
-              "id": null,
               "description": "[-61, 58]"
             },
             {
               "id": null,
-              "description": "[-3, 2]"
-            },
-            {
-              "id": null,
-              "description": "[-55, 59]"
-            },
-            {
-              "id": null,
-              "description": "[-33, 59]"
-            },
-            {
-              "id": null,
-              "description": "[-14, 11]"
-            },
-            {
-              "id": null,
-              "description": "[-56, 60]"
-            },
-            {
-              "id": null,
-              "description": "[-19, 18]"
-            },
-            {
-              "id": null,
-              "description": "[-51, 59]"
+              "description": "[-60, 58]"
             },
             {
               "id": null,
@@ -12536,7 +12480,63 @@
             },
             {
               "id": null,
+              "description": "[-58, 59, 60, 61]"
+            },
+            {
+              "id": null,
+              "description": "[-56, 60]"
+            },
+            {
+              "id": null,
+              "description": "[-55, 59]"
+            },
+            {
+              "id": null,
+              "description": "[-53, 17]"
+            },
+            {
+              "id": null,
+              "description": "[-53, 60]"
+            },
+            {
+              "id": null,
+              "description": "[-52, 59]"
+            },
+            {
+              "id": null,
+              "description": "[-51, 59]"
+            },
+            {
+              "id": null,
+              "description": "[-50, 59]"
+            },
+            {
+              "id": null,
               "description": "[-48, 61]"
+            },
+            {
+              "id": null,
+              "description": "[-40, 60]"
+            },
+            {
+              "id": null,
+              "description": "[-37, 60]"
+            },
+            {
+              "id": null,
+              "description": "[-36, 59]"
+            },
+            {
+              "id": null,
+              "description": "[-35, 59]"
+            },
+            {
+              "id": null,
+              "description": "[-33, 59]"
+            },
+            {
+              "id": null,
+              "description": "[-32, 59]"
             }
           ]
         },
@@ -12671,7 +12671,7 @@
             "f1": 0.5290263598963888
           },
           "precision_formula": "std",
-          "scorer_commit": "466ce58234abb56c4e74f365d23bd2755aa0a8e8"
+          "scorer_commit": "8d2910219c14f4ae32f34fcab5c2bcbc86934ee6"
         },
         "exact_equiv": false
       }

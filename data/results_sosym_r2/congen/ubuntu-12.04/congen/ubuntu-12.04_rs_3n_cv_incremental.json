@@ -2293,123 +2293,7 @@
         "fn": [
           {
             "id": null,
-            "description": "RepeatKeys --mandatory--> Delay1"
-          },
-          {
-            "id": null,
-            "description": "PointerSpeed1 --mandatory--> Sensitivity1"
-          },
-          {
-            "id": null,
-            "description": "Speed1 --alternative--> ['Fast1', 'Slow1']"
-          },
-          {
-            "id": null,
-            "description": "(Constraint 2) OR[OR[NOT[General][]][General1]][General2]"
-          },
-          {
-            "id": null,
-            "description": "(Constraint 69) OR[OR[OR[NOT[AcceptanceDelay][]][AcceptanceDelay1]][AcceptanceDelay2]][AcceptanceDelay3]"
-          },
-          {
-            "id": null,
-            "description": "Accessibility --optional--> Speed"
-          },
-          {
-            "id": null,
-            "description": "(Constraint 66) OR[OR[NOT[Speed][]][Speed1]][Speed2]"
-          },
-          {
-            "id": null,
-            "description": "(Constraint 57) OR[OR[OR[OR[NOT[Slow][]][Slow1]][Slow2]][Slow3]][Slow4]"
-          },
-          {
-            "id": null,
-            "description": "UniversalAccess2 requires UniversalAccess"
-          },
-          {
-            "id": null,
-            "description": "(Constraint 76) OR[OR[OR[NOT[Typing][]][Typing1]][Typing2]][Typing3]"
-          },
-          {
-            "id": null,
-            "description": "Typing2 requires Typing"
-          },
-          {
-            "id": null,
-            "description": "Accessibility --optional--> Normal"
-          },
-          {
-            "id": null,
-            "description": "(Constraint 77) OR[OR[NOT[UniversalAccess][]][UniversalAccess1]][UniversalAccess2]"
-          },
-          {
-            "id": null,
-            "description": "Accessibility --optional--> Long"
-          },
-          {
-            "id": null,
-            "description": "Accessibility --optional--> Small"
-          },
-          {
-            "id": null,
-            "description": "Accessibility --optional--> Typing"
-          },
-          {
-            "id": null,
-            "description": "Delay1 --alternative--> ['Short3', 'Long3']"
-          },
-          {
-            "id": null,
-            "description": "Acceleration2 requires Acceleration"
-          },
-          {
-            "id": null,
-            "description": "Accessibility --optional--> Fast"
-          },
-          {
-            "id": null,
-            "description": "Speed1 requires Speed"
-          },
-          {
-            "id": null,
             "description": "(Constraint 10) OR[OR[NOT[Large][]][Large1]][Large2]"
-          },
-          {
-            "id": null,
-            "description": "Delay1 requires Delay"
-          },
-          {
-            "id": null,
-            "description": "Acceleration2 --alternative--> ['Slow4', 'Fast4']"
-          },
-          {
-            "id": null,
-            "description": "(Constraint 80) OR[OR[OR[OR[OR[OR[NOT[Short][]][Short1]][Short2]][Short3]][Short4]][Short5]][Short6]"
-          },
-          {
-            "id": null,
-            "description": "Typing3 requires Typing"
-          },
-          {
-            "id": null,
-            "description": "Speed2 --alternative--> ['Fast2', 'Slow2']"
-          },
-          {
-            "id": null,
-            "description": "Acceleration1 requires Acceleration"
-          },
-          {
-            "id": null,
-            "description": "(Constraint 70) OR[OR[NOT[Normal][]][Normal1]][Normal2]"
-          },
-          {
-            "id": null,
-            "description": "Accessibility --optional--> Acceleration"
-          },
-          {
-            "id": null,
-            "description": "CursorBlinking --optional--> Speed2"
           },
           {
             "id": null,
@@ -2417,27 +2301,35 @@
           },
           {
             "id": null,
+            "description": "(Constraint 2) OR[OR[NOT[General][]][General1]][General2]"
+          },
+          {
+            "id": null,
+            "description": "(Constraint 22) OR[OR[NOT[Delay][]][Delay1]][Delay2]"
+          },
+          {
+            "id": null,
+            "description": "(Constraint 30) OR[OR[NOT[Acceleration][]][Acceleration1]][Acceleration2]"
+          },
+          {
+            "id": null,
+            "description": "(Constraint 35) OR[OR[NOT[Displays][]][Displays1]][Displays2]"
+          },
+          {
+            "id": null,
+            "description": "(Constraint 40) OR[OR[OR[OR[OR[OR[NOT[Long][]][Long1]][Long2]][Long3]][Long4]][Long5]][Long6]"
+          },
+          {
+            "id": null,
             "description": "(Constraint 46) OR[OR[OR[OR[OR[OR[OR[OR[OR[OR[OR[NOT[Disabled][]][Disabled1]][Disabled2]][Disabled3]][Disabled4]][Disabled5]][Disabled6]][Disabled7]][Disabled8]][Disabled9]][Disabled10]][Disabled11]"
           },
           {
             "id": null,
-            "description": "AcceptanceDelay1 requires AcceptanceDelay"
+            "description": "(Constraint 56) OR[OR[NOT[Sensitivity][]][Sensitivity1]][Sensitivity2]"
           },
           {
             "id": null,
-            "description": "Typing1 --optional--> SlowKeys"
-          },
-          {
-            "id": null,
-            "description": "MotionThreshold --alternative--> ['Large1', 'Small1']"
-          },
-          {
-            "id": null,
-            "description": "AcceptanceDelay2 --alternative--> ['Long2', 'Short2']"
-          },
-          {
-            "id": null,
-            "description": "AcceptanceDelay1 --alternative--> ['Short1', 'Long1']"
+            "description": "(Constraint 57) OR[OR[OR[OR[NOT[Slow][]][Slow1]][Slow2]][Slow3]][Slow4]"
           },
           {
             "id": null,
@@ -2445,15 +2337,75 @@
           },
           {
             "id": null,
+            "description": "(Constraint 66) OR[OR[NOT[Speed][]][Speed1]][Speed2]"
+          },
+          {
+            "id": null,
+            "description": "(Constraint 67) OR[OR[NOT[Small][]][Small1]][Small2]"
+          },
+          {
+            "id": null,
+            "description": "(Constraint 69) OR[OR[OR[NOT[AcceptanceDelay][]][AcceptanceDelay1]][AcceptanceDelay2]][AcceptanceDelay3]"
+          },
+          {
+            "id": null,
+            "description": "(Constraint 70) OR[OR[NOT[Normal][]][Normal1]][Normal2]"
+          },
+          {
+            "id": null,
+            "description": "(Constraint 76) OR[OR[OR[NOT[Typing][]][Typing1]][Typing2]][Typing3]"
+          },
+          {
+            "id": null,
+            "description": "(Constraint 77) OR[OR[NOT[UniversalAccess][]][UniversalAccess1]][UniversalAccess2]"
+          },
+          {
+            "id": null,
+            "description": "(Constraint 80) OR[OR[OR[OR[OR[OR[NOT[Short][]][Short1]][Short2]][Short3]][Short4]][Short5]][Short6]"
+          },
+          {
+            "id": null,
+            "description": "(Constraint 83) OR[OR[OR[OR[NOT[Fast][]][Fast1]][Fast2]][Fast3]][Fast4]"
+          },
+          {
+            "id": null,
+            "description": "Acceleration1 --alternative--> ['Slow3', 'Fast3']"
+          },
+          {
+            "id": null,
+            "description": "Acceleration1 requires Acceleration"
+          },
+          {
+            "id": null,
+            "description": "Acceleration2 --alternative--> ['Slow4', 'Fast4']"
+          },
+          {
+            "id": null,
+            "description": "Acceleration2 requires Acceleration"
+          },
+          {
+            "id": null,
+            "description": "AcceptanceDelay1 --alternative--> ['Short1', 'Long1']"
+          },
+          {
+            "id": null,
+            "description": "AcceptanceDelay1 requires AcceptanceDelay"
+          },
+          {
+            "id": null,
+            "description": "AcceptanceDelay2 --alternative--> ['Long2', 'Short2']"
+          },
+          {
+            "id": null,
+            "description": "AcceptanceDelay3 --alternative--> ['Short4', 'Long4']"
+          },
+          {
+            "id": null,
             "description": "AcceptanceDelay3 requires AcceptanceDelay"
           },
           {
             "id": null,
-            "description": "Accessibility --optional--> Displays1"
-          },
-          {
-            "id": null,
-            "description": "BeepWhenAKeysIs --or--> ['Accepted', 'Pressed', 'Rejected']"
+            "description": "Accessibility --optional--> Acceleration"
           },
           {
             "id": null,
@@ -2465,19 +2417,23 @@
           },
           {
             "id": null,
-            "description": "UniversalAccess1 --optional--> Seeing"
+            "description": "Accessibility --optional--> Delay"
           },
           {
             "id": null,
-            "description": "Accessibility --optional--> Short"
+            "description": "Accessibility --optional--> Disabled"
           },
           {
             "id": null,
-            "description": "Accessibility --optional--> Sensitivity"
+            "description": "Accessibility --optional--> Displays1"
           },
           {
             "id": null,
-            "description": "UniversalAccess1 --optional--> Typing1"
+            "description": "Accessibility --optional--> Fast"
+          },
+          {
+            "id": null,
+            "description": "Accessibility --optional--> General"
           },
           {
             "id": null,
@@ -2485,7 +2441,67 @@
           },
           {
             "id": null,
-            "description": "(Constraint 56) OR[OR[NOT[Sensitivity][]][Sensitivity1]][Sensitivity2]"
+            "description": "Accessibility --optional--> Long"
+          },
+          {
+            "id": null,
+            "description": "Accessibility --optional--> Normal"
+          },
+          {
+            "id": null,
+            "description": "Accessibility --optional--> Sensitivity"
+          },
+          {
+            "id": null,
+            "description": "Accessibility --optional--> Short"
+          },
+          {
+            "id": null,
+            "description": "Accessibility --optional--> Slow"
+          },
+          {
+            "id": null,
+            "description": "Accessibility --optional--> Small"
+          },
+          {
+            "id": null,
+            "description": "Accessibility --optional--> Speed"
+          },
+          {
+            "id": null,
+            "description": "Accessibility --optional--> Typing"
+          },
+          {
+            "id": null,
+            "description": "Accessibility --optional--> UniversalAccess"
+          },
+          {
+            "id": null,
+            "description": "Accessibility --optional--> UniversalAccess1"
+          },
+          {
+            "id": null,
+            "description": "BeepWhenAKeysIs --or--> ['Accepted', 'Pressed', 'Rejected']"
+          },
+          {
+            "id": null,
+            "description": "CursorBlinking --optional--> Speed2"
+          },
+          {
+            "id": null,
+            "description": "Delay1 --alternative--> ['Short3', 'Long3']"
+          },
+          {
+            "id": null,
+            "description": "Delay1 requires Delay"
+          },
+          {
+            "id": null,
+            "description": "Delay2 requires Delay"
+          },
+          {
+            "id": null,
+            "description": "MotionThreshold --alternative--> ['Large1', 'Small1']"
           },
           {
             "id": null,
@@ -2497,27 +2513,15 @@
           },
           {
             "id": null,
-            "description": "(Constraint 67) OR[OR[NOT[Small][]][Small1]][Small2]"
+            "description": "PointerSpeed1 --mandatory--> Sensitivity1"
           },
           {
             "id": null,
-            "description": "Accessibility --optional--> Delay"
+            "description": "PointerSpeed2 --mandatory--> Sensitivity2"
           },
           {
             "id": null,
-            "description": "(Constraint 35) OR[OR[NOT[Displays][]][Displays1]][Displays2]"
-          },
-          {
-            "id": null,
-            "description": "(Constraint 22) OR[OR[NOT[Delay][]][Delay1]][Delay2]"
-          },
-          {
-            "id": null,
-            "description": "Sensitivity1 --alternative--> ['Low3', 'High3']"
-          },
-          {
-            "id": null,
-            "description": "Accessibility --optional--> Disabled"
+            "description": "RepeatKeys --mandatory--> Delay1"
           },
           {
             "id": null,
@@ -2525,15 +2529,7 @@
           },
           {
             "id": null,
-            "description": "Acceleration1 --alternative--> ['Slow3', 'Fast3']"
-          },
-          {
-            "id": null,
-            "description": "(Constraint 40) OR[OR[OR[OR[OR[OR[NOT[Long][]][Long1]][Long2]][Long3]][Long4]][Long5]][Long6]"
-          },
-          {
-            "id": null,
-            "description": "AcceptanceDelay3 --alternative--> ['Short4', 'Long4']"
+            "description": "Sensitivity1 --alternative--> ['Low3', 'High3']"
           },
           {
             "id": null,
@@ -2541,19 +2537,19 @@
           },
           {
             "id": null,
-            "description": "Accessibility --optional--> General"
-          },
-          {
-            "id": null,
             "description": "Sensitivity2 requires Sensitivity"
           },
           {
             "id": null,
-            "description": "Accessibility --optional--> UniversalAccess1"
+            "description": "Speed1 --alternative--> ['Fast1', 'Slow1']"
           },
           {
             "id": null,
-            "description": "(Constraint 30) OR[OR[NOT[Acceleration][]][Acceleration1]][Acceleration2]"
+            "description": "Speed1 requires Speed"
+          },
+          {
+            "id": null,
+            "description": "Speed2 --alternative--> ['Fast2', 'Slow2']"
           },
           {
             "id": null,
@@ -2561,7 +2557,7 @@
           },
           {
             "id": null,
-            "description": "Delay2 requires Delay"
+            "description": "Typing1 --optional--> BounceKeys"
           },
           {
             "id": null,
@@ -2569,23 +2565,27 @@
           },
           {
             "id": null,
-            "description": "Accessibility --optional--> Slow"
+            "description": "Typing1 --optional--> SlowKeys"
           },
           {
             "id": null,
-            "description": "(Constraint 83) OR[OR[OR[OR[NOT[Fast][]][Fast1]][Fast2]][Fast3]][Fast4]"
+            "description": "Typing2 requires Typing"
           },
           {
             "id": null,
-            "description": "Accessibility --optional--> UniversalAccess"
+            "description": "Typing3 requires Typing"
           },
           {
             "id": null,
-            "description": "Typing1 --optional--> BounceKeys"
+            "description": "UniversalAccess1 --optional--> Seeing"
           },
           {
             "id": null,
-            "description": "PointerSpeed2 --mandatory--> Sensitivity2"
+            "description": "UniversalAccess1 --optional--> Typing1"
+          },
+          {
+            "id": null,
+            "description": "UniversalAccess2 requires UniversalAccess"
           }
         ]
       },
@@ -3736,15 +3736,43 @@
         "fn": [
           {
             "id": null,
-            "description": "[-82, 83, 84]"
+            "description": "[-267, 1]"
           },
           {
             "id": null,
-            "description": "[-84, 82]"
+            "description": "[-267, 217, 245]"
           },
           {
             "id": null,
-            "description": "[-202, 261]"
+            "description": "[-266, 1]"
+          },
+          {
+            "id": null,
+            "description": "[-266, 214, 242]"
+          },
+          {
+            "id": null,
+            "description": "[-264, 1]"
+          },
+          {
+            "id": null,
+            "description": "[-264, 226, 238]"
+          },
+          {
+            "id": null,
+            "description": "[-263, 1]"
+          },
+          {
+            "id": null,
+            "description": "[-263, 206, 222]"
+          },
+          {
+            "id": null,
+            "description": "[-262, 1]"
+          },
+          {
+            "id": null,
+            "description": "[-262, 207, 221]"
           },
           {
             "id": null,
@@ -3752,15 +3780,15 @@
           },
           {
             "id": null,
-            "description": "[-84, -83]"
+            "description": "[-261, 103, 202]"
           },
           {
             "id": null,
-            "description": "[-61, 1]"
+            "description": "[-260, 1]"
           },
           {
             "id": null,
-            "description": "[-217, 211]"
+            "description": "[-260, 123, 148, 149, 161, 162, 163, 166, 186, 188, 191, 234]"
           },
           {
             "id": null,
@@ -3768,11 +3796,7 @@
           },
           {
             "id": null,
-            "description": "[-255, 1]"
-          },
-          {
-            "id": null,
-            "description": "[-211, 214]"
+            "description": "[-259, 61, 152]"
           },
           {
             "id": null,
@@ -3780,39 +3804,15 @@
           },
           {
             "id": null,
-            "description": "[-242, 266]"
+            "description": "[-258, 101, 107, 216, 244]"
           },
           {
             "id": null,
-            "description": "[-77, 61]"
+            "description": "[-257, 1]"
           },
           {
             "id": null,
-            "description": "[-213, 210]"
-          },
-          {
-            "id": null,
-            "description": "[-243, 242]"
-          },
-          {
-            "id": null,
-            "description": "[-254, 1]"
-          },
-          {
-            "id": null,
-            "description": "[-214, 266]"
-          },
-          {
-            "id": null,
-            "description": "[-214, 211]"
-          },
-          {
-            "id": null,
-            "description": "[-253, 83, 92, 104, 199, 204, 225]"
-          },
-          {
-            "id": null,
-            "description": "[-152, 259]"
+            "description": "[-257, 102, 108, 215, 243]"
           }
         ]
       },
@@ -4003,7 +4003,7 @@
           "f1": 0.8748481045933171
         },
         "precision_formula": "std",
-        "scorer_commit": "680e01883cee5f8221d404bc1258ecf458423567"
+        "scorer_commit": "8d2910219c14f4ae32f34fcab5c2bcbc86934ee6"
       }
     }
   },
@@ -8757,99 +8757,7 @@
           "fn": [
             {
               "id": null,
-              "description": "PointerSpeed1 --mandatory--> Sensitivity1"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 2) OR[OR[NOT[General][]][General1]][General2]"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 69) OR[OR[OR[NOT[AcceptanceDelay][]][AcceptanceDelay1]][AcceptanceDelay2]][AcceptanceDelay3]"
-            },
-            {
-              "id": null,
-              "description": "Accessibility --optional--> Speed"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 66) OR[OR[NOT[Speed][]][Speed1]][Speed2]"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 57) OR[OR[OR[OR[NOT[Slow][]][Slow1]][Slow2]][Slow3]][Slow4]"
-            },
-            {
-              "id": null,
-              "description": "UniversalAccess2 requires UniversalAccess"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 76) OR[OR[OR[NOT[Typing][]][Typing1]][Typing2]][Typing3]"
-            },
-            {
-              "id": null,
-              "description": "Accessibility --optional--> Normal"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 77) OR[OR[NOT[UniversalAccess][]][UniversalAccess1]][UniversalAccess2]"
-            },
-            {
-              "id": null,
-              "description": "Accessibility --optional--> Long"
-            },
-            {
-              "id": null,
-              "description": "Accessibility --optional--> Small"
-            },
-            {
-              "id": null,
-              "description": "Accessibility --optional--> Typing"
-            },
-            {
-              "id": null,
-              "description": "Delay1 --alternative--> ['Short3', 'Long3']"
-            },
-            {
-              "id": null,
-              "description": "Acceleration2 requires Acceleration"
-            },
-            {
-              "id": null,
-              "description": "Accessibility --optional--> Fast"
-            },
-            {
-              "id": null,
-              "description": "Speed1 requires Speed"
-            },
-            {
-              "id": null,
               "description": "(Constraint 10) OR[OR[NOT[Large][]][Large1]][Large2]"
-            },
-            {
-              "id": null,
-              "description": "Delay1 requires Delay"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 80) OR[OR[OR[OR[OR[OR[NOT[Short][]][Short1]][Short2]][Short3]][Short4]][Short5]][Short6]"
-            },
-            {
-              "id": null,
-              "description": "Typing3 requires Typing"
-            },
-            {
-              "id": null,
-              "description": "Acceleration1 requires Acceleration"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 70) OR[OR[NOT[Normal][]][Normal1]][Normal2]"
-            },
-            {
-              "id": null,
-              "description": "Accessibility --optional--> Acceleration"
             },
             {
               "id": null,
@@ -8857,23 +8765,35 @@
             },
             {
               "id": null,
+              "description": "(Constraint 2) OR[OR[NOT[General][]][General1]][General2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 22) OR[OR[NOT[Delay][]][Delay1]][Delay2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 30) OR[OR[NOT[Acceleration][]][Acceleration1]][Acceleration2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 35) OR[OR[NOT[Displays][]][Displays1]][Displays2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 40) OR[OR[OR[OR[OR[OR[NOT[Long][]][Long1]][Long2]][Long3]][Long4]][Long5]][Long6]"
+            },
+            {
+              "id": null,
               "description": "(Constraint 46) OR[OR[OR[OR[OR[OR[OR[OR[OR[OR[OR[NOT[Disabled][]][Disabled1]][Disabled2]][Disabled3]][Disabled4]][Disabled5]][Disabled6]][Disabled7]][Disabled8]][Disabled9]][Disabled10]][Disabled11]"
             },
             {
               "id": null,
-              "description": "AcceptanceDelay1 requires AcceptanceDelay"
+              "description": "(Constraint 56) OR[OR[NOT[Sensitivity][]][Sensitivity1]][Sensitivity2]"
             },
             {
               "id": null,
-              "description": "Typing1 --optional--> SlowKeys"
-            },
-            {
-              "id": null,
-              "description": "MotionThreshold --alternative--> ['Large1', 'Small1']"
-            },
-            {
-              "id": null,
-              "description": "AcceptanceDelay1 --alternative--> ['Short1', 'Long1']"
+              "description": "(Constraint 57) OR[OR[OR[OR[NOT[Slow][]][Slow1]][Slow2]][Slow3]][Slow4]"
             },
             {
               "id": null,
@@ -8881,15 +8801,67 @@
             },
             {
               "id": null,
+              "description": "(Constraint 66) OR[OR[NOT[Speed][]][Speed1]][Speed2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 67) OR[OR[NOT[Small][]][Small1]][Small2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 69) OR[OR[OR[NOT[AcceptanceDelay][]][AcceptanceDelay1]][AcceptanceDelay2]][AcceptanceDelay3]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 70) OR[OR[NOT[Normal][]][Normal1]][Normal2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 76) OR[OR[OR[NOT[Typing][]][Typing1]][Typing2]][Typing3]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 77) OR[OR[NOT[UniversalAccess][]][UniversalAccess1]][UniversalAccess2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 80) OR[OR[OR[OR[OR[OR[NOT[Short][]][Short1]][Short2]][Short3]][Short4]][Short5]][Short6]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 83) OR[OR[OR[OR[NOT[Fast][]][Fast1]][Fast2]][Fast3]][Fast4]"
+            },
+            {
+              "id": null,
+              "description": "Acceleration1 --alternative--> ['Slow3', 'Fast3']"
+            },
+            {
+              "id": null,
+              "description": "Acceleration1 requires Acceleration"
+            },
+            {
+              "id": null,
+              "description": "Acceleration2 requires Acceleration"
+            },
+            {
+              "id": null,
+              "description": "AcceptanceDelay1 --alternative--> ['Short1', 'Long1']"
+            },
+            {
+              "id": null,
+              "description": "AcceptanceDelay1 requires AcceptanceDelay"
+            },
+            {
+              "id": null,
+              "description": "AcceptanceDelay3 --alternative--> ['Short4', 'Long4']"
+            },
+            {
+              "id": null,
               "description": "AcceptanceDelay3 requires AcceptanceDelay"
             },
             {
               "id": null,
-              "description": "Accessibility --optional--> Displays1"
-            },
-            {
-              "id": null,
-              "description": "BeepWhenAKeysIs --or--> ['Accepted', 'Pressed', 'Rejected']"
+              "description": "Accessibility --optional--> Acceleration"
             },
             {
               "id": null,
@@ -8901,43 +8873,7 @@
             },
             {
               "id": null,
-              "description": "Accessibility --optional--> Short"
-            },
-            {
-              "id": null,
-              "description": "Accessibility --optional--> Sensitivity"
-            },
-            {
-              "id": null,
-              "description": "UniversalAccess1 --optional--> Typing1"
-            },
-            {
-              "id": null,
-              "description": "Accessibility --optional--> Large"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 56) OR[OR[NOT[Sensitivity][]][Sensitivity1]][Sensitivity2]"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 67) OR[OR[NOT[Small][]][Small1]][Small2]"
-            },
-            {
-              "id": null,
               "description": "Accessibility --optional--> Delay"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 35) OR[OR[NOT[Displays][]][Displays1]][Displays2]"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 22) OR[OR[NOT[Delay][]][Delay1]][Delay2]"
-            },
-            {
-              "id": null,
-              "description": "RepeatKeys --mandatory--> Speed1"
             },
             {
               "id": null,
@@ -8945,19 +8881,11 @@
             },
             {
               "id": null,
-              "description": "(Constraint 40) OR[OR[OR[OR[OR[OR[NOT[Long][]][Long1]][Long2]][Long3]][Long4]][Long5]][Long6]"
+              "description": "Accessibility --optional--> Displays1"
             },
             {
               "id": null,
-              "description": "Acceleration1 --alternative--> ['Slow3', 'Fast3']"
-            },
-            {
-              "id": null,
-              "description": "AcceptanceDelay3 --alternative--> ['Short4', 'Long4']"
-            },
-            {
-              "id": null,
-              "description": "Sensitivity1 requires Sensitivity"
+              "description": "Accessibility --optional--> Fast"
             },
             {
               "id": null,
@@ -8965,7 +8893,23 @@
             },
             {
               "id": null,
-              "description": "Accessibility --optional--> UniversalAccess1"
+              "description": "Accessibility --optional--> Large"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Long"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Normal"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Sensitivity"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Short"
             },
             {
               "id": null,
@@ -8973,7 +8917,31 @@
             },
             {
               "id": null,
-              "description": "(Constraint 30) OR[OR[NOT[Acceleration][]][Acceleration1]][Acceleration2]"
+              "description": "Accessibility --optional--> Small"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Speed"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Typing"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> UniversalAccess1"
+            },
+            {
+              "id": null,
+              "description": "BeepWhenAKeysIs --or--> ['Accepted', 'Pressed', 'Rejected']"
+            },
+            {
+              "id": null,
+              "description": "Delay1 --alternative--> ['Short3', 'Long3']"
+            },
+            {
+              "id": null,
+              "description": "Delay1 requires Delay"
             },
             {
               "id": null,
@@ -8981,11 +8949,27 @@
             },
             {
               "id": null,
-              "description": "Typing1 --optional--> KeyboardSetting"
+              "description": "MotionThreshold --alternative--> ['Large1', 'Small1']"
             },
             {
               "id": null,
-              "description": "(Constraint 83) OR[OR[OR[OR[NOT[Fast][]][Fast1]][Fast2]][Fast3]][Fast4]"
+              "description": "PointerSpeed1 --mandatory--> Sensitivity1"
+            },
+            {
+              "id": null,
+              "description": "PointerSpeed2 --mandatory--> Sensitivity2"
+            },
+            {
+              "id": null,
+              "description": "RepeatKeys --mandatory--> Speed1"
+            },
+            {
+              "id": null,
+              "description": "Sensitivity1 requires Sensitivity"
+            },
+            {
+              "id": null,
+              "description": "Speed1 requires Speed"
             },
             {
               "id": null,
@@ -8993,7 +8977,23 @@
             },
             {
               "id": null,
-              "description": "PointerSpeed2 --mandatory--> Sensitivity2"
+              "description": "Typing1 --optional--> KeyboardSetting"
+            },
+            {
+              "id": null,
+              "description": "Typing1 --optional--> SlowKeys"
+            },
+            {
+              "id": null,
+              "description": "Typing3 requires Typing"
+            },
+            {
+              "id": null,
+              "description": "UniversalAccess1 --optional--> Typing1"
+            },
+            {
+              "id": null,
+              "description": "UniversalAccess2 requires UniversalAccess"
             }
           ]
         },
@@ -10944,63 +10944,7 @@
           "fn": [
             {
               "id": null,
-              "description": "[-252, 1]"
-            },
-            {
-              "id": null,
-              "description": "[-263, 1]"
-            },
-            {
-              "id": null,
-              "description": "[-264, 226, 238]"
-            },
-            {
-              "id": null,
-              "description": "[-198, 252]"
-            },
-            {
-              "id": null,
-              "description": "[-202, 261]"
-            },
-            {
-              "id": null,
-              "description": "[-261, 1]"
-            },
-            {
-              "id": null,
-              "description": "[-250, 1]"
-            },
-            {
-              "id": null,
-              "description": "[-84, -83]"
-            },
-            {
-              "id": null,
-              "description": "[-257, 1]"
-            },
-            {
-              "id": null,
-              "description": "[-245, 241]"
-            },
-            {
-              "id": null,
-              "description": "[-61, 1]"
-            },
-            {
-              "id": null,
-              "description": "[-259, 61, 152]"
-            },
-            {
-              "id": null,
-              "description": "[-257, 102, 108, 215, 243]"
-            },
-            {
-              "id": null,
-              "description": "[-258, 101, 107, 216, 244]"
-            },
-            {
-              "id": null,
-              "description": "[-250, 55, 68]"
+              "description": "[-267, 1]"
             },
             {
               "id": null,
@@ -11008,19 +10952,75 @@
             },
             {
               "id": null,
-              "description": "[-94, 77]"
+              "description": "[-266, 1]"
             },
             {
               "id": null,
-              "description": "[-256, 100, 106]"
+              "description": "[-266, 214, 242]"
             },
             {
               "id": null,
-              "description": "[-248, 50, 63]"
+              "description": "[-264, 1]"
             },
             {
               "id": null,
-              "description": "[-217, 211]"
+              "description": "[-264, 226, 238]"
+            },
+            {
+              "id": null,
+              "description": "[-263, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-263, 206, 222]"
+            },
+            {
+              "id": null,
+              "description": "[-262, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-262, 207, 221]"
+            },
+            {
+              "id": null,
+              "description": "[-261, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-261, 103, 202]"
+            },
+            {
+              "id": null,
+              "description": "[-260, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-260, 123, 148, 149, 161, 162, 163, 166, 186, 188, 191, 234]"
+            },
+            {
+              "id": null,
+              "description": "[-259, 61, 152]"
+            },
+            {
+              "id": null,
+              "description": "[-258, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-258, 101, 107, 216, 244]"
+            },
+            {
+              "id": null,
+              "description": "[-257, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-257, 102, 108, 215, 243]"
+            },
+            {
+              "id": null,
+              "description": "[-256, 1]"
             }
           ]
         },
@@ -11199,7 +11199,7 @@
             "f1": 0.8410029711618114
           },
           "precision_formula": "std",
-          "scorer_commit": "680e01883cee5f8221d404bc1258ecf458423567"
+          "scorer_commit": "8d2910219c14f4ae32f34fcab5c2bcbc86934ee6"
         },
         "exact_equiv": false
       }
@@ -15909,107 +15909,7 @@
           "fn": [
             {
               "id": null,
-              "description": "RepeatKeys --mandatory--> Delay1"
-            },
-            {
-              "id": null,
-              "description": "PointerSpeed1 --mandatory--> Sensitivity1"
-            },
-            {
-              "id": null,
-              "description": "Speed1 --alternative--> ['Fast1', 'Slow1']"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 2) OR[OR[NOT[General][]][General1]][General2]"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 69) OR[OR[OR[NOT[AcceptanceDelay][]][AcceptanceDelay1]][AcceptanceDelay2]][AcceptanceDelay3]"
-            },
-            {
-              "id": null,
-              "description": "Accessibility --optional--> Speed"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 66) OR[OR[NOT[Speed][]][Speed1]][Speed2]"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 57) OR[OR[OR[OR[NOT[Slow][]][Slow1]][Slow2]][Slow3]][Slow4]"
-            },
-            {
-              "id": null,
-              "description": "UniversalAccess2 requires UniversalAccess"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 76) OR[OR[OR[NOT[Typing][]][Typing1]][Typing2]][Typing3]"
-            },
-            {
-              "id": null,
-              "description": "Typing2 requires Typing"
-            },
-            {
-              "id": null,
-              "description": "Accessibility --optional--> Normal"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 77) OR[OR[NOT[UniversalAccess][]][UniversalAccess1]][UniversalAccess2]"
-            },
-            {
-              "id": null,
-              "description": "Accessibility --optional--> Long"
-            },
-            {
-              "id": null,
-              "description": "Accessibility --optional--> Small"
-            },
-            {
-              "id": null,
-              "description": "Accessibility --optional--> Typing"
-            },
-            {
-              "id": null,
-              "description": "Acceleration2 requires Acceleration"
-            },
-            {
-              "id": null,
-              "description": "Accessibility --optional--> Fast"
-            },
-            {
-              "id": null,
               "description": "(Constraint 10) OR[OR[NOT[Large][]][Large1]][Large2]"
-            },
-            {
-              "id": null,
-              "description": "Acceleration2 --alternative--> ['Slow4', 'Fast4']"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 80) OR[OR[OR[OR[OR[OR[NOT[Short][]][Short1]][Short2]][Short3]][Short4]][Short5]][Short6]"
-            },
-            {
-              "id": null,
-              "description": "Typing3 requires Typing"
-            },
-            {
-              "id": null,
-              "description": "Acceleration1 requires Acceleration"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 70) OR[OR[NOT[Normal][]][Normal1]][Normal2]"
-            },
-            {
-              "id": null,
-              "description": "Accessibility --optional--> Acceleration"
-            },
-            {
-              "id": null,
-              "description": "CursorBlinking --optional--> Speed2"
             },
             {
               "id": null,
@@ -16017,19 +15917,35 @@
             },
             {
               "id": null,
+              "description": "(Constraint 2) OR[OR[NOT[General][]][General1]][General2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 22) OR[OR[NOT[Delay][]][Delay1]][Delay2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 30) OR[OR[NOT[Acceleration][]][Acceleration1]][Acceleration2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 35) OR[OR[NOT[Displays][]][Displays1]][Displays2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 40) OR[OR[OR[OR[OR[OR[NOT[Long][]][Long1]][Long2]][Long3]][Long4]][Long5]][Long6]"
+            },
+            {
+              "id": null,
               "description": "(Constraint 46) OR[OR[OR[OR[OR[OR[OR[OR[OR[OR[OR[NOT[Disabled][]][Disabled1]][Disabled2]][Disabled3]][Disabled4]][Disabled5]][Disabled6]][Disabled7]][Disabled8]][Disabled9]][Disabled10]][Disabled11]"
             },
             {
               "id": null,
-              "description": "AcceptanceDelay1 requires AcceptanceDelay"
+              "description": "(Constraint 56) OR[OR[NOT[Sensitivity][]][Sensitivity1]][Sensitivity2]"
             },
             {
               "id": null,
-              "description": "Typing1 --optional--> SlowKeys"
-            },
-            {
-              "id": null,
-              "description": "MotionThreshold --alternative--> ['Large1', 'Small1']"
+              "description": "(Constraint 57) OR[OR[OR[OR[NOT[Slow][]][Slow1]][Slow2]][Slow3]][Slow4]"
             },
             {
               "id": null,
@@ -16037,15 +15953,59 @@
             },
             {
               "id": null,
+              "description": "(Constraint 66) OR[OR[NOT[Speed][]][Speed1]][Speed2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 67) OR[OR[NOT[Small][]][Small1]][Small2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 69) OR[OR[OR[NOT[AcceptanceDelay][]][AcceptanceDelay1]][AcceptanceDelay2]][AcceptanceDelay3]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 70) OR[OR[NOT[Normal][]][Normal1]][Normal2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 76) OR[OR[OR[NOT[Typing][]][Typing1]][Typing2]][Typing3]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 77) OR[OR[NOT[UniversalAccess][]][UniversalAccess1]][UniversalAccess2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 80) OR[OR[OR[OR[OR[OR[NOT[Short][]][Short1]][Short2]][Short3]][Short4]][Short5]][Short6]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 83) OR[OR[OR[OR[NOT[Fast][]][Fast1]][Fast2]][Fast3]][Fast4]"
+            },
+            {
+              "id": null,
+              "description": "Acceleration1 requires Acceleration"
+            },
+            {
+              "id": null,
+              "description": "Acceleration2 --alternative--> ['Slow4', 'Fast4']"
+            },
+            {
+              "id": null,
+              "description": "Acceleration2 requires Acceleration"
+            },
+            {
+              "id": null,
+              "description": "AcceptanceDelay1 requires AcceptanceDelay"
+            },
+            {
+              "id": null,
               "description": "AcceptanceDelay3 requires AcceptanceDelay"
             },
             {
               "id": null,
-              "description": "Accessibility --optional--> Displays1"
-            },
-            {
-              "id": null,
-              "description": "BeepWhenAKeysIs --or--> ['Accepted', 'Pressed', 'Rejected']"
+              "description": "Accessibility --optional--> Acceleration"
             },
             {
               "id": null,
@@ -16057,43 +16017,7 @@
             },
             {
               "id": null,
-              "description": "Accessibility --optional--> Short"
-            },
-            {
-              "id": null,
-              "description": "Accessibility --optional--> Sensitivity"
-            },
-            {
-              "id": null,
-              "description": "UniversalAccess1 --optional--> Typing1"
-            },
-            {
-              "id": null,
-              "description": "Accessibility --optional--> Large"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 56) OR[OR[NOT[Sensitivity][]][Sensitivity1]][Sensitivity2]"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 67) OR[OR[NOT[Small][]][Small1]][Small2]"
-            },
-            {
-              "id": null,
               "description": "Accessibility --optional--> Delay"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 35) OR[OR[NOT[Displays][]][Displays1]][Displays2]"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 22) OR[OR[NOT[Delay][]][Delay1]][Delay2]"
-            },
-            {
-              "id": null,
-              "description": "Sensitivity1 --alternative--> ['Low3', 'High3']"
             },
             {
               "id": null,
@@ -16101,11 +16025,11 @@
             },
             {
               "id": null,
-              "description": "(Constraint 40) OR[OR[OR[OR[OR[OR[NOT[Long][]][Long1]][Long2]][Long3]][Long4]][Long5]][Long6]"
+              "description": "Accessibility --optional--> Displays1"
             },
             {
               "id": null,
-              "description": "Sensitivity1 requires Sensitivity"
+              "description": "Accessibility --optional--> Fast"
             },
             {
               "id": null,
@@ -16113,15 +16037,23 @@
             },
             {
               "id": null,
-              "description": "Accessibility --optional--> UniversalAccess1"
+              "description": "Accessibility --optional--> Large"
             },
             {
               "id": null,
-              "description": "Speed2 requires Speed"
+              "description": "Accessibility --optional--> Long"
             },
             {
               "id": null,
-              "description": "(Constraint 30) OR[OR[NOT[Acceleration][]][Acceleration1]][Acceleration2]"
+              "description": "Accessibility --optional--> Normal"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Sensitivity"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Short"
             },
             {
               "id": null,
@@ -16129,11 +16061,63 @@
             },
             {
               "id": null,
+              "description": "Accessibility --optional--> Small"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Speed"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Typing"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> UniversalAccess1"
+            },
+            {
+              "id": null,
+              "description": "BeepWhenAKeysIs --or--> ['Accepted', 'Pressed', 'Rejected']"
+            },
+            {
+              "id": null,
+              "description": "CursorBlinking --optional--> Speed2"
+            },
+            {
+              "id": null,
               "description": "Delay2 requires Delay"
             },
             {
               "id": null,
-              "description": "(Constraint 83) OR[OR[OR[OR[NOT[Fast][]][Fast1]][Fast2]][Fast3]][Fast4]"
+              "description": "MotionThreshold --alternative--> ['Large1', 'Small1']"
+            },
+            {
+              "id": null,
+              "description": "PointerSpeed1 --mandatory--> Sensitivity1"
+            },
+            {
+              "id": null,
+              "description": "PointerSpeed2 --mandatory--> Sensitivity2"
+            },
+            {
+              "id": null,
+              "description": "RepeatKeys --mandatory--> Delay1"
+            },
+            {
+              "id": null,
+              "description": "Sensitivity1 --alternative--> ['Low3', 'High3']"
+            },
+            {
+              "id": null,
+              "description": "Sensitivity1 requires Sensitivity"
+            },
+            {
+              "id": null,
+              "description": "Speed1 --alternative--> ['Fast1', 'Slow1']"
+            },
+            {
+              "id": null,
+              "description": "Speed2 requires Speed"
             },
             {
               "id": null,
@@ -16141,7 +16125,23 @@
             },
             {
               "id": null,
-              "description": "PointerSpeed2 --mandatory--> Sensitivity2"
+              "description": "Typing1 --optional--> SlowKeys"
+            },
+            {
+              "id": null,
+              "description": "Typing2 requires Typing"
+            },
+            {
+              "id": null,
+              "description": "Typing3 requires Typing"
+            },
+            {
+              "id": null,
+              "description": "UniversalAccess1 --optional--> Typing1"
+            },
+            {
+              "id": null,
+              "description": "UniversalAccess2 requires UniversalAccess"
             }
           ]
         },
@@ -18076,55 +18076,7 @@
           "fn": [
             {
               "id": null,
-              "description": "[-252, 1]"
-            },
-            {
-              "id": null,
-              "description": "[-263, 1]"
-            },
-            {
-              "id": null,
-              "description": "[-264, 226, 238]"
-            },
-            {
-              "id": null,
-              "description": "[-198, 252]"
-            },
-            {
-              "id": null,
-              "description": "[-202, 261]"
-            },
-            {
-              "id": null,
-              "description": "[-261, 1]"
-            },
-            {
-              "id": null,
-              "description": "[-250, 1]"
-            },
-            {
-              "id": null,
-              "description": "[-257, 1]"
-            },
-            {
-              "id": null,
-              "description": "[-61, 1]"
-            },
-            {
-              "id": null,
-              "description": "[-259, 61, 152]"
-            },
-            {
-              "id": null,
-              "description": "[-257, 102, 108, 215, 243]"
-            },
-            {
-              "id": null,
-              "description": "[-258, 101, 107, 216, 244]"
-            },
-            {
-              "id": null,
-              "description": "[-250, 55, 68]"
+              "description": "[-267, 1]"
             },
             {
               "id": null,
@@ -18132,27 +18084,75 @@
             },
             {
               "id": null,
-              "description": "[-256, 100, 106]"
+              "description": "[-266, 1]"
             },
             {
               "id": null,
-              "description": "[-248, 50, 63]"
+              "description": "[-266, 214, 242]"
             },
             {
               "id": null,
-              "description": "[-217, 211]"
+              "description": "[-264, 1]"
             },
             {
               "id": null,
-              "description": "[-143, 255]"
+              "description": "[-264, 226, 238]"
             },
             {
               "id": null,
-              "description": "[-50, 1]"
+              "description": "[-263, 1]"
             },
             {
               "id": null,
-              "description": "[-244, -243]"
+              "description": "[-263, 206, 222]"
+            },
+            {
+              "id": null,
+              "description": "[-262, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-262, 207, 221]"
+            },
+            {
+              "id": null,
+              "description": "[-261, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-261, 103, 202]"
+            },
+            {
+              "id": null,
+              "description": "[-260, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-260, 123, 148, 149, 161, 162, 163, 166, 186, 188, 191, 234]"
+            },
+            {
+              "id": null,
+              "description": "[-259, 61, 152]"
+            },
+            {
+              "id": null,
+              "description": "[-258, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-258, 101, 107, 216, 244]"
+            },
+            {
+              "id": null,
+              "description": "[-257, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-257, 102, 108, 215, 243]"
+            },
+            {
+              "id": null,
+              "description": "[-256, 1]"
             }
           ]
         },
@@ -18331,7 +18331,7 @@
             "f1": 0.8425989807255234
           },
           "precision_formula": "std",
-          "scorer_commit": "680e01883cee5f8221d404bc1258ecf458423567"
+          "scorer_commit": "8d2910219c14f4ae32f34fcab5c2bcbc86934ee6"
         },
         "exact_equiv": false
       }
@@ -23162,107 +23162,7 @@
           "fn": [
             {
               "id": null,
-              "description": "(Constraint 2) OR[OR[NOT[General][]][General1]][General2]"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 69) OR[OR[OR[NOT[AcceptanceDelay][]][AcceptanceDelay1]][AcceptanceDelay2]][AcceptanceDelay3]"
-            },
-            {
-              "id": null,
-              "description": "Accessibility --optional--> Speed"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 66) OR[OR[NOT[Speed][]][Speed1]][Speed2]"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 57) OR[OR[OR[OR[NOT[Slow][]][Slow1]][Slow2]][Slow3]][Slow4]"
-            },
-            {
-              "id": null,
-              "description": "UniversalAccess2 requires UniversalAccess"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 76) OR[OR[OR[NOT[Typing][]][Typing1]][Typing2]][Typing3]"
-            },
-            {
-              "id": null,
-              "description": "Typing2 requires Typing"
-            },
-            {
-              "id": null,
-              "description": "Accessibility --optional--> Normal"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 77) OR[OR[NOT[UniversalAccess][]][UniversalAccess1]][UniversalAccess2]"
-            },
-            {
-              "id": null,
-              "description": "Accessibility --optional--> Long"
-            },
-            {
-              "id": null,
-              "description": "Accessibility --optional--> Small"
-            },
-            {
-              "id": null,
-              "description": "Accessibility --optional--> Typing"
-            },
-            {
-              "id": null,
-              "description": "Delay1 --alternative--> ['Short3', 'Long3']"
-            },
-            {
-              "id": null,
-              "description": "Accessibility --optional--> Fast"
-            },
-            {
-              "id": null,
-              "description": "Speed1 requires Speed"
-            },
-            {
-              "id": null,
               "description": "(Constraint 10) OR[OR[NOT[Large][]][Large1]][Large2]"
-            },
-            {
-              "id": null,
-              "description": "Delay1 requires Delay"
-            },
-            {
-              "id": null,
-              "description": "Acceleration2 --alternative--> ['Slow4', 'Fast4']"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 80) OR[OR[OR[OR[OR[OR[NOT[Short][]][Short1]][Short2]][Short3]][Short4]][Short5]][Short6]"
-            },
-            {
-              "id": null,
-              "description": "Typing3 requires Typing"
-            },
-            {
-              "id": null,
-              "description": "Speed2 --alternative--> ['Fast2', 'Slow2']"
-            },
-            {
-              "id": null,
-              "description": "Acceleration1 requires Acceleration"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 70) OR[OR[NOT[Normal][]][Normal1]][Normal2]"
-            },
-            {
-              "id": null,
-              "description": "Accessibility --optional--> Acceleration"
-            },
-            {
-              "id": null,
-              "description": "CursorBlinking --optional--> Speed2"
             },
             {
               "id": null,
@@ -23270,15 +23170,35 @@
             },
             {
               "id": null,
+              "description": "(Constraint 2) OR[OR[NOT[General][]][General1]][General2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 22) OR[OR[NOT[Delay][]][Delay1]][Delay2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 30) OR[OR[NOT[Acceleration][]][Acceleration1]][Acceleration2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 35) OR[OR[NOT[Displays][]][Displays1]][Displays2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 40) OR[OR[OR[OR[OR[OR[NOT[Long][]][Long1]][Long2]][Long3]][Long4]][Long5]][Long6]"
+            },
+            {
+              "id": null,
               "description": "(Constraint 46) OR[OR[OR[OR[OR[OR[OR[OR[OR[OR[OR[NOT[Disabled][]][Disabled1]][Disabled2]][Disabled3]][Disabled4]][Disabled5]][Disabled6]][Disabled7]][Disabled8]][Disabled9]][Disabled10]][Disabled11]"
             },
             {
               "id": null,
-              "description": "Typing1 --optional--> SlowKeys"
+              "description": "(Constraint 56) OR[OR[NOT[Sensitivity][]][Sensitivity1]][Sensitivity2]"
             },
             {
               "id": null,
-              "description": "AcceptanceDelay2 --alternative--> ['Long2', 'Short2']"
+              "description": "(Constraint 57) OR[OR[OR[OR[NOT[Slow][]][Slow1]][Slow2]][Slow3]][Slow4]"
             },
             {
               "id": null,
@@ -23286,11 +23206,55 @@
             },
             {
               "id": null,
-              "description": "Accessibility --optional--> Displays1"
+              "description": "(Constraint 66) OR[OR[NOT[Speed][]][Speed1]][Speed2]"
             },
             {
               "id": null,
-              "description": "BeepWhenAKeysIs --or--> ['Accepted', 'Pressed', 'Rejected']"
+              "description": "(Constraint 67) OR[OR[NOT[Small][]][Small1]][Small2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 69) OR[OR[OR[NOT[AcceptanceDelay][]][AcceptanceDelay1]][AcceptanceDelay2]][AcceptanceDelay3]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 70) OR[OR[NOT[Normal][]][Normal1]][Normal2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 76) OR[OR[OR[NOT[Typing][]][Typing1]][Typing2]][Typing3]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 77) OR[OR[NOT[UniversalAccess][]][UniversalAccess1]][UniversalAccess2]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 80) OR[OR[OR[OR[OR[OR[NOT[Short][]][Short1]][Short2]][Short3]][Short4]][Short5]][Short6]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 83) OR[OR[OR[OR[NOT[Fast][]][Fast1]][Fast2]][Fast3]][Fast4]"
+            },
+            {
+              "id": null,
+              "description": "Acceleration1 requires Acceleration"
+            },
+            {
+              "id": null,
+              "description": "Acceleration2 --alternative--> ['Slow4', 'Fast4']"
+            },
+            {
+              "id": null,
+              "description": "AcceptanceDelay2 --alternative--> ['Long2', 'Short2']"
+            },
+            {
+              "id": null,
+              "description": "AcceptanceDelay3 --alternative--> ['Short4', 'Long4']"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Acceleration"
             },
             {
               "id": null,
@@ -23302,19 +23266,23 @@
             },
             {
               "id": null,
-              "description": "UniversalAccess1 --optional--> Seeing"
+              "description": "Accessibility --optional--> Delay"
             },
             {
               "id": null,
-              "description": "Accessibility --optional--> Short"
+              "description": "Accessibility --optional--> Disabled"
             },
             {
               "id": null,
-              "description": "Accessibility --optional--> Sensitivity"
+              "description": "Accessibility --optional--> Displays1"
             },
             {
               "id": null,
-              "description": "UniversalAccess1 --optional--> Typing1"
+              "description": "Accessibility --optional--> Fast"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> General"
             },
             {
               "id": null,
@@ -23322,7 +23290,55 @@
             },
             {
               "id": null,
-              "description": "(Constraint 56) OR[OR[NOT[Sensitivity][]][Sensitivity1]][Sensitivity2]"
+              "description": "Accessibility --optional--> Long"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Normal"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Sensitivity"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Short"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Slow"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Small"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Speed"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> Typing"
+            },
+            {
+              "id": null,
+              "description": "Accessibility --optional--> UniversalAccess"
+            },
+            {
+              "id": null,
+              "description": "BeepWhenAKeysIs --or--> ['Accepted', 'Pressed', 'Rejected']"
+            },
+            {
+              "id": null,
+              "description": "CursorBlinking --optional--> Speed2"
+            },
+            {
+              "id": null,
+              "description": "Delay1 --alternative--> ['Short3', 'Long3']"
+            },
+            {
+              "id": null,
+              "description": "Delay1 requires Delay"
             },
             {
               "id": null,
@@ -23334,27 +23350,7 @@
             },
             {
               "id": null,
-              "description": "(Constraint 67) OR[OR[NOT[Small][]][Small1]][Small2]"
-            },
-            {
-              "id": null,
-              "description": "Accessibility --optional--> Delay"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 35) OR[OR[NOT[Displays][]][Displays1]][Displays2]"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 22) OR[OR[NOT[Delay][]][Delay1]][Delay2]"
-            },
-            {
-              "id": null,
-              "description": "Sensitivity1 --alternative--> ['Low3', 'High3']"
-            },
-            {
-              "id": null,
-              "description": "Accessibility --optional--> Disabled"
+              "description": "PointerSpeed2 --mandatory--> Sensitivity2"
             },
             {
               "id": null,
@@ -23362,11 +23358,7 @@
             },
             {
               "id": null,
-              "description": "(Constraint 40) OR[OR[OR[OR[OR[OR[NOT[Long][]][Long1]][Long2]][Long3]][Long4]][Long5]][Long6]"
-            },
-            {
-              "id": null,
-              "description": "AcceptanceDelay3 --alternative--> ['Short4', 'Long4']"
+              "description": "Sensitivity1 --alternative--> ['Low3', 'High3']"
             },
             {
               "id": null,
@@ -23374,11 +23366,15 @@
             },
             {
               "id": null,
-              "description": "Accessibility --optional--> General"
+              "description": "Sensitivity2 requires Sensitivity"
             },
             {
               "id": null,
-              "description": "Sensitivity2 requires Sensitivity"
+              "description": "Speed1 requires Speed"
+            },
+            {
+              "id": null,
+              "description": "Speed2 --alternative--> ['Fast2', 'Slow2']"
             },
             {
               "id": null,
@@ -23386,27 +23382,31 @@
             },
             {
               "id": null,
-              "description": "(Constraint 30) OR[OR[NOT[Acceleration][]][Acceleration1]][Acceleration2]"
-            },
-            {
-              "id": null,
-              "description": "Accessibility --optional--> Slow"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 83) OR[OR[OR[OR[NOT[Fast][]][Fast1]][Fast2]][Fast3]][Fast4]"
-            },
-            {
-              "id": null,
-              "description": "Accessibility --optional--> UniversalAccess"
-            },
-            {
-              "id": null,
               "description": "Typing1 --optional--> BounceKeys"
             },
             {
               "id": null,
-              "description": "PointerSpeed2 --mandatory--> Sensitivity2"
+              "description": "Typing1 --optional--> SlowKeys"
+            },
+            {
+              "id": null,
+              "description": "Typing2 requires Typing"
+            },
+            {
+              "id": null,
+              "description": "Typing3 requires Typing"
+            },
+            {
+              "id": null,
+              "description": "UniversalAccess1 --optional--> Seeing"
+            },
+            {
+              "id": null,
+              "description": "UniversalAccess1 --optional--> Typing1"
+            },
+            {
+              "id": null,
+              "description": "UniversalAccess2 requires UniversalAccess"
             }
           ]
         },
@@ -25389,55 +25389,7 @@
           "fn": [
             {
               "id": null,
-              "description": "[-252, 1]"
-            },
-            {
-              "id": null,
-              "description": "[-263, 1]"
-            },
-            {
-              "id": null,
-              "description": "[-264, 226, 238]"
-            },
-            {
-              "id": null,
-              "description": "[-261, 1]"
-            },
-            {
-              "id": null,
-              "description": "[-62, 61]"
-            },
-            {
-              "id": null,
-              "description": "[-250, 1]"
-            },
-            {
-              "id": null,
-              "description": "[-213, -212]"
-            },
-            {
-              "id": null,
-              "description": "[-257, 1]"
-            },
-            {
-              "id": null,
-              "description": "[-259, 61, 152]"
-            },
-            {
-              "id": null,
-              "description": "[-257, 102, 108, 215, 243]"
-            },
-            {
-              "id": null,
-              "description": "[-258, 101, 107, 216, 244]"
-            },
-            {
-              "id": null,
-              "description": "[-212, -211]"
-            },
-            {
-              "id": null,
-              "description": "[-250, 55, 68]"
+              "description": "[-267, 1]"
             },
             {
               "id": null,
@@ -25445,15 +25397,51 @@
             },
             {
               "id": null,
-              "description": "[-256, 100, 106]"
+              "description": "[-266, 1]"
             },
             {
               "id": null,
-              "description": "[-248, 50, 63]"
+              "description": "[-266, 214, 242]"
             },
             {
               "id": null,
-              "description": "[-143, 255]"
+              "description": "[-264, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-264, 226, 238]"
+            },
+            {
+              "id": null,
+              "description": "[-263, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-263, 206, 222]"
+            },
+            {
+              "id": null,
+              "description": "[-262, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-262, 207, 221]"
+            },
+            {
+              "id": null,
+              "description": "[-261, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-261, 103, 202]"
+            },
+            {
+              "id": null,
+              "description": "[-260, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-260, 123, 148, 149, 161, 162, 163, 166, 186, 188, 191, 234]"
             },
             {
               "id": null,
@@ -25461,11 +25449,23 @@
             },
             {
               "id": null,
-              "description": "[-50, 1]"
+              "description": "[-259, 61, 152]"
             },
             {
               "id": null,
-              "description": "[-244, -243]"
+              "description": "[-258, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-258, 101, 107, 216, 244]"
+            },
+            {
+              "id": null,
+              "description": "[-257, 1]"
+            },
+            {
+              "id": null,
+              "description": "[-257, 102, 108, 215, 243]"
             }
           ]
         },
@@ -25644,7 +25644,7 @@
             "f1": 0.8417486104175513
           },
           "precision_formula": "std",
-          "scorer_commit": "680e01883cee5f8221d404bc1258ecf458423567"
+          "scorer_commit": "8d2910219c14f4ae32f34fcab5c2bcbc86934ee6"
         },
         "exact_equiv": false
       }

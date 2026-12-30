@@ -365,59 +365,7 @@
         "fn": [
           {
             "id": null,
-            "description": "Encryption --mandatory--> EncryptionImplementations"
-          },
-          {
-            "id": null,
-            "description": "Authentication --mandatory--> AuthenticationMechanism"
-          },
-          {
-            "id": null,
-            "description": "Padding --alternative--> ['PKCS5', 'PKCS1', 'OAEP']"
-          },
-          {
-            "id": null,
-            "description": "Mode --alternative--> ['CBC', 'ECB', 'CFB', 'CTR', 'CTS']"
-          },
-          {
-            "id": null,
-            "description": "FileType --alternative--> ['Binary', 'TXTFile', 'XMLFile', 'JSONFile']"
-          },
-          {
-            "id": null,
             "description": "(Constraint 0) OR[TimeAware][NOT[BatteryStatus][]]"
-          },
-          {
-            "id": null,
-            "description": "ExecutionControl --optional--> Shortcuts"
-          },
-          {
-            "id": null,
-            "description": "LoggingImplementations --alternative--> ['Log4J', 'LogBack', 'JavaUtilLogging', 'SimpleImplementationSLF4J']"
-          },
-          {
-            "id": null,
-            "description": "DeviceAware --or--> ['BatteryStatus', 'IRSensor']"
-          },
-          {
-            "id": null,
-            "description": "PasswordType --alternative--> ['Numeric', 'Alphanumeric', 'SpecialChars']"
-          },
-          {
-            "id": null,
-            "description": "(Constraint 4) OR[FileStorage][NOT[TraceFile][]]"
-          },
-          {
-            "id": null,
-            "description": "Encryption --mandatory--> EncryptionOperations"
-          },
-          {
-            "id": null,
-            "description": "LocationAware --or--> ['GPS', 'WiFiLocation']"
-          },
-          {
-            "id": null,
-            "description": "Logging --mandatory--> Level"
           },
           {
             "id": null,
@@ -425,83 +373,7 @@
           },
           {
             "id": null,
-            "description": "Symmetric --alternative--> ['AES', 'DESede', 'Blowfish', 'DES']"
-          },
-          {
-            "id": null,
-            "description": "Authentication --optional--> AuthenticationLogging"
-          },
-          {
-            "id": null,
-            "description": "Logging --mandatory--> LoggingImplementations"
-          },
-          {
-            "id": null,
-            "description": "Logging --mandatory--> Handler"
-          },
-          {
-            "id": null,
-            "description": "ContextualHelp --mandatory--> HelpType"
-          },
-          {
-            "id": null,
-            "description": "HelpType --or--> ['Tutorial', 'Wizard']"
-          },
-          {
-            "id": null,
-            "description": "Encryption --mandatory--> Padding"
-          },
-          {
-            "id": null,
-            "description": "Handler --alternative--> ['ConsoleLog', 'FileLog', 'DatabaseLog']"
-          },
-          {
-            "id": null,
-            "description": "Encryption --optional--> KeySize"
-          },
-          {
-            "id": null,
-            "description": "DatabaseStorage --mandatory--> DataType"
-          },
-          {
-            "id": null,
-            "description": "(Constraint 7) OR[Authentication][NOT[Privacy][]]"
-          },
-          {
-            "id": null,
-            "description": "Caching --optional--> EternalObjects"
-          },
-          {
-            "id": null,
-            "description": "EncryptionAlgorithms --alternative--> ['Asymmetric', 'Symmetric']"
-          },
-          {
-            "id": null,
-            "description": "ContextualHelp --mandatory--> ContextualHelpImplementations"
-          },
-          {
-            "id": null,
-            "description": "Logging --mandatory--> LoggingOperations"
-          },
-          {
-            "id": null,
-            "description": "DatabaseType --alternative--> ['Relational', 'NoSQL']"
-          },
-          {
-            "id": null,
-            "description": "ContextualHelp --optional--> AuthenticatedUser"
-          },
-          {
-            "id": null,
-            "description": "Authentication --optional--> PasswordType"
-          },
-          {
-            "id": null,
-            "description": "DigitalCertificate --optional--> PseudonymousCertificate"
-          },
-          {
-            "id": null,
-            "description": "FileStorage --optional--> TemporalFile"
+            "description": "(Constraint 2) OR[Alerts][NOT[BatteryStatus][]]"
           },
           {
             "id": null,
@@ -509,127 +381,15 @@
           },
           {
             "id": null,
-            "description": "ContextualHelpOperations --optional--> ShowHelp"
+            "description": "(Constraint 4) OR[FileStorage][NOT[TraceFile][]]"
           },
           {
             "id": null,
-            "description": "Authentication --mandatory--> AuthenticationImplementations"
+            "description": "(Constraint 5) OR[Encryption][NOT[CypheredMessages][]]"
           },
           {
             "id": null,
-            "description": "FileStorage --mandatory--> FileStorageOperations"
-          },
-          {
-            "id": null,
-            "description": "FileStorageImplementations --optional--> JavaIO"
-          },
-          {
-            "id": null,
-            "description": "Encryption --mandatory--> EncryptionAlgorithms"
-          },
-          {
-            "id": null,
-            "description": "Performance --optional--> Caching"
-          },
-          {
-            "id": null,
-            "description": "DatabaseStorage --mandatory--> DatabaseType"
-          },
-          {
-            "id": null,
-            "description": "HashingOperations --optional--> Hash"
-          },
-          {
-            "id": null,
-            "description": "LoggingOperations --optional--> Log"
-          },
-          {
-            "id": null,
-            "description": "Logging --optional--> HistoryLog"
-          },
-          {
-            "id": null,
-            "description": "ExecutionControl_1 --or--> ['Undo', 'Redo', 'Cancel', 'GoBack']"
-          },
-          {
-            "id": null,
-            "description": "AuthenticationImplementations --alternative--> ['JAAS', 'SpringSecurity']"
-          },
-          {
-            "id": null,
-            "description": "Format --alternative--> ['TXT', 'XML', 'HTML', 'JSON']"
-          },
-          {
-            "id": null,
-            "description": "Level --or--> ['Trace', 'Debug', 'Info', 'Warning', 'Error']"
-          },
-          {
-            "id": null,
-            "description": "AuthenticationOperations --optional--> Authenticate"
-          },
-          {
-            "id": null,
-            "description": "Security --or--> ['Encryption', 'Authentication', 'Hashing', 'Confidentiality', 'Privacy', 'Integrity', 'Non_Repudiation']"
-          },
-          {
-            "id": null,
-            "description": "ContextualHelp --mandatory--> UserType"
-          },
-          {
-            "id": null,
-            "description": "DataType --or--> ['Integers', 'Strings', 'Floats', 'Objects']"
-          },
-          {
-            "id": null,
-            "description": "SimpleImplementationSLF4J excludes XML"
-          },
-          {
-            "id": null,
-            "description": "AuthenticationMechanism --alternative--> ['UserPassword', 'DigitalCertificate', 'Biometric', 'SocialID', 'Pin', 'MatrixCode']"
-          },
-          {
-            "id": null,
-            "description": "(Constraint 2) OR[Alerts][NOT[BatteryStatus][]]"
-          },
-          {
-            "id": null,
-            "description": "Authentication --optional--> PasswordLength"
-          },
-          {
-            "id": null,
-            "description": "UserType --or--> ['Beginner', 'Intermediate', 'Advanced', 'Expert']"
-          },
-          {
-            "id": null,
-            "description": "Asymmetric --alternative--> ['RSA', 'DSA', 'ECDSA']"
-          },
-          {
-            "id": null,
-            "description": "FileStorage --mandatory--> FileType"
-          },
-          {
-            "id": null,
-            "description": "FQAs --or--> ['Security', 'Usability', 'Persistence', 'ContextAwareness', 'Performance']"
-          },
-          {
-            "id": null,
-            "description": "Logging --optional--> ErrorLog"
-          },
-          {
-            "id": null,
-            "description": "ErrorLog --optional--> TraceFile"
-          },
-          {
-            "id": null,
-            "description": "DatabaseStorage --mandatory--> DatabaseStorageImplementations"
-          },
-          {
-            "id": null,
-            "description": "Encryption --mandatory--> Mode"
-          },
-          {
-            "id": null,
-            "description": "FileStorageOperations --alternative--> ['CreateFile', 'ModifyFile', 'DeleteFile']"
+            "description": "(Constraint 7) OR[Authentication][NOT[Privacy][]]"
           },
           {
             "id": null,
@@ -637,19 +397,51 @@
           },
           {
             "id": null,
-            "description": "ContextAwareness --or--> ['LocationAware', 'TimeAware', 'DeviceAware', 'UserAware', 'EnvironmentAware']"
+            "description": "Asymmetric --alternative--> ['RSA', 'DSA', 'ECDSA']"
           },
           {
             "id": null,
-            "description": "Persistence --or--> ['FileStorage', 'DatabaseStorage']"
+            "description": "Authentication --mandatory--> AuthenticationImplementations"
           },
           {
             "id": null,
-            "description": "DatabaseStorage --mandatory--> DatabaseStorageOperations"
+            "description": "Authentication --mandatory--> AuthenticationMechanism"
           },
           {
             "id": null,
-            "description": "DatabaseStorageImplementations --alternative--> ['MySQL', 'MongoDB', 'OracleDB']"
+            "description": "Authentication --mandatory--> AuthenticationOperations"
+          },
+          {
+            "id": null,
+            "description": "Authentication --optional--> AnonymousUser"
+          },
+          {
+            "id": null,
+            "description": "Authentication --optional--> AuthenticationLogging"
+          },
+          {
+            "id": null,
+            "description": "Authentication --optional--> PasswordLength"
+          },
+          {
+            "id": null,
+            "description": "Authentication --optional--> PasswordType"
+          },
+          {
+            "id": null,
+            "description": "AuthenticationImplementations --alternative--> ['JAAS', 'SpringSecurity']"
+          },
+          {
+            "id": null,
+            "description": "AuthenticationMechanism --alternative--> ['UserPassword', 'DigitalCertificate', 'Biometric', 'SocialID', 'Pin', 'MatrixCode']"
+          },
+          {
+            "id": null,
+            "description": "AuthenticationOperations --optional--> Authenticate"
+          },
+          {
+            "id": null,
+            "description": "Caching --optional--> EternalObjects"
           },
           {
             "id": null,
@@ -657,15 +449,103 @@
           },
           {
             "id": null,
+            "description": "ContextAwareness --or--> ['LocationAware', 'TimeAware', 'DeviceAware', 'UserAware', 'EnvironmentAware']"
+          },
+          {
+            "id": null,
+            "description": "ContextualHelp --mandatory--> ContextualHelpImplementations"
+          },
+          {
+            "id": null,
             "description": "ContextualHelp --mandatory--> ContextualHelpOperations"
           },
           {
             "id": null,
-            "description": "Usability --or--> ['Logging', 'ContextualHelp', 'ExecutionControl', 'Internationalization', 'Feedback']"
+            "description": "ContextualHelp --mandatory--> HelpType"
           },
           {
             "id": null,
-            "description": "Feedback --or--> ['InteractionFeedback', 'ProgressFeedback', 'SystemStatusDisplay', 'Alerts']"
+            "description": "ContextualHelp --mandatory--> UserType"
+          },
+          {
+            "id": null,
+            "description": "ContextualHelp --optional--> AuthenticatedUser"
+          },
+          {
+            "id": null,
+            "description": "ContextualHelpOperations --optional--> ShowHelp"
+          },
+          {
+            "id": null,
+            "description": "DataType --or--> ['Integers', 'Strings', 'Floats', 'Objects']"
+          },
+          {
+            "id": null,
+            "description": "DatabaseStorage --mandatory--> DataType"
+          },
+          {
+            "id": null,
+            "description": "DatabaseStorage --mandatory--> DatabaseStorageImplementations"
+          },
+          {
+            "id": null,
+            "description": "DatabaseStorage --mandatory--> DatabaseStorageOperations"
+          },
+          {
+            "id": null,
+            "description": "DatabaseStorage --mandatory--> DatabaseType"
+          },
+          {
+            "id": null,
+            "description": "DatabaseStorage --optional--> SecureDatabase"
+          },
+          {
+            "id": null,
+            "description": "DatabaseStorageImplementations --alternative--> ['MySQL', 'MongoDB', 'OracleDB']"
+          },
+          {
+            "id": null,
+            "description": "DatabaseStorageOperations --alternative--> ['Store', 'Query']"
+          },
+          {
+            "id": null,
+            "description": "DatabaseType --alternative--> ['Relational', 'NoSQL']"
+          },
+          {
+            "id": null,
+            "description": "DeviceAware --or--> ['BatteryStatus', 'IRSensor']"
+          },
+          {
+            "id": null,
+            "description": "DigitalCertificate --optional--> PseudonymousCertificate"
+          },
+          {
+            "id": null,
+            "description": "Encryption --mandatory--> EncryptionAlgorithms"
+          },
+          {
+            "id": null,
+            "description": "Encryption --mandatory--> EncryptionImplementations"
+          },
+          {
+            "id": null,
+            "description": "Encryption --mandatory--> EncryptionOperations"
+          },
+          {
+            "id": null,
+            "description": "Encryption --mandatory--> Mode"
+          },
+          {
+            "id": null,
+            "description": "Encryption --mandatory--> Padding"
+          },
+          {
+            "id": null,
+            "description": "Encryption --optional--> KeySize"
+          },
+          {
+            "id": null,
+            "description": "EncryptionAlgorithms --alternative--> ['Asymmetric', 'Symmetric']"
           },
           {
             "id": null,
@@ -677,11 +557,71 @@
           },
           {
             "id": null,
-            "description": "(Constraint 5) OR[Encryption][NOT[CypheredMessages][]]"
+            "description": "ErrorLog --optional--> TraceFile"
           },
           {
             "id": null,
-            "description": "Logging --optional--> CypheredMessages"
+            "description": "ExecutionControl --optional--> Shortcuts"
+          },
+          {
+            "id": null,
+            "description": "ExecutionControl_1 --or--> ['Undo', 'Redo', 'Cancel', 'GoBack']"
+          },
+          {
+            "id": null,
+            "description": "FQAs --or--> ['Security', 'Usability', 'Persistence', 'ContextAwareness', 'Performance']"
+          },
+          {
+            "id": null,
+            "description": "Feedback --or--> ['InteractionFeedback', 'ProgressFeedback', 'SystemStatusDisplay', 'Alerts']"
+          },
+          {
+            "id": null,
+            "description": "FileStorage --mandatory--> FileStorageOperations"
+          },
+          {
+            "id": null,
+            "description": "FileStorage --mandatory--> FileType"
+          },
+          {
+            "id": null,
+            "description": "FileStorage --optional--> TemporalFile"
+          },
+          {
+            "id": null,
+            "description": "FileStorageImplementations --optional--> JavaIO"
+          },
+          {
+            "id": null,
+            "description": "FileStorageOperations --alternative--> ['CreateFile', 'ModifyFile', 'DeleteFile']"
+          },
+          {
+            "id": null,
+            "description": "FileType --alternative--> ['Binary', 'TXTFile', 'XMLFile', 'JSONFile']"
+          },
+          {
+            "id": null,
+            "description": "Format --alternative--> ['TXT', 'XML', 'HTML', 'JSON']"
+          },
+          {
+            "id": null,
+            "description": "Handler --alternative--> ['ConsoleLog', 'FileLog', 'DatabaseLog']"
+          },
+          {
+            "id": null,
+            "description": "HashingOperations --optional--> Hash"
+          },
+          {
+            "id": null,
+            "description": "HelpType --or--> ['Tutorial', 'Wizard']"
+          },
+          {
+            "id": null,
+            "description": "Level --or--> ['Trace', 'Debug', 'Info', 'Warning', 'Error']"
+          },
+          {
+            "id": null,
+            "description": "LocationAware --or--> ['GPS', 'WiFiLocation']"
           },
           {
             "id": null,
@@ -689,19 +629,79 @@
           },
           {
             "id": null,
-            "description": "DatabaseStorageOperations --alternative--> ['Store', 'Query']"
+            "description": "Logging --mandatory--> Handler"
           },
           {
             "id": null,
-            "description": "Authentication --optional--> AnonymousUser"
+            "description": "Logging --mandatory--> Level"
           },
           {
             "id": null,
-            "description": "Authentication --mandatory--> AuthenticationOperations"
+            "description": "Logging --mandatory--> LoggingImplementations"
           },
           {
             "id": null,
-            "description": "DatabaseStorage --optional--> SecureDatabase"
+            "description": "Logging --mandatory--> LoggingOperations"
+          },
+          {
+            "id": null,
+            "description": "Logging --optional--> CypheredMessages"
+          },
+          {
+            "id": null,
+            "description": "Logging --optional--> ErrorLog"
+          },
+          {
+            "id": null,
+            "description": "Logging --optional--> HistoryLog"
+          },
+          {
+            "id": null,
+            "description": "LoggingImplementations --alternative--> ['Log4J', 'LogBack', 'JavaUtilLogging', 'SimpleImplementationSLF4J']"
+          },
+          {
+            "id": null,
+            "description": "LoggingOperations --optional--> Log"
+          },
+          {
+            "id": null,
+            "description": "Mode --alternative--> ['CBC', 'ECB', 'CFB', 'CTR', 'CTS']"
+          },
+          {
+            "id": null,
+            "description": "Padding --alternative--> ['PKCS5', 'PKCS1', 'OAEP']"
+          },
+          {
+            "id": null,
+            "description": "PasswordType --alternative--> ['Numeric', 'Alphanumeric', 'SpecialChars']"
+          },
+          {
+            "id": null,
+            "description": "Performance --optional--> Caching"
+          },
+          {
+            "id": null,
+            "description": "Persistence --or--> ['FileStorage', 'DatabaseStorage']"
+          },
+          {
+            "id": null,
+            "description": "Security --or--> ['Encryption', 'Authentication', 'Hashing', 'Confidentiality', 'Privacy', 'Integrity', 'Non_Repudiation']"
+          },
+          {
+            "id": null,
+            "description": "SimpleImplementationSLF4J excludes XML"
+          },
+          {
+            "id": null,
+            "description": "Symmetric --alternative--> ['AES', 'DESede', 'Blowfish', 'DES']"
+          },
+          {
+            "id": null,
+            "description": "Usability --or--> ['Logging', 'ContextualHelp', 'ExecutionControl', 'Internationalization', 'Feedback']"
+          },
+          {
+            "id": null,
+            "description": "UserType --or--> ['Beginner', 'Intermediate', 'Advanced', 'Expert']"
           }
         ]
       },
@@ -888,27 +888,7 @@
         "fn": [
           {
             "id": null,
-            "description": "[-28, 29, 30]"
-          },
-          {
-            "id": null,
-            "description": "[-102, 101]"
-          },
-          {
-            "id": null,
-            "description": "[-134, 133]"
-          },
-          {
-            "id": null,
-            "description": "[-82, 79]"
-          },
-          {
-            "id": null,
-            "description": "[-47, 46]"
-          },
-          {
-            "id": null,
-            "description": "[-113, 110]"
+            "description": "[-165, 159]"
           },
           {
             "id": null,
@@ -916,55 +896,75 @@
           },
           {
             "id": null,
-            "description": "[-131, 129]"
+            "description": "[-164, 158]"
           },
           {
             "id": null,
-            "description": "[-44, 8]"
+            "description": "[-164, 159]"
           },
           {
             "id": null,
-            "description": "[-58, 55]"
+            "description": "[-159, 164, 165]"
           },
           {
             "id": null,
-            "description": "[-99, 72]"
+            "description": "[-156, 8]"
           },
           {
             "id": null,
-            "description": "[-52, -51]"
+            "description": "[-155, 151]"
           },
           {
             "id": null,
-            "description": "[-84, 85, 86, 87]"
+            "description": "[-154, 151]"
           },
           {
             "id": null,
-            "description": "[-53, 48]"
+            "description": "[-153, 151]"
           },
           {
             "id": null,
-            "description": "[-127, 129]"
+            "description": "[-152, 151]"
           },
           {
             "id": null,
-            "description": "[-46, 8]"
+            "description": "[-151, 128]"
           },
           {
             "id": null,
-            "description": "[-80, 79]"
+            "description": "[-151, 152, 153, 154, 155]"
           },
           {
             "id": null,
-            "description": "[-79, 80, 81, 82, 83]"
+            "description": "[-150, -149]"
           },
           {
             "id": null,
-            "description": "[-109, 107]"
+            "description": "[-150, 148]"
           },
           {
             "id": null,
-            "description": "[-51, -50]"
+            "description": "[-149, 148]"
+          },
+          {
+            "id": null,
+            "description": "[-148, 128]"
+          },
+          {
+            "id": null,
+            "description": "[-148, 149, 150]"
+          },
+          {
+            "id": null,
+            "description": "[-147, -146]"
+          },
+          {
+            "id": null,
+            "description": "[-147, -145]"
+          },
+          {
+            "id": null,
+            "description": "[-147, 144]"
           }
         ]
       },
@@ -1155,7 +1155,7 @@
           "f1": 0.4296577946768061
         },
         "precision_formula": "std",
-        "scorer_commit": "466ce58234abb56c4e74f365d23bd2755aa0a8e8"
+        "scorer_commit": "8d2910219c14f4ae32f34fcab5c2bcbc86934ee6"
       }
     }
   },
@@ -2513,39 +2513,31 @@
           "fn": [
             {
               "id": null,
+              "description": "(Constraint 0) OR[TimeAware][NOT[BatteryStatus][]]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 1) OR[Authentication][NOT[SecureDatabase][]]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 2) OR[Alerts][NOT[BatteryStatus][]]"
+            },
+            {
+              "id": null,
               "description": "(Constraint 3) OR[Authentication][NOT[AuthenticatedUser][]]"
             },
             {
               "id": null,
-              "description": "Encryption --mandatory--> EncryptionImplementations"
+              "description": "(Constraint 4) OR[FileStorage][NOT[TraceFile][]]"
             },
             {
               "id": null,
-              "description": "ErrorLog --optional--> TraceFile"
+              "description": "(Constraint 5) OR[Encryption][NOT[CypheredMessages][]]"
             },
             {
               "id": null,
-              "description": "Authentication --mandatory--> AuthenticationImplementations"
-            },
-            {
-              "id": null,
-              "description": "FileStorageImplementations --optional--> JavaIO"
-            },
-            {
-              "id": null,
-              "description": "ContextualHelp --mandatory--> HelpType"
-            },
-            {
-              "id": null,
-              "description": "Encryption --mandatory--> Mode"
-            },
-            {
-              "id": null,
-              "description": "Performance --optional--> Caching"
-            },
-            {
-              "id": null,
-              "description": "FileStorageOperations --alternative--> ['CreateFile', 'ModifyFile', 'DeleteFile']"
+              "description": "(Constraint 7) OR[Authentication][NOT[Privacy][]]"
             },
             {
               "id": null,
@@ -2553,15 +2545,79 @@
             },
             {
               "id": null,
-              "description": "HashingOperations --optional--> Hash"
+              "description": "Authentication --mandatory--> AuthenticationImplementations"
             },
             {
               "id": null,
-              "description": "LoggingOperations --optional--> Log"
+              "description": "Authentication --mandatory--> AuthenticationMechanism"
             },
             {
               "id": null,
-              "description": "Logging --optional--> HistoryLog"
+              "description": "Authentication --optional--> AnonymousUser"
+            },
+            {
+              "id": null,
+              "description": "Authentication --optional--> PasswordLength"
+            },
+            {
+              "id": null,
+              "description": "Authentication --optional--> PasswordType"
+            },
+            {
+              "id": null,
+              "description": "AuthenticationOperations --optional--> Authenticate"
+            },
+            {
+              "id": null,
+              "description": "Caching --optional--> EternalObjects"
+            },
+            {
+              "id": null,
+              "description": "Caching --optional--> MaxLifeSeconds"
+            },
+            {
+              "id": null,
+              "description": "ContextAwareness --or--> ['LocationAware', 'TimeAware', 'DeviceAware', 'UserAware', 'EnvironmentAware']"
+            },
+            {
+              "id": null,
+              "description": "ContextualHelp --mandatory--> HelpType"
+            },
+            {
+              "id": null,
+              "description": "ContextualHelp --mandatory--> UserType"
+            },
+            {
+              "id": null,
+              "description": "ContextualHelp --optional--> AuthenticatedUser"
+            },
+            {
+              "id": null,
+              "description": "DatabaseStorage --mandatory--> DatabaseStorageOperations"
+            },
+            {
+              "id": null,
+              "description": "DatabaseStorage --optional--> SecureDatabase"
+            },
+            {
+              "id": null,
+              "description": "DatabaseStorageImplementations --alternative--> ['MySQL', 'MongoDB', 'OracleDB']"
+            },
+            {
+              "id": null,
+              "description": "DeviceAware --or--> ['BatteryStatus', 'IRSensor']"
+            },
+            {
+              "id": null,
+              "description": "Encryption --mandatory--> EncryptionImplementations"
+            },
+            {
+              "id": null,
+              "description": "Encryption --mandatory--> EncryptionOperations"
+            },
+            {
+              "id": null,
+              "description": "Encryption --mandatory--> Mode"
             },
             {
               "id": null,
@@ -2573,99 +2629,7 @@
             },
             {
               "id": null,
-              "description": "Authentication --mandatory--> AuthenticationMechanism"
-            },
-            {
-              "id": null,
-              "description": "ContextAwareness --or--> ['LocationAware', 'TimeAware', 'DeviceAware', 'UserAware', 'EnvironmentAware']"
-            },
-            {
-              "id": null,
-              "description": "ExecutionControl_1 --or--> ['Undo', 'Redo', 'Cancel', 'GoBack']"
-            },
-            {
-              "id": null,
-              "description": "Padding --alternative--> ['PKCS5', 'PKCS1', 'OAEP']"
-            },
-            {
-              "id": null,
-              "description": "DatabaseStorage --mandatory--> DatabaseStorageOperations"
-            },
-            {
-              "id": null,
-              "description": "Format --alternative--> ['TXT', 'XML', 'HTML', 'JSON']"
-            },
-            {
-              "id": null,
-              "description": "DatabaseStorageImplementations --alternative--> ['MySQL', 'MongoDB', 'OracleDB']"
-            },
-            {
-              "id": null,
-              "description": "Caching --optional--> MaxLifeSeconds"
-            },
-            {
-              "id": null,
-              "description": "Mode --alternative--> ['CBC', 'ECB', 'CFB', 'CTR', 'CTS']"
-            },
-            {
-              "id": null,
-              "description": "Level --or--> ['Trace', 'Debug', 'Info', 'Warning', 'Error']"
-            },
-            {
-              "id": null,
-              "description": "FQAs --or--> ['Security', 'Usability', 'Persistence', 'ContextAwareness', 'Performance']"
-            },
-            {
-              "id": null,
-              "description": "AuthenticationOperations --optional--> Authenticate"
-            },
-            {
-              "id": null,
-              "description": "Security --or--> ['Encryption', 'Authentication', 'Hashing', 'Confidentiality', 'Privacy', 'Integrity', 'Non_Repudiation']"
-            },
-            {
-              "id": null,
-              "description": "ContextualHelp --mandatory--> UserType"
-            },
-            {
-              "id": null,
-              "description": "SimpleImplementationSLF4J excludes XML"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 7) OR[Authentication][NOT[Privacy][]]"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 0) OR[TimeAware][NOT[BatteryStatus][]]"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 2) OR[Alerts][NOT[BatteryStatus][]]"
-            },
-            {
-              "id": null,
-              "description": "Usability --or--> ['Logging', 'ContextualHelp', 'ExecutionControl', 'Internationalization', 'Feedback']"
-            },
-            {
-              "id": null,
-              "description": "Caching --optional--> EternalObjects"
-            },
-            {
-              "id": null,
-              "description": "ExecutionControl --optional--> Shortcuts"
-            },
-            {
-              "id": null,
-              "description": "Authentication --optional--> PasswordLength"
-            },
-            {
-              "id": null,
-              "description": "UserType --or--> ['Beginner', 'Intermediate', 'Advanced', 'Expert']"
-            },
-            {
-              "id": null,
-              "description": "Feedback --or--> ['InteractionFeedback', 'ProgressFeedback', 'SystemStatusDisplay', 'Alerts']"
+              "description": "EncryptionAlgorithms --alternative--> ['Asymmetric', 'Symmetric']"
             },
             {
               "id": null,
@@ -2677,39 +2641,43 @@
             },
             {
               "id": null,
-              "description": "(Constraint 5) OR[Encryption][NOT[CypheredMessages][]]"
+              "description": "ErrorLog --optional--> TraceFile"
             },
             {
               "id": null,
-              "description": "Logging --optional--> CypheredMessages"
+              "description": "ExecutionControl --optional--> Shortcuts"
             },
             {
               "id": null,
-              "description": "DeviceAware --or--> ['BatteryStatus', 'IRSensor']"
+              "description": "ExecutionControl_1 --or--> ['Undo', 'Redo', 'Cancel', 'GoBack']"
             },
             {
               "id": null,
-              "description": "(Constraint 4) OR[FileStorage][NOT[TraceFile][]]"
+              "description": "FQAs --or--> ['Security', 'Usability', 'Persistence', 'ContextAwareness', 'Performance']"
             },
             {
               "id": null,
-              "description": "EncryptionAlgorithms --alternative--> ['Asymmetric', 'Symmetric']"
+              "description": "Feedback --or--> ['InteractionFeedback', 'ProgressFeedback', 'SystemStatusDisplay', 'Alerts']"
             },
             {
               "id": null,
-              "description": "Authentication --optional--> AnonymousUser"
+              "description": "FileStorageImplementations --optional--> JavaIO"
             },
             {
               "id": null,
-              "description": "Encryption --mandatory--> EncryptionOperations"
+              "description": "FileStorageOperations --alternative--> ['CreateFile', 'ModifyFile', 'DeleteFile']"
             },
             {
               "id": null,
-              "description": "Logging --mandatory--> LoggingOperations"
+              "description": "Format --alternative--> ['TXT', 'XML', 'HTML', 'JSON']"
             },
             {
               "id": null,
-              "description": "DatabaseStorage --optional--> SecureDatabase"
+              "description": "HashingOperations --optional--> Hash"
+            },
+            {
+              "id": null,
+              "description": "Level --or--> ['Trace', 'Debug', 'Info', 'Warning', 'Error']"
             },
             {
               "id": null,
@@ -2721,7 +2689,11 @@
             },
             {
               "id": null,
-              "description": "ContextualHelp --optional--> AuthenticatedUser"
+              "description": "Logging --mandatory--> LoggingOperations"
+            },
+            {
+              "id": null,
+              "description": "Logging --optional--> CypheredMessages"
             },
             {
               "id": null,
@@ -2729,11 +2701,39 @@
             },
             {
               "id": null,
-              "description": "Authentication --optional--> PasswordType"
+              "description": "Logging --optional--> HistoryLog"
             },
             {
               "id": null,
-              "description": "(Constraint 1) OR[Authentication][NOT[SecureDatabase][]]"
+              "description": "LoggingOperations --optional--> Log"
+            },
+            {
+              "id": null,
+              "description": "Mode --alternative--> ['CBC', 'ECB', 'CFB', 'CTR', 'CTS']"
+            },
+            {
+              "id": null,
+              "description": "Padding --alternative--> ['PKCS5', 'PKCS1', 'OAEP']"
+            },
+            {
+              "id": null,
+              "description": "Performance --optional--> Caching"
+            },
+            {
+              "id": null,
+              "description": "Security --or--> ['Encryption', 'Authentication', 'Hashing', 'Confidentiality', 'Privacy', 'Integrity', 'Non_Repudiation']"
+            },
+            {
+              "id": null,
+              "description": "SimpleImplementationSLF4J excludes XML"
+            },
+            {
+              "id": null,
+              "description": "Usability --or--> ['Logging', 'ContextualHelp', 'ExecutionControl', 'Internationalization', 'Feedback']"
+            },
+            {
+              "id": null,
+              "description": "UserType --or--> ['Beginner', 'Intermediate', 'Advanced', 'Expert']"
             }
           ]
         },
@@ -3172,75 +3172,11 @@
           "fn": [
             {
               "id": null,
-              "description": "[-102, 101]"
-            },
-            {
-              "id": null,
-              "description": "[-10, 7]"
-            },
-            {
-              "id": null,
               "description": "[-164, 126]"
             },
             {
               "id": null,
-              "description": "[-72, 93]"
-            },
-            {
-              "id": null,
-              "description": "[-11, 8]"
-            },
-            {
-              "id": null,
-              "description": "[-92, -90]"
-            },
-            {
-              "id": null,
-              "description": "[-8, 41]"
-            },
-            {
-              "id": null,
-              "description": "[-34, -33]"
-            },
-            {
-              "id": null,
-              "description": "[-147, -145]"
-            },
-            {
-              "id": null,
-              "description": "[-35, -32]"
-            },
-            {
-              "id": null,
-              "description": "[-132, -130]"
-            },
-            {
-              "id": null,
-              "description": "[-36, -34]"
-            },
-            {
-              "id": null,
-              "description": "[-91, -89]"
-            },
-            {
-              "id": null,
-              "description": "[-115, 8]"
-            },
-            {
-              "id": null,
-              "description": "[-72, 77]"
-            },
-            {
-              "id": null,
-              "description": "[-33, -32]"
-            },
-            {
-              "id": null,
-              "description": "[-40, -38]"
-            },
-            {
-              "id": null,
-              "description": "[-99, 7]"
+              "description": "[-156, 8]"
             },
             {
               "id": null,
@@ -3248,7 +3184,71 @@
             },
             {
               "id": null,
+              "description": "[-147, -145]"
+            },
+            {
+              "id": null,
+              "description": "[-146, -145]"
+            },
+            {
+              "id": null,
+              "description": "[-132, -131]"
+            },
+            {
+              "id": null,
+              "description": "[-132, -130]"
+            },
+            {
+              "id": null,
+              "description": "[-131, -130]"
+            },
+            {
+              "id": null,
+              "description": "[-128, 141]"
+            },
+            {
+              "id": null,
+              "description": "[-115, 8]"
+            },
+            {
+              "id": null,
+              "description": "[-102, 101]"
+            },
+            {
+              "id": null,
+              "description": "[-102, 127]"
+            },
+            {
+              "id": null,
+              "description": "[-99, 7]"
+            },
+            {
+              "id": null,
               "description": "[-92, -91]"
+            },
+            {
+              "id": null,
+              "description": "[-92, -90]"
+            },
+            {
+              "id": null,
+              "description": "[-92, -89]"
+            },
+            {
+              "id": null,
+              "description": "[-91, -90]"
+            },
+            {
+              "id": null,
+              "description": "[-91, -89]"
+            },
+            {
+              "id": null,
+              "description": "[-90, -89]"
+            },
+            {
+              "id": null,
+              "description": "[-90, -83]"
             }
           ]
         },
@@ -3358,7 +3358,7 @@
             "f1": 0.8431654676258992
           },
           "precision_formula": "std",
-          "scorer_commit": "466ce58234abb56c4e74f365d23bd2755aa0a8e8"
+          "scorer_commit": "8d2910219c14f4ae32f34fcab5c2bcbc86934ee6"
         },
         "exact_equiv": false
       }
@@ -4724,247 +4724,7 @@
           "fn": [
             {
               "id": null,
-              "description": "(Constraint 3) OR[Authentication][NOT[AuthenticatedUser][]]"
-            },
-            {
-              "id": null,
-              "description": "ErrorLog --optional--> TraceFile"
-            },
-            {
-              "id": null,
-              "description": "ContextualHelpOperations --optional--> ShowHelp"
-            },
-            {
-              "id": null,
-              "description": "Symmetric --alternative--> ['AES', 'DESede', 'Blowfish', 'DES']"
-            },
-            {
-              "id": null,
-              "description": "FileStorage --mandatory--> FileStorageOperations"
-            },
-            {
-              "id": null,
-              "description": "Logging --mandatory--> LoggingImplementations"
-            },
-            {
-              "id": null,
-              "description": "Logging --mandatory--> Handler"
-            },
-            {
-              "id": null,
-              "description": "ContextualHelp --mandatory--> HelpType"
-            },
-            {
-              "id": null,
-              "description": "Encryption --mandatory--> EncryptionAlgorithms"
-            },
-            {
-              "id": null,
-              "description": "Performance --optional--> Caching"
-            },
-            {
-              "id": null,
-              "description": "DatabaseStorage --mandatory--> DatabaseType"
-            },
-            {
-              "id": null,
-              "description": "HelpType --or--> ['Tutorial', 'Wizard']"
-            },
-            {
-              "id": null,
-              "description": "HashingOperations --optional--> Hash"
-            },
-            {
-              "id": null,
-              "description": "Encryption --mandatory--> Mode"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 8) OR[Encryption][NOT[Confidentiality][]]"
-            },
-            {
-              "id": null,
-              "description": "Encryption --mandatory--> Padding"
-            },
-            {
-              "id": null,
-              "description": "Handler --alternative--> ['ConsoleLog', 'FileLog', 'DatabaseLog']"
-            },
-            {
-              "id": null,
-              "description": "DatabaseStorage --mandatory--> DataType"
-            },
-            {
-              "id": null,
-              "description": "Authentication --mandatory--> AuthenticationMechanism"
-            },
-            {
-              "id": null,
-              "description": "ContextAwareness --or--> ['LocationAware', 'TimeAware', 'DeviceAware', 'UserAware', 'EnvironmentAware']"
-            },
-            {
-              "id": null,
-              "description": "ExecutionControl_1 --or--> ['Undo', 'Redo', 'Cancel', 'GoBack']"
-            },
-            {
-              "id": null,
-              "description": "Persistence --or--> ['FileStorage', 'DatabaseStorage']"
-            },
-            {
-              "id": null,
-              "description": "DatabaseStorage --mandatory--> DatabaseStorageOperations"
-            },
-            {
-              "id": null,
-              "description": "Format --alternative--> ['TXT', 'XML', 'HTML', 'JSON']"
-            },
-            {
-              "id": null,
-              "description": "Caching --optional--> MaxLifeSeconds"
-            },
-            {
-              "id": null,
-              "description": "Mode --alternative--> ['CBC', 'ECB', 'CFB', 'CTR', 'CTS']"
-            },
-            {
-              "id": null,
-              "description": "ContextualHelp --mandatory--> ContextualHelpOperations"
-            },
-            {
-              "id": null,
-              "description": "FileType --alternative--> ['Binary', 'TXTFile', 'XMLFile', 'JSONFile']"
-            },
-            {
-              "id": null,
-              "description": "Level --or--> ['Trace', 'Debug', 'Info', 'Warning', 'Error']"
-            },
-            {
-              "id": null,
-              "description": "FQAs --or--> ['Security', 'Usability', 'Persistence', 'ContextAwareness', 'Performance']"
-            },
-            {
-              "id": null,
-              "description": "Security --or--> ['Encryption', 'Authentication', 'Hashing', 'Confidentiality', 'Privacy', 'Integrity', 'Non_Repudiation']"
-            },
-            {
-              "id": null,
-              "description": "ContextualHelp --mandatory--> UserType"
-            },
-            {
-              "id": null,
-              "description": "SimpleImplementationSLF4J excludes XML"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 7) OR[Authentication][NOT[Privacy][]]"
-            },
-            {
-              "id": null,
-              "description": "AuthenticationMechanism --alternative--> ['UserPassword', 'DigitalCertificate', 'Biometric', 'SocialID', 'Pin', 'MatrixCode']"
-            },
-            {
-              "id": null,
               "description": "(Constraint 0) OR[TimeAware][NOT[BatteryStatus][]]"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 2) OR[Alerts][NOT[BatteryStatus][]]"
-            },
-            {
-              "id": null,
-              "description": "Usability --or--> ['Logging', 'ContextualHelp', 'ExecutionControl', 'Internationalization', 'Feedback']"
-            },
-            {
-              "id": null,
-              "description": "Caching --optional--> EternalObjects"
-            },
-            {
-              "id": null,
-              "description": "ExecutionControl --optional--> Shortcuts"
-            },
-            {
-              "id": null,
-              "description": "Authentication --optional--> PasswordLength"
-            },
-            {
-              "id": null,
-              "description": "Feedback --or--> ['InteractionFeedback', 'ProgressFeedback', 'SystemStatusDisplay', 'Alerts']"
-            },
-            {
-              "id": null,
-              "description": "LoggingImplementations --alternative--> ['Log4J', 'LogBack', 'JavaUtilLogging', 'SimpleImplementationSLF4J']"
-            },
-            {
-              "id": null,
-              "description": "Asymmetric --alternative--> ['RSA', 'DSA', 'ECDSA']"
-            },
-            {
-              "id": null,
-              "description": "EncryptionImplementations --alternative--> ['JavaxCrypto', 'BouncyCastle']"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 5) OR[Encryption][NOT[CypheredMessages][]]"
-            },
-            {
-              "id": null,
-              "description": "Logging --optional--> CypheredMessages"
-            },
-            {
-              "id": null,
-              "description": "Logging --mandatory--> Format"
-            },
-            {
-              "id": null,
-              "description": "PasswordType --alternative--> ['Numeric', 'Alphanumeric', 'SpecialChars']"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 4) OR[FileStorage][NOT[TraceFile][]]"
-            },
-            {
-              "id": null,
-              "description": "ContextualHelp --mandatory--> ContextualHelpImplementations"
-            },
-            {
-              "id": null,
-              "description": "DatabaseStorageOperations --alternative--> ['Store', 'Query']"
-            },
-            {
-              "id": null,
-              "description": "Encryption --mandatory--> EncryptionOperations"
-            },
-            {
-              "id": null,
-              "description": "Authentication --mandatory--> AuthenticationOperations"
-            },
-            {
-              "id": null,
-              "description": "Logging --mandatory--> LoggingOperations"
-            },
-            {
-              "id": null,
-              "description": "DatabaseStorage --optional--> SecureDatabase"
-            },
-            {
-              "id": null,
-              "description": "LocationAware --or--> ['GPS', 'WiFiLocation']"
-            },
-            {
-              "id": null,
-              "description": "Logging --mandatory--> Level"
-            },
-            {
-              "id": null,
-              "description": "ContextualHelp --optional--> AuthenticatedUser"
-            },
-            {
-              "id": null,
-              "description": "Logging --optional--> ErrorLog"
-            },
-            {
-              "id": null,
-              "description": "Authentication --optional--> PasswordType"
             },
             {
               "id": null,
@@ -4972,7 +4732,247 @@
             },
             {
               "id": null,
+              "description": "(Constraint 2) OR[Alerts][NOT[BatteryStatus][]]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 3) OR[Authentication][NOT[AuthenticatedUser][]]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 4) OR[FileStorage][NOT[TraceFile][]]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 5) OR[Encryption][NOT[CypheredMessages][]]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 7) OR[Authentication][NOT[Privacy][]]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 8) OR[Encryption][NOT[Confidentiality][]]"
+            },
+            {
+              "id": null,
+              "description": "Asymmetric --alternative--> ['RSA', 'DSA', 'ECDSA']"
+            },
+            {
+              "id": null,
+              "description": "Authentication --mandatory--> AuthenticationMechanism"
+            },
+            {
+              "id": null,
+              "description": "Authentication --mandatory--> AuthenticationOperations"
+            },
+            {
+              "id": null,
+              "description": "Authentication --optional--> PasswordLength"
+            },
+            {
+              "id": null,
+              "description": "Authentication --optional--> PasswordType"
+            },
+            {
+              "id": null,
+              "description": "AuthenticationMechanism --alternative--> ['UserPassword', 'DigitalCertificate', 'Biometric', 'SocialID', 'Pin', 'MatrixCode']"
+            },
+            {
+              "id": null,
+              "description": "Caching --optional--> EternalObjects"
+            },
+            {
+              "id": null,
+              "description": "Caching --optional--> MaxLifeSeconds"
+            },
+            {
+              "id": null,
+              "description": "ContextAwareness --or--> ['LocationAware', 'TimeAware', 'DeviceAware', 'UserAware', 'EnvironmentAware']"
+            },
+            {
+              "id": null,
+              "description": "ContextualHelp --mandatory--> ContextualHelpImplementations"
+            },
+            {
+              "id": null,
+              "description": "ContextualHelp --mandatory--> ContextualHelpOperations"
+            },
+            {
+              "id": null,
+              "description": "ContextualHelp --mandatory--> HelpType"
+            },
+            {
+              "id": null,
+              "description": "ContextualHelp --mandatory--> UserType"
+            },
+            {
+              "id": null,
+              "description": "ContextualHelp --optional--> AuthenticatedUser"
+            },
+            {
+              "id": null,
+              "description": "ContextualHelpOperations --optional--> ShowHelp"
+            },
+            {
+              "id": null,
+              "description": "DatabaseStorage --mandatory--> DataType"
+            },
+            {
+              "id": null,
+              "description": "DatabaseStorage --mandatory--> DatabaseStorageOperations"
+            },
+            {
+              "id": null,
+              "description": "DatabaseStorage --mandatory--> DatabaseType"
+            },
+            {
+              "id": null,
+              "description": "DatabaseStorage --optional--> SecureDatabase"
+            },
+            {
+              "id": null,
+              "description": "DatabaseStorageOperations --alternative--> ['Store', 'Query']"
+            },
+            {
+              "id": null,
               "description": "DigitalCertificate --optional--> PseudonymousCertificate"
+            },
+            {
+              "id": null,
+              "description": "Encryption --mandatory--> EncryptionAlgorithms"
+            },
+            {
+              "id": null,
+              "description": "Encryption --mandatory--> EncryptionOperations"
+            },
+            {
+              "id": null,
+              "description": "Encryption --mandatory--> Mode"
+            },
+            {
+              "id": null,
+              "description": "Encryption --mandatory--> Padding"
+            },
+            {
+              "id": null,
+              "description": "EncryptionImplementations --alternative--> ['JavaxCrypto', 'BouncyCastle']"
+            },
+            {
+              "id": null,
+              "description": "ErrorLog --optional--> TraceFile"
+            },
+            {
+              "id": null,
+              "description": "ExecutionControl --optional--> Shortcuts"
+            },
+            {
+              "id": null,
+              "description": "ExecutionControl_1 --or--> ['Undo', 'Redo', 'Cancel', 'GoBack']"
+            },
+            {
+              "id": null,
+              "description": "FQAs --or--> ['Security', 'Usability', 'Persistence', 'ContextAwareness', 'Performance']"
+            },
+            {
+              "id": null,
+              "description": "Feedback --or--> ['InteractionFeedback', 'ProgressFeedback', 'SystemStatusDisplay', 'Alerts']"
+            },
+            {
+              "id": null,
+              "description": "FileStorage --mandatory--> FileStorageOperations"
+            },
+            {
+              "id": null,
+              "description": "FileType --alternative--> ['Binary', 'TXTFile', 'XMLFile', 'JSONFile']"
+            },
+            {
+              "id": null,
+              "description": "Format --alternative--> ['TXT', 'XML', 'HTML', 'JSON']"
+            },
+            {
+              "id": null,
+              "description": "Handler --alternative--> ['ConsoleLog', 'FileLog', 'DatabaseLog']"
+            },
+            {
+              "id": null,
+              "description": "HashingOperations --optional--> Hash"
+            },
+            {
+              "id": null,
+              "description": "HelpType --or--> ['Tutorial', 'Wizard']"
+            },
+            {
+              "id": null,
+              "description": "Level --or--> ['Trace', 'Debug', 'Info', 'Warning', 'Error']"
+            },
+            {
+              "id": null,
+              "description": "LocationAware --or--> ['GPS', 'WiFiLocation']"
+            },
+            {
+              "id": null,
+              "description": "Logging --mandatory--> Format"
+            },
+            {
+              "id": null,
+              "description": "Logging --mandatory--> Handler"
+            },
+            {
+              "id": null,
+              "description": "Logging --mandatory--> Level"
+            },
+            {
+              "id": null,
+              "description": "Logging --mandatory--> LoggingImplementations"
+            },
+            {
+              "id": null,
+              "description": "Logging --mandatory--> LoggingOperations"
+            },
+            {
+              "id": null,
+              "description": "Logging --optional--> CypheredMessages"
+            },
+            {
+              "id": null,
+              "description": "Logging --optional--> ErrorLog"
+            },
+            {
+              "id": null,
+              "description": "LoggingImplementations --alternative--> ['Log4J', 'LogBack', 'JavaUtilLogging', 'SimpleImplementationSLF4J']"
+            },
+            {
+              "id": null,
+              "description": "Mode --alternative--> ['CBC', 'ECB', 'CFB', 'CTR', 'CTS']"
+            },
+            {
+              "id": null,
+              "description": "PasswordType --alternative--> ['Numeric', 'Alphanumeric', 'SpecialChars']"
+            },
+            {
+              "id": null,
+              "description": "Performance --optional--> Caching"
+            },
+            {
+              "id": null,
+              "description": "Persistence --or--> ['FileStorage', 'DatabaseStorage']"
+            },
+            {
+              "id": null,
+              "description": "Security --or--> ['Encryption', 'Authentication', 'Hashing', 'Confidentiality', 'Privacy', 'Integrity', 'Non_Repudiation']"
+            },
+            {
+              "id": null,
+              "description": "SimpleImplementationSLF4J excludes XML"
+            },
+            {
+              "id": null,
+              "description": "Symmetric --alternative--> ['AES', 'DESede', 'Blowfish', 'DES']"
+            },
+            {
+              "id": null,
+              "description": "Usability --or--> ['Logging', 'ContextualHelp', 'ExecutionControl', 'Internationalization', 'Feedback']"
             }
           ]
         },
@@ -5419,31 +5419,11 @@
             },
             {
               "id": null,
-              "description": "[-99, 72]"
+              "description": "[-164, 158]"
             },
             {
               "id": null,
-              "description": "[-52, -51]"
-            },
-            {
-              "id": null,
-              "description": "[-127, 129]"
-            },
-            {
-              "id": null,
-              "description": "[-51, -50]"
-            },
-            {
-              "id": null,
-              "description": "[-91, -89]"
-            },
-            {
-              "id": null,
-              "description": "[-36, -34]"
-            },
-            {
-              "id": null,
-              "description": "[-19, -18]"
+              "description": "[-156, 8]"
             },
             {
               "id": null,
@@ -5451,39 +5431,27 @@
             },
             {
               "id": null,
-              "description": "[-128, 148]"
-            },
-            {
-              "id": null,
-              "description": "[-83, -82]"
-            },
-            {
-              "id": null,
-              "description": "[-52, -49]"
-            },
-            {
-              "id": null,
-              "description": "[-35, -33]"
-            },
-            {
-              "id": null,
-              "description": "[-18, -17]"
-            },
-            {
-              "id": null,
               "description": "[-137, -136]"
             },
             {
               "id": null,
-              "description": "[-51, -48]"
+              "description": "[-137, -135]"
             },
             {
               "id": null,
-              "description": "[-50, -49]"
+              "description": "[-137, -134]"
             },
             {
               "id": null,
-              "description": "[-36, -32]"
+              "description": "[-136, -135]"
+            },
+            {
+              "id": null,
+              "description": "[-136, -134]"
+            },
+            {
+              "id": null,
+              "description": "[-135, -134]"
             },
             {
               "id": null,
@@ -5491,7 +5459,39 @@
             },
             {
               "id": null,
-              "description": "[-23, -20]"
+              "description": "[-128, 148]"
+            },
+            {
+              "id": null,
+              "description": "[-128, 151]"
+            },
+            {
+              "id": null,
+              "description": "[-127, 129]"
+            },
+            {
+              "id": null,
+              "description": "[-115, 8]"
+            },
+            {
+              "id": null,
+              "description": "[-102, 127]"
+            },
+            {
+              "id": null,
+              "description": "[-99, 7]"
+            },
+            {
+              "id": null,
+              "description": "[-99, 72]"
+            },
+            {
+              "id": null,
+              "description": "[-92, -91]"
+            },
+            {
+              "id": null,
+              "description": "[-92, -90]"
             }
           ]
         },
@@ -5601,7 +5601,7 @@
             "f1": 0.8316831683168318
           },
           "precision_formula": "std",
-          "scorer_commit": "466ce58234abb56c4e74f365d23bd2755aa0a8e8"
+          "scorer_commit": "8d2910219c14f4ae32f34fcab5c2bcbc86934ee6"
         },
         "exact_equiv": false
       }
@@ -6960,143 +6960,11 @@
           "fn": [
             {
               "id": null,
-              "description": "FileStorage --optional--> TemporalFile"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 3) OR[Authentication][NOT[AuthenticatedUser][]]"
-            },
-            {
-              "id": null,
-              "description": "ErrorLog --optional--> TraceFile"
-            },
-            {
-              "id": null,
-              "description": "ContextualHelpOperations --optional--> ShowHelp"
-            },
-            {
-              "id": null,
-              "description": "Authentication --mandatory--> AuthenticationImplementations"
-            },
-            {
-              "id": null,
-              "description": "DatabaseStorage --mandatory--> DatabaseStorageImplementations"
-            },
-            {
-              "id": null,
-              "description": "Authentication --optional--> AuthenticationLogging"
-            },
-            {
-              "id": null,
-              "description": "Logging --mandatory--> LoggingImplementations"
-            },
-            {
-              "id": null,
-              "description": "Logging --mandatory--> Handler"
-            },
-            {
-              "id": null,
-              "description": "ContextualHelp --mandatory--> HelpType"
-            },
-            {
-              "id": null,
-              "description": "Performance --optional--> Caching"
-            },
-            {
-              "id": null,
-              "description": "DatabaseStorage --mandatory--> DatabaseType"
-            },
-            {
-              "id": null,
-              "description": "Encryption --mandatory--> Mode"
-            },
-            {
-              "id": null,
-              "description": "HashingOperations --optional--> Hash"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 8) OR[Encryption][NOT[Confidentiality][]]"
-            },
-            {
-              "id": null,
-              "description": "LoggingOperations --optional--> Log"
-            },
-            {
-              "id": null,
-              "description": "Logging --optional--> HistoryLog"
-            },
-            {
-              "id": null,
-              "description": "Encryption --optional--> KeySize"
-            },
-            {
-              "id": null,
-              "description": "ContextAwareness --or--> ['LocationAware', 'TimeAware', 'DeviceAware', 'UserAware', 'EnvironmentAware']"
-            },
-            {
-              "id": null,
-              "description": "ExecutionControl_1 --or--> ['Undo', 'Redo', 'Cancel', 'GoBack']"
-            },
-            {
-              "id": null,
-              "description": "DatabaseStorage --mandatory--> DatabaseStorageOperations"
-            },
-            {
-              "id": null,
-              "description": "AuthenticationImplementations --alternative--> ['JAAS', 'SpringSecurity']"
-            },
-            {
-              "id": null,
-              "description": "Format --alternative--> ['TXT', 'XML', 'HTML', 'JSON']"
-            },
-            {
-              "id": null,
-              "description": "DatabaseStorageImplementations --alternative--> ['MySQL', 'MongoDB', 'OracleDB']"
-            },
-            {
-              "id": null,
-              "description": "Caching --optional--> MaxLifeSeconds"
-            },
-            {
-              "id": null,
-              "description": "ContextualHelp --mandatory--> ContextualHelpOperations"
-            },
-            {
-              "id": null,
-              "description": "FileType --alternative--> ['Binary', 'TXTFile', 'XMLFile', 'JSONFile']"
-            },
-            {
-              "id": null,
-              "description": "FQAs --or--> ['Security', 'Usability', 'Persistence', 'ContextAwareness', 'Performance']"
-            },
-            {
-              "id": null,
-              "description": "Security --or--> ['Encryption', 'Authentication', 'Hashing', 'Confidentiality', 'Privacy', 'Integrity', 'Non_Repudiation']"
-            },
-            {
-              "id": null,
-              "description": "ContextualHelp --mandatory--> UserType"
-            },
-            {
-              "id": null,
-              "description": "DataType --or--> ['Integers', 'Strings', 'Floats', 'Objects']"
-            },
-            {
-              "id": null,
-              "description": "SimpleImplementationSLF4J excludes XML"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 7) OR[Authentication][NOT[Privacy][]]"
-            },
-            {
-              "id": null,
-              "description": "AuthenticationMechanism --alternative--> ['UserPassword', 'DigitalCertificate', 'Biometric', 'SocialID', 'Pin', 'MatrixCode']"
-            },
-            {
-              "id": null,
               "description": "(Constraint 0) OR[TimeAware][NOT[BatteryStatus][]]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 1) OR[Authentication][NOT[SecureDatabase][]]"
             },
             {
               "id": null,
@@ -7104,7 +6972,47 @@
             },
             {
               "id": null,
-              "description": "Usability --or--> ['Logging', 'ContextualHelp', 'ExecutionControl', 'Internationalization', 'Feedback']"
+              "description": "(Constraint 3) OR[Authentication][NOT[AuthenticatedUser][]]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 4) OR[FileStorage][NOT[TraceFile][]]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 5) OR[Encryption][NOT[CypheredMessages][]]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 7) OR[Authentication][NOT[Privacy][]]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 8) OR[Encryption][NOT[Confidentiality][]]"
+            },
+            {
+              "id": null,
+              "description": "Authentication --mandatory--> AuthenticationImplementations"
+            },
+            {
+              "id": null,
+              "description": "Authentication --mandatory--> AuthenticationOperations"
+            },
+            {
+              "id": null,
+              "description": "Authentication --optional--> AuthenticationLogging"
+            },
+            {
+              "id": null,
+              "description": "Authentication --optional--> PasswordType"
+            },
+            {
+              "id": null,
+              "description": "AuthenticationImplementations --alternative--> ['JAAS', 'SpringSecurity']"
+            },
+            {
+              "id": null,
+              "description": "AuthenticationMechanism --alternative--> ['UserPassword', 'DigitalCertificate', 'Biometric', 'SocialID', 'Pin', 'MatrixCode']"
             },
             {
               "id": null,
@@ -7112,19 +7020,67 @@
             },
             {
               "id": null,
-              "description": "ExecutionControl --optional--> Shortcuts"
+              "description": "Caching --optional--> MaxLifeSeconds"
             },
             {
               "id": null,
-              "description": "UserType --or--> ['Beginner', 'Intermediate', 'Advanced', 'Expert']"
+              "description": "ContextAwareness --or--> ['LocationAware', 'TimeAware', 'DeviceAware', 'UserAware', 'EnvironmentAware']"
             },
             {
               "id": null,
-              "description": "Feedback --or--> ['InteractionFeedback', 'ProgressFeedback', 'SystemStatusDisplay', 'Alerts']"
+              "description": "ContextualHelp --mandatory--> ContextualHelpOperations"
             },
             {
               "id": null,
-              "description": "LoggingImplementations --alternative--> ['Log4J', 'LogBack', 'JavaUtilLogging', 'SimpleImplementationSLF4J']"
+              "description": "ContextualHelp --mandatory--> HelpType"
+            },
+            {
+              "id": null,
+              "description": "ContextualHelp --mandatory--> UserType"
+            },
+            {
+              "id": null,
+              "description": "ContextualHelp --optional--> AuthenticatedUser"
+            },
+            {
+              "id": null,
+              "description": "ContextualHelpOperations --optional--> ShowHelp"
+            },
+            {
+              "id": null,
+              "description": "DataType --or--> ['Integers', 'Strings', 'Floats', 'Objects']"
+            },
+            {
+              "id": null,
+              "description": "DatabaseStorage --mandatory--> DatabaseStorageImplementations"
+            },
+            {
+              "id": null,
+              "description": "DatabaseStorage --mandatory--> DatabaseStorageOperations"
+            },
+            {
+              "id": null,
+              "description": "DatabaseStorage --mandatory--> DatabaseType"
+            },
+            {
+              "id": null,
+              "description": "DatabaseStorage --optional--> SecureDatabase"
+            },
+            {
+              "id": null,
+              "description": "DatabaseStorageImplementations --alternative--> ['MySQL', 'MongoDB', 'OracleDB']"
+            },
+            {
+              "id": null,
+              "description": "DatabaseType --alternative--> ['Relational', 'NoSQL']"
+            },
+            {
+              "id": null,
+              "description": "Encryption --mandatory--> Mode"
+            },
+            {
+              "id": null,
+              "description": "Encryption --optional--> KeySize"
             },
             {
               "id": null,
@@ -7136,7 +7092,23 @@
             },
             {
               "id": null,
-              "description": "(Constraint 5) OR[Encryption][NOT[CypheredMessages][]]"
+              "description": "ErrorLog --optional--> TraceFile"
+            },
+            {
+              "id": null,
+              "description": "ExecutionControl --optional--> Shortcuts"
+            },
+            {
+              "id": null,
+              "description": "ExecutionControl_1 --or--> ['Undo', 'Redo', 'Cancel', 'GoBack']"
+            },
+            {
+              "id": null,
+              "description": "FQAs --or--> ['Security', 'Usability', 'Persistence', 'ContextAwareness', 'Performance']"
+            },
+            {
+              "id": null,
+              "description": "Feedback --or--> ['InteractionFeedback', 'ProgressFeedback', 'SystemStatusDisplay', 'Alerts']"
             },
             {
               "id": null,
@@ -7144,31 +7116,19 @@
             },
             {
               "id": null,
-              "description": "Logging --optional--> CypheredMessages"
+              "description": "FileStorage --optional--> TemporalFile"
             },
             {
               "id": null,
-              "description": "Logging --mandatory--> Format"
+              "description": "FileType --alternative--> ['Binary', 'TXTFile', 'XMLFile', 'JSONFile']"
             },
             {
               "id": null,
-              "description": "PasswordType --alternative--> ['Numeric', 'Alphanumeric', 'SpecialChars']"
+              "description": "Format --alternative--> ['TXT', 'XML', 'HTML', 'JSON']"
             },
             {
               "id": null,
-              "description": "(Constraint 4) OR[FileStorage][NOT[TraceFile][]]"
-            },
-            {
-              "id": null,
-              "description": "Authentication --mandatory--> AuthenticationOperations"
-            },
-            {
-              "id": null,
-              "description": "DatabaseStorage --optional--> SecureDatabase"
-            },
-            {
-              "id": null,
-              "description": "DatabaseType --alternative--> ['Relational', 'NoSQL']"
+              "description": "HashingOperations --optional--> Hash"
             },
             {
               "id": null,
@@ -7176,11 +7136,23 @@
             },
             {
               "id": null,
+              "description": "Logging --mandatory--> Format"
+            },
+            {
+              "id": null,
+              "description": "Logging --mandatory--> Handler"
+            },
+            {
+              "id": null,
               "description": "Logging --mandatory--> Level"
             },
             {
               "id": null,
-              "description": "ContextualHelp --optional--> AuthenticatedUser"
+              "description": "Logging --mandatory--> LoggingImplementations"
+            },
+            {
+              "id": null,
+              "description": "Logging --optional--> CypheredMessages"
             },
             {
               "id": null,
@@ -7188,11 +7160,39 @@
             },
             {
               "id": null,
-              "description": "Authentication --optional--> PasswordType"
+              "description": "Logging --optional--> HistoryLog"
             },
             {
               "id": null,
-              "description": "(Constraint 1) OR[Authentication][NOT[SecureDatabase][]]"
+              "description": "LoggingImplementations --alternative--> ['Log4J', 'LogBack', 'JavaUtilLogging', 'SimpleImplementationSLF4J']"
+            },
+            {
+              "id": null,
+              "description": "LoggingOperations --optional--> Log"
+            },
+            {
+              "id": null,
+              "description": "PasswordType --alternative--> ['Numeric', 'Alphanumeric', 'SpecialChars']"
+            },
+            {
+              "id": null,
+              "description": "Performance --optional--> Caching"
+            },
+            {
+              "id": null,
+              "description": "Security --or--> ['Encryption', 'Authentication', 'Hashing', 'Confidentiality', 'Privacy', 'Integrity', 'Non_Repudiation']"
+            },
+            {
+              "id": null,
+              "description": "SimpleImplementationSLF4J excludes XML"
+            },
+            {
+              "id": null,
+              "description": "Usability --or--> ['Logging', 'ContextualHelp', 'ExecutionControl', 'Internationalization', 'Feedback']"
+            },
+            {
+              "id": null,
+              "description": "UserType --or--> ['Beginner', 'Intermediate', 'Advanced', 'Expert']"
             }
           ]
         },
@@ -7631,55 +7631,23 @@
           "fn": [
             {
               "id": null,
-              "description": "[-135, -134]"
-            },
-            {
-              "id": null,
-              "description": "[-72, 84]"
-            },
-            {
-              "id": null,
-              "description": "[-10, 7]"
-            },
-            {
-              "id": null,
               "description": "[-164, 126]"
             },
             {
               "id": null,
-              "description": "[-72, 93]"
+              "description": "[-164, 158]"
             },
             {
               "id": null,
-              "description": "[-99, 72]"
+              "description": "[-156, 8]"
             },
             {
               "id": null,
-              "description": "[-11, 8]"
+              "description": "[-150, -149]"
             },
             {
               "id": null,
-              "description": "[-8, 41]"
-            },
-            {
-              "id": null,
-              "description": "[-92, -90]"
-            },
-            {
-              "id": null,
-              "description": "[-52, -51]"
-            },
-            {
-              "id": null,
-              "description": "[-43, -42]"
-            },
-            {
-              "id": null,
-              "description": "[-8, 44]"
-            },
-            {
-              "id": null,
-              "description": "[-83, -81]"
+              "description": "[-147, -146]"
             },
             {
               "id": null,
@@ -7687,15 +7655,11 @@
             },
             {
               "id": null,
-              "description": "[-73, 103]"
+              "description": "[-146, -145]"
             },
             {
               "id": null,
-              "description": "[-82, -80]"
-            },
-            {
-              "id": null,
-              "description": "[-52, -48]"
+              "description": "[-137, -136]"
             },
             {
               "id": null,
@@ -7703,11 +7667,47 @@
             },
             {
               "id": null,
-              "description": "[-48, -47]"
+              "description": "[-137, -134]"
             },
             {
               "id": null,
-              "description": "[-51, -50]"
+              "description": "[-136, -135]"
+            },
+            {
+              "id": null,
+              "description": "[-136, -134]"
+            },
+            {
+              "id": null,
+              "description": "[-135, -134]"
+            },
+            {
+              "id": null,
+              "description": "[-128, 141]"
+            },
+            {
+              "id": null,
+              "description": "[-128, 144]"
+            },
+            {
+              "id": null,
+              "description": "[-128, 148]"
+            },
+            {
+              "id": null,
+              "description": "[-127, 133]"
+            },
+            {
+              "id": null,
+              "description": "[-115, 8]"
+            },
+            {
+              "id": null,
+              "description": "[-102, 127]"
+            },
+            {
+              "id": null,
+              "description": "[-99, 7]"
             }
           ]
         },
@@ -7817,7 +7817,7 @@
             "f1": 0.8404907975460123
           },
           "precision_formula": "std",
-          "scorer_commit": "466ce58234abb56c4e74f365d23bd2755aa0a8e8"
+          "scorer_commit": "8d2910219c14f4ae32f34fcab5c2bcbc86934ee6"
         },
         "exact_equiv": false
       }

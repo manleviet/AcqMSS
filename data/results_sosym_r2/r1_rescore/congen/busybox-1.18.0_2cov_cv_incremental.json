@@ -6824,7 +6824,7 @@
       "evaluation": {
         "usable": false,
         "unusable_reason": "inconsistent_with_root",
-        "scorer_commit": "e045dd842fa354c526a24446bf8a32e2325fe2cf"
+        "scorer_commit": "8d2910219c14f4ae32f34fcab5c2bcbc86934ee6"
       }
     },
     {
@@ -13644,7 +13644,7 @@
       "evaluation": {
         "usable": false,
         "unusable_reason": "inconsistent_with_root",
-        "scorer_commit": "e045dd842fa354c526a24446bf8a32e2325fe2cf"
+        "scorer_commit": "8d2910219c14f4ae32f34fcab5c2bcbc86934ee6"
       }
     },
     {
@@ -20464,7 +20464,7 @@
       "evaluation": {
         "usable": false,
         "unusable_reason": "inconsistent_with_root",
-        "scorer_commit": "e045dd842fa354c526a24446bf8a32e2325fe2cf"
+        "scorer_commit": "8d2910219c14f4ae32f34fcab5c2bcbc86934ee6"
       }
     }
   ],

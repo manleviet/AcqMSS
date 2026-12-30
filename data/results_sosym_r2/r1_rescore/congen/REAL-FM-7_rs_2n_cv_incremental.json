@@ -61,27 +61,7 @@
         "fn": [
           {
             "id": null,
-            "description": "jplug --optional--> model_code_synch"
-          },
-          {
-            "id": null,
-            "description": "interface --alternative--> ['sdi', 'mdi']"
-          },
-          {
-            "id": null,
-            "description": "gui_builder excludes sdi"
-          },
-          {
-            "id": null,
-            "description": "gui_builder --mandatory--> java"
-          },
-          {
-            "id": null,
-            "description": "jplug --optional--> gui_builder"
-          },
-          {
-            "id": null,
-            "description": "jplug --optional--> diagram_builder"
+            "description": "diagram_builder --mandatory--> uml"
           },
           {
             "id": null,
@@ -89,11 +69,23 @@
           },
           {
             "id": null,
-            "description": "jplug --mandatory--> interface"
+            "description": "gui_builder --mandatory--> java"
           },
           {
             "id": null,
-            "description": "diagram_builder --mandatory--> uml"
+            "description": "gui_builder --optional--> qt"
+          },
+          {
+            "id": null,
+            "description": "gui_builder excludes sdi"
+          },
+          {
+            "id": null,
+            "description": "interface --alternative--> ['sdi', 'mdi']"
+          },
+          {
+            "id": null,
+            "description": "jplug --mandatory--> interface"
           },
           {
             "id": null,
@@ -101,7 +93,15 @@
           },
           {
             "id": null,
-            "description": "gui_builder --optional--> qt"
+            "description": "jplug --optional--> diagram_builder"
+          },
+          {
+            "id": null,
+            "description": "jplug --optional--> gui_builder"
+          },
+          {
+            "id": null,
+            "description": "jplug --optional--> model_code_synch"
           }
         ]
       },
@@ -136,11 +136,31 @@
         "fn": [
           {
             "id": null,
-            "description": "[-7, 5]"
+            "description": "[-14, 12]"
           },
           {
             "id": null,
-            "description": "[-5, 1]"
+            "description": "[-13, 12]"
+          },
+          {
+            "id": null,
+            "description": "[-12, 1]"
+          },
+          {
+            "id": null,
+            "description": "[-12, 13]"
+          },
+          {
+            "id": null,
+            "description": "[-9, 1]"
+          },
+          {
+            "id": null,
+            "description": "[-8, 1]"
+          },
+          {
+            "id": null,
+            "description": "[-7, 5]"
           },
           {
             "id": null,
@@ -152,27 +172,7 @@
           },
           {
             "id": null,
-            "description": "[-9, 1]"
-          },
-          {
-            "id": null,
-            "description": "[-12, 13]"
-          },
-          {
-            "id": null,
-            "description": "[-4, -3]"
-          },
-          {
-            "id": null,
-            "description": "[-2, 1]"
-          },
-          {
-            "id": null,
-            "description": "[-13, 12]"
-          },
-          {
-            "id": null,
-            "description": "[-2, 3, 4]"
+            "description": "[-5, 1]"
           },
           {
             "id": null,
@@ -180,7 +180,7 @@
           },
           {
             "id": null,
-            "description": "[-14, 12]"
+            "description": "[-4, -3]"
           },
           {
             "id": null,
@@ -192,15 +192,15 @@
           },
           {
             "id": null,
-            "description": "[-8, 1]"
+            "description": "[-2, 1]"
+          },
+          {
+            "id": null,
+            "description": "[-2, 3, 4]"
           },
           {
             "id": null,
             "description": "[-1, 2]"
-          },
-          {
-            "id": null,
-            "description": "[-12, 1]"
           }
         ]
       },
@@ -283,7 +283,7 @@
           "f1": 0.5797101449275363
         },
         "precision_formula": "std",
-        "scorer_commit": "466ce58234abb56c4e74f365d23bd2755aa0a8e8"
+        "scorer_commit": "8d2910219c14f4ae32f34fcab5c2bcbc86934ee6"
       }
     }
   },
@@ -634,7 +634,11 @@
           "fn": [
             {
               "id": null,
-              "description": "jplug --optional--> model_code_synch"
+              "description": "diagram_builder --optional--> petri_net"
+            },
+            {
+              "id": null,
+              "description": "gui_builder --optional--> qt"
             },
             {
               "id": null,
@@ -642,19 +646,15 @@
             },
             {
               "id": null,
-              "description": "jplug --optional--> gui_builder"
-            },
-            {
-              "id": null,
               "description": "jplug --optional--> diagram_builder"
             },
             {
               "id": null,
-              "description": "diagram_builder --optional--> petri_net"
+              "description": "jplug --optional--> gui_builder"
             },
             {
               "id": null,
-              "description": "gui_builder --optional--> qt"
+              "description": "jplug --optional--> model_code_synch"
             }
           ]
         },
@@ -745,19 +745,11 @@
           "fn": [
             {
               "id": null,
-              "description": "[-7, 5]"
-            },
-            {
-              "id": null,
-              "description": "[-5, 1]"
-            },
-            {
-              "id": null,
-              "description": "[-5, -3]"
-            },
-            {
-              "id": null,
               "description": "[-14, 12]"
+            },
+            {
+              "id": null,
+              "description": "[-12, 1]"
             },
             {
               "id": null,
@@ -765,7 +757,15 @@
             },
             {
               "id": null,
-              "description": "[-12, 1]"
+              "description": "[-7, 5]"
+            },
+            {
+              "id": null,
+              "description": "[-5, -3]"
+            },
+            {
+              "id": null,
+              "description": "[-5, 1]"
             }
           ]
         },
@@ -819,7 +819,7 @@
             "f1": 0.8636363636363636
           },
           "precision_formula": "std",
-          "scorer_commit": "466ce58234abb56c4e74f365d23bd2755aa0a8e8"
+          "scorer_commit": "8d2910219c14f4ae32f34fcab5c2bcbc86934ee6"
         },
         "exact_equiv": false
       }
@@ -1164,15 +1164,7 @@
           "fn": [
             {
               "id": null,
-              "description": "jplug --optional--> model_code_synch"
-            },
-            {
-              "id": null,
-              "description": "gui_builder excludes sdi"
-            },
-            {
-              "id": null,
-              "description": "gui_builder --mandatory--> java"
+              "description": "diagram_builder --mandatory--> uml"
             },
             {
               "id": null,
@@ -1180,7 +1172,15 @@
             },
             {
               "id": null,
-              "description": "diagram_builder --mandatory--> uml"
+              "description": "gui_builder --mandatory--> java"
+            },
+            {
+              "id": null,
+              "description": "gui_builder --optional--> qt"
+            },
+            {
+              "id": null,
+              "description": "gui_builder excludes sdi"
             },
             {
               "id": null,
@@ -1188,7 +1188,7 @@
             },
             {
               "id": null,
-              "description": "gui_builder --optional--> qt"
+              "description": "jplug --optional--> model_code_synch"
             }
           ]
         },
@@ -1325,7 +1325,7 @@
             "f1": 0.9302325581395349
           },
           "precision_formula": "std",
-          "scorer_commit": "466ce58234abb56c4e74f365d23bd2755aa0a8e8"
+          "scorer_commit": "8d2910219c14f4ae32f34fcab5c2bcbc86934ee6"
         },
         "exact_equiv": false
       }
@@ -1710,11 +1710,7 @@
           "fn": [
             {
               "id": null,
-              "description": "jplug --optional--> model_code_synch"
-            },
-            {
-              "id": null,
-              "description": "interface --alternative--> ['sdi', 'mdi']"
+              "description": "diagram_builder --mandatory--> uml"
             },
             {
               "id": null,
@@ -1722,11 +1718,7 @@
             },
             {
               "id": null,
-              "description": "jplug --optional--> gui_builder"
-            },
-            {
-              "id": null,
-              "description": "jplug --optional--> diagram_builder"
+              "description": "interface --alternative--> ['sdi', 'mdi']"
             },
             {
               "id": null,
@@ -1734,7 +1726,15 @@
             },
             {
               "id": null,
-              "description": "diagram_builder --mandatory--> uml"
+              "description": "jplug --optional--> diagram_builder"
+            },
+            {
+              "id": null,
+              "description": "jplug --optional--> gui_builder"
+            },
+            {
+              "id": null,
+              "description": "jplug --optional--> model_code_synch"
             }
           ]
         },
@@ -1845,11 +1845,11 @@
           "fn": [
             {
               "id": null,
-              "description": "[-8, 1]"
+              "description": "[-12, 1]"
             },
             {
               "id": null,
-              "description": "[-12, 1]"
+              "description": "[-8, 1]"
             },
             {
               "id": null,
@@ -1907,7 +1907,7 @@
             "f1": 0.8695652173913044
           },
           "precision_formula": "std",
-          "scorer_commit": "466ce58234abb56c4e74f365d23bd2755aa0a8e8"
+          "scorer_commit": "8d2910219c14f4ae32f34fcab5c2bcbc86934ee6"
         },
         "exact_equiv": false
       }

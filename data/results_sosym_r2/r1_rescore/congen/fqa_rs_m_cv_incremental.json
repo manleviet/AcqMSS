@@ -677,111 +677,7 @@
         "fn": [
           {
             "id": null,
-            "description": "(Constraint 3) OR[Authentication][NOT[AuthenticatedUser][]]"
-          },
-          {
-            "id": null,
-            "description": "ErrorLog --optional--> TraceFile"
-          },
-          {
-            "id": null,
-            "description": "ContextualHelpOperations --optional--> ShowHelp"
-          },
-          {
-            "id": null,
-            "description": "HelpType --or--> ['Tutorial', 'Wizard']"
-          },
-          {
-            "id": null,
-            "description": "(Constraint 8) OR[Encryption][NOT[Confidentiality][]]"
-          },
-          {
-            "id": null,
-            "description": "Logging --optional--> HistoryLog"
-          },
-          {
-            "id": null,
-            "description": "ContextAwareness --or--> ['LocationAware', 'TimeAware', 'DeviceAware', 'UserAware', 'EnvironmentAware']"
-          },
-          {
-            "id": null,
-            "description": "ExecutionControl_1 --or--> ['Undo', 'Redo', 'Cancel', 'GoBack']"
-          },
-          {
-            "id": null,
-            "description": "Persistence --or--> ['FileStorage', 'DatabaseStorage']"
-          },
-          {
-            "id": null,
-            "description": "Caching --optional--> MaxLifeSeconds"
-          },
-          {
-            "id": null,
-            "description": "Level --or--> ['Trace', 'Debug', 'Info', 'Warning', 'Error']"
-          },
-          {
-            "id": null,
-            "description": "DataType --or--> ['Integers', 'Strings', 'Floats', 'Objects']"
-          },
-          {
-            "id": null,
-            "description": "SimpleImplementationSLF4J excludes XML"
-          },
-          {
-            "id": null,
-            "description": "(Constraint 7) OR[Authentication][NOT[Privacy][]]"
-          },
-          {
-            "id": null,
             "description": "(Constraint 0) OR[TimeAware][NOT[BatteryStatus][]]"
-          },
-          {
-            "id": null,
-            "description": "(Constraint 2) OR[Alerts][NOT[BatteryStatus][]]"
-          },
-          {
-            "id": null,
-            "description": "Caching --optional--> EternalObjects"
-          },
-          {
-            "id": null,
-            "description": "Feedback --or--> ['InteractionFeedback', 'ProgressFeedback', 'SystemStatusDisplay', 'Alerts']"
-          },
-          {
-            "id": null,
-            "description": "UserType --or--> ['Beginner', 'Intermediate', 'Advanced', 'Expert']"
-          },
-          {
-            "id": null,
-            "description": "(Constraint 5) OR[Encryption][NOT[CypheredMessages][]]"
-          },
-          {
-            "id": null,
-            "description": "Logging --optional--> CypheredMessages"
-          },
-          {
-            "id": null,
-            "description": "DeviceAware --or--> ['BatteryStatus', 'IRSensor']"
-          },
-          {
-            "id": null,
-            "description": "(Constraint 4) OR[FileStorage][NOT[TraceFile][]]"
-          },
-          {
-            "id": null,
-            "description": "DatabaseStorage --optional--> SecureDatabase"
-          },
-          {
-            "id": null,
-            "description": "LocationAware --or--> ['GPS', 'WiFiLocation']"
-          },
-          {
-            "id": null,
-            "description": "ContextualHelp --optional--> AuthenticatedUser"
-          },
-          {
-            "id": null,
-            "description": "Logging --optional--> ErrorLog"
           },
           {
             "id": null,
@@ -789,7 +685,111 @@
           },
           {
             "id": null,
+            "description": "(Constraint 2) OR[Alerts][NOT[BatteryStatus][]]"
+          },
+          {
+            "id": null,
+            "description": "(Constraint 3) OR[Authentication][NOT[AuthenticatedUser][]]"
+          },
+          {
+            "id": null,
+            "description": "(Constraint 4) OR[FileStorage][NOT[TraceFile][]]"
+          },
+          {
+            "id": null,
+            "description": "(Constraint 5) OR[Encryption][NOT[CypheredMessages][]]"
+          },
+          {
+            "id": null,
+            "description": "(Constraint 7) OR[Authentication][NOT[Privacy][]]"
+          },
+          {
+            "id": null,
+            "description": "(Constraint 8) OR[Encryption][NOT[Confidentiality][]]"
+          },
+          {
+            "id": null,
+            "description": "Caching --optional--> EternalObjects"
+          },
+          {
+            "id": null,
+            "description": "Caching --optional--> MaxLifeSeconds"
+          },
+          {
+            "id": null,
+            "description": "ContextAwareness --or--> ['LocationAware', 'TimeAware', 'DeviceAware', 'UserAware', 'EnvironmentAware']"
+          },
+          {
+            "id": null,
+            "description": "ContextualHelp --optional--> AuthenticatedUser"
+          },
+          {
+            "id": null,
+            "description": "ContextualHelpOperations --optional--> ShowHelp"
+          },
+          {
+            "id": null,
+            "description": "DataType --or--> ['Integers', 'Strings', 'Floats', 'Objects']"
+          },
+          {
+            "id": null,
+            "description": "DatabaseStorage --optional--> SecureDatabase"
+          },
+          {
+            "id": null,
+            "description": "DeviceAware --or--> ['BatteryStatus', 'IRSensor']"
+          },
+          {
+            "id": null,
             "description": "DigitalCertificate --optional--> PseudonymousCertificate"
+          },
+          {
+            "id": null,
+            "description": "ErrorLog --optional--> TraceFile"
+          },
+          {
+            "id": null,
+            "description": "ExecutionControl_1 --or--> ['Undo', 'Redo', 'Cancel', 'GoBack']"
+          },
+          {
+            "id": null,
+            "description": "Feedback --or--> ['InteractionFeedback', 'ProgressFeedback', 'SystemStatusDisplay', 'Alerts']"
+          },
+          {
+            "id": null,
+            "description": "HelpType --or--> ['Tutorial', 'Wizard']"
+          },
+          {
+            "id": null,
+            "description": "Level --or--> ['Trace', 'Debug', 'Info', 'Warning', 'Error']"
+          },
+          {
+            "id": null,
+            "description": "LocationAware --or--> ['GPS', 'WiFiLocation']"
+          },
+          {
+            "id": null,
+            "description": "Logging --optional--> CypheredMessages"
+          },
+          {
+            "id": null,
+            "description": "Logging --optional--> ErrorLog"
+          },
+          {
+            "id": null,
+            "description": "Logging --optional--> HistoryLog"
+          },
+          {
+            "id": null,
+            "description": "Persistence --or--> ['FileStorage', 'DatabaseStorage']"
+          },
+          {
+            "id": null,
+            "description": "SimpleImplementationSLF4J excludes XML"
+          },
+          {
+            "id": null,
+            "description": "UserType --or--> ['Beginner', 'Intermediate', 'Advanced', 'Expert']"
           }
         ]
       },
@@ -1131,43 +1131,19 @@
         "fn": [
           {
             "id": null,
-            "description": "[-115, 73]"
-          },
-          {
-            "id": null,
-            "description": "[-117, 116]"
-          },
-          {
-            "id": null,
-            "description": "[-101, 72]"
-          },
-          {
-            "id": null,
-            "description": "[-10, 7]"
-          },
-          {
-            "id": null,
-            "description": "[-164, 126]"
-          },
-          {
-            "id": null,
-            "description": "[-99, 72]"
-          },
-          {
-            "id": null,
-            "description": "[-11, 8]"
-          },
-          {
-            "id": null,
-            "description": "[-53, 48]"
-          },
-          {
-            "id": null,
-            "description": "[-120, 116]"
+            "description": "[-179, 166]"
           },
           {
             "id": null,
             "description": "[-178, 166]"
+          },
+          {
+            "id": null,
+            "description": "[-165, 159]"
+          },
+          {
+            "id": null,
+            "description": "[-164, 126]"
           },
           {
             "id": null,
@@ -1179,11 +1155,35 @@
           },
           {
             "id": null,
-            "description": "[-115, 8]"
+            "description": "[-160, 5]"
           },
           {
             "id": null,
-            "description": "[-104, 103]"
+            "description": "[-159, 5]"
+          },
+          {
+            "id": null,
+            "description": "[-159, 164, 165]"
+          },
+          {
+            "id": null,
+            "description": "[-158, 5]"
+          },
+          {
+            "id": null,
+            "description": "[-157, 5]"
+          },
+          {
+            "id": null,
+            "description": "[-156, 8]"
+          },
+          {
+            "id": null,
+            "description": "[-156, 128]"
+          },
+          {
+            "id": null,
+            "description": "[-155, 151]"
           },
           {
             "id": null,
@@ -1191,11 +1191,7 @@
           },
           {
             "id": null,
-            "description": "[-99, 7]"
-          },
-          {
-            "id": null,
-            "description": "[-97, 93]"
+            "description": "[-153, 151]"
           },
           {
             "id": null,
@@ -1203,11 +1199,15 @@
           },
           {
             "id": null,
-            "description": "[-118, 116]"
+            "description": "[-151, 152, 153, 154, 155]"
           },
           {
             "id": null,
-            "description": "[-95, 93]"
+            "description": "[-120, 116]"
+          },
+          {
+            "id": null,
+            "description": "[-119, 116]"
           }
         ]
       },
@@ -1382,7 +1382,7 @@
           "f1": 0.9117799530387584
         },
         "precision_formula": "std",
-        "scorer_commit": "466ce58234abb56c4e74f365d23bd2755aa0a8e8"
+        "scorer_commit": "8d2910219c14f4ae32f34fcab5c2bcbc86934ee6"
       }
     }
   },
@@ -2624,39 +2624,11 @@
           "fn": [
             {
               "id": null,
-              "description": "(Constraint 3) OR[Authentication][NOT[AuthenticatedUser][]]"
-            },
-            {
-              "id": null,
-              "description": "ErrorLog --optional--> TraceFile"
-            },
-            {
-              "id": null,
-              "description": "HelpType --or--> ['Tutorial', 'Wizard']"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 8) OR[Encryption][NOT[Confidentiality][]]"
-            },
-            {
-              "id": null,
-              "description": "Persistence --or--> ['FileStorage', 'DatabaseStorage']"
-            },
-            {
-              "id": null,
-              "description": "DataType --or--> ['Integers', 'Strings', 'Floats', 'Objects']"
-            },
-            {
-              "id": null,
-              "description": "SimpleImplementationSLF4J excludes XML"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 7) OR[Authentication][NOT[Privacy][]]"
-            },
-            {
-              "id": null,
               "description": "(Constraint 0) OR[TimeAware][NOT[BatteryStatus][]]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 1) OR[Authentication][NOT[SecureDatabase][]]"
             },
             {
               "id": null,
@@ -2664,19 +2636,7 @@
             },
             {
               "id": null,
-              "description": "Feedback --or--> ['InteractionFeedback', 'ProgressFeedback', 'SystemStatusDisplay', 'Alerts']"
-            },
-            {
-              "id": null,
-              "description": "UserType --or--> ['Beginner', 'Intermediate', 'Advanced', 'Expert']"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 5) OR[Encryption][NOT[CypheredMessages][]]"
-            },
-            {
-              "id": null,
-              "description": "DeviceAware --or--> ['BatteryStatus', 'IRSensor']"
+              "description": "(Constraint 3) OR[Authentication][NOT[AuthenticatedUser][]]"
             },
             {
               "id": null,
@@ -2684,7 +2644,39 @@
             },
             {
               "id": null,
+              "description": "(Constraint 5) OR[Encryption][NOT[CypheredMessages][]]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 7) OR[Authentication][NOT[Privacy][]]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 8) OR[Encryption][NOT[Confidentiality][]]"
+            },
+            {
+              "id": null,
+              "description": "DataType --or--> ['Integers', 'Strings', 'Floats', 'Objects']"
+            },
+            {
+              "id": null,
               "description": "DatabaseStorage --optional--> SecureDatabase"
+            },
+            {
+              "id": null,
+              "description": "DeviceAware --or--> ['BatteryStatus', 'IRSensor']"
+            },
+            {
+              "id": null,
+              "description": "ErrorLog --optional--> TraceFile"
+            },
+            {
+              "id": null,
+              "description": "Feedback --or--> ['InteractionFeedback', 'ProgressFeedback', 'SystemStatusDisplay', 'Alerts']"
+            },
+            {
+              "id": null,
+              "description": "HelpType --or--> ['Tutorial', 'Wizard']"
             },
             {
               "id": null,
@@ -2696,7 +2688,15 @@
             },
             {
               "id": null,
-              "description": "(Constraint 1) OR[Authentication][NOT[SecureDatabase][]]"
+              "description": "Persistence --or--> ['FileStorage', 'DatabaseStorage']"
+            },
+            {
+              "id": null,
+              "description": "SimpleImplementationSLF4J excludes XML"
+            },
+            {
+              "id": null,
+              "description": "UserType --or--> ['Beginner', 'Intermediate', 'Advanced', 'Expert']"
             }
           ]
         },
@@ -3167,15 +3167,23 @@
           "fn": [
             {
               "id": null,
-              "description": "[-101, 72]"
-            },
-            {
-              "id": null,
-              "description": "[-10, 7]"
-            },
-            {
-              "id": null,
               "description": "[-164, 126]"
+            },
+            {
+              "id": null,
+              "description": "[-156, 8]"
+            },
+            {
+              "id": null,
+              "description": "[-156, 128]"
+            },
+            {
+              "id": null,
+              "description": "[-102, 127]"
+            },
+            {
+              "id": null,
+              "description": "[-101, 72]"
             },
             {
               "id": null,
@@ -3187,15 +3195,7 @@
             },
             {
               "id": null,
-              "description": "[-102, 127]"
-            },
-            {
-              "id": null,
-              "description": "[-156, 128]"
-            },
-            {
-              "id": null,
-              "description": "[-156, 8]"
+              "description": "[-10, 7]"
             }
           ]
         },
@@ -3305,7 +3305,7 @@
             "f1": 0.942008486562942
           },
           "precision_formula": "std",
-          "scorer_commit": "466ce58234abb56c4e74f365d23bd2755aa0a8e8"
+          "scorer_commit": "8d2910219c14f4ae32f34fcab5c2bcbc86934ee6"
         },
         "exact_equiv": false
       }
@@ -4551,11 +4551,39 @@
           "fn": [
             {
               "id": null,
+              "description": "(Constraint 0) OR[TimeAware][NOT[BatteryStatus][]]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 1) OR[Authentication][NOT[SecureDatabase][]]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 2) OR[Alerts][NOT[BatteryStatus][]]"
+            },
+            {
+              "id": null,
               "description": "(Constraint 3) OR[Authentication][NOT[AuthenticatedUser][]]"
             },
             {
               "id": null,
-              "description": "ErrorLog --optional--> TraceFile"
+              "description": "(Constraint 4) OR[FileStorage][NOT[TraceFile][]]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 5) OR[Encryption][NOT[CypheredMessages][]]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 7) OR[Authentication][NOT[Privacy][]]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 8) OR[Encryption][NOT[Confidentiality][]]"
+            },
+            {
+              "id": null,
+              "description": "ContextualHelp --optional--> AuthenticatedUser"
             },
             {
               "id": null,
@@ -4563,11 +4591,43 @@
             },
             {
               "id": null,
+              "description": "DatabaseStorage --optional--> SecureDatabase"
+            },
+            {
+              "id": null,
+              "description": "DeviceAware --or--> ['BatteryStatus', 'IRSensor']"
+            },
+            {
+              "id": null,
+              "description": "DigitalCertificate --optional--> PseudonymousCertificate"
+            },
+            {
+              "id": null,
+              "description": "ErrorLog --optional--> TraceFile"
+            },
+            {
+              "id": null,
+              "description": "Feedback --or--> ['InteractionFeedback', 'ProgressFeedback', 'SystemStatusDisplay', 'Alerts']"
+            },
+            {
+              "id": null,
               "description": "HelpType --or--> ['Tutorial', 'Wizard']"
             },
             {
               "id": null,
-              "description": "(Constraint 8) OR[Encryption][NOT[Confidentiality][]]"
+              "description": "Level --or--> ['Trace', 'Debug', 'Info', 'Warning', 'Error']"
+            },
+            {
+              "id": null,
+              "description": "LocationAware --or--> ['GPS', 'WiFiLocation']"
+            },
+            {
+              "id": null,
+              "description": "Logging --optional--> CypheredMessages"
+            },
+            {
+              "id": null,
+              "description": "Logging --optional--> ErrorLog"
             },
             {
               "id": null,
@@ -4579,71 +4639,11 @@
             },
             {
               "id": null,
-              "description": "Level --or--> ['Trace', 'Debug', 'Info', 'Warning', 'Error']"
-            },
-            {
-              "id": null,
               "description": "SimpleImplementationSLF4J excludes XML"
             },
             {
               "id": null,
-              "description": "(Constraint 7) OR[Authentication][NOT[Privacy][]]"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 0) OR[TimeAware][NOT[BatteryStatus][]]"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 2) OR[Alerts][NOT[BatteryStatus][]]"
-            },
-            {
-              "id": null,
-              "description": "Feedback --or--> ['InteractionFeedback', 'ProgressFeedback', 'SystemStatusDisplay', 'Alerts']"
-            },
-            {
-              "id": null,
               "description": "UserType --or--> ['Beginner', 'Intermediate', 'Advanced', 'Expert']"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 5) OR[Encryption][NOT[CypheredMessages][]]"
-            },
-            {
-              "id": null,
-              "description": "Logging --optional--> CypheredMessages"
-            },
-            {
-              "id": null,
-              "description": "DeviceAware --or--> ['BatteryStatus', 'IRSensor']"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 4) OR[FileStorage][NOT[TraceFile][]]"
-            },
-            {
-              "id": null,
-              "description": "DatabaseStorage --optional--> SecureDatabase"
-            },
-            {
-              "id": null,
-              "description": "LocationAware --or--> ['GPS', 'WiFiLocation']"
-            },
-            {
-              "id": null,
-              "description": "ContextualHelp --optional--> AuthenticatedUser"
-            },
-            {
-              "id": null,
-              "description": "Logging --optional--> ErrorLog"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 1) OR[Authentication][NOT[SecureDatabase][]]"
-            },
-            {
-              "id": null,
-              "description": "DigitalCertificate --optional--> PseudonymousCertificate"
             }
           ]
         },
@@ -5086,39 +5086,7 @@
           "fn": [
             {
               "id": null,
-              "description": "[-115, 73]"
-            },
-            {
-              "id": null,
-              "description": "[-101, 72]"
-            },
-            {
-              "id": null,
-              "description": "[-10, 7]"
-            },
-            {
-              "id": null,
-              "description": "[-115, 8]"
-            },
-            {
-              "id": null,
-              "description": "[-90, -83]"
-            },
-            {
-              "id": null,
-              "description": "[-99, 72]"
-            },
-            {
-              "id": null,
-              "description": "[-11, 8]"
-            },
-            {
-              "id": null,
-              "description": "[-99, 7]"
-            },
-            {
-              "id": null,
-              "description": "[-102, 127]"
+              "description": "[-156, 8]"
             },
             {
               "id": null,
@@ -5126,7 +5094,39 @@
             },
             {
               "id": null,
-              "description": "[-156, 8]"
+              "description": "[-115, 8]"
+            },
+            {
+              "id": null,
+              "description": "[-115, 73]"
+            },
+            {
+              "id": null,
+              "description": "[-102, 127]"
+            },
+            {
+              "id": null,
+              "description": "[-101, 72]"
+            },
+            {
+              "id": null,
+              "description": "[-99, 7]"
+            },
+            {
+              "id": null,
+              "description": "[-99, 72]"
+            },
+            {
+              "id": null,
+              "description": "[-90, -83]"
+            },
+            {
+              "id": null,
+              "description": "[-11, 8]"
+            },
+            {
+              "id": null,
+              "description": "[-10, 7]"
             }
           ]
         },
@@ -5236,7 +5236,7 @@
             "f1": 0.9375
           },
           "precision_formula": "std",
-          "scorer_commit": "466ce58234abb56c4e74f365d23bd2755aa0a8e8"
+          "scorer_commit": "8d2910219c14f4ae32f34fcab5c2bcbc86934ee6"
         },
         "exact_equiv": false
       }
@@ -6505,47 +6505,11 @@
           "fn": [
             {
               "id": null,
-              "description": "(Constraint 3) OR[Authentication][NOT[AuthenticatedUser][]]"
-            },
-            {
-              "id": null,
-              "description": "ErrorLog --optional--> TraceFile"
-            },
-            {
-              "id": null,
-              "description": "HelpType --or--> ['Tutorial', 'Wizard']"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 8) OR[Encryption][NOT[Confidentiality][]]"
-            },
-            {
-              "id": null,
-              "description": "ContextAwareness --or--> ['LocationAware', 'TimeAware', 'DeviceAware', 'UserAware', 'EnvironmentAware']"
-            },
-            {
-              "id": null,
-              "description": "ExecutionControl_1 --or--> ['Undo', 'Redo', 'Cancel', 'GoBack']"
-            },
-            {
-              "id": null,
-              "description": "Persistence --or--> ['FileStorage', 'DatabaseStorage']"
-            },
-            {
-              "id": null,
-              "description": "Caching --optional--> MaxLifeSeconds"
-            },
-            {
-              "id": null,
-              "description": "SimpleImplementationSLF4J excludes XML"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 7) OR[Authentication][NOT[Privacy][]]"
-            },
-            {
-              "id": null,
               "description": "(Constraint 0) OR[TimeAware][NOT[BatteryStatus][]]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 1) OR[Authentication][NOT[SecureDatabase][]]"
             },
             {
               "id": null,
@@ -6553,23 +6517,7 @@
             },
             {
               "id": null,
-              "description": "Caching --optional--> EternalObjects"
-            },
-            {
-              "id": null,
-              "description": "Feedback --or--> ['InteractionFeedback', 'ProgressFeedback', 'SystemStatusDisplay', 'Alerts']"
-            },
-            {
-              "id": null,
-              "description": "UserType --or--> ['Beginner', 'Intermediate', 'Advanced', 'Expert']"
-            },
-            {
-              "id": null,
-              "description": "(Constraint 5) OR[Encryption][NOT[CypheredMessages][]]"
-            },
-            {
-              "id": null,
-              "description": "Logging --optional--> CypheredMessages"
+              "description": "(Constraint 3) OR[Authentication][NOT[AuthenticatedUser][]]"
             },
             {
               "id": null,
@@ -6577,7 +6525,47 @@
             },
             {
               "id": null,
+              "description": "(Constraint 5) OR[Encryption][NOT[CypheredMessages][]]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 7) OR[Authentication][NOT[Privacy][]]"
+            },
+            {
+              "id": null,
+              "description": "(Constraint 8) OR[Encryption][NOT[Confidentiality][]]"
+            },
+            {
+              "id": null,
+              "description": "Caching --optional--> EternalObjects"
+            },
+            {
+              "id": null,
+              "description": "Caching --optional--> MaxLifeSeconds"
+            },
+            {
+              "id": null,
+              "description": "ContextAwareness --or--> ['LocationAware', 'TimeAware', 'DeviceAware', 'UserAware', 'EnvironmentAware']"
+            },
+            {
+              "id": null,
               "description": "DatabaseStorage --optional--> SecureDatabase"
+            },
+            {
+              "id": null,
+              "description": "ErrorLog --optional--> TraceFile"
+            },
+            {
+              "id": null,
+              "description": "ExecutionControl_1 --or--> ['Undo', 'Redo', 'Cancel', 'GoBack']"
+            },
+            {
+              "id": null,
+              "description": "Feedback --or--> ['InteractionFeedback', 'ProgressFeedback', 'SystemStatusDisplay', 'Alerts']"
+            },
+            {
+              "id": null,
+              "description": "HelpType --or--> ['Tutorial', 'Wizard']"
             },
             {
               "id": null,
@@ -6585,11 +6573,23 @@
             },
             {
               "id": null,
+              "description": "Logging --optional--> CypheredMessages"
+            },
+            {
+              "id": null,
               "description": "Logging --optional--> ErrorLog"
             },
             {
               "id": null,
-              "description": "(Constraint 1) OR[Authentication][NOT[SecureDatabase][]]"
+              "description": "Persistence --or--> ['FileStorage', 'DatabaseStorage']"
+            },
+            {
+              "id": null,
+              "description": "SimpleImplementationSLF4J excludes XML"
+            },
+            {
+              "id": null,
+              "description": "UserType --or--> ['Beginner', 'Intermediate', 'Advanced', 'Expert']"
             }
           ]
         },
@@ -7044,15 +7044,23 @@
           "fn": [
             {
               "id": null,
-              "description": "[-101, 72]"
-            },
-            {
-              "id": null,
-              "description": "[-10, 7]"
-            },
-            {
-              "id": null,
               "description": "[-164, 126]"
+            },
+            {
+              "id": null,
+              "description": "[-156, 8]"
+            },
+            {
+              "id": null,
+              "description": "[-156, 128]"
+            },
+            {
+              "id": null,
+              "description": "[-102, 127]"
+            },
+            {
+              "id": null,
+              "description": "[-101, 72]"
             },
             {
               "id": null,
@@ -7064,15 +7072,7 @@
             },
             {
               "id": null,
-              "description": "[-102, 127]"
-            },
-            {
-              "id": null,
-              "description": "[-156, 128]"
-            },
-            {
-              "id": null,
-              "description": "[-156, 8]"
+              "description": "[-10, 7]"
             }
           ]
         },
@@ -7182,7 +7182,7 @@
             "f1": 0.9314685314685315
           },
           "precision_formula": "std",
-          "scorer_commit": "466ce58234abb56c4e74f365d23bd2755aa0a8e8"
+          "scorer_commit": "8d2910219c14f4ae32f34fcab5c2bcbc86934ee6"
         },
         "exact_equiv": false
       }

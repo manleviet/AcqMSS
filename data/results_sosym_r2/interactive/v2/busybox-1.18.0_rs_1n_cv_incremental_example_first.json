@@ -3932,7 +3932,7 @@
           "f1": 0.6383561643835617
         },
         "precision_formula": "std",
-        "scorer_commit": "a592dec01abaa102589230111fe4cb0db3f2e0c2"
+        "scorer_commit": "8d2910219c14f4ae32f34fcab5c2bcbc86934ee6"
       }
     }
   },
@@ -57900,7 +57900,7 @@
             "f1": 0.6711229946524063
           },
           "precision_formula": "std",
-          "scorer_commit": "a592dec01abaa102589230111fe4cb0db3f2e0c2"
+          "scorer_commit": "8d2910219c14f4ae32f34fcab5c2bcbc86934ee6"
         },
         "exact_equiv": false
       }
@@ -110928,7 +110928,7 @@
             "f1": 0.6567567567567567
           },
           "precision_formula": "std",
-          "scorer_commit": "a592dec01abaa102589230111fe4cb0db3f2e0c2"
+          "scorer_commit": "8d2910219c14f4ae32f34fcab5c2bcbc86934ee6"
         },
         "exact_equiv": false
       }
@@ -150449,7 +150449,7 @@
             "f1": 0.6869220607661823
           },
           "precision_formula": "std",
-          "scorer_commit": "a592dec01abaa102589230111fe4cb0db3f2e0c2"
+          "scorer_commit": "8d2910219c14f4ae32f34fcab5c2bcbc86934ee6"
         },
         "exact_equiv": false
       }

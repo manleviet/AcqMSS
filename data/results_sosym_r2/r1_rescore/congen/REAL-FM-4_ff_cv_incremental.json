@@ -1285,383 +1285,7 @@
         "fn": [
           {
             "id": null,
-            "description": "PhoneOrdering --optional--> RotaryDialing"
-          },
-          {
-            "id": null,
-            "description": "Wishlist --optional--> Wishlistsaveaftersession"
-          },
-          {
-            "id": null,
-            "description": "Wishlist --optional--> Permissions"
-          },
-          {
-            "id": null,
-            "description": "Catalog --optional--> Browsing"
-          },
-          {
-            "id": null,
-            "description": "Registration --optional--> Userbehaviourtrackinginformation"
-          },
-          {
-            "id": null,
-            "description": "Searching --or--> ['Basicsearch', 'Advancedsearch']"
-          },
-          {
-            "id": null,
-            "description": "Orderconfirmation --or--> ['Eletronicpage', 'E_mail', 'Phone', 'Mail']"
-          },
-          {
-            "id": null,
-            "description": "Shippingoptions requires Shipping1"
-          },
-          {
-            "id": null,
-            "description": "Browsing --optional--> Categorypage"
-          },
-          {
-            "id": null,
-            "description": "E_mailwishlist requires Registration"
-          },
-          {
-            "id": null,
-            "description": "Storefront --optional--> Registration"
-          },
-          {
-            "id": null,
-            "description": "ProductInformation --optional--> Availability"
-          },
-          {
-            "id": null,
-            "description": "Quickcheckout requires Quickcheckoutprofile"
-          },
-          {
-            "id": null,
-            "description": "Shippinggateways --or--> ['FedEX', 'UPS', 'USPS', 'CanadaPost', 'Customshippinggateway']"
-          },
-          {
-            "id": null,
-            "description": "Storefront --optional--> Homepage"
-          },
-          {
-            "id": null,
-            "description": "Eletronicgoods requires Size"
-          },
-          {
-            "id": null,
-            "description": "Contentmanagement --optional--> Contentapproval"
-          },
-          {
-            "id": null,
-            "description": "Businessmanagement --optional--> Affiliates"
-          },
-          {
-            "id": null,
-            "description": "Registrationenforcement --or--> ['Registertobrowse', 'Registertobuy', 'None']"
-          },
-          {
-            "id": null,
-            "description": "Shipping1 --or--> ['Customshippingmethod', 'Shippinggateways']"
-          },
-          {
-            "id": null,
-            "description": "Shipmentstatustracking --or--> ['Internaltracking', 'Partnertracking']"
-          },
-          {
-            "id": null,
-            "description": "Categories1 --optional--> Multi_level"
-          },
-          {
-            "id": null,
-            "description": "Physicalgoods requires Size"
-          },
-          {
-            "id": null,
-            "description": "Graduationby --or--> ['Purchasevalue', 'Quantity']"
-          },
-          {
-            "id": null,
-            "description": "Businessmanagement --optional--> Targeting"
-          },
-          {
-            "id": null,
-            "description": "Shoppingcart --optional--> Cartsummarypage"
-          },
-          {
-            "id": null,
-            "description": "Image --or--> ['Thumbnail', 'a2Dimage', 'a3Dimage', 'a360degreesimage', 'Differentperspectives', 'Gallery']"
-          },
-          {
-            "id": null,
-            "description": "Wishlist --optional--> E_mailwishlist"
-          },
-          {
-            "id": null,
-            "description": "Ordermanagement --mandatory--> Fulfillment"
-          },
-          {
-            "id": null,
-            "description": "Displayandnotification --or--> ['Assignmenttopagetypesfordisplay', 'Productflagging', 'E_mails']"
-          },
-          {
-            "id": null,
-            "description": "Catalog --optional--> Categories"
-          },
-          {
-            "id": null,
-            "description": "Businessmanagement --optional--> Externalsystemsintegration"
-          },
-          {
-            "id": null,
-            "description": "Permissions requires Registration"
-          },
-          {
-            "id": null,
-            "description": "Wishlist requires Wishlistsaveaftersession"
-          },
-          {
-            "id": null,
-            "description": "Registration requires Wishlistsaveaftersession"
-          },
-          {
-            "id": null,
-            "description": "Browsing --optional--> Indexpage"
-          },
-          {
-            "id": null,
-            "description": "ProductInformation --optional--> Weight"
-          },
-          {
-            "id": null,
-            "description": "Checkouttype --or--> ['Registeredcheckout', 'Guestcheckout']"
-          },
-          {
-            "id": null,
-            "description": "Registration --mandatory--> Registrationenforcement"
-          },
-          {
-            "id": null,
-            "description": "Targetingcriteria --or--> ['Customerpreferences', 'Personalinformation', 'Demographics1', 'Previouspurchases', 'Shoppingcartcontent', 'Wishlistcontent', 'Previouslyvisitedpages', 'Dateandtime', 'Customtargetcriteria']"
-          },
-          {
-            "id": null,
-            "description": "Specialoffers requires Discounts"
-          },
-          {
-            "id": null,
-            "description": "Contenttype --or--> ['Welcomemessage', 'Specialoffers']"
-          },
-          {
-            "id": null,
-            "description": "Questionandfeedbackforms --optional--> Questionandfeedbacktracking"
-          },
-          {
-            "id": null,
-            "description": "Businessmanagement --optional--> Inventorytracking"
-          },
-          {
-            "id": null,
-            "description": "FType --or--> ['Fixed_ratetaxation', 'Rule_basedtaxation']"
-          },
-          {
-            "id": null,
-            "description": "ProductInformation --optional--> Size"
-          },
-          {
-            "id": null,
-            "description": "Associatedassets --or--> ['Documents', 'Mediafiles']"
-          },
-          {
-            "id": null,
-            "description": "Ratefactors --or--> ['Quantitypurchased', 'Ordertotal', 'Weight1', 'Productclassification']"
-          },
-          {
-            "id": null,
-            "description": "Registrationinformation --optional--> Quickcheckoutprofile"
-          },
-          {
-            "id": null,
-            "description": "Paymentoptions --optional--> Frauddetection"
-          },
-          {
-            "id": null,
-            "description": "Indexpage --optional--> Sortingfilters"
-          },
-          {
-            "id": null,
-            "description": "Behaviourtracked --or--> ['Locallyvisitedpages', 'Externalreferringpages', 'Previouspurchases1']"
-          },
-          {
-            "id": null,
-            "description": "Award --or--> ['Percentagediscount', 'Fixeddiscount', 'Freeitem']"
-          },
-          {
-            "id": null,
-            "description": "Resolution --or--> ['Country', 'Region', 'City']"
-          },
-          {
-            "id": null,
-            "description": "Userbehaviourtracking --mandatory--> Behaviourtracked"
-          },
-          {
-            "id": null,
-            "description": "Variationsource --or--> ['Timedependent', 'Personalized']"
-          },
-          {
-            "id": null,
-            "description": "Catalog --optional--> Searching"
-          },
-          {
-            "id": null,
-            "description": "Sellstrategies --or--> ['Productkitting', 'Up_selling', 'Cross_selling']"
-          },
-          {
-            "id": null,
-            "description": "Permissions --or--> ['Publicaccess', 'Restrictedaccess', 'Privateaccess']"
-          },
-          {
-            "id": null,
-            "description": "Billingaddress --optional--> Multiplebillingaddresses"
-          },
-          {
-            "id": null,
-            "description": "Storefront --optional--> Userbehaviourtracking"
-          },
-          {
-            "id": null,
-            "description": "Registeredcheckout --optional--> Quickcheckout"
-          },
-          {
-            "id": null,
-            "description": "Advertisementtypes --or--> ['Bannerads', 'Pop_upads']"
-          },
-          {
-            "id": null,
-            "description": "Catalog --optional--> Customviews"
-          },
-          {
-            "id": null,
-            "description": "Storefront --optional--> Wishlist"
-          },
-          {
-            "id": null,
-            "description": "ProductInformation --optional--> Associatedassets"
-          },
-          {
-            "id": null,
-            "description": "Shippingaddress --optional--> Multipleshippingaddresses"
-          },
-          {
-            "id": null,
-            "description": "Sortingfilters --or--> ['Price', 'Quality', 'Price_Qualityratio', 'Manufacturername', 'Customfilter']"
-          },
-          {
-            "id": null,
-            "description": "ProductInformation --optional--> Customerreviews"
-          },
-          {
-            "id": null,
-            "description": "Paymenttypes --or--> ['COD', 'Creditcard', 'Debitcard', 'Eletroniccheque', 'Faxmailorder', 'Purchaseorder', 'Giftcertificate', 'Phoneorder', 'Custompaymenttype']"
-          },
-          {
-            "id": null,
-            "description": "Externalsystemsintegration --or--> ['Fulfillmentsystem', 'Inventorymanagementsystem', 'Procurementsystem', 'Externaldistributorsystem']"
-          },
-          {
-            "id": null,
             "description": "(Constraint 14) OR[OR[NOT[Previouslyvisitedpages][]][Locallyvisitedpages]][Externalreferringpages]"
-          },
-          {
-            "id": null,
-            "description": "Availability requires Inventorytracking"
-          },
-          {
-            "id": null,
-            "description": "Paymentoptions --optional--> Paymentgateways"
-          },
-          {
-            "id": null,
-            "description": "Userbehaviourtrackinginformation requires Userbehaviourtracking"
-          },
-          {
-            "id": null,
-            "description": "Producttype --or--> ['Eletronicgoods', 'Physicalgoods', 'Services']"
-          },
-          {
-            "id": null,
-            "description": "Businessmanagement --mandatory--> Ordermanagement"
-          },
-          {
-            "id": null,
-            "description": "Taxgateways --or--> ['CertiTAX', 'CyberSource', 'Customtaxgateway']"
-          },
-          {
-            "id": null,
-            "description": "ProductInformation --optional--> Warrantyinformation"
-          },
-          {
-            "id": null,
-            "description": "Demographics --or--> ['Age', 'Income', 'Education', 'CustomDemographicfield']"
-          },
-          {
-            "id": null,
-            "description": "Businessmanagement --optional--> Reportingandanalysis"
-          },
-          {
-            "id": null,
-            "description": "Catalog --optional--> Multiplecatalogs"
-          },
-          {
-            "id": null,
-            "description": "Quickcheckout --optional--> Enableprofileupdateoncheckout"
-          },
-          {
-            "id": null,
-            "description": "ProductInformation --optional--> Detailedinformation"
-          },
-          {
-            "id": null,
-            "description": "Physicalgoods requires Physicalgoodsfulfillment"
-          },
-          {
-            "id": null,
-            "description": "Checkout --optional--> Shippingoptions"
-          },
-          {
-            "id": null,
-            "description": "Filteringcriteria --or--> ['Ordernumber', 'Orderdate', 'Orderstatus']"
-          },
-          {
-            "id": null,
-            "description": "Categorypage requires Categories"
-          },
-          {
-            "id": null,
-            "description": "Registrationinformation --optional--> Preferences"
-          },
-          {
-            "id": null,
-            "description": "Categories1 --optional--> Multipleclassification"
-          },
-          {
-            "id": null,
-            "description": "Businessmanagement --optional--> Procurement"
-          },
-          {
-            "id": null,
-            "description": "Preferences --or--> ['Sitelayout', 'Listsize', 'Language']"
-          },
-          {
-            "id": null,
-            "description": "Registeredcheckout requires Registrationenforcement"
-          },
-          {
-            "id": null,
-            "description": "Storefront --optional--> Customerservice"
-          },
-          {
-            "id": null,
-            "description": "ProductInformation --optional--> Customfields1"
           },
           {
             "id": null,
@@ -1669,23 +1293,7 @@
           },
           {
             "id": null,
-            "description": "Shoppingcart --optional--> Cartsaveaftersession"
-          },
-          {
-            "id": null,
-            "description": "ProductInformation --optional--> Productvariants"
-          },
-          {
-            "id": null,
-            "description": "Wishlistcontent requires Wishlist"
-          },
-          {
-            "id": null,
-            "description": "Customviews --optional--> Seasonalproductviews"
-          },
-          {
-            "id": null,
-            "description": "Stockreplenishment --optional--> Automatic"
+            "description": "Advertisementtypes --or--> ['Bannerads', 'Pop_upads']"
           },
           {
             "id": null,
@@ -1693,15 +1301,159 @@
           },
           {
             "id": null,
+            "description": "Associatedassets --or--> ['Documents', 'Mediafiles']"
+          },
+          {
+            "id": null,
+            "description": "Availability requires Inventorytracking"
+          },
+          {
+            "id": null,
+            "description": "Award --or--> ['Percentagediscount', 'Fixeddiscount', 'Freeitem']"
+          },
+          {
+            "id": null,
+            "description": "Behaviourtracked --or--> ['Locallyvisitedpages', 'Externalreferringpages', 'Previouspurchases1']"
+          },
+          {
+            "id": null,
+            "description": "Billingaddress --optional--> Multiplebillingaddresses"
+          },
+          {
+            "id": null,
+            "description": "Browsing --optional--> Categorypage"
+          },
+          {
+            "id": null,
+            "description": "Browsing --optional--> Indexpage"
+          },
+          {
+            "id": null,
+            "description": "Businessmanagement --mandatory--> Ordermanagement"
+          },
+          {
+            "id": null,
+            "description": "Businessmanagement --optional--> Affiliates"
+          },
+          {
+            "id": null,
+            "description": "Businessmanagement --optional--> Externalsystemsintegration"
+          },
+          {
+            "id": null,
+            "description": "Businessmanagement --optional--> Inventorytracking"
+          },
+          {
+            "id": null,
+            "description": "Businessmanagement --optional--> Procurement"
+          },
+          {
+            "id": null,
+            "description": "Businessmanagement --optional--> Reportingandanalysis"
+          },
+          {
+            "id": null,
+            "description": "Businessmanagement --optional--> Targeting"
+          },
+          {
+            "id": null,
+            "description": "Catalog --optional--> Browsing"
+          },
+          {
+            "id": null,
+            "description": "Catalog --optional--> Categories"
+          },
+          {
+            "id": null,
+            "description": "Catalog --optional--> Customviews"
+          },
+          {
+            "id": null,
+            "description": "Catalog --optional--> Multiplecatalogs"
+          },
+          {
+            "id": null,
+            "description": "Catalog --optional--> Searching"
+          },
+          {
+            "id": null,
+            "description": "Categories1 --optional--> Multi_level"
+          },
+          {
+            "id": null,
+            "description": "Categories1 --optional--> Multipleclassification"
+          },
+          {
+            "id": null,
+            "description": "Categorypage requires Categories"
+          },
+          {
+            "id": null,
+            "description": "Checkout --optional--> Shippingoptions"
+          },
+          {
+            "id": null,
+            "description": "Checkouttype --or--> ['Registeredcheckout', 'Guestcheckout']"
+          },
+          {
+            "id": null,
+            "description": "Contentmanagement --optional--> Contentapproval"
+          },
+          {
+            "id": null,
+            "description": "Contenttype --or--> ['Welcomemessage', 'Specialoffers']"
+          },
+          {
+            "id": null,
+            "description": "Customerservice --or--> ['Questionandfeedbackforms', 'Productreturns', 'Orderstatusreview', 'Shipmentstatustracking']"
+          },
+          {
+            "id": null,
+            "description": "Customviews --optional--> Seasonalproductviews"
+          },
+          {
+            "id": null,
+            "description": "Demographics --or--> ['Age', 'Income', 'Education', 'CustomDemographicfield']"
+          },
+          {
+            "id": null,
+            "description": "Displayandnotification --or--> ['Assignmenttopagetypesfordisplay', 'Productflagging', 'E_mails']"
+          },
+          {
+            "id": null,
+            "description": "E_mailwishlist requires Registration"
+          },
+          {
+            "id": null,
+            "description": "Eletronicgoods requires Size"
+          },
+          {
+            "id": null,
+            "description": "Externalsystemsintegration --or--> ['Fulfillmentsystem', 'Inventorymanagementsystem', 'Procurementsystem', 'Externaldistributorsystem']"
+          },
+          {
+            "id": null,
+            "description": "FType --or--> ['Fixed_ratetaxation', 'Rule_basedtaxation']"
+          },
+          {
+            "id": null,
+            "description": "Filteringcriteria --or--> ['Ordernumber', 'Orderdate', 'Orderstatus']"
+          },
+          {
+            "id": null,
+            "description": "Graduationby --or--> ['Purchasevalue', 'Quantity']"
+          },
+          {
+            "id": null,
             "description": "Homepage --or--> ['Staticcontent', 'Dynamiccontent']"
           },
           {
             "id": null,
-            "description": "Taxationoptions --or--> ['Customtaxation', 'Taxgateways']"
+            "description": "Image --or--> ['Thumbnail', 'a2Dimage', 'a3Dimage', 'a360degreesimage', 'Differentperspectives', 'Gallery']"
           },
           {
             "id": null,
-            "description": "Mediafiles --or--> ['Image', 'Video', 'Sound']"
+            "description": "Indexpage --optional--> Sortingfilters"
           },
           {
             "id": null,
@@ -1709,7 +1461,255 @@
           },
           {
             "id": null,
-            "description": "Customerservice --or--> ['Questionandfeedbackforms', 'Productreturns', 'Orderstatusreview', 'Shipmentstatustracking']"
+            "description": "Mediafiles --or--> ['Image', 'Video', 'Sound']"
+          },
+          {
+            "id": null,
+            "description": "Orderconfirmation --or--> ['Eletronicpage', 'E_mail', 'Phone', 'Mail']"
+          },
+          {
+            "id": null,
+            "description": "Ordermanagement --mandatory--> Fulfillment"
+          },
+          {
+            "id": null,
+            "description": "Paymentoptions --optional--> Frauddetection"
+          },
+          {
+            "id": null,
+            "description": "Paymentoptions --optional--> Paymentgateways"
+          },
+          {
+            "id": null,
+            "description": "Paymenttypes --or--> ['COD', 'Creditcard', 'Debitcard', 'Eletroniccheque', 'Faxmailorder', 'Purchaseorder', 'Giftcertificate', 'Phoneorder', 'Custompaymenttype']"
+          },
+          {
+            "id": null,
+            "description": "Permissions --or--> ['Publicaccess', 'Restrictedaccess', 'Privateaccess']"
+          },
+          {
+            "id": null,
+            "description": "Permissions requires Registration"
+          },
+          {
+            "id": null,
+            "description": "PhoneOrdering --optional--> RotaryDialing"
+          },
+          {
+            "id": null,
+            "description": "Physicalgoods requires Physicalgoodsfulfillment"
+          },
+          {
+            "id": null,
+            "description": "Physicalgoods requires Size"
+          },
+          {
+            "id": null,
+            "description": "Preferences --or--> ['Sitelayout', 'Listsize', 'Language']"
+          },
+          {
+            "id": null,
+            "description": "ProductInformation --optional--> Associatedassets"
+          },
+          {
+            "id": null,
+            "description": "ProductInformation --optional--> Availability"
+          },
+          {
+            "id": null,
+            "description": "ProductInformation --optional--> Customerreviews"
+          },
+          {
+            "id": null,
+            "description": "ProductInformation --optional--> Customfields1"
+          },
+          {
+            "id": null,
+            "description": "ProductInformation --optional--> Detailedinformation"
+          },
+          {
+            "id": null,
+            "description": "ProductInformation --optional--> Productvariants"
+          },
+          {
+            "id": null,
+            "description": "ProductInformation --optional--> Size"
+          },
+          {
+            "id": null,
+            "description": "ProductInformation --optional--> Warrantyinformation"
+          },
+          {
+            "id": null,
+            "description": "ProductInformation --optional--> Weight"
+          },
+          {
+            "id": null,
+            "description": "Producttype --or--> ['Eletronicgoods', 'Physicalgoods', 'Services']"
+          },
+          {
+            "id": null,
+            "description": "Questionandfeedbackforms --optional--> Questionandfeedbacktracking"
+          },
+          {
+            "id": null,
+            "description": "Quickcheckout --optional--> Enableprofileupdateoncheckout"
+          },
+          {
+            "id": null,
+            "description": "Quickcheckout requires Quickcheckoutprofile"
+          },
+          {
+            "id": null,
+            "description": "Ratefactors --or--> ['Quantitypurchased', 'Ordertotal', 'Weight1', 'Productclassification']"
+          },
+          {
+            "id": null,
+            "description": "Registeredcheckout --optional--> Quickcheckout"
+          },
+          {
+            "id": null,
+            "description": "Registeredcheckout requires Registrationenforcement"
+          },
+          {
+            "id": null,
+            "description": "Registration --mandatory--> Registrationenforcement"
+          },
+          {
+            "id": null,
+            "description": "Registration --optional--> Userbehaviourtrackinginformation"
+          },
+          {
+            "id": null,
+            "description": "Registration requires Wishlistsaveaftersession"
+          },
+          {
+            "id": null,
+            "description": "Registrationenforcement --or--> ['Registertobrowse', 'Registertobuy', 'None']"
+          },
+          {
+            "id": null,
+            "description": "Registrationinformation --optional--> Preferences"
+          },
+          {
+            "id": null,
+            "description": "Registrationinformation --optional--> Quickcheckoutprofile"
+          },
+          {
+            "id": null,
+            "description": "Resolution --or--> ['Country', 'Region', 'City']"
+          },
+          {
+            "id": null,
+            "description": "Searching --or--> ['Basicsearch', 'Advancedsearch']"
+          },
+          {
+            "id": null,
+            "description": "Sellstrategies --or--> ['Productkitting', 'Up_selling', 'Cross_selling']"
+          },
+          {
+            "id": null,
+            "description": "Shipmentstatustracking --or--> ['Internaltracking', 'Partnertracking']"
+          },
+          {
+            "id": null,
+            "description": "Shipping1 --or--> ['Customshippingmethod', 'Shippinggateways']"
+          },
+          {
+            "id": null,
+            "description": "Shippingaddress --optional--> Multipleshippingaddresses"
+          },
+          {
+            "id": null,
+            "description": "Shippinggateways --or--> ['FedEX', 'UPS', 'USPS', 'CanadaPost', 'Customshippinggateway']"
+          },
+          {
+            "id": null,
+            "description": "Shippingoptions requires Shipping1"
+          },
+          {
+            "id": null,
+            "description": "Shoppingcart --optional--> Cartsaveaftersession"
+          },
+          {
+            "id": null,
+            "description": "Shoppingcart --optional--> Cartsummarypage"
+          },
+          {
+            "id": null,
+            "description": "Sortingfilters --or--> ['Price', 'Quality', 'Price_Qualityratio', 'Manufacturername', 'Customfilter']"
+          },
+          {
+            "id": null,
+            "description": "Specialoffers requires Discounts"
+          },
+          {
+            "id": null,
+            "description": "Stockreplenishment --optional--> Automatic"
+          },
+          {
+            "id": null,
+            "description": "Storefront --optional--> Customerservice"
+          },
+          {
+            "id": null,
+            "description": "Storefront --optional--> Homepage"
+          },
+          {
+            "id": null,
+            "description": "Storefront --optional--> Registration"
+          },
+          {
+            "id": null,
+            "description": "Storefront --optional--> Userbehaviourtracking"
+          },
+          {
+            "id": null,
+            "description": "Storefront --optional--> Wishlist"
+          },
+          {
+            "id": null,
+            "description": "Targetingcriteria --or--> ['Customerpreferences', 'Personalinformation', 'Demographics1', 'Previouspurchases', 'Shoppingcartcontent', 'Wishlistcontent', 'Previouslyvisitedpages', 'Dateandtime', 'Customtargetcriteria']"
+          },
+          {
+            "id": null,
+            "description": "Taxationoptions --or--> ['Customtaxation', 'Taxgateways']"
+          },
+          {
+            "id": null,
+            "description": "Taxgateways --or--> ['CertiTAX', 'CyberSource', 'Customtaxgateway']"
+          },
+          {
+            "id": null,
+            "description": "Userbehaviourtracking --mandatory--> Behaviourtracked"
+          },
+          {
+            "id": null,
+            "description": "Userbehaviourtrackinginformation requires Userbehaviourtracking"
+          },
+          {
+            "id": null,
+            "description": "Variationsource --or--> ['Timedependent', 'Personalized']"
+          },
+          {
+            "id": null,
+            "description": "Wishlist --optional--> E_mailwishlist"
+          },
+          {
+            "id": null,
+            "description": "Wishlist --optional--> Permissions"
+          },
+          {
+            "id": null,
+            "description": "Wishlist --optional--> Wishlistsaveaftersession"
+          },
+          {
+            "id": null,
+            "description": "Wishlist requires Wishlistsaveaftersession"
+          },
+          {
+            "id": null,
+            "description": "Wishlistcontent requires Wishlist"
           }
         ]
       },
@@ -2356,67 +2356,15 @@
         "fn": [
           {
             "id": null,
-            "description": "[-82, 79]"
+            "description": "[-287, 283]"
           },
           {
             "id": null,
-            "description": "[-12, 13]"
+            "description": "[-277, 185]"
           },
           {
             "id": null,
-            "description": "[-145, 139]"
-          },
-          {
-            "id": null,
-            "description": "[-141, 139]"
-          },
-          {
-            "id": null,
-            "description": "[-109, 107]"
-          },
-          {
-            "id": null,
-            "description": "[-96, 92]"
-          },
-          {
-            "id": null,
-            "description": "[-143, 139]"
-          },
-          {
-            "id": null,
-            "description": "[-166, 164]"
-          },
-          {
-            "id": null,
-            "description": "[-89, 42]"
-          },
-          {
-            "id": null,
-            "description": "[-110, 108]"
-          },
-          {
-            "id": null,
-            "description": "[-66, 43]"
-          },
-          {
-            "id": null,
-            "description": "[-76, 42]"
-          },
-          {
-            "id": null,
-            "description": "[-107, 108, 109]"
-          },
-          {
-            "id": null,
-            "description": "[-112, 192]"
-          },
-          {
-            "id": null,
-            "description": "[-64, 43]"
-          },
-          {
-            "id": null,
-            "description": "[-49, 43]"
+            "description": "[-273, 185]"
           },
           {
             "id": null,
@@ -2424,15 +2372,67 @@
           },
           {
             "id": null,
-            "description": "[-215, 212]"
-          },
-          {
-            "id": null,
             "description": "[-268, 185]"
           },
           {
             "id": null,
-            "description": "[-7, 6]"
+            "description": "[-267, 266]"
+          },
+          {
+            "id": null,
+            "description": "[-266, 185]"
+          },
+          {
+            "id": null,
+            "description": "[-263, 185]"
+          },
+          {
+            "id": null,
+            "description": "[-221, 212]"
+          },
+          {
+            "id": null,
+            "description": "[-220, 212]"
+          },
+          {
+            "id": null,
+            "description": "[-219, 182, 183]"
+          },
+          {
+            "id": null,
+            "description": "[-219, 212]"
+          },
+          {
+            "id": null,
+            "description": "[-218, 92]"
+          },
+          {
+            "id": null,
+            "description": "[-218, 212]"
+          },
+          {
+            "id": null,
+            "description": "[-217, 212]"
+          },
+          {
+            "id": null,
+            "description": "[-216, 212]"
+          },
+          {
+            "id": null,
+            "description": "[-215, 212]"
+          },
+          {
+            "id": null,
+            "description": "[-214, 212]"
+          },
+          {
+            "id": null,
+            "description": "[-213, 212]"
+          },
+          {
+            "id": null,
+            "description": "[-212, 213, 214, 215, 216, 217, 218, 219, 220, 221]"
           }
         ]
       },
@@ -2623,7 +2623,7 @@
           "f1": 0.7880085653104926
         },
         "precision_formula": "std",
-        "scorer_commit": "466ce58234abb56c4e74f365d23bd2755aa0a8e8"
+        "scorer_commit": "8d2910219c14f4ae32f34fcab5c2bcbc86934ee6"
       }
     }
   },
@@ -5235,327 +5235,7 @@
           "fn": [
             {
               "id": null,
-              "description": "PhoneOrdering --optional--> RotaryDialing"
-            },
-            {
-              "id": null,
-              "description": "Wishlist --optional--> Wishlistsaveaftersession"
-            },
-            {
-              "id": null,
-              "description": "Wishlist --optional--> Permissions"
-            },
-            {
-              "id": null,
-              "description": "Catalog --optional--> Browsing"
-            },
-            {
-              "id": null,
-              "description": "Registration --optional--> Userbehaviourtrackinginformation"
-            },
-            {
-              "id": null,
-              "description": "Searching --or--> ['Basicsearch', 'Advancedsearch']"
-            },
-            {
-              "id": null,
-              "description": "Orderconfirmation --or--> ['Eletronicpage', 'E_mail', 'Phone', 'Mail']"
-            },
-            {
-              "id": null,
-              "description": "E_mailwishlist requires Registration"
-            },
-            {
-              "id": null,
-              "description": "Storefront --optional--> Registration"
-            },
-            {
-              "id": null,
-              "description": "ProductInformation --optional--> Availability"
-            },
-            {
-              "id": null,
-              "description": "Shippinggateways --or--> ['FedEX', 'UPS', 'USPS', 'CanadaPost', 'Customshippinggateway']"
-            },
-            {
-              "id": null,
-              "description": "Storefront --optional--> Homepage"
-            },
-            {
-              "id": null,
-              "description": "Eletronicgoods requires Size"
-            },
-            {
-              "id": null,
-              "description": "Contentmanagement --optional--> Contentapproval"
-            },
-            {
-              "id": null,
-              "description": "Businessmanagement --optional--> Affiliates"
-            },
-            {
-              "id": null,
-              "description": "Registrationenforcement --or--> ['Registertobrowse', 'Registertobuy', 'None']"
-            },
-            {
-              "id": null,
-              "description": "Shipmentstatustracking --or--> ['Internaltracking', 'Partnertracking']"
-            },
-            {
-              "id": null,
-              "description": "Categories1 --optional--> Multi_level"
-            },
-            {
-              "id": null,
-              "description": "Physicalgoods requires Size"
-            },
-            {
-              "id": null,
-              "description": "Graduationby --or--> ['Purchasevalue', 'Quantity']"
-            },
-            {
-              "id": null,
-              "description": "Businessmanagement --optional--> Targeting"
-            },
-            {
-              "id": null,
-              "description": "Shoppingcart --optional--> Cartsummarypage"
-            },
-            {
-              "id": null,
-              "description": "Image --or--> ['Thumbnail', 'a2Dimage', 'a3Dimage', 'a360degreesimage', 'Differentperspectives', 'Gallery']"
-            },
-            {
-              "id": null,
-              "description": "Wishlist --optional--> E_mailwishlist"
-            },
-            {
-              "id": null,
-              "description": "Displayandnotification --or--> ['Assignmenttopagetypesfordisplay', 'Productflagging', 'E_mails']"
-            },
-            {
-              "id": null,
-              "description": "Catalog --optional--> Categories"
-            },
-            {
-              "id": null,
-              "description": "Businessmanagement --optional--> Externalsystemsintegration"
-            },
-            {
-              "id": null,
-              "description": "Permissions requires Registration"
-            },
-            {
-              "id": null,
-              "description": "Wishlist requires Wishlistsaveaftersession"
-            },
-            {
-              "id": null,
-              "description": "ProductInformation --optional--> Weight"
-            },
-            {
-              "id": null,
-              "description": "Registration --mandatory--> Registrationenforcement"
-            },
-            {
-              "id": null,
-              "description": "Contenttype --or--> ['Welcomemessage', 'Specialoffers']"
-            },
-            {
-              "id": null,
-              "description": "Questionandfeedbackforms --optional--> Questionandfeedbacktracking"
-            },
-            {
-              "id": null,
-              "description": "Businessmanagement --optional--> Inventorytracking"
-            },
-            {
-              "id": null,
-              "description": "FType --or--> ['Fixed_ratetaxation', 'Rule_basedtaxation']"
-            },
-            {
-              "id": null,
-              "description": "ProductInformation --optional--> Size"
-            },
-            {
-              "id": null,
-              "description": "Associatedassets --or--> ['Documents', 'Mediafiles']"
-            },
-            {
-              "id": null,
-              "description": "Ratefactors --or--> ['Quantitypurchased', 'Ordertotal', 'Weight1', 'Productclassification']"
-            },
-            {
-              "id": null,
-              "description": "Registrationinformation --optional--> Quickcheckoutprofile"
-            },
-            {
-              "id": null,
-              "description": "Paymentoptions --optional--> Frauddetection"
-            },
-            {
-              "id": null,
-              "description": "Indexpage --optional--> Sortingfilters"
-            },
-            {
-              "id": null,
-              "description": "Behaviourtracked --or--> ['Locallyvisitedpages', 'Externalreferringpages', 'Previouspurchases1']"
-            },
-            {
-              "id": null,
-              "description": "Award --or--> ['Percentagediscount', 'Fixeddiscount', 'Freeitem']"
-            },
-            {
-              "id": null,
-              "description": "Resolution --or--> ['Country', 'Region', 'City']"
-            },
-            {
-              "id": null,
-              "description": "Userbehaviourtracking --mandatory--> Behaviourtracked"
-            },
-            {
-              "id": null,
-              "description": "Variationsource --or--> ['Timedependent', 'Personalized']"
-            },
-            {
-              "id": null,
-              "description": "Catalog --optional--> Searching"
-            },
-            {
-              "id": null,
-              "description": "Sellstrategies --or--> ['Productkitting', 'Up_selling', 'Cross_selling']"
-            },
-            {
-              "id": null,
-              "description": "Permissions --or--> ['Publicaccess', 'Restrictedaccess', 'Privateaccess']"
-            },
-            {
-              "id": null,
-              "description": "Billingaddress --optional--> Multiplebillingaddresses"
-            },
-            {
-              "id": null,
-              "description": "Storefront --optional--> Userbehaviourtracking"
-            },
-            {
-              "id": null,
-              "description": "Registeredcheckout --optional--> Quickcheckout"
-            },
-            {
-              "id": null,
-              "description": "Advertisementtypes --or--> ['Bannerads', 'Pop_upads']"
-            },
-            {
-              "id": null,
-              "description": "Catalog --optional--> Customviews"
-            },
-            {
-              "id": null,
-              "description": "Storefront --optional--> Wishlist"
-            },
-            {
-              "id": null,
-              "description": "ProductInformation --optional--> Associatedassets"
-            },
-            {
-              "id": null,
-              "description": "Shippingaddress --optional--> Multipleshippingaddresses"
-            },
-            {
-              "id": null,
-              "description": "Sortingfilters --or--> ['Price', 'Quality', 'Price_Qualityratio', 'Manufacturername', 'Customfilter']"
-            },
-            {
-              "id": null,
-              "description": "ProductInformation --optional--> Customerreviews"
-            },
-            {
-              "id": null,
-              "description": "Externalsystemsintegration --or--> ['Fulfillmentsystem', 'Inventorymanagementsystem', 'Procurementsystem', 'Externaldistributorsystem']"
-            },
-            {
-              "id": null,
               "description": "(Constraint 14) OR[OR[NOT[Previouslyvisitedpages][]][Locallyvisitedpages]][Externalreferringpages]"
-            },
-            {
-              "id": null,
-              "description": "Paymentoptions --optional--> Paymentgateways"
-            },
-            {
-              "id": null,
-              "description": "Userbehaviourtrackinginformation requires Userbehaviourtracking"
-            },
-            {
-              "id": null,
-              "description": "Producttype --or--> ['Eletronicgoods', 'Physicalgoods', 'Services']"
-            },
-            {
-              "id": null,
-              "description": "Businessmanagement --mandatory--> Ordermanagement"
-            },
-            {
-              "id": null,
-              "description": "Taxgateways --or--> ['CertiTAX', 'CyberSource', 'Customtaxgateway']"
-            },
-            {
-              "id": null,
-              "description": "ProductInformation --optional--> Warrantyinformation"
-            },
-            {
-              "id": null,
-              "description": "Demographics --or--> ['Age', 'Income', 'Education', 'CustomDemographicfield']"
-            },
-            {
-              "id": null,
-              "description": "Businessmanagement --optional--> Reportingandanalysis"
-            },
-            {
-              "id": null,
-              "description": "Catalog --optional--> Multiplecatalogs"
-            },
-            {
-              "id": null,
-              "description": "Quickcheckout --optional--> Enableprofileupdateoncheckout"
-            },
-            {
-              "id": null,
-              "description": "ProductInformation --optional--> Detailedinformation"
-            },
-            {
-              "id": null,
-              "description": "Physicalgoods requires Physicalgoodsfulfillment"
-            },
-            {
-              "id": null,
-              "description": "Checkout --optional--> Shippingoptions"
-            },
-            {
-              "id": null,
-              "description": "Filteringcriteria --or--> ['Ordernumber', 'Orderdate', 'Orderstatus']"
-            },
-            {
-              "id": null,
-              "description": "Categories1 --optional--> Multipleclassification"
-            },
-            {
-              "id": null,
-              "description": "Businessmanagement --optional--> Procurement"
-            },
-            {
-              "id": null,
-              "description": "Preferences --or--> ['Sitelayout', 'Listsize', 'Language']"
-            },
-            {
-              "id": null,
-              "description": "Registeredcheckout requires Registrationenforcement"
-            },
-            {
-              "id": null,
-              "description": "Storefront --optional--> Customerservice"
-            },
-            {
-              "id": null,
-              "description": "ProductInformation --optional--> Customfields1"
             },
             {
               "id": null,
@@ -5563,15 +5243,7 @@
             },
             {
               "id": null,
-              "description": "Shoppingcart --optional--> Cartsaveaftersession"
-            },
-            {
-              "id": null,
-              "description": "ProductInformation --optional--> Productvariants"
-            },
-            {
-              "id": null,
-              "description": "Wishlistcontent requires Wishlist"
+              "description": "Advertisementtypes --or--> ['Bannerads', 'Pop_upads']"
             },
             {
               "id": null,
@@ -5579,11 +5251,135 @@
             },
             {
               "id": null,
+              "description": "Associatedassets --or--> ['Documents', 'Mediafiles']"
+            },
+            {
+              "id": null,
+              "description": "Award --or--> ['Percentagediscount', 'Fixeddiscount', 'Freeitem']"
+            },
+            {
+              "id": null,
+              "description": "Behaviourtracked --or--> ['Locallyvisitedpages', 'Externalreferringpages', 'Previouspurchases1']"
+            },
+            {
+              "id": null,
+              "description": "Billingaddress --optional--> Multiplebillingaddresses"
+            },
+            {
+              "id": null,
+              "description": "Businessmanagement --mandatory--> Ordermanagement"
+            },
+            {
+              "id": null,
+              "description": "Businessmanagement --optional--> Affiliates"
+            },
+            {
+              "id": null,
+              "description": "Businessmanagement --optional--> Externalsystemsintegration"
+            },
+            {
+              "id": null,
+              "description": "Businessmanagement --optional--> Inventorytracking"
+            },
+            {
+              "id": null,
+              "description": "Businessmanagement --optional--> Procurement"
+            },
+            {
+              "id": null,
+              "description": "Businessmanagement --optional--> Reportingandanalysis"
+            },
+            {
+              "id": null,
+              "description": "Businessmanagement --optional--> Targeting"
+            },
+            {
+              "id": null,
+              "description": "Catalog --optional--> Browsing"
+            },
+            {
+              "id": null,
+              "description": "Catalog --optional--> Categories"
+            },
+            {
+              "id": null,
+              "description": "Catalog --optional--> Customviews"
+            },
+            {
+              "id": null,
+              "description": "Catalog --optional--> Multiplecatalogs"
+            },
+            {
+              "id": null,
+              "description": "Catalog --optional--> Searching"
+            },
+            {
+              "id": null,
+              "description": "Categories1 --optional--> Multi_level"
+            },
+            {
+              "id": null,
+              "description": "Categories1 --optional--> Multipleclassification"
+            },
+            {
+              "id": null,
+              "description": "Checkout --optional--> Shippingoptions"
+            },
+            {
+              "id": null,
+              "description": "Contentmanagement --optional--> Contentapproval"
+            },
+            {
+              "id": null,
+              "description": "Contenttype --or--> ['Welcomemessage', 'Specialoffers']"
+            },
+            {
+              "id": null,
+              "description": "Customerservice --or--> ['Questionandfeedbackforms', 'Productreturns', 'Orderstatusreview', 'Shipmentstatustracking']"
+            },
+            {
+              "id": null,
+              "description": "Demographics --or--> ['Age', 'Income', 'Education', 'CustomDemographicfield']"
+            },
+            {
+              "id": null,
+              "description": "Displayandnotification --or--> ['Assignmenttopagetypesfordisplay', 'Productflagging', 'E_mails']"
+            },
+            {
+              "id": null,
+              "description": "E_mailwishlist requires Registration"
+            },
+            {
+              "id": null,
+              "description": "Eletronicgoods requires Size"
+            },
+            {
+              "id": null,
+              "description": "Externalsystemsintegration --or--> ['Fulfillmentsystem', 'Inventorymanagementsystem', 'Procurementsystem', 'Externaldistributorsystem']"
+            },
+            {
+              "id": null,
+              "description": "FType --or--> ['Fixed_ratetaxation', 'Rule_basedtaxation']"
+            },
+            {
+              "id": null,
+              "description": "Filteringcriteria --or--> ['Ordernumber', 'Orderdate', 'Orderstatus']"
+            },
+            {
+              "id": null,
+              "description": "Graduationby --or--> ['Purchasevalue', 'Quantity']"
+            },
+            {
+              "id": null,
               "description": "Homepage --or--> ['Staticcontent', 'Dynamiccontent']"
             },
             {
               "id": null,
-              "description": "Taxationoptions --or--> ['Customtaxation', 'Taxgateways']"
+              "description": "Image --or--> ['Thumbnail', 'a2Dimage', 'a3Dimage', 'a360degreesimage', 'Differentperspectives', 'Gallery']"
+            },
+            {
+              "id": null,
+              "description": "Indexpage --optional--> Sortingfilters"
             },
             {
               "id": null,
@@ -5591,7 +5387,211 @@
             },
             {
               "id": null,
-              "description": "Customerservice --or--> ['Questionandfeedbackforms', 'Productreturns', 'Orderstatusreview', 'Shipmentstatustracking']"
+              "description": "Orderconfirmation --or--> ['Eletronicpage', 'E_mail', 'Phone', 'Mail']"
+            },
+            {
+              "id": null,
+              "description": "Paymentoptions --optional--> Frauddetection"
+            },
+            {
+              "id": null,
+              "description": "Paymentoptions --optional--> Paymentgateways"
+            },
+            {
+              "id": null,
+              "description": "Permissions --or--> ['Publicaccess', 'Restrictedaccess', 'Privateaccess']"
+            },
+            {
+              "id": null,
+              "description": "Permissions requires Registration"
+            },
+            {
+              "id": null,
+              "description": "PhoneOrdering --optional--> RotaryDialing"
+            },
+            {
+              "id": null,
+              "description": "Physicalgoods requires Physicalgoodsfulfillment"
+            },
+            {
+              "id": null,
+              "description": "Physicalgoods requires Size"
+            },
+            {
+              "id": null,
+              "description": "Preferences --or--> ['Sitelayout', 'Listsize', 'Language']"
+            },
+            {
+              "id": null,
+              "description": "ProductInformation --optional--> Associatedassets"
+            },
+            {
+              "id": null,
+              "description": "ProductInformation --optional--> Availability"
+            },
+            {
+              "id": null,
+              "description": "ProductInformation --optional--> Customerreviews"
+            },
+            {
+              "id": null,
+              "description": "ProductInformation --optional--> Customfields1"
+            },
+            {
+              "id": null,
+              "description": "ProductInformation --optional--> Detailedinformation"
+            },
+            {
+              "id": null,
+              "description": "ProductInformation --optional--> Productvariants"
+            },
+            {
+              "id": null,
+              "description": "ProductInformation --optional--> Size"
+            },
+            {
+              "id": null,
+              "description": "ProductInformation --optional--> Warrantyinformation"
+            },
+            {
+              "id": null,
+              "description": "ProductInformation --optional--> Weight"
+            },
+            {
+              "id": null,
+              "description": "Producttype --or--> ['Eletronicgoods', 'Physicalgoods', 'Services']"
+            },
+            {
+              "id": null,
+              "description": "Questionandfeedbackforms --optional--> Questionandfeedbacktracking"
+            },
+            {
+              "id": null,
+              "description": "Quickcheckout --optional--> Enableprofileupdateoncheckout"
+            },
+            {
+              "id": null,
+              "description": "Ratefactors --or--> ['Quantitypurchased', 'Ordertotal', 'Weight1', 'Productclassification']"
+            },
+            {
+              "id": null,
+              "description": "Registeredcheckout --optional--> Quickcheckout"
+            },
+            {
+              "id": null,
+              "description": "Registeredcheckout requires Registrationenforcement"
+            },
+            {
+              "id": null,
+              "description": "Registration --mandatory--> Registrationenforcement"
+            },
+            {
+              "id": null,
+              "description": "Registration --optional--> Userbehaviourtrackinginformation"
+            },
+            {
+              "id": null,
+              "description": "Registrationenforcement --or--> ['Registertobrowse', 'Registertobuy', 'None']"
+            },
+            {
+              "id": null,
+              "description": "Registrationinformation --optional--> Quickcheckoutprofile"
+            },
+            {
+              "id": null,
+              "description": "Resolution --or--> ['Country', 'Region', 'City']"
+            },
+            {
+              "id": null,
+              "description": "Searching --or--> ['Basicsearch', 'Advancedsearch']"
+            },
+            {
+              "id": null,
+              "description": "Sellstrategies --or--> ['Productkitting', 'Up_selling', 'Cross_selling']"
+            },
+            {
+              "id": null,
+              "description": "Shipmentstatustracking --or--> ['Internaltracking', 'Partnertracking']"
+            },
+            {
+              "id": null,
+              "description": "Shippingaddress --optional--> Multipleshippingaddresses"
+            },
+            {
+              "id": null,
+              "description": "Shippinggateways --or--> ['FedEX', 'UPS', 'USPS', 'CanadaPost', 'Customshippinggateway']"
+            },
+            {
+              "id": null,
+              "description": "Shoppingcart --optional--> Cartsaveaftersession"
+            },
+            {
+              "id": null,
+              "description": "Shoppingcart --optional--> Cartsummarypage"
+            },
+            {
+              "id": null,
+              "description": "Sortingfilters --or--> ['Price', 'Quality', 'Price_Qualityratio', 'Manufacturername', 'Customfilter']"
+            },
+            {
+              "id": null,
+              "description": "Storefront --optional--> Customerservice"
+            },
+            {
+              "id": null,
+              "description": "Storefront --optional--> Homepage"
+            },
+            {
+              "id": null,
+              "description": "Storefront --optional--> Registration"
+            },
+            {
+              "id": null,
+              "description": "Storefront --optional--> Userbehaviourtracking"
+            },
+            {
+              "id": null,
+              "description": "Storefront --optional--> Wishlist"
+            },
+            {
+              "id": null,
+              "description": "Taxationoptions --or--> ['Customtaxation', 'Taxgateways']"
+            },
+            {
+              "id": null,
+              "description": "Taxgateways --or--> ['CertiTAX', 'CyberSource', 'Customtaxgateway']"
+            },
+            {
+              "id": null,
+              "description": "Userbehaviourtracking --mandatory--> Behaviourtracked"
+            },
+            {
+              "id": null,
+              "description": "Userbehaviourtrackinginformation requires Userbehaviourtracking"
+            },
+            {
+              "id": null,
+              "description": "Variationsource --or--> ['Timedependent', 'Personalized']"
+            },
+            {
+              "id": null,
+              "description": "Wishlist --optional--> E_mailwishlist"
+            },
+            {
+              "id": null,
+              "description": "Wishlist --optional--> Permissions"
+            },
+            {
+              "id": null,
+              "description": "Wishlist --optional--> Wishlistsaveaftersession"
+            },
+            {
+              "id": null,
+              "description": "Wishlist requires Wishlistsaveaftersession"
+            },
+            {
+              "id": null,
+              "description": "Wishlistcontent requires Wishlist"
             }
           ]
         },
@@ -6562,47 +6562,7 @@
           "fn": [
             {
               "id": null,
-              "description": "[-69, 43]"
-            },
-            {
-              "id": null,
-              "description": "[-79, 42]"
-            },
-            {
-              "id": null,
-              "description": "[-75, 42]"
-            },
-            {
-              "id": null,
-              "description": "[-149, 138]"
-            },
-            {
-              "id": null,
-              "description": "[-46, 188]"
-            },
-            {
-              "id": null,
-              "description": "[-46, 66]"
-            },
-            {
-              "id": null,
-              "description": "[-67, 43]"
-            },
-            {
-              "id": null,
-              "description": "[-273, 185]"
-            },
-            {
-              "id": null,
-              "description": "[-94, 92]"
-            },
-            {
-              "id": null,
-              "description": "[-96, 92]"
-            },
-            {
-              "id": null,
-              "description": "[-180, 181]"
+              "description": "[-287, 283]"
             },
             {
               "id": null,
@@ -6610,11 +6570,51 @@
             },
             {
               "id": null,
-              "description": "[-52, 43]"
+              "description": "[-273, 185]"
             },
             {
               "id": null,
-              "description": "[-41, 180]"
+              "description": "[-268, 185]"
+            },
+            {
+              "id": null,
+              "description": "[-266, 185]"
+            },
+            {
+              "id": null,
+              "description": "[-263, 185]"
+            },
+            {
+              "id": null,
+              "description": "[-219, 182, 183]"
+            },
+            {
+              "id": null,
+              "description": "[-218, 92]"
+            },
+            {
+              "id": null,
+              "description": "[-211, 185]"
+            },
+            {
+              "id": null,
+              "description": "[-186, 185]"
+            },
+            {
+              "id": null,
+              "description": "[-185, 186]"
+            },
+            {
+              "id": null,
+              "description": "[-180, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-180, 181]"
+            },
+            {
+              "id": null,
+              "description": "[-167, 2]"
             },
             {
               "id": null,
@@ -6622,11 +6622,15 @@
             },
             {
               "id": null,
-              "description": "[-287, 283]"
+              "description": "[-150, 138]"
             },
             {
               "id": null,
-              "description": "[-89, 42]"
+              "description": "[-149, 138]"
+            },
+            {
+              "id": null,
+              "description": "[-112, 106]"
             },
             {
               "id": null,
@@ -6634,11 +6638,7 @@
             },
             {
               "id": null,
-              "description": "[-96, 12]"
-            },
-            {
-              "id": null,
-              "description": "[-41, 12]"
+              "description": "[-108, 13]"
             }
           ]
         },
@@ -6748,7 +6748,7 @@
             "f1": 0.8034006376195537
           },
           "precision_formula": "std",
-          "scorer_commit": "466ce58234abb56c4e74f365d23bd2755aa0a8e8"
+          "scorer_commit": "8d2910219c14f4ae32f34fcab5c2bcbc86934ee6"
         },
         "exact_equiv": false
       }
@@ -9389,311 +9389,7 @@
           "fn": [
             {
               "id": null,
-              "description": "PhoneOrdering --optional--> RotaryDialing"
-            },
-            {
-              "id": null,
-              "description": "Wishlist --optional--> Wishlistsaveaftersession"
-            },
-            {
-              "id": null,
-              "description": "Wishlist --optional--> Permissions"
-            },
-            {
-              "id": null,
-              "description": "Catalog --optional--> Browsing"
-            },
-            {
-              "id": null,
-              "description": "Registration --optional--> Userbehaviourtrackinginformation"
-            },
-            {
-              "id": null,
-              "description": "Searching --or--> ['Basicsearch', 'Advancedsearch']"
-            },
-            {
-              "id": null,
-              "description": "Orderconfirmation --or--> ['Eletronicpage', 'E_mail', 'Phone', 'Mail']"
-            },
-            {
-              "id": null,
-              "description": "Shippingoptions requires Shipping1"
-            },
-            {
-              "id": null,
-              "description": "E_mailwishlist requires Registration"
-            },
-            {
-              "id": null,
-              "description": "Storefront --optional--> Registration"
-            },
-            {
-              "id": null,
-              "description": "ProductInformation --optional--> Availability"
-            },
-            {
-              "id": null,
-              "description": "Shippinggateways --or--> ['FedEX', 'UPS', 'USPS', 'CanadaPost', 'Customshippinggateway']"
-            },
-            {
-              "id": null,
-              "description": "Storefront --optional--> Homepage"
-            },
-            {
-              "id": null,
-              "description": "Contentmanagement --optional--> Contentapproval"
-            },
-            {
-              "id": null,
-              "description": "Businessmanagement --optional--> Affiliates"
-            },
-            {
-              "id": null,
-              "description": "Shipping1 --or--> ['Customshippingmethod', 'Shippinggateways']"
-            },
-            {
-              "id": null,
-              "description": "Shipmentstatustracking --or--> ['Internaltracking', 'Partnertracking']"
-            },
-            {
-              "id": null,
-              "description": "Physicalgoods requires Size"
-            },
-            {
-              "id": null,
-              "description": "Graduationby --or--> ['Purchasevalue', 'Quantity']"
-            },
-            {
-              "id": null,
-              "description": "Businessmanagement --optional--> Targeting"
-            },
-            {
-              "id": null,
-              "description": "Shoppingcart --optional--> Cartsummarypage"
-            },
-            {
-              "id": null,
-              "description": "Image --or--> ['Thumbnail', 'a2Dimage', 'a3Dimage', 'a360degreesimage', 'Differentperspectives', 'Gallery']"
-            },
-            {
-              "id": null,
-              "description": "Wishlist --optional--> E_mailwishlist"
-            },
-            {
-              "id": null,
-              "description": "Ordermanagement --mandatory--> Fulfillment"
-            },
-            {
-              "id": null,
-              "description": "Displayandnotification --or--> ['Assignmenttopagetypesfordisplay', 'Productflagging', 'E_mails']"
-            },
-            {
-              "id": null,
-              "description": "Catalog --optional--> Categories"
-            },
-            {
-              "id": null,
-              "description": "Businessmanagement --optional--> Externalsystemsintegration"
-            },
-            {
-              "id": null,
-              "description": "Permissions requires Registration"
-            },
-            {
-              "id": null,
-              "description": "Wishlist requires Wishlistsaveaftersession"
-            },
-            {
-              "id": null,
-              "description": "ProductInformation --optional--> Weight"
-            },
-            {
-              "id": null,
-              "description": "Registration --mandatory--> Registrationenforcement"
-            },
-            {
-              "id": null,
-              "description": "Specialoffers requires Discounts"
-            },
-            {
-              "id": null,
-              "description": "Businessmanagement --optional--> Inventorytracking"
-            },
-            {
-              "id": null,
-              "description": "FType --or--> ['Fixed_ratetaxation', 'Rule_basedtaxation']"
-            },
-            {
-              "id": null,
-              "description": "ProductInformation --optional--> Size"
-            },
-            {
-              "id": null,
-              "description": "Associatedassets --or--> ['Documents', 'Mediafiles']"
-            },
-            {
-              "id": null,
-              "description": "Ratefactors --or--> ['Quantitypurchased', 'Ordertotal', 'Weight1', 'Productclassification']"
-            },
-            {
-              "id": null,
-              "description": "Registrationinformation --optional--> Quickcheckoutprofile"
-            },
-            {
-              "id": null,
-              "description": "Paymentoptions --optional--> Frauddetection"
-            },
-            {
-              "id": null,
-              "description": "Indexpage --optional--> Sortingfilters"
-            },
-            {
-              "id": null,
-              "description": "Behaviourtracked --or--> ['Locallyvisitedpages', 'Externalreferringpages', 'Previouspurchases1']"
-            },
-            {
-              "id": null,
-              "description": "Award --or--> ['Percentagediscount', 'Fixeddiscount', 'Freeitem']"
-            },
-            {
-              "id": null,
-              "description": "Resolution --or--> ['Country', 'Region', 'City']"
-            },
-            {
-              "id": null,
-              "description": "Variationsource --or--> ['Timedependent', 'Personalized']"
-            },
-            {
-              "id": null,
-              "description": "Catalog --optional--> Searching"
-            },
-            {
-              "id": null,
-              "description": "Sellstrategies --or--> ['Productkitting', 'Up_selling', 'Cross_selling']"
-            },
-            {
-              "id": null,
-              "description": "Permissions --or--> ['Publicaccess', 'Restrictedaccess', 'Privateaccess']"
-            },
-            {
-              "id": null,
-              "description": "Billingaddress --optional--> Multiplebillingaddresses"
-            },
-            {
-              "id": null,
-              "description": "Storefront --optional--> Userbehaviourtracking"
-            },
-            {
-              "id": null,
-              "description": "Registeredcheckout --optional--> Quickcheckout"
-            },
-            {
-              "id": null,
-              "description": "Advertisementtypes --or--> ['Bannerads', 'Pop_upads']"
-            },
-            {
-              "id": null,
-              "description": "Catalog --optional--> Customviews"
-            },
-            {
-              "id": null,
-              "description": "Storefront --optional--> Wishlist"
-            },
-            {
-              "id": null,
-              "description": "ProductInformation --optional--> Associatedassets"
-            },
-            {
-              "id": null,
-              "description": "Shippingaddress --optional--> Multipleshippingaddresses"
-            },
-            {
-              "id": null,
-              "description": "Sortingfilters --or--> ['Price', 'Quality', 'Price_Qualityratio', 'Manufacturername', 'Customfilter']"
-            },
-            {
-              "id": null,
-              "description": "ProductInformation --optional--> Customerreviews"
-            },
-            {
-              "id": null,
-              "description": "Externalsystemsintegration --or--> ['Fulfillmentsystem', 'Inventorymanagementsystem', 'Procurementsystem', 'Externaldistributorsystem']"
-            },
-            {
-              "id": null,
               "description": "(Constraint 14) OR[OR[NOT[Previouslyvisitedpages][]][Locallyvisitedpages]][Externalreferringpages]"
-            },
-            {
-              "id": null,
-              "description": "Availability requires Inventorytracking"
-            },
-            {
-              "id": null,
-              "description": "Paymentoptions --optional--> Paymentgateways"
-            },
-            {
-              "id": null,
-              "description": "Userbehaviourtrackinginformation requires Userbehaviourtracking"
-            },
-            {
-              "id": null,
-              "description": "Businessmanagement --mandatory--> Ordermanagement"
-            },
-            {
-              "id": null,
-              "description": "Taxgateways --or--> ['CertiTAX', 'CyberSource', 'Customtaxgateway']"
-            },
-            {
-              "id": null,
-              "description": "ProductInformation --optional--> Warrantyinformation"
-            },
-            {
-              "id": null,
-              "description": "Demographics --or--> ['Age', 'Income', 'Education', 'CustomDemographicfield']"
-            },
-            {
-              "id": null,
-              "description": "Businessmanagement --optional--> Reportingandanalysis"
-            },
-            {
-              "id": null,
-              "description": "Catalog --optional--> Multiplecatalogs"
-            },
-            {
-              "id": null,
-              "description": "Quickcheckout --optional--> Enableprofileupdateoncheckout"
-            },
-            {
-              "id": null,
-              "description": "ProductInformation --optional--> Detailedinformation"
-            },
-            {
-              "id": null,
-              "description": "Checkout --optional--> Shippingoptions"
-            },
-            {
-              "id": null,
-              "description": "Filteringcriteria --or--> ['Ordernumber', 'Orderdate', 'Orderstatus']"
-            },
-            {
-              "id": null,
-              "description": "Businessmanagement --optional--> Procurement"
-            },
-            {
-              "id": null,
-              "description": "Preferences --or--> ['Sitelayout', 'Listsize', 'Language']"
-            },
-            {
-              "id": null,
-              "description": "Registeredcheckout requires Registrationenforcement"
-            },
-            {
-              "id": null,
-              "description": "Storefront --optional--> Customerservice"
-            },
-            {
-              "id": null,
-              "description": "ProductInformation --optional--> Customfields1"
             },
             {
               "id": null,
@@ -9701,19 +9397,7 @@
             },
             {
               "id": null,
-              "description": "Shoppingcart --optional--> Cartsaveaftersession"
-            },
-            {
-              "id": null,
-              "description": "ProductInformation --optional--> Productvariants"
-            },
-            {
-              "id": null,
-              "description": "Wishlistcontent requires Wishlist"
-            },
-            {
-              "id": null,
-              "description": "Stockreplenishment --optional--> Automatic"
+              "description": "Advertisementtypes --or--> ['Bannerads', 'Pop_upads']"
             },
             {
               "id": null,
@@ -9721,15 +9405,123 @@
             },
             {
               "id": null,
+              "description": "Associatedassets --or--> ['Documents', 'Mediafiles']"
+            },
+            {
+              "id": null,
+              "description": "Availability requires Inventorytracking"
+            },
+            {
+              "id": null,
+              "description": "Award --or--> ['Percentagediscount', 'Fixeddiscount', 'Freeitem']"
+            },
+            {
+              "id": null,
+              "description": "Behaviourtracked --or--> ['Locallyvisitedpages', 'Externalreferringpages', 'Previouspurchases1']"
+            },
+            {
+              "id": null,
+              "description": "Billingaddress --optional--> Multiplebillingaddresses"
+            },
+            {
+              "id": null,
+              "description": "Businessmanagement --mandatory--> Ordermanagement"
+            },
+            {
+              "id": null,
+              "description": "Businessmanagement --optional--> Affiliates"
+            },
+            {
+              "id": null,
+              "description": "Businessmanagement --optional--> Externalsystemsintegration"
+            },
+            {
+              "id": null,
+              "description": "Businessmanagement --optional--> Inventorytracking"
+            },
+            {
+              "id": null,
+              "description": "Businessmanagement --optional--> Procurement"
+            },
+            {
+              "id": null,
+              "description": "Businessmanagement --optional--> Reportingandanalysis"
+            },
+            {
+              "id": null,
+              "description": "Businessmanagement --optional--> Targeting"
+            },
+            {
+              "id": null,
+              "description": "Catalog --optional--> Browsing"
+            },
+            {
+              "id": null,
+              "description": "Catalog --optional--> Categories"
+            },
+            {
+              "id": null,
+              "description": "Catalog --optional--> Customviews"
+            },
+            {
+              "id": null,
+              "description": "Catalog --optional--> Multiplecatalogs"
+            },
+            {
+              "id": null,
+              "description": "Catalog --optional--> Searching"
+            },
+            {
+              "id": null,
+              "description": "Checkout --optional--> Shippingoptions"
+            },
+            {
+              "id": null,
+              "description": "Contentmanagement --optional--> Contentapproval"
+            },
+            {
+              "id": null,
+              "description": "Customerservice --or--> ['Questionandfeedbackforms', 'Productreturns', 'Orderstatusreview', 'Shipmentstatustracking']"
+            },
+            {
+              "id": null,
+              "description": "Demographics --or--> ['Age', 'Income', 'Education', 'CustomDemographicfield']"
+            },
+            {
+              "id": null,
+              "description": "Displayandnotification --or--> ['Assignmenttopagetypesfordisplay', 'Productflagging', 'E_mails']"
+            },
+            {
+              "id": null,
+              "description": "E_mailwishlist requires Registration"
+            },
+            {
+              "id": null,
+              "description": "Externalsystemsintegration --or--> ['Fulfillmentsystem', 'Inventorymanagementsystem', 'Procurementsystem', 'Externaldistributorsystem']"
+            },
+            {
+              "id": null,
+              "description": "FType --or--> ['Fixed_ratetaxation', 'Rule_basedtaxation']"
+            },
+            {
+              "id": null,
+              "description": "Filteringcriteria --or--> ['Ordernumber', 'Orderdate', 'Orderstatus']"
+            },
+            {
+              "id": null,
+              "description": "Graduationby --or--> ['Purchasevalue', 'Quantity']"
+            },
+            {
+              "id": null,
               "description": "Homepage --or--> ['Staticcontent', 'Dynamiccontent']"
             },
             {
               "id": null,
-              "description": "Taxationoptions --or--> ['Customtaxation', 'Taxgateways']"
+              "description": "Image --or--> ['Thumbnail', 'a2Dimage', 'a3Dimage', 'a360degreesimage', 'Differentperspectives', 'Gallery']"
             },
             {
               "id": null,
-              "description": "Mediafiles --or--> ['Image', 'Video', 'Sound']"
+              "description": "Indexpage --optional--> Sortingfilters"
             },
             {
               "id": null,
@@ -9737,7 +9529,215 @@
             },
             {
               "id": null,
-              "description": "Customerservice --or--> ['Questionandfeedbackforms', 'Productreturns', 'Orderstatusreview', 'Shipmentstatustracking']"
+              "description": "Mediafiles --or--> ['Image', 'Video', 'Sound']"
+            },
+            {
+              "id": null,
+              "description": "Orderconfirmation --or--> ['Eletronicpage', 'E_mail', 'Phone', 'Mail']"
+            },
+            {
+              "id": null,
+              "description": "Ordermanagement --mandatory--> Fulfillment"
+            },
+            {
+              "id": null,
+              "description": "Paymentoptions --optional--> Frauddetection"
+            },
+            {
+              "id": null,
+              "description": "Paymentoptions --optional--> Paymentgateways"
+            },
+            {
+              "id": null,
+              "description": "Permissions --or--> ['Publicaccess', 'Restrictedaccess', 'Privateaccess']"
+            },
+            {
+              "id": null,
+              "description": "Permissions requires Registration"
+            },
+            {
+              "id": null,
+              "description": "PhoneOrdering --optional--> RotaryDialing"
+            },
+            {
+              "id": null,
+              "description": "Physicalgoods requires Size"
+            },
+            {
+              "id": null,
+              "description": "Preferences --or--> ['Sitelayout', 'Listsize', 'Language']"
+            },
+            {
+              "id": null,
+              "description": "ProductInformation --optional--> Associatedassets"
+            },
+            {
+              "id": null,
+              "description": "ProductInformation --optional--> Availability"
+            },
+            {
+              "id": null,
+              "description": "ProductInformation --optional--> Customerreviews"
+            },
+            {
+              "id": null,
+              "description": "ProductInformation --optional--> Customfields1"
+            },
+            {
+              "id": null,
+              "description": "ProductInformation --optional--> Detailedinformation"
+            },
+            {
+              "id": null,
+              "description": "ProductInformation --optional--> Productvariants"
+            },
+            {
+              "id": null,
+              "description": "ProductInformation --optional--> Size"
+            },
+            {
+              "id": null,
+              "description": "ProductInformation --optional--> Warrantyinformation"
+            },
+            {
+              "id": null,
+              "description": "ProductInformation --optional--> Weight"
+            },
+            {
+              "id": null,
+              "description": "Quickcheckout --optional--> Enableprofileupdateoncheckout"
+            },
+            {
+              "id": null,
+              "description": "Ratefactors --or--> ['Quantitypurchased', 'Ordertotal', 'Weight1', 'Productclassification']"
+            },
+            {
+              "id": null,
+              "description": "Registeredcheckout --optional--> Quickcheckout"
+            },
+            {
+              "id": null,
+              "description": "Registeredcheckout requires Registrationenforcement"
+            },
+            {
+              "id": null,
+              "description": "Registration --mandatory--> Registrationenforcement"
+            },
+            {
+              "id": null,
+              "description": "Registration --optional--> Userbehaviourtrackinginformation"
+            },
+            {
+              "id": null,
+              "description": "Registrationinformation --optional--> Quickcheckoutprofile"
+            },
+            {
+              "id": null,
+              "description": "Resolution --or--> ['Country', 'Region', 'City']"
+            },
+            {
+              "id": null,
+              "description": "Searching --or--> ['Basicsearch', 'Advancedsearch']"
+            },
+            {
+              "id": null,
+              "description": "Sellstrategies --or--> ['Productkitting', 'Up_selling', 'Cross_selling']"
+            },
+            {
+              "id": null,
+              "description": "Shipmentstatustracking --or--> ['Internaltracking', 'Partnertracking']"
+            },
+            {
+              "id": null,
+              "description": "Shipping1 --or--> ['Customshippingmethod', 'Shippinggateways']"
+            },
+            {
+              "id": null,
+              "description": "Shippingaddress --optional--> Multipleshippingaddresses"
+            },
+            {
+              "id": null,
+              "description": "Shippinggateways --or--> ['FedEX', 'UPS', 'USPS', 'CanadaPost', 'Customshippinggateway']"
+            },
+            {
+              "id": null,
+              "description": "Shippingoptions requires Shipping1"
+            },
+            {
+              "id": null,
+              "description": "Shoppingcart --optional--> Cartsaveaftersession"
+            },
+            {
+              "id": null,
+              "description": "Shoppingcart --optional--> Cartsummarypage"
+            },
+            {
+              "id": null,
+              "description": "Sortingfilters --or--> ['Price', 'Quality', 'Price_Qualityratio', 'Manufacturername', 'Customfilter']"
+            },
+            {
+              "id": null,
+              "description": "Specialoffers requires Discounts"
+            },
+            {
+              "id": null,
+              "description": "Stockreplenishment --optional--> Automatic"
+            },
+            {
+              "id": null,
+              "description": "Storefront --optional--> Customerservice"
+            },
+            {
+              "id": null,
+              "description": "Storefront --optional--> Homepage"
+            },
+            {
+              "id": null,
+              "description": "Storefront --optional--> Registration"
+            },
+            {
+              "id": null,
+              "description": "Storefront --optional--> Userbehaviourtracking"
+            },
+            {
+              "id": null,
+              "description": "Storefront --optional--> Wishlist"
+            },
+            {
+              "id": null,
+              "description": "Taxationoptions --or--> ['Customtaxation', 'Taxgateways']"
+            },
+            {
+              "id": null,
+              "description": "Taxgateways --or--> ['CertiTAX', 'CyberSource', 'Customtaxgateway']"
+            },
+            {
+              "id": null,
+              "description": "Userbehaviourtrackinginformation requires Userbehaviourtracking"
+            },
+            {
+              "id": null,
+              "description": "Variationsource --or--> ['Timedependent', 'Personalized']"
+            },
+            {
+              "id": null,
+              "description": "Wishlist --optional--> E_mailwishlist"
+            },
+            {
+              "id": null,
+              "description": "Wishlist --optional--> Permissions"
+            },
+            {
+              "id": null,
+              "description": "Wishlist --optional--> Wishlistsaveaftersession"
+            },
+            {
+              "id": null,
+              "description": "Wishlist requires Wishlistsaveaftersession"
+            },
+            {
+              "id": null,
+              "description": "Wishlistcontent requires Wishlist"
             }
           ]
         },
@@ -10680,47 +10680,7 @@
           "fn": [
             {
               "id": null,
-              "description": "[-69, 43]"
-            },
-            {
-              "id": null,
-              "description": "[-79, 42]"
-            },
-            {
-              "id": null,
-              "description": "[-12, 13]"
-            },
-            {
-              "id": null,
-              "description": "[-75, 42]"
-            },
-            {
-              "id": null,
-              "description": "[-8, 224]"
-            },
-            {
-              "id": null,
-              "description": "[-149, 138]"
-            },
-            {
-              "id": null,
-              "description": "[-46, 66]"
-            },
-            {
-              "id": null,
-              "description": "[-67, 43]"
-            },
-            {
-              "id": null,
-              "description": "[-273, 185]"
-            },
-            {
-              "id": null,
-              "description": "[-94, 92]"
-            },
-            {
-              "id": null,
-              "description": "[-96, 92]"
+              "description": "[-287, 283]"
             },
             {
               "id": null,
@@ -10728,11 +10688,51 @@
             },
             {
               "id": null,
-              "description": "[-52, 43]"
+              "description": "[-273, 185]"
             },
             {
               "id": null,
-              "description": "[-41, 180]"
+              "description": "[-268, 185]"
+            },
+            {
+              "id": null,
+              "description": "[-266, 185]"
+            },
+            {
+              "id": null,
+              "description": "[-263, 185]"
+            },
+            {
+              "id": null,
+              "description": "[-219, 182, 183]"
+            },
+            {
+              "id": null,
+              "description": "[-218, 92]"
+            },
+            {
+              "id": null,
+              "description": "[-211, 185]"
+            },
+            {
+              "id": null,
+              "description": "[-186, 185]"
+            },
+            {
+              "id": null,
+              "description": "[-186, 187]"
+            },
+            {
+              "id": null,
+              "description": "[-185, 186]"
+            },
+            {
+              "id": null,
+              "description": "[-180, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-167, 2]"
             },
             {
               "id": null,
@@ -10740,23 +10740,23 @@
             },
             {
               "id": null,
-              "description": "[-287, 283]"
+              "description": "[-150, 138]"
             },
             {
               "id": null,
-              "description": "[-89, 42]"
+              "description": "[-149, 138]"
+            },
+            {
+              "id": null,
+              "description": "[-112, 106]"
+            },
+            {
+              "id": null,
+              "description": "[-112, 192]"
             },
             {
               "id": null,
               "description": "[-110, 108]"
-            },
-            {
-              "id": null,
-              "description": "[-96, 12]"
-            },
-            {
-              "id": null,
-              "description": "[-41, 12]"
             }
           ]
         },
@@ -10866,7 +10866,7 @@
             "f1": 0.8142548596112311
           },
           "precision_formula": "std",
-          "scorer_commit": "466ce58234abb56c4e74f365d23bd2755aa0a8e8"
+          "scorer_commit": "8d2910219c14f4ae32f34fcab5c2bcbc86934ee6"
         },
         "exact_equiv": false
       }
@@ -13572,343 +13572,7 @@
           "fn": [
             {
               "id": null,
-              "description": "PhoneOrdering --optional--> RotaryDialing"
-            },
-            {
-              "id": null,
-              "description": "Wishlist --optional--> Wishlistsaveaftersession"
-            },
-            {
-              "id": null,
-              "description": "Wishlist --optional--> Permissions"
-            },
-            {
-              "id": null,
-              "description": "Catalog --optional--> Browsing"
-            },
-            {
-              "id": null,
-              "description": "Registration --optional--> Userbehaviourtrackinginformation"
-            },
-            {
-              "id": null,
-              "description": "Searching --or--> ['Basicsearch', 'Advancedsearch']"
-            },
-            {
-              "id": null,
-              "description": "Orderconfirmation --or--> ['Eletronicpage', 'E_mail', 'Phone', 'Mail']"
-            },
-            {
-              "id": null,
-              "description": "Shippingoptions requires Shipping1"
-            },
-            {
-              "id": null,
-              "description": "Browsing --optional--> Categorypage"
-            },
-            {
-              "id": null,
-              "description": "E_mailwishlist requires Registration"
-            },
-            {
-              "id": null,
-              "description": "Storefront --optional--> Registration"
-            },
-            {
-              "id": null,
-              "description": "ProductInformation --optional--> Availability"
-            },
-            {
-              "id": null,
-              "description": "Quickcheckout requires Quickcheckoutprofile"
-            },
-            {
-              "id": null,
-              "description": "Shippinggateways --or--> ['FedEX', 'UPS', 'USPS', 'CanadaPost', 'Customshippinggateway']"
-            },
-            {
-              "id": null,
-              "description": "Storefront --optional--> Homepage"
-            },
-            {
-              "id": null,
-              "description": "Eletronicgoods requires Size"
-            },
-            {
-              "id": null,
-              "description": "Contentmanagement --optional--> Contentapproval"
-            },
-            {
-              "id": null,
-              "description": "Businessmanagement --optional--> Affiliates"
-            },
-            {
-              "id": null,
-              "description": "Shipmentstatustracking --or--> ['Internaltracking', 'Partnertracking']"
-            },
-            {
-              "id": null,
-              "description": "Physicalgoods requires Size"
-            },
-            {
-              "id": null,
-              "description": "Graduationby --or--> ['Purchasevalue', 'Quantity']"
-            },
-            {
-              "id": null,
-              "description": "Businessmanagement --optional--> Targeting"
-            },
-            {
-              "id": null,
-              "description": "Shoppingcart --optional--> Cartsummarypage"
-            },
-            {
-              "id": null,
-              "description": "Image --or--> ['Thumbnail', 'a2Dimage', 'a3Dimage', 'a360degreesimage', 'Differentperspectives', 'Gallery']"
-            },
-            {
-              "id": null,
-              "description": "Wishlist --optional--> E_mailwishlist"
-            },
-            {
-              "id": null,
-              "description": "Ordermanagement --mandatory--> Fulfillment"
-            },
-            {
-              "id": null,
-              "description": "Displayandnotification --or--> ['Assignmenttopagetypesfordisplay', 'Productflagging', 'E_mails']"
-            },
-            {
-              "id": null,
-              "description": "Catalog --optional--> Categories"
-            },
-            {
-              "id": null,
-              "description": "Businessmanagement --optional--> Externalsystemsintegration"
-            },
-            {
-              "id": null,
-              "description": "Permissions requires Registration"
-            },
-            {
-              "id": null,
-              "description": "Wishlist requires Wishlistsaveaftersession"
-            },
-            {
-              "id": null,
-              "description": "Registration requires Wishlistsaveaftersession"
-            },
-            {
-              "id": null,
-              "description": "Browsing --optional--> Indexpage"
-            },
-            {
-              "id": null,
-              "description": "ProductInformation --optional--> Weight"
-            },
-            {
-              "id": null,
-              "description": "Checkouttype --or--> ['Registeredcheckout', 'Guestcheckout']"
-            },
-            {
-              "id": null,
-              "description": "Registration --mandatory--> Registrationenforcement"
-            },
-            {
-              "id": null,
-              "description": "Targetingcriteria --or--> ['Customerpreferences', 'Personalinformation', 'Demographics1', 'Previouspurchases', 'Shoppingcartcontent', 'Wishlistcontent', 'Previouslyvisitedpages', 'Dateandtime', 'Customtargetcriteria']"
-            },
-            {
-              "id": null,
-              "description": "Contenttype --or--> ['Welcomemessage', 'Specialoffers']"
-            },
-            {
-              "id": null,
-              "description": "Businessmanagement --optional--> Inventorytracking"
-            },
-            {
-              "id": null,
-              "description": "FType --or--> ['Fixed_ratetaxation', 'Rule_basedtaxation']"
-            },
-            {
-              "id": null,
-              "description": "ProductInformation --optional--> Size"
-            },
-            {
-              "id": null,
-              "description": "Associatedassets --or--> ['Documents', 'Mediafiles']"
-            },
-            {
-              "id": null,
-              "description": "Ratefactors --or--> ['Quantitypurchased', 'Ordertotal', 'Weight1', 'Productclassification']"
-            },
-            {
-              "id": null,
-              "description": "Registrationinformation --optional--> Quickcheckoutprofile"
-            },
-            {
-              "id": null,
-              "description": "Paymentoptions --optional--> Frauddetection"
-            },
-            {
-              "id": null,
-              "description": "Indexpage --optional--> Sortingfilters"
-            },
-            {
-              "id": null,
-              "description": "Behaviourtracked --or--> ['Locallyvisitedpages', 'Externalreferringpages', 'Previouspurchases1']"
-            },
-            {
-              "id": null,
-              "description": "Award --or--> ['Percentagediscount', 'Fixeddiscount', 'Freeitem']"
-            },
-            {
-              "id": null,
-              "description": "Resolution --or--> ['Country', 'Region', 'City']"
-            },
-            {
-              "id": null,
-              "description": "Variationsource --or--> ['Timedependent', 'Personalized']"
-            },
-            {
-              "id": null,
-              "description": "Catalog --optional--> Searching"
-            },
-            {
-              "id": null,
-              "description": "Sellstrategies --or--> ['Productkitting', 'Up_selling', 'Cross_selling']"
-            },
-            {
-              "id": null,
-              "description": "Permissions --or--> ['Publicaccess', 'Restrictedaccess', 'Privateaccess']"
-            },
-            {
-              "id": null,
-              "description": "Billingaddress --optional--> Multiplebillingaddresses"
-            },
-            {
-              "id": null,
-              "description": "Storefront --optional--> Userbehaviourtracking"
-            },
-            {
-              "id": null,
-              "description": "Registeredcheckout --optional--> Quickcheckout"
-            },
-            {
-              "id": null,
-              "description": "Advertisementtypes --or--> ['Bannerads', 'Pop_upads']"
-            },
-            {
-              "id": null,
-              "description": "Catalog --optional--> Customviews"
-            },
-            {
-              "id": null,
-              "description": "Storefront --optional--> Wishlist"
-            },
-            {
-              "id": null,
-              "description": "ProductInformation --optional--> Associatedassets"
-            },
-            {
-              "id": null,
-              "description": "Shippingaddress --optional--> Multipleshippingaddresses"
-            },
-            {
-              "id": null,
-              "description": "Sortingfilters --or--> ['Price', 'Quality', 'Price_Qualityratio', 'Manufacturername', 'Customfilter']"
-            },
-            {
-              "id": null,
-              "description": "ProductInformation --optional--> Customerreviews"
-            },
-            {
-              "id": null,
-              "description": "Paymenttypes --or--> ['COD', 'Creditcard', 'Debitcard', 'Eletroniccheque', 'Faxmailorder', 'Purchaseorder', 'Giftcertificate', 'Phoneorder', 'Custompaymenttype']"
-            },
-            {
-              "id": null,
-              "description": "Externalsystemsintegration --or--> ['Fulfillmentsystem', 'Inventorymanagementsystem', 'Procurementsystem', 'Externaldistributorsystem']"
-            },
-            {
-              "id": null,
               "description": "(Constraint 14) OR[OR[NOT[Previouslyvisitedpages][]][Locallyvisitedpages]][Externalreferringpages]"
-            },
-            {
-              "id": null,
-              "description": "Paymentoptions --optional--> Paymentgateways"
-            },
-            {
-              "id": null,
-              "description": "Userbehaviourtrackinginformation requires Userbehaviourtracking"
-            },
-            {
-              "id": null,
-              "description": "Producttype --or--> ['Eletronicgoods', 'Physicalgoods', 'Services']"
-            },
-            {
-              "id": null,
-              "description": "Taxgateways --or--> ['CertiTAX', 'CyberSource', 'Customtaxgateway']"
-            },
-            {
-              "id": null,
-              "description": "ProductInformation --optional--> Warrantyinformation"
-            },
-            {
-              "id": null,
-              "description": "Demographics --or--> ['Age', 'Income', 'Education', 'CustomDemographicfield']"
-            },
-            {
-              "id": null,
-              "description": "Businessmanagement --optional--> Reportingandanalysis"
-            },
-            {
-              "id": null,
-              "description": "Catalog --optional--> Multiplecatalogs"
-            },
-            {
-              "id": null,
-              "description": "ProductInformation --optional--> Detailedinformation"
-            },
-            {
-              "id": null,
-              "description": "Physicalgoods requires Physicalgoodsfulfillment"
-            },
-            {
-              "id": null,
-              "description": "Checkout --optional--> Shippingoptions"
-            },
-            {
-              "id": null,
-              "description": "Filteringcriteria --or--> ['Ordernumber', 'Orderdate', 'Orderstatus']"
-            },
-            {
-              "id": null,
-              "description": "Categorypage requires Categories"
-            },
-            {
-              "id": null,
-              "description": "Registrationinformation --optional--> Preferences"
-            },
-            {
-              "id": null,
-              "description": "Businessmanagement --optional--> Procurement"
-            },
-            {
-              "id": null,
-              "description": "Preferences --or--> ['Sitelayout', 'Listsize', 'Language']"
-            },
-            {
-              "id": null,
-              "description": "Registeredcheckout requires Registrationenforcement"
-            },
-            {
-              "id": null,
-              "description": "Storefront --optional--> Customerservice"
-            },
-            {
-              "id": null,
-              "description": "ProductInformation --optional--> Customfields1"
             },
             {
               "id": null,
@@ -13916,19 +13580,7 @@
             },
             {
               "id": null,
-              "description": "Shoppingcart --optional--> Cartsaveaftersession"
-            },
-            {
-              "id": null,
-              "description": "ProductInformation --optional--> Productvariants"
-            },
-            {
-              "id": null,
-              "description": "Wishlistcontent requires Wishlist"
-            },
-            {
-              "id": null,
-              "description": "Customviews --optional--> Seasonalproductviews"
+              "description": "Advertisementtypes --or--> ['Bannerads', 'Pop_upads']"
             },
             {
               "id": null,
@@ -13936,11 +13588,143 @@
             },
             {
               "id": null,
+              "description": "Associatedassets --or--> ['Documents', 'Mediafiles']"
+            },
+            {
+              "id": null,
+              "description": "Award --or--> ['Percentagediscount', 'Fixeddiscount', 'Freeitem']"
+            },
+            {
+              "id": null,
+              "description": "Behaviourtracked --or--> ['Locallyvisitedpages', 'Externalreferringpages', 'Previouspurchases1']"
+            },
+            {
+              "id": null,
+              "description": "Billingaddress --optional--> Multiplebillingaddresses"
+            },
+            {
+              "id": null,
+              "description": "Browsing --optional--> Categorypage"
+            },
+            {
+              "id": null,
+              "description": "Browsing --optional--> Indexpage"
+            },
+            {
+              "id": null,
+              "description": "Businessmanagement --optional--> Affiliates"
+            },
+            {
+              "id": null,
+              "description": "Businessmanagement --optional--> Externalsystemsintegration"
+            },
+            {
+              "id": null,
+              "description": "Businessmanagement --optional--> Inventorytracking"
+            },
+            {
+              "id": null,
+              "description": "Businessmanagement --optional--> Procurement"
+            },
+            {
+              "id": null,
+              "description": "Businessmanagement --optional--> Reportingandanalysis"
+            },
+            {
+              "id": null,
+              "description": "Businessmanagement --optional--> Targeting"
+            },
+            {
+              "id": null,
+              "description": "Catalog --optional--> Browsing"
+            },
+            {
+              "id": null,
+              "description": "Catalog --optional--> Categories"
+            },
+            {
+              "id": null,
+              "description": "Catalog --optional--> Customviews"
+            },
+            {
+              "id": null,
+              "description": "Catalog --optional--> Multiplecatalogs"
+            },
+            {
+              "id": null,
+              "description": "Catalog --optional--> Searching"
+            },
+            {
+              "id": null,
+              "description": "Categorypage requires Categories"
+            },
+            {
+              "id": null,
+              "description": "Checkout --optional--> Shippingoptions"
+            },
+            {
+              "id": null,
+              "description": "Checkouttype --or--> ['Registeredcheckout', 'Guestcheckout']"
+            },
+            {
+              "id": null,
+              "description": "Contentmanagement --optional--> Contentapproval"
+            },
+            {
+              "id": null,
+              "description": "Contenttype --or--> ['Welcomemessage', 'Specialoffers']"
+            },
+            {
+              "id": null,
+              "description": "Customerservice --or--> ['Questionandfeedbackforms', 'Productreturns', 'Orderstatusreview', 'Shipmentstatustracking']"
+            },
+            {
+              "id": null,
+              "description": "Customviews --optional--> Seasonalproductviews"
+            },
+            {
+              "id": null,
+              "description": "Demographics --or--> ['Age', 'Income', 'Education', 'CustomDemographicfield']"
+            },
+            {
+              "id": null,
+              "description": "Displayandnotification --or--> ['Assignmenttopagetypesfordisplay', 'Productflagging', 'E_mails']"
+            },
+            {
+              "id": null,
+              "description": "E_mailwishlist requires Registration"
+            },
+            {
+              "id": null,
+              "description": "Eletronicgoods requires Size"
+            },
+            {
+              "id": null,
+              "description": "Externalsystemsintegration --or--> ['Fulfillmentsystem', 'Inventorymanagementsystem', 'Procurementsystem', 'Externaldistributorsystem']"
+            },
+            {
+              "id": null,
+              "description": "FType --or--> ['Fixed_ratetaxation', 'Rule_basedtaxation']"
+            },
+            {
+              "id": null,
+              "description": "Filteringcriteria --or--> ['Ordernumber', 'Orderdate', 'Orderstatus']"
+            },
+            {
+              "id": null,
+              "description": "Graduationby --or--> ['Purchasevalue', 'Quantity']"
+            },
+            {
+              "id": null,
               "description": "Homepage --or--> ['Staticcontent', 'Dynamiccontent']"
             },
             {
               "id": null,
-              "description": "Taxationoptions --or--> ['Customtaxation', 'Taxgateways']"
+              "description": "Image --or--> ['Thumbnail', 'a2Dimage', 'a3Dimage', 'a360degreesimage', 'Differentperspectives', 'Gallery']"
+            },
+            {
+              "id": null,
+              "description": "Indexpage --optional--> Sortingfilters"
             },
             {
               "id": null,
@@ -13948,7 +13732,223 @@
             },
             {
               "id": null,
-              "description": "Customerservice --or--> ['Questionandfeedbackforms', 'Productreturns', 'Orderstatusreview', 'Shipmentstatustracking']"
+              "description": "Orderconfirmation --or--> ['Eletronicpage', 'E_mail', 'Phone', 'Mail']"
+            },
+            {
+              "id": null,
+              "description": "Ordermanagement --mandatory--> Fulfillment"
+            },
+            {
+              "id": null,
+              "description": "Paymentoptions --optional--> Frauddetection"
+            },
+            {
+              "id": null,
+              "description": "Paymentoptions --optional--> Paymentgateways"
+            },
+            {
+              "id": null,
+              "description": "Paymenttypes --or--> ['COD', 'Creditcard', 'Debitcard', 'Eletroniccheque', 'Faxmailorder', 'Purchaseorder', 'Giftcertificate', 'Phoneorder', 'Custompaymenttype']"
+            },
+            {
+              "id": null,
+              "description": "Permissions --or--> ['Publicaccess', 'Restrictedaccess', 'Privateaccess']"
+            },
+            {
+              "id": null,
+              "description": "Permissions requires Registration"
+            },
+            {
+              "id": null,
+              "description": "PhoneOrdering --optional--> RotaryDialing"
+            },
+            {
+              "id": null,
+              "description": "Physicalgoods requires Physicalgoodsfulfillment"
+            },
+            {
+              "id": null,
+              "description": "Physicalgoods requires Size"
+            },
+            {
+              "id": null,
+              "description": "Preferences --or--> ['Sitelayout', 'Listsize', 'Language']"
+            },
+            {
+              "id": null,
+              "description": "ProductInformation --optional--> Associatedassets"
+            },
+            {
+              "id": null,
+              "description": "ProductInformation --optional--> Availability"
+            },
+            {
+              "id": null,
+              "description": "ProductInformation --optional--> Customerreviews"
+            },
+            {
+              "id": null,
+              "description": "ProductInformation --optional--> Customfields1"
+            },
+            {
+              "id": null,
+              "description": "ProductInformation --optional--> Detailedinformation"
+            },
+            {
+              "id": null,
+              "description": "ProductInformation --optional--> Productvariants"
+            },
+            {
+              "id": null,
+              "description": "ProductInformation --optional--> Size"
+            },
+            {
+              "id": null,
+              "description": "ProductInformation --optional--> Warrantyinformation"
+            },
+            {
+              "id": null,
+              "description": "ProductInformation --optional--> Weight"
+            },
+            {
+              "id": null,
+              "description": "Producttype --or--> ['Eletronicgoods', 'Physicalgoods', 'Services']"
+            },
+            {
+              "id": null,
+              "description": "Quickcheckout requires Quickcheckoutprofile"
+            },
+            {
+              "id": null,
+              "description": "Ratefactors --or--> ['Quantitypurchased', 'Ordertotal', 'Weight1', 'Productclassification']"
+            },
+            {
+              "id": null,
+              "description": "Registeredcheckout --optional--> Quickcheckout"
+            },
+            {
+              "id": null,
+              "description": "Registeredcheckout requires Registrationenforcement"
+            },
+            {
+              "id": null,
+              "description": "Registration --mandatory--> Registrationenforcement"
+            },
+            {
+              "id": null,
+              "description": "Registration --optional--> Userbehaviourtrackinginformation"
+            },
+            {
+              "id": null,
+              "description": "Registration requires Wishlistsaveaftersession"
+            },
+            {
+              "id": null,
+              "description": "Registrationinformation --optional--> Preferences"
+            },
+            {
+              "id": null,
+              "description": "Registrationinformation --optional--> Quickcheckoutprofile"
+            },
+            {
+              "id": null,
+              "description": "Resolution --or--> ['Country', 'Region', 'City']"
+            },
+            {
+              "id": null,
+              "description": "Searching --or--> ['Basicsearch', 'Advancedsearch']"
+            },
+            {
+              "id": null,
+              "description": "Sellstrategies --or--> ['Productkitting', 'Up_selling', 'Cross_selling']"
+            },
+            {
+              "id": null,
+              "description": "Shipmentstatustracking --or--> ['Internaltracking', 'Partnertracking']"
+            },
+            {
+              "id": null,
+              "description": "Shippingaddress --optional--> Multipleshippingaddresses"
+            },
+            {
+              "id": null,
+              "description": "Shippinggateways --or--> ['FedEX', 'UPS', 'USPS', 'CanadaPost', 'Customshippinggateway']"
+            },
+            {
+              "id": null,
+              "description": "Shippingoptions requires Shipping1"
+            },
+            {
+              "id": null,
+              "description": "Shoppingcart --optional--> Cartsaveaftersession"
+            },
+            {
+              "id": null,
+              "description": "Shoppingcart --optional--> Cartsummarypage"
+            },
+            {
+              "id": null,
+              "description": "Sortingfilters --or--> ['Price', 'Quality', 'Price_Qualityratio', 'Manufacturername', 'Customfilter']"
+            },
+            {
+              "id": null,
+              "description": "Storefront --optional--> Customerservice"
+            },
+            {
+              "id": null,
+              "description": "Storefront --optional--> Homepage"
+            },
+            {
+              "id": null,
+              "description": "Storefront --optional--> Registration"
+            },
+            {
+              "id": null,
+              "description": "Storefront --optional--> Userbehaviourtracking"
+            },
+            {
+              "id": null,
+              "description": "Storefront --optional--> Wishlist"
+            },
+            {
+              "id": null,
+              "description": "Targetingcriteria --or--> ['Customerpreferences', 'Personalinformation', 'Demographics1', 'Previouspurchases', 'Shoppingcartcontent', 'Wishlistcontent', 'Previouslyvisitedpages', 'Dateandtime', 'Customtargetcriteria']"
+            },
+            {
+              "id": null,
+              "description": "Taxationoptions --or--> ['Customtaxation', 'Taxgateways']"
+            },
+            {
+              "id": null,
+              "description": "Taxgateways --or--> ['CertiTAX', 'CyberSource', 'Customtaxgateway']"
+            },
+            {
+              "id": null,
+              "description": "Userbehaviourtrackinginformation requires Userbehaviourtracking"
+            },
+            {
+              "id": null,
+              "description": "Variationsource --or--> ['Timedependent', 'Personalized']"
+            },
+            {
+              "id": null,
+              "description": "Wishlist --optional--> E_mailwishlist"
+            },
+            {
+              "id": null,
+              "description": "Wishlist --optional--> Permissions"
+            },
+            {
+              "id": null,
+              "description": "Wishlist --optional--> Wishlistsaveaftersession"
+            },
+            {
+              "id": null,
+              "description": "Wishlist requires Wishlistsaveaftersession"
+            },
+            {
+              "id": null,
+              "description": "Wishlistcontent requires Wishlist"
             }
           ]
         },
@@ -14867,51 +14867,7 @@
           "fn": [
             {
               "id": null,
-              "description": "[-69, 43]"
-            },
-            {
-              "id": null,
-              "description": "[-79, 42]"
-            },
-            {
-              "id": null,
-              "description": "[-110, 39]"
-            },
-            {
-              "id": null,
-              "description": "[-12, 13]"
-            },
-            {
-              "id": null,
-              "description": "[-75, 42]"
-            },
-            {
-              "id": null,
-              "description": "[-149, 138]"
-            },
-            {
-              "id": null,
-              "description": "[-46, 188]"
-            },
-            {
-              "id": null,
-              "description": "[-46, 66]"
-            },
-            {
-              "id": null,
-              "description": "[-67, 43]"
-            },
-            {
-              "id": null,
-              "description": "[-273, 185]"
-            },
-            {
-              "id": null,
-              "description": "[-94, 92]"
-            },
-            {
-              "id": null,
-              "description": "[-96, 92]"
+              "description": "[-287, 283]"
             },
             {
               "id": null,
@@ -14919,11 +14875,47 @@
             },
             {
               "id": null,
-              "description": "[-52, 43]"
+              "description": "[-273, 185]"
             },
             {
               "id": null,
-              "description": "[-41, 180]"
+              "description": "[-268, 185]"
+            },
+            {
+              "id": null,
+              "description": "[-266, 185]"
+            },
+            {
+              "id": null,
+              "description": "[-263, 185]"
+            },
+            {
+              "id": null,
+              "description": "[-219, 182, 183]"
+            },
+            {
+              "id": null,
+              "description": "[-218, 92]"
+            },
+            {
+              "id": null,
+              "description": "[-211, 185]"
+            },
+            {
+              "id": null,
+              "description": "[-187, 186]"
+            },
+            {
+              "id": null,
+              "description": "[-186, 187]"
+            },
+            {
+              "id": null,
+              "description": "[-180, 2]"
+            },
+            {
+              "id": null,
+              "description": "[-167, 2]"
             },
             {
               "id": null,
@@ -14931,19 +14923,27 @@
             },
             {
               "id": null,
-              "description": "[-287, 283]"
+              "description": "[-150, 138]"
             },
             {
               "id": null,
-              "description": "[-89, 42]"
+              "description": "[-149, 138]"
+            },
+            {
+              "id": null,
+              "description": "[-112, 106]"
+            },
+            {
+              "id": null,
+              "description": "[-112, 192]"
+            },
+            {
+              "id": null,
+              "description": "[-110, 39]"
             },
             {
               "id": null,
               "description": "[-110, 108]"
-            },
-            {
-              "id": null,
-              "description": "[-96, 12]"
             }
           ]
         },
@@ -15053,7 +15053,7 @@
             "f1": 0.7557788944723618
           },
           "precision_formula": "std",
-          "scorer_commit": "466ce58234abb56c4e74f365d23bd2755aa0a8e8"
+          "scorer_commit": "8d2910219c14f4ae32f34fcab5c2bcbc86934ee6"
         },
         "exact_equiv": false
       }
