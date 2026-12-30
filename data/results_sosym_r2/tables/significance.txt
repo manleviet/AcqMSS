@@ -1,0 +1,71 @@
+Seven KBs, QuAcq variant v2y. Two-sided exact signed-rank test on the non-zero differences (zero_method='wilcox': a zero difference is dropped and named, n is the number left); tied |differences| take mid-ranks and p comes from the exact conditional distribution of the rank sum, so no claim falls back to an approximation or to an exact table that ignores ties. Holm over the claims whose floor p <= 0.05. n is the pairs formed; the note gives the n tested when a zero difference was dropped.
+  congen_kb1_kb5: data/results_sosym_r2/r1_rescore/congen
+  congen_kb6_kb7: data/results_sosym_r2/congen/<kb>/congen
+  iterative: data/results_sosym_r2/interactive/v2y
+  rule_learners: data/results_sosym_r2/r1_rescore/baselines/baselines.json, data/results_sosym_r2/baselines/baselines.json
+
+claim                                      n   median D    wins           p     floor p  Holm                    note
+1a ConGen vs iterative, no oracle         36    +0.6950  34/36    2.037e-09   2.910e-11  4.075e-09 REJECT H0     
+1b ConGen vs iterative, with oracle       36    -0.1471   5/36    8.995e-06   2.910e-11  8.995e-06 REJECT H0     OPPOSITE DIRECTION: median <= 0. 
+3  semantic tier vs description tier      36    +0.3110  36/36    2.910e-11   2.910e-11  8.731e-11 REJECT H0     at the exact-test floor (2/2^36) — report as p < 1e-7
+5  oracle access helps the baseline       40    +0.8304  40/40    1.819e-12   1.819e-12  7.276e-12 REJECT H0     1 tied |difference|(s) at mid-rank, exact conditional p; at the exact-test floor (2/2^40) — report as p < 1e-7
+2  2-COV vs random sampling                3    +0.0430   2/3     7.500e-01   2.500e-01  not tested              UNTESTABLE: floor p=0.2500 > 0.05
+
+1a ConGen vs iterative, no oracle
+  excluded (6):
+    REAL-FM-7_2cov (congen no value, 3 unusable fold(s) left out)
+    busybox-1.18.0_rs_2n (congen not_run; example_only not_run)
+    busybox-1.18.0_rs_3n (congen not_run; example_only not_run)
+    busybox-1.18.0_2cov (congen no value, 3 unusable fold(s) left out)
+    ubuntu-12.04_2cov (congen no value, 3 unusable fold(s) left out)
+    decisional_2cov (congen no value, 3 unusable fold(s) left out)
+  unusable folds left out of a used cell: arcade-game_2cov congen 1, REAL-FM-4_2cov congen 1
+  zero difference (dropped from the test): none
+  tied |difference| (mid-rank): none
+  against the claim: decisional_rs_2n, decisional_rs_3n
+
+1b ConGen vs iterative, with oracle
+  excluded (6):
+    REAL-FM-7_2cov (congen no value, 3 unusable fold(s) left out)
+    busybox-1.18.0_rs_2n (congen not_run; example_first not_run)
+    busybox-1.18.0_rs_3n (congen not_run; example_first not_run)
+    busybox-1.18.0_2cov (congen no value, 3 unusable fold(s) left out)
+    ubuntu-12.04_2cov (congen no value, 3 unusable fold(s) left out)
+    decisional_2cov (congen no value, 3 unusable fold(s) left out)
+  unusable folds left out of a used cell: arcade-game_2cov congen 1, REAL-FM-4_2cov congen 1
+  zero difference (dropped from the test): none
+  tied |difference| (mid-rank): none
+  against the claim: REAL-FM-7_rs_1n, REAL-FM-7_rs_2n, REAL-FM-7_rs_3n, REAL-FM-7_rs_m, REAL-FM-7_ff, fqa_rs_1n, fqa_rs_2n, fqa_rs_3n, fqa_rs_m, fqa_2cov, fqa_ff, arcade-game_rs_1n, arcade-game_rs_2n, arcade-game_rs_3n, arcade-game_rs_m, arcade-game_2cov, arcade-game_ff, REAL-FM-4_rs_1n, REAL-FM-4_rs_2n, REAL-FM-4_rs_3n, REAL-FM-4_rs_m, REAL-FM-4_2cov, REAL-FM-4_ff, ubuntu-12.04_rs_1n, ubuntu-12.04_rs_2n, ubuntu-12.04_rs_3n, decisional_rs_1n, decisional_rs_2n, decisional_rs_3n, decisional_rs_m, decisional_ff
+
+3  semantic tier vs description tier
+  excluded (6):
+    REAL-FM-7_2cov (congen no value, 3 unusable fold(s) left out)
+    busybox-1.18.0_rs_2n (congen not_run)
+    busybox-1.18.0_rs_3n (congen not_run)
+    busybox-1.18.0_2cov (congen no value, 3 unusable fold(s) left out)
+    ubuntu-12.04_2cov (congen no value, 3 unusable fold(s) left out)
+    decisional_2cov (congen no value, 3 unusable fold(s) left out)
+  unusable folds left out of a used cell: arcade-game_2cov congen 1, REAL-FM-4_2cov congen 1
+  zero difference (dropped from the test): none
+  tied |difference| (mid-rank): none
+  against the claim: none
+
+5  oracle access helps the baseline
+  excluded (2):
+    busybox-1.18.0_rs_2n (example_first not_run; example_only not_run)
+    busybox-1.18.0_rs_3n (example_first not_run; example_only not_run)
+  unusable folds left out of a used cell: none
+  zero difference (dropped from the test): none
+  tied |difference| (mid-rank): fqa_rs_2n, fqa_rs_3n
+  against the claim: none
+
+2  2-COV vs random sampling
+  excluded (4):
+    REAL-FM-7 (2cov congen no value, 3 unusable fold(s) left out)
+    busybox-1.18.0 (2cov congen no value, 3 unusable fold(s) left out)
+    ubuntu-12.04 (2cov congen no value, 3 unusable fold(s) left out)
+    decisional (2cov congen no value, 3 unusable fold(s) left out)
+  unusable folds left out of a used cell: arcade-game_2cov congen 1, REAL-FM-4_2cov congen 1
+  zero difference (dropped from the test): none
+  tied |difference| (mid-rank): none
+  against the claim: fqa
