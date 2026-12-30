@@ -78,7 +78,6 @@ def main(argv: list[str] | None = None) -> int:
         "head": head,
         "variant": args.variant,
         "status": "provisional" if pending else "complete",
-        "note": ("iterative cells are read before the one-pass re-score" if pending else ""),
         "sources": tree.sources() | {
             "model_summary": "data/results_sosym_r2/candidates/candidates.csv, "
                              "checked against data/bias, "

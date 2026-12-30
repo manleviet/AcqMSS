@@ -411,8 +411,7 @@ def _kb_span(indices: list[int]) -> str:
 def dry_run_header(cells: dict[str, dict[str, Cell]], variant: str) -> str | None:
     """'DRY RUN: ...' naming the KBs with pending units; None when nothing is pending.
 
-    A pending unit means the sweep has not finished, and the one-pass re-score runs
-    after it, so a pending tree is also one read before that re-score.
+    A pending unit means a result file is missing, unfinished or not scored yet.
     """
     from apps.sosym_r2.paper_tables.vocabulary import KB_STEMS, SAMPLING_STEMS
     kinds = {'congen': ('cg',), 'iterative': ('eo', 'ef')}
@@ -425,7 +424,7 @@ def dry_run_header(cells: dict[str, dict[str, Cell]], variant: str) -> str | Non
             parts.append(f'{_kb_span(kbs)} {kind} cells pending')
     if not parts:
         return None
-    return f"DRY RUN: {'; '.join(parts)}; {variant} before the one-pass re-score"
+    return f"DRY RUN: {'; '.join(parts)}; QuAcq variant {variant}"
 
 
 def seven_kb_report(results: list, header: str | None, variant: str,
