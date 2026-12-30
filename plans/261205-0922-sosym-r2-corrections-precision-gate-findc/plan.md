@@ -176,6 +176,8 @@ Two reviewers (Assumption Destroyer, Failure Mode Analyst) gave 14 findings, 12 
 - no timed window is still needed.
 
 Steps, in order:
+
+0. **Added 2026-12-30: identity probe, before anything else.** The machine was reinstalled on 2026-12-28 and its Python environment rebuilt. Repeat KB3 2cov example_first fold 1, v2y, in a temporary folder. It must match the committed fold in every field except performance (the partial's commit stamp aside). If it differs, stop and report. Then record in `data/results_sosym_r2/ARTIFACT-NOTES.md`: the macOS version before and after, the Python, python-sat and flamapy versions, and the folds that ran after the reinstall (KB6 v2 example_first: 2cov fold 2, ff folds 0 to 2).
 1. Check soundness and the unit table; commit the last cell and the KB6 v2 scores.
 2. **One-pass re-score of the main values, before any code of the secondary scoring is committed.** The stored scores carry about a dozen scorer commits (`466ce58` to `a592dec`). ConGen on seven KBs and the iterative v2y and v2 are scored again at one commit with `run_compare`, and `units.csv` is rebuilt from them. The rule has not changed, so every value must stay identical and only the stamp may differ. **If a value changes, stop and report before anything else.**
    - The side experiments (rule learners, CABSC condition, Reduce order) are **not** run again: their stored scores already come from today's scorer.
@@ -188,7 +190,7 @@ Steps, in order:
 5. Significance of 1a and 1b on both scorings, with the median and mean difference, n, and the raw and corrected p. For the Holm correction of the secondary scoring only 1a and 1b are replaced; the other claims keep their main values. If reject/retain changes after Holm or a median changes sign, stop and report.
 6. Final tables and the number checks, then the report.
 
-On 2026-12-29 the laptop leaves the office at about 16:25: finish the step or stop cleanly, and continue in the evening.
+Each step is committed when it is done. On 2026-12-30 the laptop leaves the office at about 17:00: stop cleanly when Viet-Man says so, and continue in the evening.
 
 ## Open questions
 None open at the plan gate.
