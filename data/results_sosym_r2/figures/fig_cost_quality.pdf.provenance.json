@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "figure": "fig_cost_quality.pdf",
+  "script": "../../../apps/sosym_r2/cost_quality_figure.py",
+  "script_repo_path": "apps/sosym_r2/cost_quality_figure.py",
+  "script_sha256": "ba899767c65b20aa298069cd6ae3026faae7331c8f71b93a3654e564316250a8",
+  "data": [
+    {
+      "path": "fig_cost_quality.csv",
+      "repo_path": "data/results_sosym_r2/figures/fig_cost_quality.csv",
+      "sha256": "0579c74c26ea00b9011153acd8ecbb8f37e3b51377ee754bcf965c0c9d1effba"
+    }
+  ],
+  "note": "semantic F1 against oracle queries, one point per KB, sampling strategy and method, means over the usable folds; ConGen selects no queries (jitter in x only); open = at least one fold reached the time or query limit",
+  "created": "2026-12-30T22:52:55",
+  "python": "3.11.14",
+  "matplotlib": "3.11.2",
+  "git_commit": "a9c662a"
+}
