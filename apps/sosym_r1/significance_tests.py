@@ -285,6 +285,7 @@ def compute(tree: Path = T, resolver: Resolver | None = None) -> list:
         nz = [abs(d) for d in diff if d != 0]
         results.append({'name': name, 'n': len(rows), 'n_test': n_test,
                         'median': statistics.median(diff) if diff else None,
+                        'mean': statistics.mean(diff) if diff else None,
                         'wins': sum(1 for d in diff if d > 0), 'p': p, 'W': stat,
                         'method': METHOD, 'zero_method': ZERO_METHOD,
                         'ties': count_ties(diff),
