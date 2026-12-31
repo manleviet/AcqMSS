@@ -57,7 +57,7 @@ def test_growth_counts_only_folds_with_a_retained_negative(toy_bias):
     rows = [cmp.fold_row('decisional', 'ff', fold([2, 3, 4]), fold([2], ne=[[3]])),
             cmp.fold_row('decisional', 'ff', fold([2, 3, 4]), fold([2]))]
     g = cmp.growth(rows)
-    assert g['extra'] == [1] and g['ratio'] == [1.5]
+    assert g['extra'] == [1] and g['growth'] == [1 / 2] and g['reduction'] == [1 / 3]
 
 
 def test_paired_leaves_out_combinations_without_a_value():
@@ -65,7 +65,7 @@ def test_paired_leaves_out_combinations_without_a_value():
             for s, a, b in (('ff', .9, .5), ('rs_m', .3, .4), ('2cov', None, .4))]
     t = cmp.paired(rows, 'f1_eo')
     assert (t['n'], t['higher']) == (2, 1)
-    assert [name for name, _ in t['not_higher']] == ['KB1 rs_m']
+    assert t['not_higher'] == [('KB1 rs_m', .3, .4)] and t['close'] == []
     assert t['p'] == signed_rank_test([.9 - .5, .3 - .4])[1]
 
 
@@ -118,7 +118,10 @@ def test_report_names_every_exception(toy_bias):
             'On 1 of 2 usable folds the raw theory is logically equivalent',
             'On 1 of 2 usable folds both have the same test-fold accuracy',
             'Not so: KB1 ff fold 0.', 'Not so: KB1 ff fold 1.',
-            '  - KB1: 1 folds, +1 constraints', '  - KB7: no such fold',
+            '| KB1 | 1 | +1 | +1 | +50.00% | +50.00% | +33.33% | +33.33% |',
+            '| KB7 | 0 | -- |',
+            '  - KB1 ff: raw 0.140, example-only 0.160, difference -0.0200',
+            'differ by less than 0.01: none.',
             'higher on 0 of 2 combinations'):
         assert expected in text
 
@@ -141,3 +144,12 @@ def test_committed_kb1_values():
         assert row[f'kb_{side}'] == pytest.approx(sum(f[f'kb_{side}'] for f in of_cell) / 3)
     parsed = list(csv.DictReader(cmp.to_csv(rows).splitlines()))
     assert [p['sampling'] for p in parsed] == [r['sampling'] for r in rows]
+
+
+def test_close_combinations_are_named_whichever_side_leads():
+    rows = [{'kb': 'KB7', 'sampling': s, 'f1_raw': a, 'f1_eo': b}
+            for s, a, b in (('rs_1n', .282, .276), ('rs_m', .270, .276), ('ff', .5, .2))]
+    text = '\n'.join(cmp.exception_lines('example-only', cmp.paired(rows, 'f1_eo')))
+    close = text.split('less than 0.01:')[1]
+    assert 'KB7 rs_1n: raw 0.282, example-only 0.276, difference +0.0060' in close
+    assert 'KB7 rs_m' in close and 'KB7 ff' not in close

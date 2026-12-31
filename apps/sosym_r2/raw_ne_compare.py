@@ -39,6 +39,7 @@ from conacq.eval.semantic_equivalence import SemanticEquivalenceChecker  # noqa:
 RAW = REPO / 'data' / 'results_sosym_r2' / 'raw_ne'
 MODES = {'eo': 'example_only', 'ef': 'example_first'}
 LABEL = {stem: f'KB{i}' for i, stem in enumerate(KB_STEMS, 1)}
+CLOSE = 0.01   # F1 differences below this are named next to the count of wins
 QUALITY = ('precision', 'recall', 'f1_score')
 
 
@@ -122,21 +123,25 @@ def not_run(kbs) -> list[str]:
 
 def paired(rows: list[dict], other: str) -> dict:
     """Raw F1 minus ``other`` over the combinations where both have a usable fold."""
-    pairs = [(f"{r['kb']} {r['sampling']}", r['f1_raw'] - r[other]) for r in rows
+    pairs = [(f"{r['kb']} {r['sampling']}", r['f1_raw'], r[other]) for r in rows
              if r['f1_raw'] is not None and r[other] is not None]
-    diff = [d for _, d in pairs]
+    diff = [a - b for _, a, b in pairs]
     w, p, n_test = signed_rank_test(diff)
     return {'n': len(diff), 'higher': sum(d > 0 for d in diff),
             'median': st.median(diff) if diff else None, 'w': w, 'p': p, 'n_test': n_test,
-            'not_higher': [(name, d) for name, d in pairs if d <= 0]}
+            'not_higher': [pair for pair in pairs if pair[1] <= pair[2]],
+            'close': [pair for pair in pairs if abs(pair[1] - pair[2]) < CLOSE]}
 
 
 def growth(folds: list[dict]) -> dict:
-    """Raw theory size over the minimized one, on usable folds that retain a minimized
-    negative example. Size counts learned constraints and retained negated examples."""
+    """Size of the raw theory against the minimized one, on usable folds that retain a
+    minimized negative example. Size counts learned constraints and retained negated
+    examples. ``growth`` is relative to the minimized theory, ``reduction`` to the raw one."""
     kept = [f for f in folds if f['equivalent'] is not None and f['ne_reduced']]
     sizes = [(f['kb_raw'] + f['ne_raw'], f['kb_reduced'] + f['ne_reduced']) for f in kept]
-    return {'folds': kept, 'extra': [a - b for a, b in sizes], 'ratio': [a / b for a, b in sizes]}
+    return {'folds': kept, 'extra': [a - b for a, b in sizes],
+            'growth': [(a - b) / b for a, b in sizes],
+            'reduction': [(a - b) / a for a, b in sizes]}
 
 
 def num(x, digits: int = 3) -> str:
@@ -156,22 +161,48 @@ def table(rows: list[dict]) -> list[str]:
     return out
 
 
-def comparison_line(name: str, t: dict, wilcoxon: bool = True) -> str:
+def comparison_line(name: str, t: dict, wilcoxon: bool = True, listed: bool = True) -> str:
     if not t['n']:
         return f'- Raw against {name}: no combination with a usable fold on both sides.'
-    worse = '; '.join(f'{c} {d:+.4f}' for c, d in t['not_higher']) or 'none'
+    worse = '; '.join(f'{c} {a - b:+.4f}' for c, a, b in t['not_higher']) or 'none'
     p = 'undefined' if t['p'] is None else f"{t['p']:.3g}"
     test = (f", two-sided exact Wilcoxon p = {p} (n = {t['n_test']} non-zero differences, "
             f"W = {num(t['w'], 1)})" if wilcoxon else '')
     return (f"- Raw against {name}: higher on {t['higher']} of {t['n']} combinations, median "
-            f"difference {t['median']:+.4f}{test}. Not higher: {worse}.")
+            f"difference {t['median']:+.4f}{test}." + (f' Not higher: {worse}.' if listed else ''))
 
 
-def growth_line(where: str, folds: list[dict]) -> str:
+def exception_lines(name: str, t: dict) -> list[str]:
+    """Both F1 values where raw is not higher, and where the two are close."""
+    out = []
+    for key, title in (('not_higher', f'Raw is not higher than {name}'),
+                       ('close', f'Raw and {name} differ by less than {CLOSE}')):
+        out.append(f'- {title}:' + ('' if t[key] else ' none.'))
+        out += [f'  - {c}: raw {a:.3f}, {name} {b:.3f}, difference {a - b:+.4f}'
+                for c, a, b in t[key]]
+    return out
+
+
+def size_row(where: str, folds: list[dict]) -> str:
     g = growth(folds)
-    return (f"{where}: {len(g['folds'])} folds, {st.median(g['extra']):+g} constraints in the "
-            f"median (from {min(g['extra']):+d} to {max(g['extra']):+d}), ratio "
-            f"{st.median(g['ratio']):.2f} in the median and {max(g['ratio']):.2f} at most")
+    if not g['folds']:
+        return f'| {where} | 0 |' + ' -- |' * 6
+    cells = [f"{f(g['extra']):+g}" for f in (st.median, max)]
+    cells += [f'{f(g[key]):+.2%}' for key in ('growth', 'reduction') for f in (st.median, max)]
+    return f"| {where} | {len(g['folds'])} | " + ' | '.join(cells) + ' |'
+
+
+def size_lines(folds: list[dict]) -> list[str]:
+    return [
+        'Only usable folds where the run with minimized negatives (red) retains a negated '
+        'negative example. Size = |KB| + number of retained negated negative examples.', '',
+        '- Growth without minimization: (raw - red) / red.',
+        '- Reduction by minimization: (raw - red) / raw.', '',
+        '| KB | folds | raw - red, median | raw - red, max | growth, median | growth, max '
+        '| reduction, median | reduction, max |', '|' + '---|' * 8,
+        size_row('all', folds),
+        *(size_row(kb, [f for f in folds if f['kb'] == kb])
+          for kb in dict.fromkeys(f['kb'] for f in folds))]
 
 
 def fold_lines(folds: list[dict]) -> list[str]:
@@ -184,14 +215,6 @@ def fold_lines(folds: list[dict]) -> list[str]:
         no = [name(f) for f in checked if not f[key]]
         out.append(f'- On {len(checked) - len(no)} of {len(checked)} usable folds {text}. '
                    f"Not so: {', '.join(no) or 'none'}.")
-    if growth(folds)['folds']:
-        out += ['- Size of the raw theory minus that of the theory with minimized negatives, on '
-                'the usable folds that retain a minimized negative example:',
-                f"  - {growth_line('all', folds)}"]
-        for kb in dict.fromkeys(f['kb'] for f in folds):
-            of_kb = [f for f in folds if f['kb'] == kb]
-            out.append(f'  - {growth_line(kb, of_kb)}' if growth(of_kb)['folds']
-                       else f'  - {kb}: no such fold')
     out.append(f"- Raw folds that retain a negated example: {sum(f['ne_raw'] > 0 for f in checked)} "
                f'of {len(checked)}.')
     return out
@@ -201,6 +224,7 @@ def report(rows: list[dict], folds: list[dict], missing: list[str], never: list[
     split = sorted({f"{f['kb']} {f['sampling']}" for f in folds
                     if f['usable_raw'] != f['usable_reduced']})
     none = [f"{r['kb']} {r['sampling']}" for r in rows if not r['usable_raw']]
+    only = paired(rows, 'f1_eo')
     lines = [
         '# ConGen without any oracle call: raw negative examples', '',
         'Generated by `apps/sosym_r2/raw_ne_compare.py`; do not edit by hand.', '',
@@ -217,7 +241,8 @@ def report(rows: list[dict], folds: list[dict], missing: list[str], never: list[
         f"Not run in any setting: {', '.join(never) or 'none'}.", '',
         '## Comparisons', '',
         'Robustness check: these tests do not enter the Holm family of the main claims.', '',
-        comparison_line('example-only', paired(rows, 'f1_eo')),
+        comparison_line('example-only', only, listed=False),
+        *exception_lines('example-only', only),
         comparison_line('example-first', paired(rows, 'f1_ef')),
         comparison_line('ConGen with minimized negatives', paired(rows, 'f1_reduced'),
                         wilcoxon=False),
@@ -225,7 +250,8 @@ def report(rows: list[dict], folds: list[dict], missing: list[str], never: list[
         'whose delivered theories are equivalent. The line above is therefore not evidence of a '
         'better delivered theory; the fold-by-fold comparison below is on the delivered ones.',
         '',
-        '## Fold by fold', '', *fold_lines(folds)]
+        '## Fold by fold', '', *fold_lines(folds), '',
+        '## Size of the theory', '', *size_lines(folds)]
     if missing:
         lines += ['', f"No scored raw result yet: {', '.join(missing)}."]
     return '\n'.join(lines) + '\n'
