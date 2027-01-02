@@ -22,6 +22,12 @@ bias = "data/bias/busybox-1.18.0-bias.json"
 kb_dir = "data/results_sosym_r2/raw_ne/congen/busybox-1.18.0_ff_cv_incremental.json"
 
 [[models]]
+name = "busybox-1.18.0_rs_1n_cv_incremental"
+oracle = "data/fms/busybox-1.18.0.uvl"
+bias = "data/bias/busybox-1.18.0-bias.json"
+kb_dir = "data/results_sosym_r2/raw_ne/congen/busybox-1.18.0_rs_1n_cv_incremental.json"
+
+[[models]]
 name = "busybox-1.18.0_rs_m_cv_incremental"
 oracle = "data/fms/busybox-1.18.0.uvl"
 bias = "data/bias/busybox-1.18.0-bias.json"

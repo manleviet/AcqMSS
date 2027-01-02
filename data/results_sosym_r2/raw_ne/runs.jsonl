@@ -34,3 +34,6 @@
 {"kb": "KB6", "model": "ubuntu-12.04_rs_3n", "fold": 0, "commit": "cda795465f668c21840a400e889de3c72642332e", "start": "2027-01-01T01:57:18+01:00", "wall_s": 17333.9, "returncode": 0, "oracle_free": true}
 {"kb": "KB6", "model": "ubuntu-12.04_rs_3n", "fold": 1, "commit": "cda795465f668c21840a400e889de3c72642332e", "start": "2027-01-01T06:46:12+01:00", "wall_s": 21797.4, "returncode": 0, "oracle_free": true}
 {"kb": "KB6", "model": "ubuntu-12.04_rs_3n", "fold": 2, "commit": "cda795465f668c21840a400e889de3c72642332e", "start": "2027-01-01T12:49:30+01:00", "wall_s": 20572.9, "returncode": 0, "oracle_free": true}
+{"kb": "KB5", "model": "busybox-1.18.0_rs_1n", "fold": 0, "commit": "cda795465f668c21840a400e889de3c72642332e", "start": "2027-01-01T18:32:23+01:00", "wall_s": 12287.2, "returncode": 0, "oracle_free": true}
+{"kb": "KB5", "model": "busybox-1.18.0_rs_1n", "fold": 1, "commit": "e91aaa08bee30067d492d3ca3ff18b5ef63c5cb5", "start": "2027-01-01T21:57:10+01:00", "wall_s": 11622.1, "returncode": 0, "oracle_free": true}
+{"kb": "KB5", "model": "busybox-1.18.0_rs_1n", "fold": 2, "commit": "e91aaa08bee30067d492d3ca3ff18b5ef63c5cb5", "start": "2027-01-02T01:10:52+01:00", "wall_s": 11978.4, "returncode": 0, "oracle_free": true}
