@@ -564,8 +564,9 @@ CONGEN and QuAcq learning results:
 ## Build & Test Commands
 
 ```bash
-# Install dependencies (from pyproject.toml + uv.lock)
-uv sync --extra dev        # or: pip install -e ".[dev]"
+# Install: two steps, see "Installation" in README.md (Python 3.11.14, explanation v0.1.1, extras)
+uv sync --locked --python 3.11.14 --extra dev --extra baselines --extra baselines-cn2
+uv pip install -e ../explanation
 
 # Run all tests (both modes)
 PYTHONPATH=. pytest tests/ -v

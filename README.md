@@ -6,20 +6,44 @@ A research system for automatically acquiring constraints from feature models th
 
 ### Installation
 
+Python **3.11.14** and [uv](https://docs.astral.sh/uv/). The `explanation` package (SAT solver infrastructure) is a second repository, checked out beside this one at tag **v0.1.1**. It is not in `pyproject.toml` or `uv.lock`, so it is installed in a separate step.
+
 ```bash
 git clone https://github.com/manleviet/AcqMSS.git
+git clone --branch v0.1.1 https://github.com/manleviet/explanation.git
 cd AcqMSS
+git checkout feat/sosym-r2        # the R2 revision, until it is merged into main
 
-# Install the external canonical explanation package (required)
-pip install -e ../explanation
+uv sync --locked --python 3.11.14 --extra dev --extra baselines --extra baselines-cn2
+uv pip install -e ../explanation  # after every `uv sync`, which removes it
+```
 
-# Recommended: uv (installs from pyproject.toml + uv.lock)
-uv sync --extra dev          # creates .venv with runtime + dev (pytest) deps
+`uv pip list` shows `explanation 0.1.0`: the `pyproject.toml` at tag v0.1.1 still declares that version.
 
-# Alternative: stdlib venv + pip (editable install from pyproject.toml)
-python3.13 -m venv .venv
-source .venv/bin/activate    # Linux/macOS
-pip install -e ".[dev]"
+The lock reproduces the environment used for the R2 results, as rebuilt on 29 December 2026; the versions stored with the baseline results are the same.
+
+Leave out the extras that you do not need:
+
+| For | Extras |
+|-----|--------|
+| Core runs (ConGen, QuAcq, scoring, tables) | none |
+| Rule learners: decision tree, RIPPER | `baselines` |
+| Rule learner: CN2 (Orange3, a large install) | `baselines-cn2` |
+| Tests | `dev`; the tests of the rule learners are skipped without the two extras above |
+| Cost-quality figure | matplotlib, which comes with `baselines-cn2` |
+
+matplotlib is needed only for the cost-quality figure. Without `baselines-cn2`, add it for that one command:
+
+```bash
+PYTHONPATH=. uv run --no-sync --with matplotlib python -m apps.sosym_r2.cost_quality_figure
+```
+
+Without uv, pip installs the same packages, but not the locked versions:
+
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate         # Linux/macOS
+pip install -e ".[dev]" -e ../explanation
 ```
 
 ### Run Tests
@@ -206,4 +230,4 @@ If you use AcqMSS in your research, please cite:
 
 ---
 
-**Version**: 1.0 | **Python**: 3.13+ | **Status**: Production research system | **Last Updated**: 2026-02-17
+**Version**: 1.0 | **Python**: 3.11.14 | **Status**: Production research system | **Last Updated**: 2026-02-17
